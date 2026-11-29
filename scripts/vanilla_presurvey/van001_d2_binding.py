@@ -7,6 +7,7 @@ from functools import lru_cache
 from PIL import Image
 import van001_d1 as d
 from van001_official_oracle import get
+from van001_texture_slots import resolve_slot
 D=d.D
 def check(v,m):
     if not v:raise ValueError(m)
@@ -34,14 +35,7 @@ def main(out):
         if pv is None:continue
         for i,e in enumerate(pv):
             for f,fd in e.get("faces",{}).items():
-                raw=fd["texture"];key=raw[1:] if raw.startswith("#") else raw;seen=set()
-                val=None
-                while key not in seen:
-                    seen.add(key);val=next((j["textures"][key] for _,j in nodes if key in j.get("textures",{})),None)
-                    if val is None or not val.startswith("#"):break
-                    key=val[1:];val=None
-                norm=lambda x:x if ":" in x else "minecraft:"+x
-                result=norm(val) if val is not None else "UNRESOLVED"
+                raw=fd["texture"];result=resolve_slot(nodes,raw) or "UNRESOLVED"
                 expected[model,i,f]=(raw,result)
                 p,_,_,_=d.resolve(model,raw);old[model,i,f]=p
     cp=":".join([str(jar),*libs]);subprocess.run(["javac","-cp",cp,"-d",str(out),"scripts/vanilla_presurvey/Van001D2.java"],check=True)
