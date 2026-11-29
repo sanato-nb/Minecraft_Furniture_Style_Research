@@ -1,0 +1,363 @@
+{
+  "id": "VAN-001",
+  "version": "1.0",
+  "status": "EXECUTION_PLAN_LOCKED_PRECONDITIONS_PENDING",
+  "scope_blob": "f062658c88c404393befbe3cb7a796f6fb94a0f0",
+  "scope_commit": "efef7b7c57e53c8d8d49584e868db1a1141ba221",
+  "census": {
+    "commit": "8da9888200b262ad0220a680282afc29a9178cf3",
+    "run": 46216204493,
+    "job": 141200777966,
+    "artifact": {
+      "id": 15290849959,
+      "digest": "sha256:fae6175034520837ca7bc4d939a0f12c6660eb48d25687267b25c29bf0a50108",
+      "retention_days": 30
+    },
+    "summary": {
+      "batch_counts": {
+        "MODEL": 38,
+        "RENDER": 120,
+        "SEMANTIC": 38,
+        "SOURCE": 41,
+        "STATE": 19,
+        "TEXTURE": 19
+      },
+      "core_reference_counts": {
+        "ALIAS_CONTEXT_REQUIRED": 4269,
+        "PRESENT": 13935,
+        "UNRESOLVED": 7
+      },
+      "core_reference_rows": 18211,
+      "declared": {
+        "ELEMENT": 1134,
+        "FACE": 4039
+      },
+      "declared_uv": {
+        "EXPLICIT": 3508,
+        "IMPLICIT": 531
+      },
+      "id": "VAN001",
+      "ledgers": {
+        "batch_queue": {
+          "rows": 275,
+          "sha256": "fce322a49f7b6501ab3bbf31973c5774dc7e8ceff7af456196a3318cd94e0d85"
+        },
+        "core_references": {
+          "rows": 18211,
+          "sha256": "bfc20656f5bcc54f8814debc545ceeff26ddc34438d9514d2b78faae0aabc900"
+        },
+        "declared_units": {
+          "rows": 5173,
+          "sha256": "988c634e77511c4e078df0b2732250d4cfb1463470677872d6a43311cb6e1f52"
+        },
+        "model_candidates": {
+          "rows": 2390,
+          "sha256": "aaab6e68446fc064c88d36816eabbdeea489ff6170ebf16ffdeed98209e1095c"
+        },
+        "option_candidates": {
+          "rows": 7592,
+          "sha256": "108eb78fb15478fc426d0c4b88112b31bfd2e2d4b55d4c732afb6f710e2180d9"
+        },
+        "render_candidates": {
+          "rows": 15284,
+          "sha256": "1b8ab744fdaa5417d285355152501cf1a36373e50d83522c5aebc0da4ac48395"
+        },
+        "state_applications": {
+          "rows": 19440,
+          "sha256": "19287a7a67373ca42999706ab7b1370f984fa34969726385ef28df9c4255da33"
+        },
+        "texture_candidates": {
+          "rows": 1111,
+          "sha256": "0f5994fa1bd706b785d4110d9d3b0df3ff794b14fcf64b852943de097216cf04"
+        }
+      },
+      "locked_ledgers": {
+        "render": {
+          "rows": 15284,
+          "sha256": "058042f969dde966486a0be75d66d7c6232a038be65975f25c1e1458d9347c1c"
+        },
+        "rules": {
+          "rows": 7592,
+          "sha256": "16009efdf0175093505ed3949a6612aa0bd80ad8598ee156175506db462fae54"
+        },
+        "source": {
+          "rows": 10308,
+          "sha256": "93aad52a91d8535cc239c694823d2242c006ebbc2a1fb49e096bcbaa6285fad8"
+        },
+        "states": {
+          "rows": 9193,
+          "sha256": "f7b99445f36a4a66f20fb8c1c39a4858d6458db7c835b26cbe0c66cf9822158e"
+        }
+      },
+      "model_candidate": {
+        "elements": 5689,
+        "explicit_uv": 18808,
+        "faces": 23090,
+        "implicit_uv": 4282
+      },
+      "model_provider_status": {
+        "DECLARED_PROVIDER": 2304,
+        "NO_DECLARED_ELEMENTS": 86
+      },
+      "option_candidate": {
+        "elements": 16288,
+        "explicit_uv": 66180,
+        "faces": 73610,
+        "implicit_uv": 7430
+      },
+      "option_provider_status": {
+        "DECLARED_PROVIDER": 7414,
+        "NO_DECLARED_ELEMENTS": 178
+      },
+      "render_candidate": {
+        "elements": 42955,
+        "faces": 168840,
+        "instances": 24497,
+        "unresolved_instances": 350
+      },
+      "render_zero_candidate_faces": 350,
+      "scope_lock_blob": "f062658c88c404393befbe3cb7a796f6fb94a0f0",
+      "state_applications": 19440,
+      "state_candidate": {
+        "elements": 31304,
+        "explicit_uv": 90322,
+        "faces": 121398,
+        "implicit_uv": 31076
+      },
+      "status": "PLAN_CENSUS_ONLY",
+      "texture": {
+        "files": 1111,
+        "pixels": 471808,
+        "playback_entries": 1687,
+        "source_frames": 1651,
+        "statuses": {
+          "CANDIDATE_ANIMATION": 54,
+          "CANDIDATE_STATIC": 1057
+        }
+      }
+    }
+  },
+  "census_code_blob": "ef983748c7a54588b8a703bbe4767a0ab089f86f",
+  "scope_change": "No change to scope v1.0; planning candidate counts locked as reconciliation expectations, not engine truth. A mismatch is an investigated defect, not silently altered denominator; if source scope/mandatory unit change needed request explicit revision.",
+  "steps": [
+    {
+      "id": "11-A",
+      "name": "실행 준비 관문",
+      "depends": [],
+      "work": "4원장+8세부원장 재생성, 입력 11 pin, 환경/코드 pin, 별도 연구 DB writer/재개/독립 oracle 사전검증",
+      "exit": "실패 시 본 연구 실행 차단"
+    },
+    {
+      "id": "11-B",
+      "name": "원본 등록",
+      "depends": [
+        "11-A"
+      ],
+      "work": "SOURCE 41배치, 10,308 색인 및 4,768 핵심 분류",
+      "exit": "전수 경로/크기/hash·권리·출처, 중복 0"
+    },
+    {
+      "id": "11-C",
+      "name": "구조·텍스처",
+      "depends": [
+        "11-B"
+      ],
+      "work": "MODEL 38 + TEXTURE 19배치, 2,390 모델 및 1,111 PNG/99 sidecar",
+      "exit": "원본 선언/상속/UV·픽셀 및 프레임 독립 확인; 직접 의존 18개 별도 확인"
+    },
+    {
+      "id": "11-D",
+      "name": "상태·참조·변환",
+      "depends": [
+        "11-C"
+      ],
+      "work": "STATE 19배치; 1,168 상태, 7,592 옵션, 9,193 문법 상태 및 19,440 적용",
+      "exit": "각 옵션·일치 조건·변환/가중치, 18,211 lexical edge 및 해석 결과"
+    },
+    {
+      "id": "11-E",
+      "name": "렌더 생성 및 정확성",
+      "depends": [
+        "11-D"
+      ],
+      "work": "RENDER 120배치, 15,284 슬롯",
+      "exit": "생성/정확성/미지원 독립 판정; 모든 슬롯 식별자 유지"
+    },
+    {
+      "id": "11-F",
+      "name": "부품·스타일·기법",
+      "depends": [
+        "11-C",
+        "11-E"
+      ],
+      "work": "SEMANTIC 38배치, 2,390 모델 판정 및 1,111 PNG 지표 활용",
+      "exit": "전수 적용성 판정, 역할·비율·대칭·복잡도, 기법 후보/반례/복수 원본"
+    },
+    {
+      "id": "11-G",
+      "name": "SQLite 결과·검색 검수",
+      "depends": [
+        "11-F"
+      ],
+      "work": "14영역 결과 및 10개 검색 회귀",
+      "exit": "SQLite 기준, JSON/MD 파생; 내부 검수 검색만"
+    },
+    {
+      "id": "11-H",
+      "name": "독립 종료 심사",
+      "depends": [
+        "11-G"
+      ],
+      "work": "전체 원장·배치·근거·승인 재대조",
+      "exit": "PASS/PARTIAL/HOLD/FAIL 분리; 원본 및 기존 DB 불변"
+    }
+  ],
+  "preflight": [
+    {
+      "id": "P01",
+      "condition": "scope 및 12개 원장 재생성(4+8), 11 pin과 계획/코드/config hash 일치",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "P02",
+      "condition": "별도 연구 SQLite 새 파일, DBD001 설계 기반 schema/호환성/무결성 시험, 실제 writer와 실패 rollback·idempotency·충돌 차단. 기존 DB 쓰기 금지",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "P03",
+      "condition": "두 독립 Actions Job에서 실제 checkpoint 복원, 변경 input/code/config/파일 해시 거절, 중복 0, 저장 권리 및 복구 위치 확인",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "P04",
+      "condition": "원본 기반 독립 구조/UV/상태·PNG oracle, 기본 UV 6면/모든 실제 회전·uvlock 조합, 음성 fixture 및 TV001 재검증. 지원하지 않는 형식은 명시 HOLD",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "P05",
+      "condition": "Blender/Pillow/Python 환경 고정 및 render ID·카메라·출력·정확성 결합, 2 Job 저장 검증. 렌더러 기존 한정 구현을 그대로 전수 승인 금지",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "P06",
+      "condition": "검수 권한·근거 접근·보존 정책 및 연구 전용 저장소 확인. 외부 공개/운영 전환은 별도 승인",
+      "status": "NOT_EXECUTED"
+    }
+  ],
+  "batches": {
+    "source": 256,
+    "model": 64,
+    "texture_and_sidecar": 64,
+    "state": 64,
+    "render": 128,
+    "semantic": 64,
+    "total": 275,
+    "lanes": {
+      "MODEL": 38,
+      "RENDER": 120,
+      "SEMANTIC": 38,
+      "SOURCE": 41,
+      "STATE": 19,
+      "TEXTURE": 19
+    },
+    "order": "locked batch_queue.jsonl; stable order within lane; dependency barriers; single SQLite writer; independent tasks may prepare in parallel",
+    "job_budget": {
+      "timeout_minutes": 45,
+      "stop_new_units_at_minutes": 35,
+      "max_batches_per_job": 4,
+      "checkpoint_every_unit_or_at_most_16": "atomic committed sub-batch; resume same fixed batch with next ordinal; no new denominator",
+      "render_process": "one Blender process per job, reuse between slots; recycle only on failure/memory guard; no per-model start",
+      "retry_limit": 2,
+      "retry_policy": "retry only transient errors, max 2 retries per unit per invocation; deterministic mismatch recorded FAIL and correction/retest separately"
+    }
+  },
+  "environment": {
+    "runner": "Ubuntu 24.04",
+    "python": "3.12 (exact patch and package lock recorded before execution)",
+    "blender": "4.0.2 baseline; exact build/renderer/driver recorded and preflight required",
+    "pillow": "pin exact version before preflight",
+    "paid_ai": false,
+    "game": false,
+    "config_lock_required": true
+  },
+  "camera": {
+    "coordinates": "MC x east, y up, z south; Blender (x,-z,y) /16; unit origin offset center; NE direction (1,1,-1) and SW (-1,1,1) in MC, normalized",
+    "target": "center of AABB of transformed geometry union unit cube [0,16]^3",
+    "projection": "orthographic, up projected world +Y, square",
+    "scale": "1.125 * max(projected horizontal extent, projected vertical extent)/16 in Blender units, >=1.125; camera distance 4*scale from target, near .01, far 16*scale+1",
+    "resolution": [
+      256,
+      256
+    ],
+    "png": "RGBA8 transparent, nearest interpolation, sRGB Standard view transform, exposure 0 gamma 1, no dithering; neutral emission strength 1, no decorative lighting; tint unknown explicitly unverified",
+    "texture": "first declared playback frame for static image; all source frames separately verified",
+    "exact_settings_preflight": true
+  },
+  "oracles": {
+    "independence": "independent implementation must read original pinned bytes, not analyzer result as expected; shared parsed source prohibited for independent expected geometry; reviewed source semantics and known-good fixtures; uncertainty HOLD",
+    "geometry": "compare each declared and applied element/face identity, ordered corners and transforms, block-unit max abs error <=1e-6; discrete face, winding, cullface/rotation exact",
+    "uv": "four ordered UV corners normalized max abs error <=1e-6; independently derive default UV, face rotation, element/model transform and uvlock; texel indices/alpha exact at defined interior texel centers; atlas/tint/unsupported uncertainty HOLD",
+    "texture": "independent decode/recount RGBA, exact channel values/dimensions/frame count and indices; alpha and animation semantics; no header-only PASS",
+    "state": "independent condition evaluator and enumeration, compare rule/option IDs, weights and x/y/uvlock exactly, all 19440 applications; syntactic not registry states",
+    "render": "independent projected geometry and pixel reference, compare all non-boundary pixels for mask and supported unlit nearest RGBA; exclude at most one-pixel around independently predicted boundaries and log excluded count; interior texel test independent of renderer, invisible/occluded faces still checked by geometry/UV oracle; no accuracy PASS if reference absent, unsupported compositing or no comparable interior for visible content",
+    "style": "dimension/ratio from independently checked coordinates, symmetry via reflection geometry comparison with stated tolerance 1e-6, complexity counts, alpha/color histogram exact, semantics with source/visual evidence and UNKNOWN, not universal"
+  },
+  "storage": {
+    "db": "new isolated VAN001 research SQLite only after P02/P03; DBD001 table mapping 14 areas, versioned research schema, no original DB changes or import; JSON/MD derived",
+    "identity": "scope+plan+source hash+config+code+task+unit+attempt; immutable result IDs, latest attempt and valid evidence only",
+    "transaction": "staged files hashed and atomic rename, one transaction writes validated rows/evidence manifest/checkpoint; crash before commit leaves orphan files quarantined; same identity same payload no-op, different payload FAIL; rollback no partial checkpoint",
+    "restore": "DB snapshot via backup API, integrity/FK check, logical table hash and manifest including every evidence path/hash/size, input/config/code; resume from verified contiguous cursor only; backup location rights-approved before actual execution; artifact 30 days transport not durable archive",
+    "rights": "do not publish raw or unapproved derivatives; private/authorized storage needed before rendering; public metadata only if rights and role approved; missing evidence HOLD",
+    "output": "per-batch SQLite snapshot and manifest, machine JSON summary and human MD, immutable run/job/attempt IDs; no production migration"
+  },
+  "search": [
+    {
+      "id": "Q01",
+      "requirement": "정확한 release/path 조회"
+    },
+    {
+      "id": "Q02",
+      "requirement": "모델/부품별 근거 조회"
+    },
+    {
+      "id": "Q03",
+      "requirement": "동일 좌표계·단위의 치수/비율"
+    },
+    {
+      "id": "Q04",
+      "requirement": "색·알파·패턴 검색"
+    },
+    {
+      "id": "Q05",
+      "requirement": "기법 적용조건·반례 반환"
+    },
+    {
+      "id": "Q06",
+      "requirement": "UNKNOWN/추정은 확정 제외"
+    },
+    {
+      "id": "Q07",
+      "requirement": "최신 시도 무결과/미완료는 과거 PASS로 대체 금지"
+    },
+    {
+      "id": "Q08",
+      "requirement": "권리 불명/실물 누락은 확정 재사용 제외"
+    },
+    {
+      "id": "Q09",
+      "requirement": "다른 릴리스/다른 scope 혼입 차단"
+    },
+    {
+      "id": "Q10",
+      "requirement": "JSON/MD와 SQLite 조회 결과/분모 일치"
+    }
+  ],
+  "closure": {
+    "status": "NOT_STARTED",
+    "rules": "reconcile all fixed source/option/state/slot IDs; each applicable required check PASS and N/A supported by evidence for full PASS; unresolved required HOLD/PARTIAL/FAIL not erased; separate generation and visual accuracy; unknown semantic roles not structural failure; no generalization without independent cases",
+    "zero_geometry_slots": 350,
+    "zero_geometry_policy": "350 slots need explicit reason/disposition, never automatic N/A",
+    "blocked": "11-A actual prerequisites pending; no production or research approval; next request may authorize isolated preflight work only"
+  },
+  "decisions": "batch sizes, camera and tolerance are operator-selected plan parameters, not measured performance; scope unchanged; first-frame render choice, frame analysis all; 8 subledger counts candidate, no actual semantic/visual research."
+}
