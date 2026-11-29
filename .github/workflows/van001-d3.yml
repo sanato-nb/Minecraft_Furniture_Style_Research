@@ -1,0 +1,39 @@
+name: VAN-001 P04-D3 heavy core corrected binding render
+on:
+  pull_request:
+    paths:
+      - 'scripts/vanilla_presurvey/van001_d3_*.py'
+      - 'project/research_scope/vanilla/VAN001/PREFLIGHT_P04_D3_CASES.json'
+      - '.github/workflows/van001-d3.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  d3:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - run: python -m pip install 'Pillow==11.3.0' 'pypng==0.20220715.0' 'numpy==2.2.6'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends blender xvfb xauth
+      - name: Extract candidate animation frames
+        run: python scripts/vanilla_presurvey/van001_d3_frames.py "$RUNNER_TEMP/d3"
+      - name: Render original full model fixtures
+        run: xvfb-run -a blender --background --factory-startup --threads 2 --python-exit-code 1 --python scripts/vanilla_presurvey/van001_d3_render.py -- --out "$RUNNER_TEMP/d3"
+      - name: Independent raster and texel check
+        run: python scripts/vanilla_presurvey/van001_d3_oracle.py "$RUNNER_TEMP/d3"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: van001-d3-metadata
+          path: ${{ runner.temp }}/d3/summary.json
+          retention-days: 30
