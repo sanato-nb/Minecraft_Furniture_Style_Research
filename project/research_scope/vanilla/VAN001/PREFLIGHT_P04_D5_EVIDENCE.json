@@ -1,0 +1,1237 @@
+{
+  "id": "VAN-001",
+  "stage": "11-A P04-D5A/B",
+  "status": "PASS_BOUNDED_RESIDUAL_AUDIT_AND_NO_WORLD_TINT",
+  "runs": [
+    {
+      "run": 46256808123,
+      "commit": "c2f0abe713bbb1a0d809f5bbf2ad92ab284c937b",
+      "job": 141327155060,
+      "diagjob": 141327155230,
+      "conclusion": "success",
+      "artifacts": [
+        {
+          "id": 15308134039,
+          "name": "van001-d5-diagnostic",
+          "size": 2792,
+          "digest": "sha256:33f31e3025931b04e0f50f6f2dbfa8e8c4ce4d72e7c19941bf01904015eb23d2",
+          "expires_at": "2026-12-29T11:21:55Z"
+        },
+        {
+          "id": 15308049582,
+          "name": "van001-d5-residual-metadata",
+          "size": 17336,
+          "digest": "sha256:9625c90fd24503fef7129c5546d6ff216301c4164ed66b516544c56f8adc8e49",
+          "expires_at": "2026-12-29T11:22:36Z"
+        }
+      ]
+    },
+    {
+      "run": 46257044437,
+      "commit": "df56308d983e76b1c75088d10df5572599fbde34",
+      "job": 141327909322,
+      "conclusion": "success",
+      "artifacts": [
+        {
+          "id": 15308745587,
+          "name": "van001-d5-tint-metadata",
+          "size": 1678,
+          "digest": "sha256:57305fbeedb22719dd8b8351d8b1646853901d186f2312e7071df4c552f6ecf4",
+          "expires_at": "2026-12-29T11:24:21Z"
+        }
+      ]
+    }
+  ],
+  "mesh": {
+    "blender": "4.0.2",
+    "counts": {
+      "degenerate_faces": 160,
+      "faces": 73610,
+      "no_center_samples": 176,
+      "options": 7592,
+      "provider_hold": 178,
+      "tint_faces": 583
+    },
+    "no_center_reasons": {
+      "NO_STRICT_CENTER": 176
+    },
+    "provider_dispositions": {
+      "HOLD_ITEM_SPECIAL_CONTEXT": 77,
+      "HOLD_NO_ELEMENTS_RUNTIME_UNKNOWN": 101
+    },
+    "providers_sha256": "4b998a8faff80d98b60d820f908ec9bda71464e955bf0619b3bcd49cc1a33d59",
+    "sample_dispositions": {
+      "HOLD_DEGENERATE": 480,
+      "NO_CENTER_ALTERNATIVE": 176,
+      "TINT_RAW_ORIGINAL": 1438,
+      "TINT_RAW_REPLACEMENT": 311
+    },
+    "samples_sha256": "c7431417ece9bbd42c835cc338bddd1c9382febec7e6f125d96d1345e468e255",
+    "status": "BOUNDED_D5_MESH"
+  },
+  "residual": {
+    "counts": {
+      "HOLD_DEGENERATE": 480,
+      "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS": 1749,
+      "PASS_BOUNDED_ALTERNATIVE": 176
+    },
+    "group_counts": [
+      {
+        "count": 18,
+        "model": "minecraft:block/acacia_leaves",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 4,
+        "model": "minecraft:block/acacia_pressure_plate_down",
+        "status": "PASS_BOUNDED_ALTERNATIVE"
+      },
+      {
+        "count": 72,
+        "model": "minecraft:block/attached_melon_stem",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 72,
+        "model": "minecraft:block/attached_pumpkin_stem",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 12,
+        "model": "minecraft:block/bamboo_large_leaves",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 4,
+        "model": "minecraft:block/bamboo_pressure_plate_down",
+        "status": "PASS_BOUNDED_ALTERNATIVE"
+      },
+      {
+        "count": 12,
+        "model": "minecraft:block/bamboo_sapling",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 12,
+        "model": "minecraft:block/bamboo_small_leaves",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 18,
+        "model": "minecraft:block/birch_leaves",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 4,
+        "model": "minecraft:block/birch_pressure_plate_down",
+        "status": "PASS_BOUNDED_ALTERNATIVE"
+      },
+      {
+        "count": 12,
+        "model": "minecraft:block/bush",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 18,
+        "model": "minecraft:block/cherry_leaves",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 4,
+        "model": "minecraft:block/cherry_pressure_plate_down",
+        "status": "PASS_BOUNDED_ALTERNATIVE"
+      },
+      {
+        "count": 4,
+        "model": "minecraft:block/crimson_pressure_plate_down",
+        "status": "PASS_BOUNDED_ALTERNATIVE"
+      },
+      {
+        "count": 18,
+        "model": "minecraft:block/dark_oak_leaves",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 4,
+        "model": "minecraft:block/dark_oak_pressure_plate_down",
+        "status": "PASS_BOUNDED_ALTERNATIVE"
+      },
+      {
+        "count": 12,
+        "model": "minecraft:block/fern",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 60,
+        "model": "minecraft:block/grass_block",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 60,
+        "model": "minecraft:block/heavy_weighted_pressure_plate_down",
+        "status": "PASS_BOUNDED_ALTERNATIVE"
+      },
+      {
+        "count": 18,
+        "model": "minecraft:block/jungle_leaves",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 4,
+        "model": "minecraft:block/jungle_pressure_plate_down",
+        "status": "PASS_BOUNDED_ALTERNATIVE"
+      },
+      {
+        "count": 12,
+        "model": "minecraft:block/large_fern_bottom",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 12,
+        "model": "minecraft:block/large_fern_top",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 3,
+        "model": "minecraft:block/lava_cauldron",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 24,
+        "model": "minecraft:block/leaf_litter_1",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 24,
+        "model": "minecraft:block/leaf_litter_2",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 24,
+        "model": "minecraft:block/leaf_litter_3",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 24,
+        "model": "minecraft:block/leaf_litter_4",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 60,
+        "model": "minecraft:block/light_weighted_pressure_plate_down",
+        "status": "PASS_BOUNDED_ALTERNATIVE"
+      },
+      {
+        "count": 24,
+        "model": "minecraft:block/lily_pad",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 18,
+        "model": "minecraft:block/mangrove_leaves",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 4,
+        "model": "minecraft:block/mangrove_pressure_plate_down",
+        "status": "PASS_BOUNDED_ALTERNATIVE"
+      },
+      {
+        "count": 72,
+        "model": "minecraft:block/mangrove_propagule_hanging_0",
+        "status": "HOLD_DEGENERATE"
+      },
+      {
+        "count": 72,
+        "model": "minecraft:block/mangrove_propagule_hanging_1",
+        "status": "HOLD_DEGENERATE"
+      },
+      {
+        "count": 96,
+        "model": "minecraft:block/mangrove_propagule_hanging_2",
+        "status": "HOLD_DEGENERATE"
+      },
+      {
+        "count": 96,
+        "model": "minecraft:block/mangrove_propagule_hanging_3",
+        "status": "HOLD_DEGENERATE"
+      },
+      {
+        "count": 96,
+        "model": "minecraft:block/mangrove_propagule_hanging_4",
+        "status": "HOLD_DEGENERATE"
+      },
+      {
+        "count": 12,
+        "model": "minecraft:block/melon_stem_stage0",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 12,
+        "model": "minecraft:block/melon_stem_stage1",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 12,
+        "model": "minecraft:block/melon_stem_stage2",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 12,
+        "model": "minecraft:block/melon_stem_stage3",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 12,
+        "model": "minecraft:block/melon_stem_stage4",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 12,
+        "model": "minecraft:block/melon_stem_stage5",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 12,
+        "model": "minecraft:block/melon_stem_stage6",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 12,
+        "model": "minecraft:block/melon_stem_stage7",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 18,
+        "model": "minecraft:block/oak_leaves",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 4,
+        "model": "minecraft:block/oak_pressure_plate_down",
+        "status": "PASS_BOUNDED_ALTERNATIVE"
+      },
+      {
+        "count": 18,
+        "model": "minecraft:block/pale_oak_leaves",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 4,
+        "model": "minecraft:block/pale_oak_pressure_plate_down",
+        "status": "PASS_BOUNDED_ALTERNATIVE"
+      },
+      {
+        "count": 144,
+        "model": "minecraft:block/pink_petals_1",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 48,
+        "model": "minecraft:block/pink_petals_2",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 144,
+        "model": "minecraft:block/pink_petals_3",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 48,
+        "model": "minecraft:block/pink_petals_4",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 24,
+        "model": "minecraft:block/pitcher_plant_bottom",
+        "status": "HOLD_DEGENERATE"
+      },
+      {
+        "count": 24,
+        "model": "minecraft:block/pitcher_plant_top",
+        "status": "HOLD_DEGENERATE"
+      },
+      {
+        "count": 4,
+        "model": "minecraft:block/polished_blackstone_pressure_plate_down",
+        "status": "PASS_BOUNDED_ALTERNATIVE"
+      },
+      {
+        "count": 12,
+        "model": "minecraft:block/potted_fern",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 3,
+        "model": "minecraft:block/powder_snow_cauldron_full",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 3,
+        "model": "minecraft:block/powder_snow_cauldron_level1",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 3,
+        "model": "minecraft:block/powder_snow_cauldron_level2",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 12,
+        "model": "minecraft:block/pumpkin_stem_stage0",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 12,
+        "model": "minecraft:block/pumpkin_stem_stage1",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 12,
+        "model": "minecraft:block/pumpkin_stem_stage2",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 12,
+        "model": "minecraft:block/pumpkin_stem_stage3",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 12,
+        "model": "minecraft:block/pumpkin_stem_stage4",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 12,
+        "model": "minecraft:block/pumpkin_stem_stage5",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 12,
+        "model": "minecraft:block/pumpkin_stem_stage6",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 12,
+        "model": "minecraft:block/pumpkin_stem_stage7",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 6,
+        "model": "minecraft:block/redstone_dust_dot",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 6,
+        "model": "minecraft:block/redstone_dust_side0",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 6,
+        "model": "minecraft:block/redstone_dust_side1",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 6,
+        "model": "minecraft:block/redstone_dust_side_alt0",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 6,
+        "model": "minecraft:block/redstone_dust_side_alt1",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 24,
+        "model": "minecraft:block/redstone_dust_up",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 12,
+        "model": "minecraft:block/short_grass",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 18,
+        "model": "minecraft:block/spruce_leaves",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 4,
+        "model": "minecraft:block/spruce_pressure_plate_down",
+        "status": "PASS_BOUNDED_ALTERNATIVE"
+      },
+      {
+        "count": 4,
+        "model": "minecraft:block/stone_pressure_plate_down",
+        "status": "PASS_BOUNDED_ALTERNATIVE"
+      },
+      {
+        "count": 24,
+        "model": "minecraft:block/stonecutter",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 12,
+        "model": "minecraft:block/sugar_cane",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 12,
+        "model": "minecraft:block/tall_grass_bottom",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 12,
+        "model": "minecraft:block/tall_grass_top",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 60,
+        "model": "minecraft:block/vine",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 4,
+        "model": "minecraft:block/warped_pressure_plate_down",
+        "status": "PASS_BOUNDED_ALTERNATIVE"
+      },
+      {
+        "count": 3,
+        "model": "minecraft:block/water_cauldron_full",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 3,
+        "model": "minecraft:block/water_cauldron_level1",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 3,
+        "model": "minecraft:block/water_cauldron_level2",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 144,
+        "model": "minecraft:block/wildflowers_1",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 48,
+        "model": "minecraft:block/wildflowers_2",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 144,
+        "model": "minecraft:block/wildflowers_3",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      },
+      {
+        "count": 48,
+        "model": "minecraft:block/wildflowers_4",
+        "status": "HOLD_TINT_PROVIDER_RAW_TEXEL_PASS"
+      }
+    ],
+    "limits": "Raw tint texel or replacement interior only. No block-specific provider, rendered tint, runtime culling or special renderer proof. Degenerate and unresolved boundary remain HOLD.",
+    "raw_comparison_sha256": "61276d39777a212d2df97fc378a2864cb7c982a2fd065d6c9b29d26233b0ba7d",
+    "raw_texture_frame_count": 54,
+    "status": "PASS_BOUNDED_RESIDUAL_AUDIT"
+  },
+  "diagnostic": {
+    "client_sha256": "1473c9489ac50fda3c435049a76a70d61a10b8610db27f5ba9d8756b686cd3bd",
+    "limits": "Official mappings and bytecode only, no block registry initialization or runtime provider execution.",
+    "mapping_sha1": "031a68bebf55d824f66d6573d8c752f0e1bf232a",
+    "records": [
+      {
+        "members": [
+          "int getColor(net.minecraft.world.level.block.state.BlockState,net.minecraft.world.level.BlockAndTintGetter,net.minecraft.core.BlockPos,int) -> getColor"
+        ],
+        "name": "net.minecraft.client.color.block.BlockColor",
+        "obf": "ggq",
+        "sha256": "1bb6b1bdb373424f2eb0992673bf83641ff4ddf0bcfaa231886ad6a84d1d217c"
+      },
+      {
+        "members": [
+          "int DEFAULT -> c",
+          "int LILY_PAD_DEFAULT -> b",
+          "net.minecraft.core.IdMapper blockColors -> d",
+          "java.util.Map coloringStates -> e",
+          "39:116:net.minecraft.client.color.block.BlockColors createDefault() -> a",
+          "120:127:int getColor(net.minecraft.world.level.block.state.BlockState,net.minecraft.world.level.Level,net.minecraft.core.BlockPos) -> a",
+          "131:132:int getColor(net.minecraft.world.level.block.state.BlockState,net.minecraft.world.level.BlockAndTintGetter,net.minecraft.core.BlockPos,int) -> a",
+          "136:139:void register(net.minecraft.client.color.block.BlockColor,net.minecraft.world.level.block.Block[]) -> a",
+          "142:145:void addColoringStates(java.util.Set,net.minecraft.world.level.block.Block[]) -> a",
+          "148:149:void addColoringState(net.minecraft.world.level.block.state.properties.Property,net.minecraft.world.level.block.Block[]) -> a",
+          "152:152:java.util.Set getColoringProperties(net.minecraft.world.level.block.Block) -> a",
+          "110:113:int lambda$createDefault$12(net.minecraft.world.level.block.state.BlockState,net.minecraft.world.level.BlockAndTintGetter,net.minecraft.core.BlockPos,int) -> b",
+          "104:105:int lambda$createDefault$11(net.minecraft.world.level.block.state.BlockState,net.minecraft.world.level.BlockAndTintGetter,net.minecraft.core.BlockPos,int) -> c",
+          "101:101:int lambda$createDefault$10(net.minecraft.world.level.block.state.BlockState,net.minecraft.world.level.BlockAndTintGetter,net.minecraft.core.BlockPos,int) -> d",
+          "95:98:int lambda$createDefault$9(net.minecraft.world.level.block.state.BlockState,net.minecraft.world.level.BlockAndTintGetter,net.minecraft.core.BlockPos,int) -> e",
+          "91:91:int lambda$createDefault$8(net.minecraft.world.level.block.state.BlockState,net.minecraft.world.level.BlockAndTintGetter,net.minecraft.core.BlockPos,int) -> f",
+          "85:88:int lambda$createDefault$7(net.minecraft.world.level.block.state.BlockState,net.minecraft.world.level.BlockAndTintGetter,net.minecraft.core.BlockPos,int) -> g",
+          "78:81:int lambda$createDefault$6(net.minecraft.world.level.block.state.BlockState,net.minecraft.world.level.BlockAndTintGetter,net.minecraft.core.BlockPos,int) -> h",
+          "71:74:int lambda$createDefault$5(net.minecraft.world.level.block.state.BlockState,net.minecraft.world.level.BlockAndTintGetter,net.minecraft.core.BlockPos,int) -> i",
+          "68:68:int lambda$createDefault$4(net.minecraft.world.level.block.state.BlockState,net.minecraft.world.level.BlockAndTintGetter,net.minecraft.core.BlockPos,int) -> j",
+          "67:67:int lambda$createDefault$3(net.minecraft.world.level.block.state.BlockState,net.minecraft.world.level.BlockAndTintGetter,net.minecraft.core.BlockPos,int) -> k",
+          "57:63:int lambda$createDefault$2(net.minecraft.world.level.block.state.BlockState,net.minecraft.world.level.BlockAndTintGetter,net.minecraft.core.BlockPos,int) -> l",
+          "50:53:int lambda$createDefault$1(net.minecraft.world.level.block.state.BlockState,net.minecraft.world.level.BlockAndTintGetter,net.minecraft.core.BlockPos,int) -> m",
+          "42:45:int lambda$createDefault$0(net.minecraft.world.level.block.state.BlockState,net.minecraft.world.level.BlockAndTintGetter,net.minecraft.core.BlockPos,int) -> n"
+        ],
+        "name": "net.minecraft.client.color.block.BlockColors",
+        "obf": "ggr",
+        "sha256": "91a84b1f3da2a54a52ccca37f39bf4a31da57feed82fb130a64b6fec395f7e42"
+      },
+      {
+        "members": [
+          "net.minecraft.world.level.ColorResolver GRASS_COLOR_RESOLVER -> a",
+          "net.minecraft.world.level.ColorResolver FOLIAGE_COLOR_RESOLVER -> b",
+          "net.minecraft.world.level.ColorResolver DRY_FOLIAGE_COLOR_RESOLVER -> c",
+          "net.minecraft.world.level.ColorResolver WATER_COLOR_RESOLVER -> d",
+          "15:15:int getAverageColor(net.minecraft.world.level.BlockAndTintGetter,net.minecraft.core.BlockPos,net.minecraft.world.level.ColorResolver) -> a",
+          "19:19:int getAverageGrassColor(net.minecraft.world.level.BlockAndTintGetter,net.minecraft.core.BlockPos) -> a",
+          "23:23:int getAverageFoliageColor(net.minecraft.world.level.BlockAndTintGetter,net.minecraft.core.BlockPos) -> b",
+          "27:27:int getAverageDryFoliageColor(net.minecraft.world.level.BlockAndTintGetter,net.minecraft.core.BlockPos) -> c",
+          "31:31:int getAverageWaterColor(net.minecraft.world.level.BlockAndTintGetter,net.minecraft.core.BlockPos) -> d",
+          "12:12:int lambda$static$2(net.minecraft.world.level.biome.Biome,double,double) -> a",
+          "11:11:int lambda$static$1(net.minecraft.world.level.biome.Biome,double,double) -> b",
+          "10:10:int lambda$static$0(net.minecraft.world.level.biome.Biome,double,double) -> c"
+        ],
+        "name": "net.minecraft.client.renderer.BiomeColors",
+        "obf": "hns",
+        "sha256": "2c7a3de4ea29245e95ac56b4d80081a19a87c4eddc13b2ff682390aea8faa445"
+      },
+      {
+        "members": [
+          "net.minecraft.client.renderer.block.BlockModelShaper blockModelShaper -> a",
+          "net.minecraft.client.renderer.block.ModelBlockRenderer modelRenderer -> c",
+          "net.minecraft.client.renderer.block.LiquidBlockRenderer liquidBlockRenderer -> d",
+          "net.minecraft.client.color.block.BlockColors blockColors -> g",
+          "34:43:void <init>(net.minecraft.client.renderer.block.BlockModelShaper,net.minecraft.client.resources.model.MaterialSet,net.minecraft.client.color.block.BlockColors) -> <init>",
+          "46:46:net.minecraft.client.renderer.block.BlockModelShaper getBlockModelShaper() -> a",
+          "50:60:void renderBreakingTexture(net.minecraft.world.level.block.state.BlockState,net.minecraft.core.BlockPos,net.minecraft.world.level.BlockAndTintGetter,com.mojang.blaze3d.vertex.PoseStack,com.mojang.blaze3d.vertex.VertexConsumer) -> a",
+          "64:73:void renderBatched(net.minecraft.world.level.block.state.BlockState,net.minecraft.core.BlockPos,net.minecraft.world.level.BlockAndTintGetter,com.mojang.blaze3d.vertex.PoseStack,com.mojang.blaze3d.vertex.VertexConsumer,boolean,java.util.List) -> a",
+          "77:86:void renderLiquid(net.minecraft.core.BlockPos,net.minecraft.world.level.BlockAndTintGetter,com.mojang.blaze3d.vertex.VertexConsumer,net.minecraft.world.level.block.state.BlockState,net.minecraft.world.level.material.FluidState) -> a",
+          "89:89:net.minecraft.client.renderer.block.ModelBlockRenderer getModelRenderer() -> b",
+          "93:93:net.minecraft.client.renderer.block.model.BlockStateModel getBlockModel(net.minecraft.world.level.block.state.BlockState) -> a",
+          "98:111:void renderSingleBlock(net.minecraft.world.level.block.state.BlockState,com.mojang.blaze3d.vertex.PoseStack,net.minecraft.client.renderer.MultiBufferSource,int,int) -> a"
+        ],
+        "name": "net.minecraft.client.renderer.block.BlockRenderDispatcher",
+        "obf": "hpw",
+        "sha256": "cb710f00ed105723ac6687b5300c9fdd2a52d10ad76119c357ec29b7779d448f"
+      },
+      {
+        "members": [
+          "net.minecraft.client.renderer.texture.TextureAtlasSprite lavaStill -> b",
+          "net.minecraft.client.renderer.texture.TextureAtlasSprite lavaFlowing -> c",
+          "net.minecraft.client.renderer.texture.TextureAtlasSprite waterStill -> d",
+          "net.minecraft.client.renderer.texture.TextureAtlasSprite waterFlowing -> e",
+          "net.minecraft.client.renderer.texture.TextureAtlasSprite waterOverlay -> f",
+          "68:68:boolean shouldRenderFace(net.minecraft.world.level.material.FluidState,net.minecraft.world.level.block.state.BlockState,net.minecraft.core.Direction,net.minecraft.world.level.material.FluidState) -> a",
+          "72:309:void tesselate(net.minecraft.world.level.BlockAndTintGetter,net.minecraft.core.BlockPos,com.mojang.blaze3d.vertex.VertexConsumer,net.minecraft.world.level.block.state.BlockState,net.minecraft.world.level.material.FluidState) -> a",
+          "312:326:float calculateAverageHeight(net.minecraft.world.level.BlockAndTintGetter,net.minecraft.world.level.material.Fluid,float,float,float,net.minecraft.core.BlockPos) -> a",
+          "340:341:float getHeight(net.minecraft.world.level.BlockAndTintGetter,net.minecraft.world.level.material.Fluid,net.minecraft.core.BlockPos) -> a",
+          "345:354:float getHeight(net.minecraft.world.level.BlockAndTintGetter,net.minecraft.world.level.material.Fluid,net.minecraft.core.BlockPos,net.minecraft.world.level.block.state.BlockState,net.minecraft.world.level.material.FluidState) -> a",
+          "362:370:int getLightColor(net.minecraft.world.level.BlockAndTintGetter,net.minecraft.core.BlockPos) -> a"
+        ],
+        "name": "net.minecraft.client.renderer.block.LiquidBlockRenderer",
+        "obf": "hpx",
+        "sha256": "5ca44566ebc252184a70b035aae5f44d2c36f6d986c571d9d3ad9d1ab343f248"
+      },
+      {
+        "members": [
+          "46:47:void register(net.minecraft.world.level.block.entity.BlockEntityType,net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider) -> a",
+          "50:58:java.util.Map createEntityRenderers(net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider$Context) -> a",
+          "53:57:void lambda$createEntityRenderers$6(com.google.common.collect.ImmutableMap$Builder,net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider$Context,net.minecraft.world.level.block.entity.BlockEntityType,net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider) -> a",
+          "31:31:net.minecraft.client.renderer.blockentity.BlockEntityRenderer lambda$static$5(net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider$Context) -> b",
+          "30:30:net.minecraft.client.renderer.blockentity.BlockEntityRenderer lambda$static$4(net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider$Context) -> c",
+          "27:27:net.minecraft.client.renderer.blockentity.BlockEntityRenderer lambda$static$3(net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider$Context) -> d",
+          "26:26:net.minecraft.client.renderer.blockentity.BlockEntityRenderer lambda$static$2(net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider$Context) -> e",
+          "25:25:net.minecraft.client.renderer.blockentity.BlockEntityRenderer lambda$static$1(net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider$Context) -> f",
+          "19:19:net.minecraft.client.renderer.blockentity.BlockEntityRenderer lambda$static$0(net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider$Context) -> g"
+        ],
+        "name": "net.minecraft.client.renderer.blockentity.BlockEntityRenderers",
+        "obf": "hrk",
+        "sha256": "ad891ee13e9e820d051d0ee6c1a76757343962cb00a9ef9610dc834ba4488a89"
+      },
+      {
+        "members": [
+          "int FOLIAGE_DRY_DEFAULT -> a"
+        ],
+        "name": "net.minecraft.world.level.DryFoliageColor",
+        "obf": "dwd",
+        "sha256": "1d183248b205a7afc4f19dce24a69fd8d594c94b59be24d9b44641725e896ec1"
+      },
+      {
+        "members": [
+          "int FOLIAGE_DEFAULT -> c"
+        ],
+        "name": "net.minecraft.world.level.FoliageColor",
+        "obf": "dwk",
+        "sha256": "89fa64c1996e60738cea72476a01cff9992dabea1c800f4af7375e0c9a477991"
+      },
+      {
+        "members": [
+          "15:15:int getDefaultColor() -> a"
+        ],
+        "name": "net.minecraft.world.level.GrassColor",
+        "obf": "dwm",
+        "sha256": "0be84f8535a4751b91baabb73ba62df10629db2243fdaba4fc187582f233518b"
+      },
+      {
+        "members": [
+          "27:32:com.mojang.datafixers.kinds.App lambda$static$3(com.mojang.serialization.codecs.RecordCodecBuilder$Instance) -> a",
+          "30:30:net.minecraft.resources.ResourceKey lambda$static$2(net.minecraft.world.level.block.AttachedStemBlock) -> a",
+          "29:29:net.minecraft.resources.ResourceKey lambda$static$1(net.minecraft.world.level.block.AttachedStemBlock) -> b",
+          "28:28:net.minecraft.resources.ResourceKey lambda$static$0(net.minecraft.world.level.block.AttachedStemBlock) -> c"
+        ],
+        "name": "net.minecraft.world.level.block.AttachedStemBlock",
+        "obf": "dyr",
+        "sha256": "a9ba86950e4491f7679684bb1afd713aa3f1b5393d4e3de7122e6d5ba0910d7a"
+      },
+      {
+        "members": [
+          "net.minecraft.world.level.block.state.properties.IntegerProperty POWER -> f",
+          "int[] COLORS -> h",
+          "255:260:void updatePowerStrength(net.minecraft.world.level.Level,net.minecraft.core.BlockPos,net.minecraft.world.level.block.state.BlockState,net.minecraft.world.level.redstone.Orientation,boolean) -> a",
+          "402:402:int getColorForPower(int) -> b",
+          "101:110:net.minecraft.world.phys.shapes.VoxelShape lambda$makeShapes$1(net.minecraft.world.phys.shapes.VoxelShape,java.util.Map,java.util.Map,net.minecraft.world.level.block.state.BlockState) -> a",
+          "66:73:void lambda$static$0(int[]) -> a"
+        ],
+        "name": "net.minecraft.world.level.block.RedStoneWireBlock",
+        "obf": "egb",
+        "sha256": "74eda89c38ed75b82cf9c70910d9b425dac288ed99a1b708c1fbfdd65ea9cd36"
+      },
+      {
+        "members": [
+          "45:45:net.minecraft.world.phys.shapes.VoxelShape lambda$static$4(int) -> b",
+          "30:35:com.mojang.datafixers.kinds.App lambda$static$3(com.mojang.serialization.codecs.RecordCodecBuilder$Instance) -> a",
+          "33:33:net.minecraft.resources.ResourceKey lambda$static$2(net.minecraft.world.level.block.StemBlock) -> a",
+          "32:32:net.minecraft.resources.ResourceKey lambda$static$1(net.minecraft.world.level.block.StemBlock) -> b",
+          "31:31:net.minecraft.resources.ResourceKey lambda$static$0(net.minecraft.world.level.block.StemBlock) -> c"
+        ],
+        "name": "net.minecraft.world.level.block.StemBlock",
+        "obf": "eib",
+        "sha256": "fe7e72771fbc2f53585c9e4bfe97c23b88efa96e823e6506a6f7359ee70f0506"
+      }
+    ],
+    "status": "DIAGNOSTIC_ONLY"
+  },
+  "tint": {
+    "actual_no_world_cases": 33,
+    "counts": {
+      "NO_REGISTERED_PROVIDER_STATIC": 108,
+      "OFFICIAL_NO_WORLD_FALLBACK": 1395,
+      "STATE_REQUIRED_HOLD": 246
+    },
+    "details": [
+      {
+        "block": "acacia_leaves",
+        "face_occurrences": 6,
+        "mode": "OFFICIAL_NO_WORLD_FALLBACK",
+        "no_world_argb": 4282955032,
+        "provider": "i",
+        "state": "1.21.11/assets/minecraft/blockstates/acacia_leaves.json",
+        "texture": "1.21.11/assets/minecraft/textures/block/acacia_leaves.png",
+        "tintindex": 0
+      },
+      {
+        "block": "attached_melon_stem",
+        "face_occurrences": 8,
+        "mode": "OFFICIAL_NO_WORLD_FALLBACK",
+        "no_world_argb": 4292921116,
+        "provider": "d",
+        "state": "1.21.11/assets/minecraft/blockstates/attached_melon_stem.json",
+        "texture": "1.21.11/assets/minecraft/textures/block/attached_melon_stem.png",
+        "tintindex": 0
+      },
+      {
+        "block": "attached_melon_stem",
+        "face_occurrences": 16,
+        "mode": "OFFICIAL_NO_WORLD_FALLBACK",
+        "no_world_argb": 4292921116,
+        "provider": "d",
+        "state": "1.21.11/assets/minecraft/blockstates/attached_melon_stem.json",
+        "texture": "1.21.11/assets/minecraft/textures/block/melon_stem.png",
+        "tintindex": 0
+      },
+      {
+        "block": "attached_pumpkin_stem",
+        "face_occurrences": 8,
+        "mode": "OFFICIAL_NO_WORLD_FALLBACK",
+        "no_world_argb": 4292921116,
+        "provider": "d",
+        "state": "1.21.11/assets/minecraft/blockstates/attached_pumpkin_stem.json",
+        "texture": "1.21.11/assets/minecraft/textures/block/attached_pumpkin_stem.png",
+        "tintindex": 0
+      },
+      {
+        "block": "attached_pumpkin_stem",
+        "face_occurrences": 16,
+        "mode": "OFFICIAL_NO_WORLD_FALLBACK",
+        "no_world_argb": 4292921116,
+        "provider": "d",
+        "state": "1.21.11/assets/minecraft/blockstates/attached_pumpkin_stem.json",
+        "texture": "1.21.11/assets/minecraft/textures/block/pumpkin_stem.png",
+        "tintindex": 0
+      },
+      {
+        "block": "bamboo",
+        "face_occurrences": 4,
+        "mode": "NO_REGISTERED_PROVIDER_STATIC",
+        "no_world_argb": null,
+        "provider": null,
+        "state": "1.21.11/assets/minecraft/blockstates/bamboo.json",
+        "texture": "1.21.11/assets/minecraft/textures/block/bamboo_large_leaves.png",
+        "tintindex": 0
+      },
+      {
+        "block": "bamboo",
+        "face_occurrences": 4,
+        "mode": "NO_REGISTERED_PROVIDER_STATIC",
+        "no_world_argb": null,
+        "provider": null,
+        "state": "1.21.11/assets/minecraft/blockstates/bamboo.json",
+        "texture": "1.21.11/assets/minecraft/textures/block/bamboo_small_leaves.png",
+        "tintindex": 0
+      },
+      {
+        "block": "bamboo_sapling",
+        "face_occurrences": 4,
+        "mode": "NO_REGISTERED_PROVIDER_STATIC",
+        "no_world_argb": null,
+        "provider": null,
+        "state": "1.21.11/assets/minecraft/blockstates/bamboo_sapling.json",
+        "texture": "1.21.11/assets/minecraft/textures/block/bamboo_stage0.png",
+        "tintindex": 0
+      },
+      {
+        "block": "birch_leaves",
+        "face_occurrences": 6,
+        "mode": "OFFICIAL_NO_WORLD_FALLBACK",
+        "no_world_argb": 4286621525,
+        "provider": "j",
+        "state": "1.21.11/assets/minecraft/blockstates/birch_leaves.json",
+        "texture": "1.21.11/assets/minecraft/textures/block/birch_leaves.png",
+        "tintindex": 0
+      },
+      {
+        "block": "bush",
+        "face_occurrences": 4,
+        "mode": "OFFICIAL_NO_WORLD_FALLBACK",
+        "no_world_argb": 4286365035,
+        "provider": "m",
+        "state": "1.21.11/assets/minecraft/blockstates/bush.json",
+        "texture": "1.21.11/assets/minecraft/textures/block/bush.png",
+        "tintindex": 0
+      },
+      {
+        "block": "cherry_leaves",
+        "face_occurrences": 6,
+        "mode": "NO_REGISTERED_PROVIDER_STATIC",
+        "no_world_argb": null,
+        "provider": null,
+        "state": "1.21.11/assets/minecraft/blockstates/cherry_leaves.json",
+        "texture": "1.21.11/assets/minecraft/textures/block/cherry_leaves.png",
+        "tintindex": 0
+      },
+      {
+        "block": "dark_oak_leaves",
+        "face_occurrences": 6,
+        "mode": "OFFICIAL_NO_WORLD_FALLBACK",
+        "no_world_argb": 4282955032,
+        "provider": "i",
+        "state": "1.21.11/assets/minecraft/blockstates/dark_oak_leaves.json",
+        "texture": "1.21.11/assets/minecraft/textures/block/dark_oak_leaves.png",
+        "tintindex": 0
+      },
+      {
+        "block": "fern",
+        "face_occurrences": 4,
+        "mode": "OFFICIAL_NO_WORLD_FALLBACK",
+        "no_world_argb": 4286365035,
+        "provider": "m",
+        "state": "1.21.11/assets/minecraft/blockstates/fern.json",
+        "texture": "1.21.11/assets/minecraft/textures/block/fern.png",
+        "tintindex": 0
+      },
+      {
+        "block": "grass_block",
+        "face_occurrences": 16,
+        "mode": "OFFICIAL_NO_WORLD_FALLBACK",
+        "no_world_argb": 4286365035,
+        "provider": "m",
+        "state": "1.21.11/assets/minecraft/blockstates/grass_block.json",
+        "texture": "1.21.11/assets/minecraft/textures/block/grass_block_side_overlay.png",
+        "tintindex": 0
+      },
+      {
+        "block": "grass_block",
+        "face_occurrences": 4,
+        "mode": "OFFICIAL_NO_WORLD_FALLBACK",
+        "no_world_argb": 4286365035,
+        "provider": "m",
+        "state": "1.21.11/assets/minecraft/blockstates/grass_block.json",
+        "texture": "1.21.11/assets/minecraft/textures/block/grass_block_top.png",
+        "tintindex": 0
+      },
+      {
+        "block": "jungle_leaves",
+        "face_occurrences": 6,
+        "mode": "OFFICIAL_NO_WORLD_FALLBACK",
+        "no_world_argb": 4282955032,
+        "provider": "i",
+        "state": "1.21.11/assets/minecraft/blockstates/jungle_leaves.json",
+        "texture": "1.21.11/assets/minecraft/textures/block/jungle_leaves.png",
+        "tintindex": 0
+      },
+      {
+        "block": "large_fern",
+        "face_occurrences": 4,
+        "mode": "OFFICIAL_NO_WORLD_FALLBACK",
+        "no_world_argb": 4286365035,
+        "provider": "n",
+        "state": "1.21.11/assets/minecraft/blockstates/large_fern.json",
+        "texture": "1.21.11/assets/minecraft/textures/block/large_fern_bottom.png",
+        "tintindex": 0
+      },
+      {
+        "block": "large_fern",
+        "face_occurrences": 4,
+        "mode": "OFFICIAL_NO_WORLD_FALLBACK",
+        "no_world_argb": 4286365035,
+        "provider": "n",
+        "state": "1.21.11/assets/minecraft/blockstates/large_fern.json",
+        "texture": "1.21.11/assets/minecraft/textures/block/large_fern_top.png",
+        "tintindex": 0
+      },
+      {
+        "block": "lava_cauldron",
+        "face_occurrences": 1,
+        "mode": "NO_REGISTERED_PROVIDER_STATIC",
+        "no_world_argb": null,
+        "provider": null,
+        "state": "1.21.11/assets/minecraft/blockstates/lava_cauldron.json",
+        "texture": "1.21.11/assets/minecraft/textures/block/lava_still.png",
+        "tintindex": 0
+      },
+      {
+        "block": "leaf_litter",
+        "face_occurrences": 32,
+        "mode": "OFFICIAL_NO_WORLD_FALLBACK",
+        "no_world_argb": 4284234802,
+        "provider": "h",
+        "state": "1.21.11/assets/minecraft/blockstates/leaf_litter.json",
+        "texture": "1.21.11/assets/minecraft/textures/block/leaf_litter.png",
+        "tintindex": 0
+      },
+      {
+        "block": "lily_pad",
+        "face_occurrences": 8,
+        "mode": "OFFICIAL_NO_WORLD_FALLBACK",
+        "no_world_argb": 4285645660,
+        "provider": "b",
+        "state": "1.21.11/assets/minecraft/blockstates/lily_pad.json",
+        "texture": "1.21.11/assets/minecraft/textures/block/lily_pad.png",
+        "tintindex": 0
+      },
+      {
+        "block": "mangrove_leaves",
+        "face_occurrences": 6,
+        "mode": "OFFICIAL_NO_WORLD_FALLBACK",
+        "no_world_argb": 4282955032,
+        "provider": "i",
+        "state": "1.21.11/assets/minecraft/blockstates/mangrove_leaves.json",
+        "texture": "1.21.11/assets/minecraft/textures/block/mangrove_leaves.png",
+        "tintindex": 0
+      },
+      {
+        "block": "melon_stem",
+        "face_occurrences": 32,
+        "mode": "STATE_REQUIRED_HOLD",
+        "no_world_argb": null,
+        "provider": "c",
+        "state": "1.21.11/assets/minecraft/blockstates/melon_stem.json",
+        "texture": "1.21.11/assets/minecraft/textures/block/melon_stem.png",
+        "tintindex": 0
+      },
+      {
+        "block": "oak_leaves",
+        "face_occurrences": 6,
+        "mode": "OFFICIAL_NO_WORLD_FALLBACK",
+        "no_world_argb": 4282955032,
+        "provider": "i",
+        "state": "1.21.11/assets/minecraft/blockstates/oak_leaves.json",
+        "texture": "1.21.11/assets/minecraft/textures/block/oak_leaves.png",
+        "tintindex": 0
+      },
+      {
+        "block": "pale_oak_leaves",
+        "face_occurrences": 6,
+        "mode": "NO_REGISTERED_PROVIDER_STATIC",
+        "no_world_argb": null,
+        "provider": null,
+        "state": "1.21.11/assets/minecraft/blockstates/pale_oak_leaves.json",
+        "texture": "1.21.11/assets/minecraft/textures/block/pale_oak_leaves.png",
+        "tintindex": 0
+      },
+      {
+        "block": "pink_petals",
+        "face_occurrences": 128,
+        "mode": "OFFICIAL_NO_WORLD_FALLBACK",
+        "no_world_argb": 4286365035,
+        "provider": "l",
+        "state": "1.21.11/assets/minecraft/blockstates/pink_petals.json",
+        "texture": "1.21.11/assets/minecraft/textures/block/pink_petals_stem.png",
+        "tintindex": 1
+      },
+      {
+        "block": "potted_fern",
+        "face_occurrences": 4,
+        "mode": "OFFICIAL_NO_WORLD_FALLBACK",
+        "no_world_argb": 4286365035,
+        "provider": "m",
+        "state": "1.21.11/assets/minecraft/blockstates/potted_fern.json",
+        "texture": "1.21.11/assets/minecraft/textures/block/fern.png",
+        "tintindex": 0
+      },
+      {
+        "block": "powder_snow_cauldron",
+        "face_occurrences": 3,
+        "mode": "NO_REGISTERED_PROVIDER_STATIC",
+        "no_world_argb": null,
+        "provider": null,
+        "state": "1.21.11/assets/minecraft/blockstates/powder_snow_cauldron.json",
+        "texture": "1.21.11/assets/minecraft/textures/block/powder_snow.png",
+        "tintindex": 0
+      },
+      {
+        "block": "pumpkin_stem",
+        "face_occurrences": 32,
+        "mode": "STATE_REQUIRED_HOLD",
+        "no_world_argb": null,
+        "provider": "c",
+        "state": "1.21.11/assets/minecraft/blockstates/pumpkin_stem.json",
+        "texture": "1.21.11/assets/minecraft/textures/block/pumpkin_stem.png",
+        "tintindex": 0
+      },
+      {
+        "block": "redstone_wire",
+        "face_occurrences": 2,
+        "mode": "STATE_REQUIRED_HOLD",
+        "no_world_argb": null,
+        "provider": "f",
+        "state": "1.21.11/assets/minecraft/blockstates/redstone_wire.json",
+        "texture": "1.21.11/assets/minecraft/textures/block/redstone_dust_dot.png",
+        "tintindex": 0
+      },
+      {
+        "block": "redstone_wire",
+        "face_occurrences": 12,
+        "mode": "STATE_REQUIRED_HOLD",
+        "no_world_argb": null,
+        "provider": "f",
+        "state": "1.21.11/assets/minecraft/blockstates/redstone_wire.json",
+        "texture": "1.21.11/assets/minecraft/textures/block/redstone_dust_line0.png",
+        "tintindex": 0
+      },
+      {
+        "block": "redstone_wire",
+        "face_occurrences": 4,
+        "mode": "STATE_REQUIRED_HOLD",
+        "no_world_argb": null,
+        "provider": "f",
+        "state": "1.21.11/assets/minecraft/blockstates/redstone_wire.json",
+        "texture": "1.21.11/assets/minecraft/textures/block/redstone_dust_line1.png",
+        "tintindex": 0
+      },
+      {
+        "block": "short_grass",
+        "face_occurrences": 4,
+        "mode": "OFFICIAL_NO_WORLD_FALLBACK",
+        "no_world_argb": 4286365035,
+        "provider": "m",
+        "state": "1.21.11/assets/minecraft/blockstates/short_grass.json",
+        "texture": "1.21.11/assets/minecraft/textures/block/short_grass.png",
+        "tintindex": 0
+      },
+      {
+        "block": "spruce_leaves",
+        "face_occurrences": 6,
+        "mode": "OFFICIAL_NO_WORLD_FALLBACK",
+        "no_world_argb": 4284586337,
+        "provider": "k",
+        "state": "1.21.11/assets/minecraft/blockstates/spruce_leaves.json",
+        "texture": "1.21.11/assets/minecraft/textures/block/spruce_leaves.png",
+        "tintindex": 0
+      },
+      {
+        "block": "stonecutter",
+        "face_occurrences": 8,
+        "mode": "NO_REGISTERED_PROVIDER_STATIC",
+        "no_world_argb": null,
+        "provider": null,
+        "state": "1.21.11/assets/minecraft/blockstates/stonecutter.json",
+        "texture": "1.21.11/assets/minecraft/textures/block/stonecutter_saw.png",
+        "tintindex": 0
+      },
+      {
+        "block": "sugar_cane",
+        "face_occurrences": 4,
+        "mode": "OFFICIAL_NO_WORLD_FALLBACK",
+        "no_world_argb": 4294967295,
+        "provider": "e",
+        "state": "1.21.11/assets/minecraft/blockstates/sugar_cane.json",
+        "texture": "1.21.11/assets/minecraft/textures/block/sugar_cane.png",
+        "tintindex": 0
+      },
+      {
+        "block": "tall_grass",
+        "face_occurrences": 4,
+        "mode": "OFFICIAL_NO_WORLD_FALLBACK",
+        "no_world_argb": 4286365035,
+        "provider": "n",
+        "state": "1.21.11/assets/minecraft/blockstates/tall_grass.json",
+        "texture": "1.21.11/assets/minecraft/textures/block/tall_grass_bottom.png",
+        "tintindex": 0
+      },
+      {
+        "block": "tall_grass",
+        "face_occurrences": 4,
+        "mode": "OFFICIAL_NO_WORLD_FALLBACK",
+        "no_world_argb": 4286365035,
+        "provider": "n",
+        "state": "1.21.11/assets/minecraft/blockstates/tall_grass.json",
+        "texture": "1.21.11/assets/minecraft/textures/block/tall_grass_top.png",
+        "tintindex": 0
+      },
+      {
+        "block": "vine",
+        "face_occurrences": 20,
+        "mode": "OFFICIAL_NO_WORLD_FALLBACK",
+        "no_world_argb": 4282955032,
+        "provider": "i",
+        "state": "1.21.11/assets/minecraft/blockstates/vine.json",
+        "texture": "1.21.11/assets/minecraft/textures/block/vine.png",
+        "tintindex": 0
+      },
+      {
+        "block": "water_cauldron",
+        "face_occurrences": 3,
+        "mode": "OFFICIAL_NO_WORLD_FALLBACK",
+        "no_world_argb": 4294967295,
+        "provider": "g",
+        "state": "1.21.11/assets/minecraft/blockstates/water_cauldron.json",
+        "texture": "1.21.11/assets/minecraft/textures/block/water_still.png",
+        "tintindex": 0
+      },
+      {
+        "block": "wildflowers",
+        "face_occurrences": 128,
+        "mode": "OFFICIAL_NO_WORLD_FALLBACK",
+        "no_world_argb": 4286365035,
+        "provider": "l",
+        "state": "1.21.11/assets/minecraft/blockstates/wildflowers.json",
+        "texture": "1.21.11/assets/minecraft/textures/block/wildflowers_stem.png",
+        "tintindex": 1
+      }
+    ],
+    "limits": "Official lambda direct with null state/world/position only where bytecode supports fallback. Registration mapped statically from official bootstrap/mapping; not live registry. State-dependent and biome/world branches remain untested; no final rendered tint or sample promotion.",
+    "official_output_sha256": "31c764e1d2e627495e5996269aa1080f79a8c5c6fcc7db8ae1e99daea4f252c7",
+    "provider_map": {
+      "acacia_leaves": "i",
+      "attached_melon_stem": "d",
+      "attached_pumpkin_stem": "d",
+      "birch_leaves": "j",
+      "bubble_column": "g",
+      "bush": "m",
+      "dark_oak_leaves": "i",
+      "fern": "m",
+      "grass_block": "m",
+      "jungle_leaves": "i",
+      "large_fern": "n",
+      "leaf_litter": "h",
+      "lily_pad": "b",
+      "mangrove_leaves": "i",
+      "melon_stem": "c",
+      "oak_leaves": "i",
+      "pink_petals": "l",
+      "potted_fern": "m",
+      "pumpkin_stem": "c",
+      "redstone_wire": "f",
+      "short_grass": "m",
+      "spruce_leaves": "k",
+      "sugar_cane": "e",
+      "tall_grass": "n",
+      "vine": "i",
+      "water": "g",
+      "water_cauldron": "g",
+      "wildflowers": "l"
+    },
+    "registered_blocks": 28,
+    "status": "PASS_BOUNDED_NO_WORLD_TINT",
+    "verified_libraries": 55
+  },
+  "ledger_files": [
+    {
+      "path": "project/research_scope/vanilla/VAN001/PREFLIGHT_P04_D5_RESIDUAL_01.jsonl",
+      "rows": 400
+    },
+    {
+      "path": "project/research_scope/vanilla/VAN001/PREFLIGHT_P04_D5_RESIDUAL_02.jsonl",
+      "rows": 400
+    },
+    {
+      "path": "project/research_scope/vanilla/VAN001/PREFLIGHT_P04_D5_RESIDUAL_03.jsonl",
+      "rows": 400
+    },
+    {
+      "path": "project/research_scope/vanilla/VAN001/PREFLIGHT_P04_D5_RESIDUAL_04.jsonl",
+      "rows": 400
+    },
+    {
+      "path": "project/research_scope/vanilla/VAN001/PREFLIGHT_P04_D5_RESIDUAL_05.jsonl",
+      "rows": 400
+    },
+    {
+      "path": "project/research_scope/vanilla/VAN001/PREFLIGHT_P04_D5_RESIDUAL_06.jsonl",
+      "rows": 400
+    },
+    {
+      "path": "project/research_scope/vanilla/VAN001/PREFLIGHT_P04_D5_RESIDUAL_07.jsonl",
+      "rows": 5
+    },
+    {
+      "path": "project/research_scope/vanilla/VAN001/PREFLIGHT_P04_D5_PROVIDERS.jsonl",
+      "rows": 178
+    }
+  ],
+  "derived": {
+    "previous_pass": 218425,
+    "added_pass": 176,
+    "total_bounded_pass": 218601,
+    "remaining_holds": 2229,
+    "denominator": 220830,
+    "holds": {
+      "tint": 1749,
+      "degenerate": 480
+    },
+    "provider_options_hold": 178
+  },
+  "gates": {
+    "P01": "PASS",
+    "P02": "PARTIAL",
+    "P03": "PARTIAL",
+    "P04": "PARTIAL",
+    "P05": "NOT_EXECUTED",
+    "P06": "NOT_EXECUTED"
+  },
+  "limits": [
+    "176 replacement positions inside narrow UV cells, not original boundary resolution",
+    "Tint 1749 source texels verified (311 replacements), first frame only; no final rendered color pass. Official fallback lambdas invoked with null state/world/pos, not live registered BlockColors execution",
+    "Static provider mapping 28 blocks, 1395 sample occurrences have directly tested no-world fallback, 246 state required, 108 no provider in inspected default registration; no claim world tint or shader equivalence",
+    "160 degenerate faces official null previously observed, 480 sample HOLD not promoted to N/A; 178 no-provider options HOLD; 77 item special context does not prove block renderer",
+    "Original assets, plan, scope, operational DB unchanged; draft PR remains unmerged",
+    "Artifact metadata/logs inspected, ZIP not independently downloaded. Sample rows extracted from logs; full UV sample ledger digest from workflow; no raw PNGs redistributed"
+  ],
+  "next": "D5C: explicit isolated tint input/render validation for fallback and state-dependent cases, disposition for unsupported runtime-only branches; final independent P04 audit against locked gate and TV001. No 11-B until all preflight gates."
+}
