@@ -1,0 +1,324 @@
+{
+  "id": "VAN-001",
+  "revision": "1.0",
+  "status": "SCOPE_LOCKED_BEFORE_EXECUTION_PLAN",
+  "source": {
+    "version": "1.21.11",
+    "edition": "Java",
+    "mode": "REVALIDATE",
+    "decision": "first research version selected for existing evidence continuity and verified official archive; subsequent updates separate",
+    "decision_context": "직전 1.21.11 추천 및 다음 작업 안내에 대한 계속 진행 요청으로 해석. 세부 포함 기준은 가구용 블록 모델링 목적에 따라 작업자가 결정.",
+    "git_pin": "b2960c684f8e48ef3b413d408853cfd8a96d7746",
+    "verified_checkout": "455cfafcc398f0c4dafb6f0616433e439a9695eb",
+    "official_client_sha1": "ba2df812c2d12e0219c489c4cd9a5e1f0760f5bd",
+    "official_client_sha256": "1473c9489ac50fda3c435049a76a70d61a10b8610db27f5ba9d8756b686cd3bd",
+    "official_client_size": 31152600,
+    "metadata_sha1": "956b9b8bbce1d125e058b3f9a813f3fd448f1793",
+    "official_client_url": "https://piston-data.mojang.com/v1/objects/ba2df812c2d12e0219c489c4cd9a5e1f0760f5bd/client.jar",
+    "presurvey_evidence_blob": "41c60789aa10f8230cdb0cda1838e73c6c9c7c68",
+    "presurvey_run": 46212654265,
+    "inventory_sha256": "75ed0bb95a51127aabd22610eb70c09ceb7becd8d97d02385041d1781a6a39f5",
+    "future_version": "26.3 (metadata only; not selected)"
+  },
+  "decision_context": "직전 1.21.11 추천 및 다음 작업 안내에 대한 계속 진행 요청으로 해석. 세부 포함 기준은 가구용 블록 모델링 목적에 따라 작업자가 결정.",
+  "scope_rules": {
+    "core": [
+      "model_block",
+      "blockstate",
+      "png_block",
+      "mcmeta_block"
+    ],
+    "context": [
+      "all other assets/ members; source index and dependency lookup only, no full semantic study"
+    ],
+    "outside": [
+      "external asset index objects",
+      "Java class bodies and data/ full enumeration",
+      "other versions",
+      "mods",
+      "new model creation",
+      "PZ conversion",
+      "game execution",
+      "paid AI",
+      "production migration",
+      "main merge"
+    ],
+    "counts": {
+      "core": 4768,
+      "context": 5540,
+      "universe": 10308
+    },
+    "core_source_ledgers": [
+      "research/vanilla_models/phase_1-2-G/final/G_FINAL_SOURCE_SHA_4669.csv",
+      "research/vanilla_models/phase_1-2-G/final/G_FINAL_MCMETA_99.csv"
+    ],
+    "dependency_rule": "Core references may read pinned context files; context assets do not become full research units. Missing/unsupported references retained; outside dependencies logged, no silent enlargement."
+  },
+  "render_rules": {
+    "model_slots": "all 2390 block model paths, two fixed views; template/no visible surface remain disposition-required slots",
+    "state_option_slots": "all declared blockstate option occurrences including duplicate model/transform declarations, 1 view each",
+    "multipart_slots": "all Cartesian assignments of literal values appearing in multipart condition, including boolean complement; choose first declared option of every matching rule for canonical assembly, all alternate declared options covered separately; not real game registry enumeration; unsupported predicates recorded, no silent omission",
+    "camera": {
+      "resolution": [
+        256,
+        256
+      ],
+      "background": "transparent",
+      "projection": "orthographic",
+      "filter": "nearest",
+      "model_views": [
+        "ISO_NE",
+        "ISO_SW"
+      ],
+      "state_views": [
+        "ISO_NE"
+      ],
+      "lighting": "neutral fixed; precise numeric setup locked at stage 10"
+    },
+    "note": "fixed slot counts not predicted generated PNG counts; required explicit PASS/FAIL/HOLD or supported NOT_APPLICABLE disposition, no render PASS from file generation alone"
+  },
+  "source_pins": [
+    {
+      "path": "project/research_scope/vanilla/VAN001/VERSION_DECISION.json",
+      "git_blob": "115e74e2f6f0067e4d5632e49f7592881ff4f5c1"
+    },
+    {
+      "path": "project/research_scope/vanilla/VAN001/SCOPE_CANDIDATE.json",
+      "git_blob": "04ae349aae521a44519f2c76ce344a4a1cb37ddf"
+    },
+    {
+      "path": "scripts/vanilla_presurvey/van001_scope.py",
+      "git_blob": "0c3d436692f4d009fc5e2b779cf3e012d82fa383"
+    },
+    {
+      "path": "scripts/vanilla_presurvey/vps001.py",
+      "git_blob": "66749f409d5059a7271bbfd2eeb34541b89f87e7"
+    },
+    {
+      "path": ".github/workflows/van001-scope-census.yml",
+      "git_blob": "054e73e4a480daf44c7edf1c3520ca748379b860"
+    },
+    {
+      "path": "project/audits/vanilla_presurvey/VPS001/PRESURVEY_EVIDENCE.json",
+      "git_blob": "41c60789aa10f8230cdb0cda1838e73c6c9c7c68"
+    },
+    {
+      "path": "docs/research_governance/RESEARCH_CONTRACT_V0_6_RECONSTRUCTED.md",
+      "git_blob": "f50f148dde45bcf18d3bd4908233abf52e29ede5"
+    },
+    {
+      "path": "docs/research_governance/DATA_SPEC_V0_2_RECONSTRUCTED.md",
+      "git_blob": "73d8f6a9b905c953a8d6d6928e58c3f9dbc7bbfe"
+    },
+    {
+      "path": "project/design/research_db/DBD001/H_APPROVAL_REVIEW_V1_1.json",
+      "git_blob": "2de55845a371231064b22a5d5598e1488861a238"
+    },
+    {
+      "path": "research/vanilla_models/phase_1-2-G/final/G_FINAL_SOURCE_SHA_4669.csv",
+      "git_blob": "e762ccb33e1e06b8aa0b5a33ce78f761efd5054f"
+    },
+    {
+      "path": "research/vanilla_models/phase_1-2-G/final/G_FINAL_MCMETA_99.csv",
+      "git_blob": "2805890305772b30354cf9653b6aec0a7efd5c44"
+    }
+  ],
+  "census": {
+    "commit": "1bb8dacd4b6fb74bb4455af0658f06c93aae8efb",
+    "run": 46215117212,
+    "job": 141197346888,
+    "conclusion": "success",
+    "artifact": {
+      "id": 15290564154,
+      "sha256": "6dfdeffb90490f1a017d661574303c716f3a067730bb91d937d669e75a7725a1",
+      "retention_days": 30
+    },
+    "summary": {
+      "context_count": 5540,
+      "core_counts": {
+        "blockstate": 1168,
+        "mcmeta_block": 99,
+        "model_block": 2390,
+        "png_block": 1111
+      },
+      "direct_context_paths": [
+        "assets/minecraft/textures/item/barrier.png",
+        "assets/minecraft/textures/item/light_00.png",
+        "assets/minecraft/textures/item/light_01.png",
+        "assets/minecraft/textures/item/light_02.png",
+        "assets/minecraft/textures/item/light_03.png",
+        "assets/minecraft/textures/item/light_04.png",
+        "assets/minecraft/textures/item/light_05.png",
+        "assets/minecraft/textures/item/light_06.png",
+        "assets/minecraft/textures/item/light_07.png",
+        "assets/minecraft/textures/item/light_08.png",
+        "assets/minecraft/textures/item/light_09.png",
+        "assets/minecraft/textures/item/light_10.png",
+        "assets/minecraft/textures/item/light_11.png",
+        "assets/minecraft/textures/item/light_12.png",
+        "assets/minecraft/textures/item/light_13.png",
+        "assets/minecraft/textures/item/light_14.png",
+        "assets/minecraft/textures/item/light_15.png",
+        "assets/minecraft/textures/item/structure_void.png"
+      ],
+      "id": "VAN001",
+      "multipart_empty_matches": 0,
+      "real_registered_states_verified": false,
+      "render": {
+        "rows": 15284,
+        "sha256": "058042f969dde966486a0be75d66d7c6232a038be65975f25c1e1458d9347c1c"
+      },
+      "render_executed": 0,
+      "render_groups": {
+        "MODEL": 4780,
+        "MULTIPART_ASSEMBLY": 2912,
+        "STATE_OPTION": 7592
+      },
+      "rules": {
+        "rows": 7592,
+        "sha256": "16009efdf0175093505ed3949a6612aa0bd80ad8598ee156175506db462fae54"
+      },
+      "scope_lock_created": false,
+      "source": {
+        "rows": 10308,
+        "sha256": "93aad52a91d8535cc239c694823d2242c006ebbc2a1fb49e096bcbaa6285fad8"
+      },
+      "source_pin": "b2960c684f8e48ef3b413d408853cfd8a96d7746",
+      "state_forms": {
+        "MULTIPART_SYNTHETIC": 2912,
+        "VARIANT_DECLARATION": 6281
+      },
+      "states": {
+        "rows": 9193,
+        "sha256": "f7b99445f36a4a66f20fb8c1c39a4858d6458db7c835b26cbe0c66cf9822158e"
+      },
+      "status": "CENSUS_COMPLETE",
+      "unsupported_conditions": [],
+      "version": "1.21.11"
+    }
+  },
+  "areas": [
+    {
+      "id": 1,
+      "name": "대상·버전·출처",
+      "unit": "1 릴리스, 10,308 원본",
+      "acceptance": "공식 JAR·버전·SHA·출처·권리 상태, 미확인 권리 UNKNOWN"
+    },
+    {
+      "id": 2,
+      "name": "원본 색인",
+      "unit": "10,308 색인, 4,768 CORE",
+      "acceptance": "경로/크기/SHA/분류 전수, 재생성 원장 해시 일치"
+    },
+    {
+      "id": 3,
+      "name": "모델 기본 구조",
+      "unit": "2,390 모델",
+      "acceptance": "부모·상속·원본/해석 분리, 독립 기대 구조, 미지원 HOLD"
+    },
+    {
+      "id": 4,
+      "name": "3D 요소·형상",
+      "unit": "2,390 모델 및 모든 선언/적용 요소·면",
+      "acceptance": "좌표·회전·치수·조립 독립 대조; 하위 분모 10단계 고정"
+    },
+    {
+      "id": 5,
+      "name": "면별 UV",
+      "unit": "모든 적용 면 및 상태 변환",
+      "acceptance": "선언/기본/변환 UV·alias·회전·uvlock·cullface·독립 texel 기준"
+    },
+    {
+      "id": 6,
+      "name": "텍스처·픽셀 스타일",
+      "unit": "1,111 PNG, 99 sidecar, 직접 보조 PNG 18개 별도 참조",
+      "acceptance": "디코딩·픽셀·알파·색·프레임 및 근거, 재질 추론 구분"
+    },
+    {
+      "id": 7,
+      "name": "블록상태",
+      "unit": "1,168 파일, 7,592 옵션, 9,193 문법 상태",
+      "acceptance": "조건·가중치·변환·적용 전수, 실제 registry/모든 가중 조합은 별도"
+    },
+    {
+      "id": 8,
+      "name": "참조 그래프",
+      "unit": "4,768 CORE 해당 참조 전부",
+      "acceptance": "부모·alias·face·state·sidecar·atlas·순환·누락·builtin 분리"
+    },
+    {
+      "id": 9,
+      "name": "오프라인 렌더",
+      "unit": "15,284 판정 슬롯",
+      "acceptance": "PNG 생성과 독립 형상/UV/상태 정확성 분리, 미지원 HOLD, 증명된 비적용만 N/A"
+    },
+    {
+      "id": 10,
+      "name": "가구 종류·부품 의미",
+      "unit": "2,390 모델의 적용 가능/미확인/비적용 판정",
+      "acceptance": "가구 관련 역할과 근거, 확정/추정/UNKNOWN 분리"
+    },
+    {
+      "id": 11,
+      "name": "형태·비율·스타일",
+      "unit": "2,390 모델 및 1,111 PNG",
+      "acceptance": "치수·대칭·복잡도·재질·색·장식, 단위/좌표계/독립 기준"
+    },
+    {
+      "id": 12,
+      "name": "제작 기법",
+      "unit": "핵심 모델 전수 후보 검토; 기법 수는 결과값",
+      "acceptance": "복수 독립 사례, 조건·반례·승인, 단일 사례 일반화 금지"
+    },
+    {
+      "id": 13,
+      "name": "검증·예외·완료",
+      "unit": "고정 분모별 전수 기록",
+      "acceptance": "시도·성공·미지원·근거, 필수 미완료 PARTIAL/HOLD/FAIL"
+    },
+    {
+      "id": 14,
+      "name": "AI용 검색 색인",
+      "unit": "연구 결과 전수 및 잠긴 조회 회귀",
+      "acceptance": "근거·버전·조건·신뢰도·검증 상태, 미승인/오래된/권리 불명 결과 확정 검색 차단"
+    }
+  ],
+  "required_checks": [
+    "source integrity and coverage",
+    "all core units and applicable subunits",
+    "independent geometry UV state validation",
+    "texture pixels and frames",
+    "generation and independent render accuracy separate",
+    "semantic confidence and technique provenance",
+    "traceable SQLite/JSON/Markdown under approved implementation",
+    "fixed denominators and closure"
+  ],
+  "optional": [
+    "full item/entity semantic survey",
+    "real state registry and all randomized combinations beyond locked syntactic cases",
+    "Blockbench comparison"
+  ],
+  "excluded": [
+    "external asset index objects",
+    "Java class bodies and data/ full enumeration",
+    "other versions",
+    "mods",
+    "new model creation",
+    "PZ conversion",
+    "game execution",
+    "paid AI",
+    "production migration",
+    "main merge"
+  ],
+  "scope_change_policy": "Scope revision only with explicit user approval; stage10 derives subunit denominators from locked inputs, no silent shrink or expansion; in-scope defects corrected and retested.",
+  "closure": "PASS only if all applicable mandatory checks independently verified and fixed units reconciled; N/A only proven inapplicability, not unsupported rendering.",
+  "operation_gate": "NOT_APPROVED",
+  "research_gate": "NOT_APPROVED",
+  "next_stage": "10_EXECUTION_PLAN_ONLY",
+  "limitations": [
+    "15284 slots, not actual generated PNG count",
+    "9193 syntactic states, not registry-verified game states",
+    "artifact ZIP not directly downloaded; path-level lists retained 30 days, generator and pins and hashes permanent; regenerate and match before execution",
+    "lower-level element/face counts, exact camera, batch, independent oracles and actual implementation prerequisites fixed in stage10; no execution now"
+  ]
+}
