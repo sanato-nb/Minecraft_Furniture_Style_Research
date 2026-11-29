@@ -8,6 +8,7 @@ import PIL
 import png
 from van001_scope import main as regenerate
 from van001_p04_hold import audit_holds
+import van001_p04_dispatch as dispatch
 from van001_plan_census import main as plan_regenerate
 ROOT=Path("1.21.11/assets/minecraft")
 D=Path("project/research_scope/vanilla/VAN001")
@@ -60,7 +61,7 @@ def matching(c,assignments):
             selected={i for i,a in enumerate(assignments) if a.get(k) in allowed}
         result.intersection_update(selected)
     return result
-def state_audit(scope,plan):
+def state_audit(scope,plan,writer,cfg):
     original_rules={(x["path"],x["rule"],x["option"]):x["option_sha256"] for x in rows(scope/"declared_options.jsonl")}
     original_states={(x["path"],canonical(x["key"])):(x["matched_rules"],x["option_count"]) for x in rows(scope/"syntactic_states.jsonl")}
     original_apps={(x["path"],canonical(x["state"]),x["rule"],x["option"]):x["model"] for x in rows(plan/"state_applications.jsonl")}
@@ -91,12 +92,17 @@ def state_audit(scope,plan):
                 for oi,o in enumerate(choices(defs[ri][1])):
                     actual_apps[path,canonical(key),ri,oi]=resource(o["model"],"models",".json");count+=1
             actual_states[path,canonical(key)]=(hits,count)
+    # Independent evaluator and locked plan use separate source parsers.
+    for kind,actual,expected in (("STATE_OPTION",actual_rules,original_rules),("STATE_SYNTAX",actual_states,original_states),("STATE_APPLICATION",actual_apps,original_apps)):
+        for ident in sorted(set(actual)|set(expected)):
+            binding=dispatch.key(kind,list(ident),["1.21.11/"+ident[0]],cfg)
+            writer.add(dispatch.record(binding,dispatch.bound(binding,actual[ident]) if ident in actual else None,dispatch.bound(binding,expected[ident]) if ident in expected else None))
     require(actual_rules==original_rules,"declared option mismatch")
     require(actual_states==original_states,"syntactic state mismatch")
     require(actual_apps==original_apps,"application ID/model mismatch")
     return dict(options=len(actual_rules),states=len(actual_states),applications=len(actual_apps),transform_groups=[dict(x=x,y=y,uvlock=u,count=n) for (x,y,u),n in sorted(trans.items())],weights=dict(sorted(weights.items())),registry_verified=False,weighted_runtime_verified=False)
 # Independent leaf-first walk; source files reopened, no parsed analyzer data shared.
-def model_audit(plan):
+def model_audit(plan,writer,cfg):
     candidates={x["path"]:x for x in rows(plan/"model_candidates.jsonl")}
     declared=Counter();rotations=Counter();face_rotations=Counter();tints=0;alias=Counter();providers=Counter();mismatches=[]
     def chain(path):
@@ -138,11 +144,12 @@ def model_audit(plan):
         else:
             actual=(None,0,0,0);providers["NO_PROVIDER"]+=1
         want=tuple(expected[k] for k in ("provider","elements","faces","explicit_uv"))
+        dispatch.census_unit(writer,cfg,"MODEL_PROVIDER",path,["1.21.11/"+n for n,_ in chain_],list(actual),list(want),supported=provider is not None)
         if actual!=want:mismatches.append(dict(path=path,actual=actual,expected=want))
     require(not mismatches,"provider/count mismatch "+str(mismatches[:3]))
     require(len(candidates)==2390,"model denominator")
     return dict(models=len(candidates),declared=dict(declared),providers=dict(providers),element_rotations=[dict(axis=a,angle=b,rescale=c,count=n) for (a,b,c),n in sorted(rotations.items())],face_rotations=dict(sorted(face_rotations.items())),applied_face_texture_dispositions=dict(alias),applied_tinted_faces=tints,semantic_runtime_verified=False)
-def pixel_audit(plan):
+def pixel_audit(plan,writer,cfg):
     candidates={x["path"]:x for x in rows(plan/"texture_candidates.jsonl")}
     formats=Counter();frame_errors=[];counts=Counter();digest_rows=[]
     for p in sorted((ROOT/"textures/block").glob("**/*.png")):
@@ -178,6 +185,9 @@ def pixel_audit(plan):
             bb=b"".join(independent[(y*w+fx)*4:(y*w+fx+fw)*4] for y in range(fy,fy+fh))
             require(aa==bb,"frame pixel mismatch")
         counts["frames"]+=n;counts["playback_entries"]+=len(indices)
+        paths=[str(p)]+([str(meta)] if meta.exists() else [])
+        dispatch.census_unit(writer,cfg,"PNG_DECODE",path,paths,[w,h,sha(rgba)],[pw,ph,sha(independent)])
+        dispatch.census_unit(writer,cfg,"PNG_FRAME_CENSUS",path,paths,[w,h,n,len(indices)],[x["width"],x["height"],x["source_frames"],x["playback_entries"]])
         digest_rows.append([path,sha(rgba),n,len(indices)])
     require(counts["files"]==1111,"PNG denominator")
     return dict(counts=dict(counts),formats=[dict(depth=d,color=c,interlace=i,count=n) for (d,c,i),n in sorted(formats.items())],rgba_ledger_sha256=sha(canonical(digest_rows).encode()),runtime_interpolation_verified=False)
@@ -224,8 +234,16 @@ def main(out):
     with tempfile.TemporaryDirectory() as tmp:
         scope=Path(tmp)/"scope";p=Path(tmp)/"plan";regenerate(scope);plan_regenerate(p)
         require(json.loads((p/"summary.json").read_bytes())==plan["census"]["summary"],"plan regenerated")
-        result=dict(status="BOUNDED_PREFLIGHT_ONLY",state=state_audit(scope,p),model=model_audit(p),pixels=pixel_audit(p),fixtures=geometry_fixture(),environment=dict(pillow=PIL.__version__,pypng=png.__version__),uvlock_independently_verified=False,element_rescale_independently_verified=False,actual_mesh_verified=False,game_registry_verified=False)
+        cfg=dispatch.census_config();writer=dispatch.Writer(out/"census_dispatch.jsonl")
+        result=dict(status="BOUNDED_PREFLIGHT_ONLY",state=state_audit(scope,p,writer,cfg),model=model_audit(p,writer,cfg),pixels=pixel_audit(p,writer,cfg),fixtures=geometry_fixture(),environment=dict(pillow=PIL.__version__,pypng=png.__version__),uvlock_independently_verified=False,element_rescale_independently_verified=False,actual_mesh_verified=False,game_registry_verified=False)
         result["unsupported_dispositions"]=audit_holds(scope,p,out)
+        for q in rows(out/"unsupported_holds.jsonl"):
+            binding=dispatch.key("UNSUPPORTED_"+q["kind"],q["id"],[q["source_path"]],cfg)
+            writer.add(dispatch.record(binding,dispatch.bound(binding,q["reason"]),None,supported=False))
+        ds=writer.finish();require(ds["rows"]==7592+9193+19440+2390+2*1111+1362,"dispatch denominator")
+        require(ds["counts"]=={"PASS":7592+9193+19440+2304+2*1111,"HOLD":86+1362},"dispatch disposition")
+        ds.update(config=cfg,status="PARTIAL",scope="SOURCE_STRUCTURE_STATE_PNG_AND_KNOWN_HOLD_ONLY")
+        (out/"census_dispatch_summary.json").write_text(canonical(ds)+"\n");print("VAN001_CENSUS_DISPATCH "+canonical(ds),flush=True)
     (out/"summary.json").write_text(canonical(result)+"\n")
     print("VAN001_P04_SUMMARY "+canonical(result),flush=True)
 if __name__=="__main__":

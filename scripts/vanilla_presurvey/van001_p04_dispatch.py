@@ -7,6 +7,7 @@ import van001_d1 as d
 from van001_d4_exact import channel_status
 from van001_d4_float import facing_float32
 from van001_d4_vertex_float import vertices
+from van001_texture_slots import resolve_slot
 
 D=d.D
 PIN_GPU=("llvmpipe (LLVM 20.1.2, 256 bits)","4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5")
@@ -79,7 +80,7 @@ def vertex_unit(occ,geometry_key,actual,official,cfg):
     return record(binding,bound(binding,[actual,official]),bound(binding,[expected,direction]),supported=official!="NULL" or direction!="NULL")
 def shader_config(ctx,pins):
     env=dict(renderer=ctx.info["GL_RENDERER"],gl_version=ctx.info["GL_VERSION"],python=platform.python_version(),shader_sha256=pins)
-    files=["scripts/vanilla_presurvey/"+p for p in ("van001_d4_gpu.py","van001_d4_float.py","van001_d4_exact.py","van001_d4_mesh.py","van001_d1.py")]
+    files=["scripts/vanilla_presurvey/"+p for p in ("van001_d4_gpu.py","van001_d4_float.py","van001_d4_exact.py","van001_d4_mesh.py","van001_d1.py","van001_texture_slots.py","van001_c2_mesh.py","van001_combined_mesh.py","van001_state_mesh.py","van001_element_mesh.py")]
     return config("SHADER",env,files)
 def shader_paths(path,cfg):
     return [path,path+".mcmeta"]+["1.21.11/"+p for p in cfg["environment"]["shader_sha256"]]
@@ -100,12 +101,19 @@ def shader_draw(path,i,j,k,aa,bb,got,actual_float,cfg):
     row.update(channels=int(got.size),diagnostic_equal=int(np.count_nonzero(~mismatch)),legacy_hold_channels=int(np.count_nonzero(legacy)),legacy_exact_channels=int(np.count_nonzero(~legacy)),float_bits_equal=int(np.count_nonzero(candidate.view(np.uint32)==actual_float.view(np.uint32))))
     return row
 def shader_sample(q,path,first,nextidx,chosen,refs,cfg):
-    binding=key("SHADER_UV_SAMPLE",q["id"],[q["id"][0]]+shader_paths(path,cfg),cfg)
+    p,ri,oi,ei,f,si=q["id"];o=state_option(p,ri,oi);nodes,_,_=d.chain(o["model"])
+    provider,elements=next((p,j["elements"]) for p,j in nodes if "elements" in j)
+    fd=elements[ei]["faces"][f];raw=fd["texture"]
+    slot=resolve_slot(nodes,raw);texture=d.resource(slot,"textures",".png") if slot else None
+    require(texture==path and "tintindex" not in fd and si in (0,1,2),"sample source/format")
+    binding=key("SHADER_UV_SAMPLE",q["id"],[p]+[n for n,_ in nodes]+shader_paths(path,cfg),cfg)
     w,h=q["size"]
     def xy(uv):return math.floor(uv[0]*w),math.floor((1-uv[1])*h)
     axy,rxy=xy(q["actual"]),xy(q["reference"])
-    if axy!=rxy or not(0<=axy[0]<w and 0<=axy[1]<h):
+    if axy!=rxy:
         return record(binding,bound(binding,list(axy)),bound(binding,list(rxy)))
+    if not(0<=axy[0]<w and 0<=axy[1]<h):
+        return record(binding,bound(binding,list(axy)),None,supported=False)
     x,y=axy;actual=[];expected=[];legacy=[]
     from van001_d4_float import mix_candidate,rgba_candidate
     for k,g in sorted(chosen.items()):
@@ -116,3 +124,11 @@ def shader_sample(q,path,first,nextidx,chosen,refs,cfg):
     row=record(binding,bound(binding,actual),bound(binding,expected),environment_ok=ok,legacy_hold="HOLD" in legacy)
     if "FAIL" in legacy:row.update(status="FAIL",reason="LOCKED_EXACT_NON_TIE_MISMATCH")
     return row
+
+def census_config():
+    import PIL,png
+    return config("SOURCE_CENSUS",dict(python=platform.python_version(),pillow=PIL.__version__,pypng=png.__version__),["scripts/vanilla_presurvey/"+p for p in ("van001_p04.py","van001_scope.py","van001_plan_census.py","van001_p04_hold.py","van001_d1.py")])
+def census_unit(writer,cfg,kind,ident,paths,actual,expected,*,supported=True):
+    binding=key(kind,ident,paths,cfg)
+    row=record(binding,bound(binding,actual),bound(binding,expected),supported=supported)
+    writer.add(row);return row
