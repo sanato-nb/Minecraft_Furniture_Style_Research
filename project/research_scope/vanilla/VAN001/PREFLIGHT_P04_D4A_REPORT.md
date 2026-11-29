@@ -1,0 +1,7 @@
+# VAN-001 P04-D4A 공식 보간 셰이더 실제 실행
+
+[Actions #46255940317](https://github.com/sanato-nb/Minecraft_Furniture_Style_Research/actions/runs/46255940317) SUCCESS, shader job 141324437282, diagnostic job 141324437400, commit e077fe8212f413d3358fdac001d314001f9a51c5. 공식 원본 shader SHA256 D3B 일치; import 확장만 수행. EGL llvmpipe (LLVM 20.1.2, 256 bits), 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5, RGBA8 nearest mip0 zero padding. 23 보간 PNG, 4,702 distinct adjacent-pair/progress draws, 1,203,712 pixels / 4,814,848 channels. 독립 원본 PyPNG 정수 가중치 비교, exact half tie 3,279 channel ±1, 그 외 불일치 0. 보간 생략 대조 766,266 pixel 차이. 출력 SHA 3b979ef4c56e0b8334c9625eec41b10a995bb3c50b4e8baaa61d828e048e8ff8.
+
+기존 982면/2,946 UV 표본 실제 Blender mesh 재생성: 1,964 원래 위치, 982 중심 대체. 5 progress × 2,946=14,730 비교. 모두 제한 범위 통과. 기존 215,479 + 2,946 = 218,425 / 220,830, HOLD 2,405(단순 표본 기준; tint 1,749, 퇴화 480, 중심 없음 176). 실제 게임 runtime/atlas/mip 및 world alpha 합성 아님.
+
+공식 bytecode: tick elapsed 증가, duration 도달 ordinal 순환, reset. render int(float elapsed/duration *1000), draw(progress<<3,6), nearest, frame RGBA8. atlas UBO는 sprite padding/width, padding/height, mip level 및 atlas projection; 본 시험은 zero-padding 별도 fixture. 직접 tick 함수·면 방향/winding 검증은 후속 commit 6f441e302a4b64554230f60e68656cedc0212a6a. P04 PARTIAL, 178 provider HOLD 별도. 원본/범위/계획/운영 DB/main 불변. 로그·메타 및 [근거 JSON](PREFLIGHT_P04_D4A_EVIDENCE.json) 보존, artifact ZIP 직접 다운로드 없음.
