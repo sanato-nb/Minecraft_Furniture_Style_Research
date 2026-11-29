@@ -6,6 +6,7 @@ from collections import Counter,defaultdict
 import moderngl,numpy as np,png
 from PIL import Image
 import van001_d1 as d
+import van001_p04_dispatch as dispatch
 from van001_d4_float import mix_candidate, rgba_candidate, mix_self_test
 from van001_d4_exact import channel_status, ledger as write_hold_ledger, self_test
 def main(out):
@@ -18,6 +19,7 @@ def main(out):
     include=shader("include/animation_sprite.glsl").replace("#version 330","")
     def expand(name):return shader(name).replace("#moj_import <minecraft:animation_sprite.glsl>",include)
     ctx=moderngl.create_standalone_context(require=330,backend="egl")
+    cfg=dispatch.shader_config(ctx,pins);draw_writer=dispatch.Writer(out/"shader_draw_dispatch.jsonl");sample_writer=dispatch.Writer(out/"shader_sample_dispatch.jsonl");fixtures=0;dispatch_channels=Counter()
     prog=ctx.program(vertex_shader=expand("core/animate_sprite.vsh"),fragment_shader=expand("core/animate_sprite_interpolate.fsh"))
     prog["CurrentSprite"].value=0;prog["NextSprite"].value=1;prog["SpriteAnimationInfo"].binding=0
     # Orthographic [0,1] to [-1,1] projection, identity sprite matrix; explicit zero padding, mip 0.
@@ -67,6 +69,9 @@ def main(out):
             float_fb.use();vao.render(moderngl.TRIANGLES,vertices=6,first=k*8)
             actual_float=np.frombuffer(float_fb.read(components=4,alignment=1,dtype="f4"),dtype=np.float32).reshape(h,w,4)
             assert np.all(np.isfinite(actual_float))
+            row=dispatch.shader_draw(p,i,j,k,aa,bb,got,actual_float,cfg);draw_writer.add(row)
+            dispatch_channels.update({a:row[a] for a in ("channels","diagnostic_equal","legacy_hold_channels","legacy_exact_channels","float_bits_equal")})
+            if not fixtures:fixtures=dispatch.self_test({a:row[a] for a in ("kind","id","sources","config_sha256")})
             candidate=mix_candidate(aa,bb,k);pred=rgba_candidate(candidate)
             rounded_shader=rgba_candidate(actual_float)
             different=pred!=got;ties=numer%1000==500;old=got!=ref
@@ -104,6 +109,7 @@ def main(out):
                     st=channel_status(int(refs[first][y,x,ch]),int(refs[nextidx][y,x,ch]),k,int(g[y,x,ch]))
                     assert st!="FAIL"
                     if st=="HOLD":held.append([p,first,nextidx,k,x,y,ch])
+            sample_writer.add(dispatch.shader_sample(q,p,first,nextidx,chosen,refs,cfg))
             if held:sample_holds.append(dict(id=q["id"],status="HOLD",channel_ids=held,reason="SAMPLED_HALF_TIE_EXACT_MISMATCH"))
             local["samples"]+=1;local["sample_progress_checks"]+=5
         counts.update(local);per.append(dict(path=p,**local))
@@ -120,5 +126,14 @@ def main(out):
     assert float_counts["total"]==4*counts["pixels"] and float_counts["old_hold"]==len(exact_rows)
     assert float_counts["candidate_equal"]+float_counts["candidate_different"]==float_counts["total"]
     result["float_diagnostic"]=dict(counts=dict(float_counts),mismatch_sha256=float_digest.hexdigest(),examples=float_examples,status="DIAGNOSTIC_ONLY",limits="Candidate fitted on historical HOLD rows, all channels rechecked; second float framebuffer draw is not a guaranteed internal intermediate of the UNORM draw. No exact policy or old verdict changed.")
+    draws=draw_writer.finish();samples=sample_writer.finish()
+    assert draws["rows"]==4702 and samples["rows"]==2946 and dispatch_channels["channels"]==4814848
+    assert dispatch_channels["legacy_hold_channels"]==len(exact_rows)
+    assert not draws["counts"].get("FAIL") and not samples["counts"].get("FAIL")
+    same=(cfg["environment"]["renderer"],cfg["environment"]["gl_version"])==dispatch.PIN_GPU
+    if same:assert samples["counts"]=={"PASS":2307,"HOLD":639}
+    else:assert draws["counts"]=={"HOLD":4702} and samples["counts"]=={"HOLD":2946}
+    ds=dict(status="PARTIAL",config=cfg,environment_admitted=same,draws=draws,samples=samples,channels=dict(dispatch_channels),fixtures=fixtures,scope="ISOLATED_SHADER_AND_SAMPLED_UV_ONLY")
+    (out/"shader_dispatch_summary.json").write_text(d.canon(ds)+"\n");print("VAN001_SHADER_DISPATCH "+d.canon(ds),flush=True)
     (out/"summary.json").write_text(d.canon(result)+"\n");print("VAN001_D4_GPU "+d.canon(result),flush=True)
 if __name__=="__main__":main(Path(sys.argv[1]))

@@ -2,6 +2,7 @@ name: VAN-001 P04-D4 official tick facing and winding
 on:
   pull_request:
     paths:
+      - 'scripts/vanilla_presurvey/van001_p04_dispatch.py'
       - 'scripts/vanilla_presurvey/Van001D4.java'
       - 'scripts/vanilla_presurvey/Van001Vertices.java'
       - 'scripts/vanilla_presurvey/van001_d4_vertices.py'
@@ -43,4 +44,6 @@ jobs:
             ${{ runner.temp }}/d4-functions/vertex_review.jsonl
             ${{ runner.temp }}/d4-functions/vertex_float_summary.json
             ${{ runner.temp }}/d4-functions/vertex_float_review.jsonl
+            ${{ runner.temp }}/d4-functions/vertex_dispatch.jsonl
+            ${{ runner.temp }}/d4-functions/vertex_dispatch_summary.json
           retention-days: 30

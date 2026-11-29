@@ -2,6 +2,7 @@ name: VAN-001 P04-D4 official shader and tick diagnostic
 on:
   pull_request:
     paths:
+      - 'scripts/vanilla_presurvey/van001_p04_dispatch.py'
       - 'scripts/vanilla_presurvey/van001_d4_*.py'
       - '.github/workflows/van001-d4.yml'
   workflow_call:
@@ -36,6 +37,9 @@ jobs:
             ${{ runner.temp }}/d4/summary.json
             ${{ runner.temp }}/d4/exact_channel_holds.jsonl
             ${{ runner.temp }}/d4/exact_sample_holds.jsonl
+            ${{ runner.temp }}/d4/shader_draw_dispatch.jsonl
+            ${{ runner.temp }}/d4/shader_sample_dispatch.jsonl
+            ${{ runner.temp }}/d4/shader_dispatch_summary.json
           retention-days: 30
   diagnostic:
     runs-on: ubuntu-24.04

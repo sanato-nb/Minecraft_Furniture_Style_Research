@@ -3,6 +3,7 @@ import hashlib,json,math,subprocess,sys
 from collections import Counter
 from pathlib import Path
 import van001_d1 as d
+import van001_p04_dispatch as dispatch
 import van001_math_compare as c
 from van001_d4_float import facing_float32, f32
 from van001_d4_vertex_float import vertices as float_vertices, matrix_fixture, self_test as float_self_test
@@ -50,6 +51,7 @@ def main(out):
     require(len(list((out/"lib").rglob("*.jar")))==55,"library count")
     subprocess.run(["javac","-cp",str(out)+":"+cp,"-d",str(out),"scripts/vanilla_presurvey/Van001Vertices.java"],check=True)
     proc=subprocess.run(["java","-cp",str(out)+":"+cp,"van001.Van001Vertices",str(infile)],capture_output=True,text=True,check=True)
+    cfg=dispatch.vertex_config(out);dw=dispatch.Writer(out/"vertex_dispatch.jsonl");fixtures=0
     byid={q["id"]:q for q in cases.values()};seen=set();cnt=Counter();rows=[];maxerr=0.;negative=0;fc=Counter();float_rows=[];float_maxerr=0.
     for line in proc.stdout.splitlines():
         tag,ident,official,vs=line.split("\t");require(tag=="VERTEX" and ident not in seen,"unexpected/duplicate")
@@ -58,6 +60,9 @@ def main(out):
         maxerr=max(maxerr,err);geo=err<=1e-6;pred=facing_float32(q["vertices"]);same=facing_float32(actual)
         historical=old_holds.get(k);category=("old_null" if historical and historical["official_direction"]=="NULL" else "old_tie" if historical else "old_clear")
         actual32=[[f32(t) for t in v] for v in actual]
+        for occ in q["occurrences"]:
+            row=dispatch.vertex_unit(occ,k,actual32,official,cfg);dw.add(row)
+            if not fixtures:fixtures=dispatch.self_test({a:row[a] for a in ("kind","id","sources","config_sha256")})
         fp=q["float_vertices"];ff=q["fused_vertices"]
         ferr=max(abs(a-b) for v,w in zip(actual32,fp) for a,b in zip(v,w));float_maxerr=max(float_maxerr,ferr)
         fdir=facing_float32(fp);fused_dir=facing_float32(ff)
@@ -93,5 +98,8 @@ def main(out):
     fresult=dict(status="PARTIAL" if fc["direction_mismatch"] or fc["geometry_FAIL"] or fc["null"] or matrix_check["mismatches"] else "PASS_BOUNDED",counts=dict(fc),matrix_fixture=matrix_check,max_component_error=float_maxerr,ledger_rows=len(float_rows),ledger_sha256=hashlib.sha256(fr).hexdigest(),limits="Independent binary32 single-axis matrices and right-nested separate multiply-add; fused variant diagnostic only. No per-model fitting or official matrices fed to candidate. Same original pinned finite population, not full bake, UV, culling, or new source formats. Historical verdicts remain separate.")
     (out/"vertex_float_summary.json").write_text(d.canon(fresult)+"\n");print("VAN001_VERTEX_FLOAT "+d.canon(fresult),flush=True)
     (out/"vertex_summary.json").write_text(d.canon(result)+"\n");print("VAN001_VERTEX_REVIEW "+d.canon(result),flush=True)
+    ds=dw.finish();require(ds["rows"]==73610 and ds["counts"]=={"PASS":73450,"HOLD":160},"per-unit direction disposition")
+    ds.update(config=cfg,fixtures=fixtures,scope="POSITION_DIRECTION_ONLY",status="PARTIAL")
+    (out/"vertex_dispatch_summary.json").write_text(d.canon(ds)+"\n");print("VAN001_VERTEX_DISPATCH "+d.canon(ds),flush=True)
     require(not cnt["geometry_FAIL"],"locked geometry tolerance failure")
 if __name__=="__main__":main(Path(sys.argv[1]))
