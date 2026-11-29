@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""Execute pinned official GLSL on isolated EGL OpenGL, compare independent CPU RGBA8."""
+import hashlib,io,json,struct,sys,math
+from pathlib import Path
+from collections import Counter,defaultdict
+import moderngl,numpy as np,png
+from PIL import Image
+import van001_d1 as d
+def main(out):
+    root=d.ROOT/"shaders";prefix="assets/minecraft/shaders/"
+    prior=json.loads((d.D/"PREFLIGHT_P04_D3B_EVIDENCE.json").read_bytes())["result"]
+    pins={x["path"]:x["sha256"] for x in prior["shader_candidates"]}
+    def shader(name):
+        raw=d.raw(str(root/name));assert hashlib.sha256(raw).hexdigest()==pins[prefix+name];return raw.decode()
+    include=shader("include/animation_sprite.glsl").replace("#version 330","")
+    def expand(name):return shader(name).replace("#moj_import <minecraft:animation_sprite.glsl>",include)
+    ctx=moderngl.create_standalone_context(require=330,backend="egl")
+    prog=ctx.program(vertex_shader=expand("core/animate_sprite.vsh"),fragment_shader=expand("core/animate_sprite_interpolate.fsh"))
+    prog["CurrentSprite"].value=0;prog["NextSprite"].value=1;prog["SpriteAnimationInfo"].binding=0
+    # Orthographic [0,1] to [-1,1] projection, identity sprite matrix; explicit zero padding, mip 0.
+    projection=np.array([[2,0,0,-1],[0,2,0,-1],[0,0,1,0],[0,0,0,1]],dtype="f4")
+    ubo=ctx.buffer(projection.T.tobytes()+np.eye(4,dtype="f4").tobytes()+struct.pack("ffii",0.,0.,0,0));ubo.bind_to_uniform_block(0)
+    vao=ctx.vertex_array(prog,[]);ctx.disable(moderngl.BLEND|moderngl.DEPTH_TEST|moderngl.CULL_FACE)
+    mesh=json.loads((out/"mesh.json").read_bytes());raw=(out/"samples.jsonl").read_bytes();assert hashlib.sha256(raw).hexdigest()==mesh["sample_sha256"]
+    bypath=defaultdict(list)
+    for line in raw.splitlines():q=json.loads(line);bypath[q["path"]].append(q)
+    ledger=[json.loads(l) for l in (d.D/"PREFLIGHT_P04_D1_ANIMATION.jsonl").read_text().splitlines()]
+    ledger=[x for x in ledger if x["interpolate"]];assert len(ledger)==23
+    counts=Counter();digest=hashlib.sha256();negative=0;maxerr=0;per=[];sample_ids=set()
+    for rec in ledger:
+        p=rec["path"];source=d.raw(p);a=d.doc(p+".mcmeta")["animation"];assert a["interpolate"]
+        with Image.open(io.BytesIO(source)) as im:im=im.convert("RGBA");W,H=im.size
+        rw,rh,rows,_=png.Reader(bytes=source).asRGBA8();rows=[bytes(r) for r in rows];assert (W,H)==(rw,rh)
+        w,h=rec["frame_size"];n=(W//w)*(H//h);frames=[];refs=[]
+        for idx in range(n):
+            x=idx%(W//w)*w;y=idx//(W//w)*h
+            c=im.crop((x,y,x+w,y+h)).tobytes()
+            ref=b"".join(row[x*4:(x+w)*4] for row in rows[y:y+h]);assert c==ref
+            frames.append(ctx.texture((w,h),4,c,dtype="f1"));frames[-1].filter=(moderngl.NEAREST,moderngl.NEAREST);frames[-1].repeat_x=frames[-1].repeat_y=False
+            refs.append(np.frombuffer(ref,dtype=np.uint8).reshape(h,w,4))
+        seq=a.get("frames") or list(range(n));seq=[(x["index"],x.get("time",a.get("frametime",1))) if isinstance(x,dict) else (x,a.get("frametime",1)) for x in seq]
+        assert len(seq)==rec["entries"] and sum(t for _,t in seq)==rec["total_ticks"]
+        # Candidate tick progress floor(1000*t/duration); actual game producer not asserted until bytecode inspection.
+        # All distinct consecutive frame pairs, every thousandth progress occurring in declared intervals.
+        jobs=set()
+        for i,(idx,dt) in enumerate(seq):
+            nxt=seq[(i+1)%len(seq)][0]
+            for tick in range(dt):jobs.add((idx,nxt,(1000*tick)//dt))
+        first,nextidx=seq[0][0],seq[1%len(seq)][0]
+        jobs.update((first,nextidx,k) for k in (0,125,500,875,1000))
+        target=ctx.texture((w,h),4,dtype="f1");fb=ctx.framebuffer([target]);fb.use();ctx.viewport=(0,0,w,h)
+        chosen={};local=Counter()
+        for i,j,k in sorted(jobs):
+            frames[i].use(0);frames[j].use(1);vao.render(moderngl.TRIANGLES,vertices=6,first=k*8)
+            got=np.frombuffer(fb.read(components=4,alignment=1),dtype=np.uint8).reshape(h,w,4)
+            # GL texture row order is unchanged here: first uploaded row sampled at v=0,
+            # readback first row is v=0. No implicit sRGB or premultiply in this fixture.
+            aa=refs[i].astype(np.int32);bb=refs[j].astype(np.int32)
+            numer=(1000-k)*aa+k*bb
+            ref=(numer+500)//1000
+            delta=np.abs(got.astype(np.int32)-ref);err=int(delta.max());maxerr=max(maxerr,err)
+            assert err<=1,(p,i,j,k,err)
+            # Non-tie values must match exact nearest UNORM; only exact half ties may differ by 1.
+            assert not np.any((delta!=0)&(numer%1000!=500)),(p,i,j,k,"non-tie mismatch")
+            local["draws"]+=1;local["pixels"]+=w*h;local["channel_half_tie_differences"]+=int(np.count_nonzero(delta))
+            if k and i!=j:negative+=int(np.count_nonzero(np.any(got!=refs[i],axis=2)))
+            digest.update((p+str((i,j,k))).encode()+got.tobytes())
+            if (i,j)==(first,nextidx) and k in (0,125,500,875,1000):chosen[k]=got.copy()
+        assert set(chosen)=={0,125,500,875,1000}
+        for q in bypath.pop(p,[]):
+            ident=tuple(q["id"]);assert ident not in sample_ids;sample_ids.add(ident)
+            assert q["size"]==[w,h] and q["frame"]==first
+            def xy(uv):return math.floor(uv[0]*w),math.floor((1-uv[1])*h)
+            axy,rxy=xy(q["actual"]),xy(q["reference"]);assert axy==rxy and 0<=axy[0]<w and 0<=axy[1]<h
+            x,y=axy
+            for k,g in chosen.items():
+                num=(1000-k)*refs[first][y,x].astype(np.int32)+k*refs[nextidx][y,x].astype(np.int32)
+                assert np.all(np.abs(g[y,x].astype(np.int32)-(num+500)//1000)<=1)
+            local["samples"]+=1;local["sample_progress_checks"]+=5
+        counts.update(local);per.append(dict(path=p,**local))
+        fb.release();target.release()
+        for t in frames:t.release()
+    assert not bypath and len(sample_ids)==mesh["sample_rows"] and negative>0
+    assert counts["samples"]+mesh["counts"].get("ANIMATION_INTERPOLATED_HOLD_NO_CENTER",0)==2946
+    result=dict(status="PASS_BOUNDED_OFFICIAL_SHADER",shader_sha256=pins,renderer=ctx.info["GL_RENDERER"],gl_version=ctx.info["GL_VERSION"],textures=len(ledger),counts=dict(counts),max_channel_error=maxerr,step_negative_pixel_differences=negative,output_sha256=digest.hexdigest(),per_texture=per,limits="Actual official vertex/fragment GLSL via import expansion, explicit RGBA8 nearest mip0 zero padding isolated EGL; candidate quantized tick schedule, not runtime producer/atlas/mipmap/driver equivalence; 5 progress values per original UV sample, no full game render.")
+    (out/"summary.json").write_text(d.canon(result)+"\n");print("VAN001_D4_GPU "+d.canon(result),flush=True)
+if __name__=="__main__":main(Path(sys.argv[1]))
