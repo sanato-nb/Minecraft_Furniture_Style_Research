@@ -1,0 +1,99 @@
+{
+  "id": "VAN-001",
+  "version": "1.21.11",
+  "phase": "9_SCOPE_CANDIDATE",
+  "source": {
+    "version": "1.21.11",
+    "edition": "Java",
+    "mode": "REVALIDATE",
+    "decision": "first research version selected for existing evidence continuity and verified official archive; subsequent updates separate",
+    "decision_context": "직전 1.21.11 추천 및 다음 작업 안내에 대한 계속 진행 요청으로 해석. 세부 포함 기준은 가구용 블록 모델링 목적에 따라 작업자가 결정.",
+    "git_pin": "b2960c684f8e48ef3b413d408853cfd8a96d7746",
+    "verified_checkout": "455cfafcc398f0c4dafb6f0616433e439a9695eb",
+    "official_client_sha1": "ba2df812c2d12e0219c489c4cd9a5e1f0760f5bd",
+    "official_client_sha256": "1473c9489ac50fda3c435049a76a70d61a10b8610db27f5ba9d8756b686cd3bd",
+    "official_client_size": 31152600,
+    "metadata_sha1": "956b9b8bbce1d125e058b3f9a813f3fd448f1793",
+    "official_client_url": "https://piston-data.mojang.com/v1/objects/ba2df812c2d12e0219c489c4cd9a5e1f0760f5bd/client.jar",
+    "presurvey_evidence_blob": "41c60789aa10f8230cdb0cda1838e73c6c9c7c68",
+    "presurvey_run": 46212654265,
+    "inventory_sha256": "75ed0bb95a51127aabd22610eb70c09ceb7becd8d97d02385041d1781a6a39f5",
+    "future_version": "26.3 (metadata only; not selected)"
+  },
+  "scope_rules": {
+    "core": [
+      "model_block",
+      "blockstate",
+      "png_block",
+      "mcmeta_block"
+    ],
+    "context": [
+      "all other assets/ members; source index and dependency lookup only, no full semantic study"
+    ],
+    "outside": [
+      "external asset index objects",
+      "Java class bodies and data/ full enumeration",
+      "other versions",
+      "mods",
+      "new model creation",
+      "PZ conversion",
+      "game execution",
+      "paid AI",
+      "production migration",
+      "main merge"
+    ],
+    "counts": {
+      "core": 4768,
+      "context": 5540,
+      "universe": 10308
+    },
+    "core_source_ledgers": [
+      "research/vanilla_models/phase_1-2-G/final/G_FINAL_SOURCE_SHA_4669.csv",
+      "research/vanilla_models/phase_1-2-G/final/G_FINAL_MCMETA_99.csv"
+    ],
+    "dependency_rule": "Core references may read pinned context files; context assets do not become full research units. Missing/unsupported references retained; outside dependencies logged, no silent enlargement."
+  },
+  "render_rules": {
+    "model_slots": "all 2390 block model paths, two fixed views; template/no visible surface remain disposition-required slots",
+    "state_option_slots": "all declared blockstate option occurrences including duplicate model/transform declarations, 1 view each",
+    "multipart_slots": "all Cartesian assignments of literal values appearing in multipart condition, including boolean complement; choose first declared option of every matching rule for canonical assembly, all alternate declared options covered separately; not real game registry enumeration; unsupported predicates recorded, no silent omission",
+    "camera": {
+      "resolution": [
+        256,
+        256
+      ],
+      "background": "transparent",
+      "projection": "orthographic",
+      "filter": "nearest",
+      "model_views": [
+        "ISO_NE",
+        "ISO_SW"
+      ],
+      "state_views": [
+        "ISO_NE"
+      ],
+      "lighting": "neutral fixed; precise numeric setup locked at stage 10"
+    },
+    "note": "fixed slot counts not predicted generated PNG counts; required explicit PASS/FAIL/HOLD or supported NOT_APPLICABLE disposition, no render PASS from file generation alone"
+  },
+  "area_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "production_approval": "NOT_APPROVED",
+  "research_execution": "NOT_STARTED",
+  "prior_quality": "RQ001 FAIL preserved; TV001 PARTIAL preserved; use prior verified source evidence only and revalidate analytical claims",
+  "status": "CANDIDATE_RULES_FIXED_BEFORE_CENSUS"
+}

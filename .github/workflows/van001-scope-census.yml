@@ -1,0 +1,33 @@
+name: VAN-001 scope census
+on:
+  pull_request:
+    paths:
+      - 'scripts/vanilla_presurvey/van001_scope.py'
+      - 'project/research_scope/vanilla/VAN001/SCOPE_CANDIDATE.json'
+      - '.github/workflows/van001-scope-census.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scope:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Enumerate fixed source and render slots
+        env:
+          PYTHONPATH: src
+        run: python scripts/vanilla_presurvey/van001_scope.py --out "$RUNNER_TEMP/van001-scope"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: van001-scope-census
+          path: ${{ runner.temp }}/van001-scope/*.json*
+          retention-days: 30
