@@ -11,6 +11,7 @@ public class Van001D4 {
     public static void main(String[] args)throws Exception{
         Class<?> hqi=Class.forName("hqi"),dir=Class.forName("iz");
         Method facing=method(hqi,"a",Vector3fc[].class),winding=method(hqi,"a",Vector3fc[].class,long[].class,dir);
+        System.out.println("DIRECTION_ORDER\t"+String.join("\t",Arrays.stream(dir.getEnumConstants()).map(x->((Enum<?>)x).name().toLowerCase(Locale.ROOT)).toList()));
         for(String line:Files.readAllLines(Path.of(args[0]))){
             String[] q=line.split("\t");String[] x=q[2].split(",");Vector3fc[] v=new Vector3fc[4];
             for(int i=0;i<4;i++)v[i]=new Vector3f(Float.parseFloat(x[3*i]),Float.parseFloat(x[3*i+1]),Float.parseFloat(x[3*i+2]));

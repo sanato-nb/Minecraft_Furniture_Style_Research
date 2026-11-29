@@ -4,6 +4,7 @@ import hashlib,json,subprocess,sys,math
 from pathlib import Path
 from collections import Counter
 import van001_d1 as d
+from van001_d4_float import DIRECTIONS, facing_float32, facing_self_test
 from van001_d4_exact import facing_status, ledger as write_hold_ledger, self_test
 import van001_math_compare as c
 from van001_official_oracle import get
@@ -11,7 +12,7 @@ D=d.D
 def cross(a,b):return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]
 def sub(a,b):return [x-y for x,y in zip(a,b)]
 def main(out):
-    self_test()
+    self_test();facing_self_test()
     out.mkdir(parents=True,exist_ok=True);assert d.T==d.tree("HEAD")
     s=json.loads((D/"SCOPE_LOCK_V1.json").read_bytes())["source"]
     m=json.loads(get("https://piston-meta.mojang.com/v1/packages/"+s["metadata_sha1"]+"/1.21.11.json",s["metadata_sha1"]))
@@ -75,11 +76,20 @@ def main(out):
     proc=subprocess.run(["java","-cp",str(out)+":"+cp,"van001.Van001D4",str(faces),str(tp)],capture_output=True,text=True)
     print(proc.stderr,flush=True)
     if proc.returncode:print(proc.stdout[-3000:],flush=True);raise SystemExit(proc.returncode)
-    seen=set();seen_t=set();hold=[];cnt=Counter()
+    seen=set();seen_t=set();hold=[];cnt=Counter();float_counts=Counter();float_examples=[];direction_order_verified=False
     for line in proc.stdout.splitlines():
         q=line.split("\t")
-        if q[0]=="FACE":
+        if q[0]=="DIRECTION_ORDER":
+            assert not direction_order_verified and tuple(q[1:])==DIRECTIONS
+            direction_order_verified=True
+        elif q[0]=="FACE":
             _,i,f,order=q;assert i not in seen;seen.add(i);v=expected[i];n=v["occurrences"]
+            predicted=facing_float32(v["vertices"])
+            category="null" if f=="NULL" else ("tie" if len(v["wanted"])>1 else "clear")
+            float_counts[category+"_total"]+=n
+            float_counts[category+("_match" if predicted==f else "_mismatch")]+=n
+            if predicted!=f and len(float_examples)<64:
+                float_examples.append(dict(id=v["key"],predicted=predicted,official=f,occurrences=n))
             status=facing_status(v["wanted"],f)
             assert status!="FAIL",(i,v,f)
             if status=="HOLD":
@@ -102,5 +112,7 @@ def main(out):
     assert held==cnt["direction_tie_occurrences"]+cnt["degenerate_null_occurrences"]
     assert len({tuple(o) for q in hold for o in q["occurrences"]})==held
     result["exact_facing_audit"]=dict(total=73610,PASS=73610-held,HOLD=held,FAIL=0,unique_held_geometry=len(hold),ledger_sha256=write_hold_ledger(out/"exact_facing_holds.jsonl",hold),status="PARTIAL" if held else "PASS")
+    assert direction_order_verified and sum(float_counts[k+"_total"] for k in ("null","tie","clear"))==73610
+    result["float_facing_diagnostic"]=dict(counts=dict(float_counts),direction_order=list(DIRECTIONS),examples=float_examples,status="DIAGNOSTIC_ONLY",limits="Independent float32 normal and strict direction selection on the SAME precomputed vertices submitted to Java. Not independent official full float vertex construction, actual baked quad, or runtime culling. Historical exact HOLD unchanged.")
     (out/"summary.json").write_text(d.canon(result)+"\n");print("VAN001_D4_FUNCTIONS "+d.canon(result),flush=True)
 if __name__=="__main__":main(Path(sys.argv[1]).resolve())
