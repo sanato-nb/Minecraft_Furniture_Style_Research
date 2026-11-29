@@ -1,0 +1,34 @@
+name: VAN-001 P04-B official calculation oracle
+on:
+  pull_request:
+    paths:
+      - 'scripts/vanilla_presurvey/Van001Oracle.java'
+      - 'scripts/vanilla_presurvey/van001_official_oracle.py'
+      - '.github/workflows/van001-official-oracle.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  oracle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - name: Execute pure pinned official calculation helpers
+        run: python scripts/vanilla_presurvey/van001_official_oracle.py "$RUNNER_TEMP/oracle"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: van001-official-oracle-metadata
+          path: ${{ runner.temp }}/oracle/oracle.tsv
+          retention-days: 30
