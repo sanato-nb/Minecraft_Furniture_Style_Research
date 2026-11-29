@@ -1,0 +1,59 @@
+name: VAN-001 P02 locked queue writer preflight
+on:
+  pull_request:
+    paths:
+      - 'scripts/vanilla_presurvey/van001_queue_writer.py'
+      - '.github/workflows/van001-p02-queue-writer.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  writer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - uses: actions/download-artifact@v4
+        with:
+          name: van001-p04-metadata
+          run-id: 46277275136
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/inputs/census
+      - uses: actions/download-artifact@v4
+        with:
+          name: van001-d4-functions-metadata
+          run-id: 46277274946
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/inputs/vertex
+      - uses: actions/download-artifact@v4
+        with:
+          name: van001-d4-shader-metadata
+          run-id: 46277275167
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/inputs/shader
+      - uses: actions/download-artifact@v4
+        with:
+          name: van001-p04-real-writer-summary
+          run-id: 46277275251
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/inputs/writer
+      - uses: actions/download-artifact@v4
+        with:
+          name: van001-uv-dispatch
+          run-id: 46278662027
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/inputs/uv
+      - run: PYTHONPATH=src:project/design/research_db/DBD001 python scripts/vanilla_presurvey/van001_queue_writer.py --out "$RUNNER_TEMP/queue" --inputs "$RUNNER_TEMP/inputs"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: van001-p02-queue-writer
+          path: ${{ runner.temp }}/queue/verified/
+          retention-days: 30
