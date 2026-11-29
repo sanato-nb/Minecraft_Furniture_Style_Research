@@ -21,10 +21,9 @@ def main(out):
     for x in m["libraries"]:
         a=x.get("downloads",{}).get("artifact")
         if not a or "natives-" in x["name"]:continue
-        # Necessary calculation dependencies and optional class-linkage dependencies;
-        # no lwjgl/native, audio, networking, telemetry or launcher libraries.
+        # Class linking may require other official Java libraries even for pure helpers.
+        # Download verified non-native artifacts only; no game main, authentication or network service calls.
         name=x["name"]
-        if not name.startswith(("org.joml:","com.google.","com.mojang:datafixerupper","com.mojang:logging","it.unimi.dsi:","org.apache.logging.log4j:","org.slf4j:","org.apache.commons:","commons-","com.fasterxml.jackson.","org.jetbrains:","org.jspecify:")):continue
         raw=get(a["url"],a["sha1"],a.get("size"));p=out/"lib"/a["path"];p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(raw);libs.append(str(p));records.append({"name":name,"sha1":a["sha1"],"size":len(raw)})
     cp=":".join([str(jar),*libs])
     subprocess.run(["javac","-cp",cp,"-d",str(out),"scripts/vanilla_presurvey/Van001Oracle.java"],check=True)
