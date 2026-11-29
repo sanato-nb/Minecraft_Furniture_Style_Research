@@ -14,3 +14,8 @@
 
 ## H-B03 후속 교정
 기법 지지 원본은 등록 SHA256/SHA1/GIT_BLOB_SHA1에 대해 실제 바이트를 다시 해시하고 승인 manifest는 동일한 SHA256 실물 지문을 유지한다. 검색에서는 관련 claim의 원본·근거·기법 승인·단계, 선택된 판정과 참조/PNG/log, 범위 manifest/plan의 제한·미확인 권리를 확인한다. 제한된 관련 주장/판정은 후보 검색에서도 해당 행을 제외한다. 원시 저장 locator와 관계의 자유문 사유는 export에서 제외한다. 릴리스 provenance에 제한 기록이 존재하면 차단하되 fixture의 provenance 부재를 운영 인증으로 간주하지 않는다. 실제 호출자 인증, 전체 비공개 필드 및 자유문 검수, 실제 운영 권한 정책은 별도 승인 단계이며 T11/T13 PARTIAL 유지.
+
+## D-R01~03 설계 경계 교정
+- 판정/최신성 경로는 잠긴 task의 input SHA와 FINISHED 시도를 대조한다. 동일 임시 DB의 결과·체크포인트 롤백 및 별도 복제 DB 커밋/재열기 확인. 실제 Job 간 운영 writer는 제외.
+- 렌더 PASS 경로도 제한 fixture RGBA8 PNG 디코딩 및 계획 크기와 실제 분석 snapshot/attempt 입력 일치를 확인한다. 미지원 PNG 형식은 확정하지 않는다. 독립적인 Minecraft 시각 정확성은 별도.
+- export는 신뢰된 로컬 설계 조회이며 외부 공개 API가 아니다. export_public은 명시적 릴리스 allowlist, 실제 확인 가능한 ALLOWED provenance(부재/미확인/근거 누락 차단), 포함된 scope/관련 주장/기법 원본 릴리스를 확인한 뒤 고정 enum·숫자·증거 해시의 최소 메타데이터만 출력한다. 경로/ID/자유문/입력 필터 문자열은 출력하지 않는다. 실제 공개 승인, 인증, 민감정보 심사 및 실제 라이선스 확인은 운영 단계 책임. 기존 T04/T08/T11/T13 PARTIAL 유지.

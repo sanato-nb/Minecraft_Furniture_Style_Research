@@ -139,13 +139,33 @@ def validate_measurement(db,mid,read):
         require(ev and all(evidence_ok(db,x["evidence_id"],read) for x in ev),"measurement evidence")
     return m
 
+def checked_attempt(db,sid,aid,task_id=None,finished=True):
+    a=one(db,"SELECT a.*,t.input_sha256 AS planned_input FROM research_attempt a JOIN research_task t ON t.scope_id=a.scope_id AND t.task_id=a.task_id WHERE a.scope_id=? AND a.attempt_id=?",(sid,aid))
+    require(task_id is None or a["task_id"]==task_id,"attempt task mismatch")
+    require(a["input_sha256"]==a["planned_input"],"attempt input differs from locked task")
+    require(not finished or a["lifecycle"]=="FINISHED","attempt not finished")
+    return a
+
 def render_result_guard(db,sid,q,v,read):
     require(v["render_output_id"] is not None,"render result lacks output")
     o=one(db,"SELECT o.*,c.unit_id,c.width,c.height FROM render_output o JOIN render_case c ON c.scope_id=o.scope_id AND c.case_id=o.case_id WHERE o.scope_id=? AND o.output_id=?",(sid,v["render_output_id"]))
     require(o["unit_id"]==q["unit_id"] and o["attempt_id"]==v["attempt_id"],"render case/attempt mismatch")
     require(o["generation_status"]=="GENERATED","render not generated")
     require(bool(rows(db,"SELECT 1 FROM render_case c JOIN analysis_snapshot s ON s.scope_id=c.scope_id JOIN research_attempt a ON a.scope_id=s.scope_id AND a.attempt_id=s.attempt_id JOIN research_object o ON o.snapshot_id=s.snapshot_id WHERE c.scope_id=? AND c.case_id=? AND s.snapshot_id=? AND o.object_id=? AND a.task_id=c.analysis_task_id AND o.object_kind=c.planned_object_kind AND o.object_key=c.planned_object_key",(sid,o["case_id"],o["snapshot_id"],o["object_id"]))),"render binding differs from locked plan")
+    checked_attempt(db,sid,o["attempt_id"],q["task_id"])
+    snap=one(db,"SELECT s.*,c.analysis_task_id FROM analysis_snapshot s JOIN render_case c ON c.scope_id=s.scope_id WHERE s.scope_id=? AND s.snapshot_id=? AND c.case_id=?",(sid,o["snapshot_id"],o["case_id"]))
+    analysis=checked_attempt(db,sid,snap["attempt_id"],snap["analysis_task_id"])
+    require(snap["input_sha256"]==analysis["input_sha256"],"snapshot input differs from analysis attempt")
     require_evidence(db,o["png_evidence_id"],read)
+    # Deliberately bounded fixture PNG decoder; unsupported formats fail closed.
+    # Actual renderer formats/visual accuracy require their own implementation validation.
+    import fixture_oracle
+    import zlib
+    try:
+        w,h,_=fixture_oracle.rgba_png(read(one(db,"SELECT * FROM evidence_item WHERE evidence_id=?",(o["png_evidence_id"],))))
+    except zlib.error as exc:
+        raise ValueError("invalid PNG compressed data") from exc
+    require((w,h)==(o["width"],o["height"]),"render dimensions differ from plan")
     if q["check_kind"]=="GENERATION":
         require(v["evidence_id"]==o["png_evidence_id"],"generation evidence mismatch")
     if q["check_kind"].startswith("ACCURACY"):
@@ -174,8 +194,7 @@ def assessment(db,sid,kind,selected,read):
             if rid not in selected: states.append("UNATTEMPTED");continue
             used.add(rid)
             v=one(db,"SELECT * FROM validation_result WHERE scope_id=? AND result_id=? AND requirement_id=?",(sid,selected[rid],rid))
-            a=one(db,"SELECT task_id FROM research_attempt WHERE scope_id=? AND attempt_id=?",(sid,v["attempt_id"]))
-            require(a["task_id"]==q["task_id"],"result task differs from locked requirement")
+            checked_attempt(db,sid,v["attempt_id"],q["task_id"])
             state=v["status"]
             if state=="PASS":
                 if not evidence_ok(db,v["evidence_id"],read):state="HOLD"
@@ -204,7 +223,7 @@ def latest_results(db,sid,kind):
         attempts=rows(db,"SELECT attempt_id,lifecycle FROM research_attempt WHERE scope_id=? AND task_id=? ORDER BY attempt_no DESC LIMIT 1",(sid,q["task_id"]))
         if not attempts:continue
         a=attempts[0]
-        require(a["lifecycle"]=="FINISHED","latest planned attempt not finished")
+        checked_attempt(db,sid,a["attempt_id"],q["task_id"])
         rr=rows(db,"SELECT result_id FROM validation_result WHERE scope_id=? AND requirement_id=? AND attempt_id=?",(sid,q["requirement_id"],a["attempt_id"]))
         if rr:selected[q["requirement_id"]]=rr[0]["result_id"]
     return selected
@@ -277,6 +296,11 @@ def scoped_claim_source(db,claim,read):
 def rights_allowed(db,ids):
     return all(one(db,"SELECT rights_state FROM evidence_item WHERE evidence_id=?",(eid,))["rights_state"]=="ALLOWED" for eid in ids if eid is not None)
 
+def public_release_allowed(db,release,read,allowed_releases):
+    if release not in allowed_releases:return False
+    provenance=rows(db,"SELECT rights_state,evidence_id FROM release_provenance WHERE release_key=?",(release,))
+    return bool(provenance) and all(p["rights_state"]=="ALLOWED" and rights_allowed(db,[p["evidence_id"]]) and evidence_ok(db,p["evidence_id"],read) for p in provenance)
+
 def claim_rights_allowed(db,claim_id,allowed_releases):
     c=one(db,"SELECT c.snapshot_id,c.object_id,o.asset_release FROM claim c JOIN research_object o USING(snapshot_id,object_id) WHERE c.claim_id=?",(claim_id,))
     if c["asset_release"] is None or (allowed_releases is not None and c["asset_release"] not in allowed_releases):return False
@@ -298,10 +322,11 @@ def assessment_rights_allowed(db,sid,assess):
             ids.extend(x.values())
     return rights_allowed(db,ids)
 
-def export(db,read,*,label=None,term_kind=None,confirmed_only=True,metric=None,unit=None,min_value=None,release=None,allowed_releases=None):
+def export(db,read,*,label=None,term_kind=None,confirmed_only=True,metric=None,unit=None,min_value=None,release=None,allowed_releases=None,_public=False):
     # Caller supplies an explicit release allowlist; None is a local fixture-only unrestricted read.
     require(allowed_releases is None or isinstance(allowed_releases,(set,frozenset,list,tuple)),"invalid release allowlist")
     require(min_value is None or (metric is not None and unit is not None and math.isfinite(min_value)),"metric/unit required")
+    require(not _public or allowed_releases is not None,"public projection requires explicit release allowlist")
     candidates=rows(db,"SELECT v.* FROM knowledge_search_view v WHERE (? IS NULL OR v.label=?) AND (? IS NULL OR v.term_kind=?) AND (? IS NULL OR v.asset_release=?) AND v.revision=(SELECT MAX(c.revision) FROM claim c WHERE c.snapshot_id=v.snapshot_id AND c.object_id=v.object_id AND c.claim_key=v.claim_key) ORDER BY v.claim_id",(label,label,term_kind,term_kind,release,release))
     result=[]
     for c in candidates:
@@ -313,10 +338,16 @@ def export(db,read,*,label=None,term_kind=None,confirmed_only=True,metric=None,u
         if any(x["rights_state"]!="ALLOWED" for x in links+source_rights):continue
         related_ids={x[k] for x in relations for k in ("claim_id","related_claim_id")}
         if not all(claim_rights_allowed(db,cid,allowed_releases) for cid in related_ids|{c["claim_id"]}):continue
+        if _public:
+            # Scope-level assessment is returned, so all included sources must be authorized.
+            scope_releases={x["release_key"] for x in rows(db,"SELECT COALESCE(asset_release,unregistered_release) AS release_key FROM scope_source WHERE scope_id=? AND included=1",(c["scope_id"],))}
+            related_releases={one(db,"SELECT o.asset_release FROM claim c JOIN research_object o USING(snapshot_id,object_id) WHERE claim_id=?",(cid,))["asset_release"] for cid in related_ids}
+            if not all(public_release_allowed(db,x,read,allowed_releases) for x in scope_releases|related_releases|{c["asset_release"]}):continue
         # All supporting source cases must also be allowed, including their release.
         if c["technique_id"] is not None:
             supporting=rows(db,"SELECT DISTINCT o.asset_release FROM claim_evidence ce JOIN object_evidence oe USING(evidence_id) JOIN research_object o USING(snapshot_id,object_id) WHERE ce.claim_id=? AND ce.role='SUPPORT' AND oe.evidence_class='SOURCE'",(c["claim_id"],))
             if any((allowed_releases is not None and x["asset_release"] not in allowed_releases) or rows(db,"SELECT 1 FROM release_provenance WHERE release_key=? AND rights_state<>'ALLOWED'",(x["asset_release"],)) for x in supporting):continue
+            if _public and not all(public_release_allowed(db,x["asset_release"],read,allowed_releases) for x in supporting):continue
         for x in links: x["body_verified"]=evidence_ok(db,x["evidence_id"],read)
         assess=rows(db,"SELECT a.* FROM run_assessment a WHERE scope_id=? AND revision=(SELECT MAX(b.revision) FROM run_assessment b WHERE b.scope_id=a.scope_id AND b.unit_kind=a.unit_kind) ORDER BY unit_kind",(c["scope_id"],))
         if not assessment_rights_allowed(db,c["scope_id"],assess):continue
@@ -347,6 +378,23 @@ def export(db,read,*,label=None,term_kind=None,confirmed_only=True,metric=None,u
         safe_relations=[{k:x[k] for k in ("claim_id","related_claim_id","relation")} for x in relations]
         result.append(dict(claim=c,usable=bool(ok),evidence=safe_links,relations=safe_relations,measurements=measures,assessments=assess))
     return {"format":"DBD001-design-export-v1","filters":dict(label=label,term_kind=term_kind,confirmed_only=confirmed_only,metric=metric,unit=unit,min_value=min_value,release=release),"items":result}
+
+def export_public(db,read,*,allowed_releases,**filters):
+    """Conservative metadata-only projection; NOT authentication or publication approval."""
+    require(isinstance(allowed_releases,(set,frozenset,list,tuple)),"explicit public release allowlist required")
+    local=export(db,read,allowed_releases=allowed_releases,_public=True,**filters)
+    def pick(row,keys):return {k:row[k] for k in keys}
+    result=[]
+    for item in local["items"]:
+        result.append(dict(
+            claim=pick(item["claim"],("revision","evidence_class","certainty","review_status","term_kind","technique_disposition")),
+            usable=item["usable"],
+            evidence=[pick(e,("role","content_sha256","byte_count","rights_state","body_verified")) for e in item["evidence"]],
+            relations=[pick(e,("relation",)) for e in item["relations"]],
+            measurements=[pick(m,("numeric_value","numerator","denominator","evidence_class","status")) for m in item["measurements"]],
+            assessments=[pick(a,("status","expected","attempted","passed","partial","held","failed")) for a in item["assessments"]]))
+    # No caller-supplied filter text, paths, row identifiers or free-form metadata.
+    return {"format":"DBD001-public-metadata-fixture-v1","confirmed_only":local["filters"]["confirmed_only"],"items":result}
 
 def git_blob(raw):
     return hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()

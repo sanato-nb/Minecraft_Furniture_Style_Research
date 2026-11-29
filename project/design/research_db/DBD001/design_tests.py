@@ -246,6 +246,11 @@ def dr03(db,folder,read):
         assert local["items"] and marker in c.canonical(local)
         exposed=public(db,read,label="chair",allowed_releases=["fixture"])
         outcomes.append(bool(exposed["items"]) and marker not in c.canonical(exposed))
+        assert set(exposed["items"][0]["claim"])=={"revision","evidence_class","certainty","review_status","term_kind","technique_disposition"}
+        assert set(exposed["items"][0]["assessments"][0])=={"status","expected","attempted","passed","partial","held","failed"}
+        assert set(exposed["items"][0]["measurements"][0])=={"numeric_value","numerator","denominator","evidence_class","status"}
+        bad(lambda:public(db,read,label="chair",allowed_releases=None))
+        assert not public(db,read,label="chair",allowed_releases=[])["items"]
         probe_log("D-R03-fields",dict(items=len(exposed["items"]),sentinel=marker in c.canonical(exposed)))
         db.execute("UPDATE release_provenance SET rights_state='UNKNOWN' WHERE provenance_id='dr03-rights'")
         unknown=public(db,read,label="chair",allowed_releases=["fixture"],confirmed_only=False)
@@ -340,6 +345,37 @@ def main(out):
                     rollback_test(db,lambda:db.execute("INSERT OR REPLACE INTO research_scope SELECT * FROM research_scope WHERE scope_id='s'"))
                     rollback_test(db,lambda:db.execute("INSERT OR REPLACE INTO research_attempt SELECT * FROM research_attempt WHERE attempt_id='a1'"))
                 assert dr01(db,read),"D-R01 invalid input accepted"
+                db.commit()
+                db.execute("SAVEPOINT dr01atomic")
+                put(db,"research_attempt",scope_id="s",task_id="model-task",attempt_id="atomic",attempt_no=2,input_sha256=H,lifecycle="RUNNING",started_at=NOW,environment_json="{}")
+                c.append_checkpoint(db,"s","atomic",1,"checkpoint",read,committed_at=NOW)
+                result(db,"atomic-result","structure","PASS","calculated",attempt="atomic")
+                assert c.validate_checkpoint(db,"s","atomic",read)==1
+                db.execute("ROLLBACK TO dr01atomic");db.execute("RELEASE dr01atomic")
+                assert not c.rows(db,"SELECT * FROM task_checkpoint WHERE attempt_id='atomic'")
+                assert not c.rows(db,"SELECT * FROM validation_result WHERE attempt_id='atomic'")
+                # Verify transaction commit in a disposable separate copy, not the shared fixture.
+                atomic_db=folder/"dr01-atomic.sqlite"
+                with closing(connect(atomic_db)) as separate:
+                    db.backup(separate)
+                    put(separate,"research_attempt",scope_id="s",task_id="model-task",attempt_id="atomic",attempt_no=2,input_sha256=H,lifecycle="RUNNING",started_at=NOW,environment_json="{}")
+                    c.append_checkpoint(separate,"s","atomic",1,"checkpoint",read,committed_at=NOW)
+                    result(separate,"atomic-result","structure","PASS","calculated",attempt="atomic")
+                    separate.execute("UPDATE research_attempt SET lifecycle='FINISHED',ended_at=? WHERE attempt_id='atomic'",(NOW,))
+                    separate.commit()
+                with closing(connect(atomic_db)) as reopened:
+                    assert c.validate_checkpoint(reopened,"s","atomic",read)==1
+                    assert c.assessment(reopened,"s","MODEL",{"structure":"atomic-result"},read)["status"]=="PASS"
+                db.execute("SAVEPOINT dr01commit")
+                put(db,"research_attempt",scope_id="s",task_id="model-task",attempt_id="atomic",attempt_no=2,input_sha256=H,lifecycle="RUNNING",started_at=NOW,environment_json="{}")
+                c.append_checkpoint(db,"s","atomic",1,"checkpoint",read,committed_at=NOW)
+                result(db,"atomic-result","structure","PASS","calculated",attempt="atomic")
+                db.execute("UPDATE research_attempt SET lifecycle='FINISHED',ended_at=? WHERE attempt_id='atomic'",(NOW,))
+                assert c.validate_checkpoint(db,"s","atomic",read)==1
+                assert c.assessment(db,"s","MODEL",{"structure":"atomic-result"},read)["status"]=="PASS"
+                # Roll back this positive transactional fixture to preserve the remaining T cases.
+                db.execute("ROLLBACK TO dr01commit");db.execute("RELEASE dr01commit")
+                probe_log("D-R01-atomic",dict(rollback_both=True,same_transaction_positive=True,committed_copy_reopened=True))
                 return "locked scope, checkpoint and D-R01 input identity controls"
             test("T04",t04,"local transaction fixture; cross-job restart and full execution writer not implemented")
             def t05():
