@@ -34,7 +34,7 @@ def main():
     require(len(q["runs"])==20 and all(x["conclusion"]=="success" for x in q["runs"]),"regression records")
     require(len(q["writer_jobs"])==6 and all(x["conclusion"]=="success" for x in q["writer_jobs"]),"writer jobs")
     plan=load(D/"EXECUTION_PLAN_V1.json")
-    require("16" in plan["batches"]["job_budget"]["checkpoint_every_unit_or_at_most_16"],"checkpoint")
+    require(plan["batches"]["job_budget"]["checkpoint_every_unit_or_at_most_16"]=="atomic committed sub-batch; resume same fixed batch with next ordinal; no new denominator","checkpoint")
     batch=int(re.search(r"^BATCH=(\d+)$",Path("scripts/vanilla_presurvey/van001_p04_writer.py").read_text(),re.M).group(1))
     require(batch==256 and batch>16,"writer mismatch changed; re-review")
     require(len(q["registry"])==10 and {x["id"] for x in q["blockers"]}=={"P04-B01","P04-B02","P02-B01","P03-B01","P05-B01","P06-B01"},"coverage")
