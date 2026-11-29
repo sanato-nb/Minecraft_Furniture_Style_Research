@@ -5,18 +5,20 @@ on:
       - 'scripts/vanilla_presurvey/Van001Oracle.java'
       - 'scripts/vanilla_presurvey/van001_official_oracle.py'
       - '.github/workflows/van001-official-oracle.yml'
+      - 'scripts/vanilla_presurvey/van001_element_mesh.py'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   oracle:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -26,9 +28,17 @@ jobs:
           python-version: '3.12.16'
       - name: Execute pure pinned official calculation helpers
         run: python scripts/vanilla_presurvey/van001_official_oracle.py "$RUNNER_TEMP/oracle"
+      - name: Install Blender
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends blender
+      - name: Compare official element transforms to actual Blender mesh
+        run: blender --background --factory-startup --threads 2 --python-exit-code 1 --python scripts/vanilla_presurvey/van001_element_mesh.py -- --reference "$RUNNER_TEMP/oracle/oracle.tsv" --out "$RUNNER_TEMP/oracle/element_mesh.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: van001-official-oracle-metadata
-          path: ${{ runner.temp }}/oracle/oracle.tsv
+          path: |
+            ${{ runner.temp }}/oracle/oracle.tsv
+            ${{ runner.temp }}/oracle/element_mesh.json
           retention-days: 30

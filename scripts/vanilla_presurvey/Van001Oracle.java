@@ -44,26 +44,21 @@ public class Van001Oracle {
                 System.out.println("STATE\t"+x+"\t"+y+"\t"+name+"\t"+mat(matrix)+"\t"+mat(uv));
             }
         }
-        // Inspect the element rotation record and call the official codec, if it can be initialized.
-        // This intentionally does not launch Minecraft or call its main/bootstrap.
-        Class<?> hqd=cls("hqd");
-        Class<?> codec=cls("com.mojang.serialization.Codec"),ops=cls("com.mojang.serialization.DynamicOps");
-        Object jsonops=cls("com.mojang.serialization.JsonOps").getField("INSTANCE").get(null);
-        Method parse=codec.getMethod("parse",ops,Object.class);
-        Field field=null;
-        for(Field ff:hqd.getDeclaredFields())if(Modifier.isStatic(ff.getModifiers())&&codec.isAssignableFrom(ff.getType())){field=ff;break;}
-        if(field==null){System.out.println("ELEMENT_HOLD\tno codec");return;}
-        field.setAccessible(true);Object cd=field.get(null);
-        Class<?> parser=cls("com.google.gson.JsonParser");Method json=parser.getMethod("parseString",String.class);
-        for(String axis:new String[]{"x","y","z"})for(double angle:new double[]{-45,-22.5,0,22.5,45})for(boolean rescale:new boolean[]{false,true}){
-            String j="{\"origin\":[2,3,5],\"axis\":\""+axis+"\",\"angle\":"+angle+",\"rescale\":"+rescale+"}";
-            try{
-                Object dr=parse.invoke(cd,jsonops,json.invoke(null,j));
-                Object value=((Optional<?>)cls("com.mojang.serialization.DataResult").getMethod("result").invoke(dr)).orElseThrow();
-                Matrix4fc m=(Matrix4fc)call(hqd,"d",new Class<?>[]{},value);
-                Vector3fc origin=(Vector3fc)call(hqd,"a",new Class<?>[]{},value);
-                System.out.println("ELEMENT\t"+axis+"\t"+angle+"\t"+rescale+"\t"+vec(origin)+"\t"+mat(m));
-            }catch(Exception ex){System.out.println("ELEMENT_HOLD\t"+axis+"\t"+angle+"\t"+rescale+"\t"+ex.getClass().getSimpleName());}
+        // hqd$b is a rotation strategy; hqd$a(float,float,float) is the Euler implementation.
+        // The 3-argument hqd constructor calculates the official matrix, including rescale.
+        Class<?> hqd=cls("hqd"),strategy=cls("hqd$b"),euler=cls("hqd$a");
+        Constructor<?> rotation=euler.getDeclaredConstructor(float.class,float.class,float.class);
+        Constructor<?> element=hqd.getDeclaredConstructor(Vector3fc.class,strategy,boolean.class);
+        rotation.setAccessible(true);element.setAccessible(true);
+        Vector3f pivot=new Vector3f(2/16f,3/16f,5/16f);
+        for(String axis:new String[]{"x","y","z"})for(float angle:new float[]{-45,-22.5f,0,22.5f,45})for(boolean rescale:new boolean[]{false,true}){
+            Object strategyValue=rotation.newInstance(axis.equals("x")?angle:0f,axis.equals("y")?angle:0f,axis.equals("z")?angle:0f);
+            Object value=element.newInstance(pivot,strategyValue,rescale);
+            Matrix4fc m=(Matrix4fc)call(hqd,"d",new Class<?>[]{},value);
+            Vector3fc origin=(Vector3fc)call(hqd,"a",new Class<?>[]{},value);
+            Vector3f pt=new Vector3f(9/16f,11/16f,14/16f);
+            call(hqi,"a",new Class<?>[]{Vector3f.class,Vector3fc.class,Matrix4fc.class},null,pt,origin,m);
+            System.out.println("ELEMENT\t"+axis+"\t"+angle+"\t"+rescale+"\t"+vec(origin)+"\t"+mat(m)+"\t"+vec(pt));
         }
     }
 }
