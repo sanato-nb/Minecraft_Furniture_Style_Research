@@ -1,0 +1,308 @@
+{
+  "id": "DBD-001-APPROVAL-V1.1",
+  "version": "1.1",
+  "decision_context": "사용자가 직전 제안(설계/운영/연구 승인 기준 분리와 7단계 최종 종료 심사)에 이어 '다음 작업 계속해줘'라고 요청. 해당 분리 및 심사 진행 승인으로 해석; 운영 적용·main 병합·신규 연구 실행 승인은 아님.",
+  "amends_only": "DBD-001 v1.0 closure gate for forward workflow; historical v1.0 test verdicts are immutable",
+  "previous_scope_blob": "882b65e0704679a1d84f7287df8af1a77093679c",
+  "previous_plan_blob": "bff73d23764fa34c73d7fff1d74b8e9d8762a3c1",
+  "prior_review_head": "463c8f71855b453f12d6b55de9346f7e6088aa44",
+  "design_gate": {
+    "id": "DESIGN",
+    "criteria": [
+      {
+        "id": "G01",
+        "requirement": "19 pinned inputs and 14 mapped data areas; fixed 16 ids preserved"
+      },
+      {
+        "id": "G02",
+        "requirement": "all 16 bounded fixture bodies executed, original test status PASS or PARTIAL only; each PARTIAL has explicit limit, design evidence, and mapped future gate(s); no FAIL/HOLD"
+      },
+      {
+        "id": "G03",
+        "requirement": "H-B01/02, bounded H-B03 and D-R01~03 positive/negative regression evidence; actual logs match permanent records"
+      },
+      {
+        "id": "G04",
+        "requirement": "actual independent H audit, legacy DDL/catalog/rollback/source preservation, baseline historical tree unchanged; current executable blobs match tested commit"
+      },
+      {
+        "id": "G05",
+        "requirement": "all nine future gate groups retain NOT_VERIFIED with acceptance and blocking condition, no operational approval or research approval inferred"
+      }
+    ],
+    "rows": [
+      {
+        "id": "T01",
+        "name": "v1~v4 기존 DDL 및 등록 기능 보존",
+        "criterion": "기존 8개 테이블·DDL·등록 기능과 기존 행 보존",
+        "probes": [],
+        "future_gate_ids": []
+      },
+      {
+        "id": "T02",
+        "name": "기존 25,387개 카탈로그 재현 및 재등록 0",
+        "criterion": "고정 25,387 카탈로그 임시 재현 및 중복 등록 0",
+        "probes": [],
+        "future_gate_ids": []
+      },
+      {
+        "id": "T03",
+        "name": "릴리스·자산 버전 및 해시 충돌 차단",
+        "criterion": "버전/원본 식별과 해시 충돌·교차 경로 차단",
+        "probes": [],
+        "future_gate_ids": []
+      },
+      {
+        "id": "T04",
+        "name": "고정 범위·계획·실행·체크포인트 연결",
+        "criterion": "범위 잠금·실행 입력·체크포인트 순서·불변·동일 트랜잭션의 커밋/롤백/재열기",
+        "probes": [
+          "D-R01",
+          "D-R01-atomic"
+        ],
+        "future_gate_ids": [
+          "O01"
+        ]
+      },
+      {
+        "id": "T05",
+        "name": "원본 모델/상속/요소/면·원본값과 계산값 분리",
+        "criterion": "합성 원본 SHA·상속·요소·면·좌표 원본/계산 분리",
+        "probes": [],
+        "future_gate_ids": []
+      },
+      {
+        "id": "T06",
+        "name": "텍스처·프레임·UV 및 미해결 슬롯",
+        "criterion": "합성 PNG 프레임 해시·순서 있는 UV·반전·미해결 기록",
+        "probes": [],
+        "future_gate_ids": [
+          "R01"
+        ]
+      },
+      {
+        "id": "T07",
+        "name": "상태 규칙/옵션/적용·참조 누락/순환",
+        "criterion": "제한 상태 조건·옵션·참조 누락/순환·적용 행",
+        "probes": [],
+        "future_gate_ids": [
+          "R02"
+        ]
+      },
+      {
+        "id": "T08",
+        "name": "렌더 생성과 정확성 별도 및 불완전 증거",
+        "criterion": "계획과 출력 결합·PNG 디코딩/크기·입력 신원·생성/정확성 별도 판정",
+        "probes": [
+          "D-R02-not-png",
+          "D-R02-wrong-size",
+          "D-R02-truncated",
+          "D-R02-snapshot"
+        ],
+        "future_gate_ids": [
+          "R03"
+        ]
+      },
+      {
+        "id": "T09",
+        "name": "의미 추론·UNKNOWN과 객관 구조 독립",
+        "criterion": "UNKNOWN과 객관 구조 독립 및 잘못된 확정 차단",
+        "probes": [],
+        "future_gate_ids": []
+      },
+      {
+        "id": "T10",
+        "name": "치수/비율·스타일 비교 및 단위",
+        "criterion": "합성 원본 기반 치수·비율·단위 및 잘못된 수치 차단",
+        "probes": [],
+        "future_gate_ids": [
+          "R04"
+        ]
+      },
+      {
+        "id": "T11",
+        "name": "기법 후보·적용 조건·반례·승인 제약",
+        "criterion": "합성 사례 2개·승인 manifest·조건·반례·변경 방지 및 공개 근거 연결",
+        "probes": [
+          "D-R03-absent",
+          "D-R03-missing-proof"
+        ],
+        "future_gate_ids": [
+          "O02",
+          "R05"
+        ]
+      },
+      {
+        "id": "T12",
+        "name": "PASS/PARTIAL/HOLD/FAIL 및 분모 정합",
+        "criterion": "4상태·분모·최신 실행 선택·교차 task/오래된 PASS 차단",
+        "probes": [
+          "D-R01"
+        ],
+        "future_gate_ids": []
+      },
+      {
+        "id": "T13",
+        "name": "근거 필터 검색/JSON 내보내기",
+        "criterion": "검색 근거 필터·후보 구분·내부 조회/공개 메타데이터 분리·권리와 자유문 차단",
+        "probes": [
+          "D-R01",
+          "D-R02-not-png",
+          "D-R02-wrong-size",
+          "D-R02-truncated",
+          "D-R03-absent",
+          "D-R03-fields",
+          "D-R03-unknown",
+          "D-R03-missing-proof"
+        ],
+        "future_gate_ids": [
+          "O02"
+        ]
+      },
+      {
+        "id": "T14",
+        "name": "역사 자료 분류·결함 격리·중복 보존",
+        "criterion": "합성 CSV 결함 격리·원본/파생/승인 연결 및 중복 경로 보존",
+        "probes": [],
+        "future_gate_ids": [
+          "O03"
+        ]
+      },
+      {
+        "id": "T15",
+        "name": "임시 복제 DB 설계 DDL 적용/재적용 정책/롤백",
+        "criterion": "임시 복제 DDL 적용·재적용 거절·실패 원자 롤백",
+        "probes": [],
+        "future_gate_ids": []
+      },
+      {
+        "id": "T16",
+        "name": "증거 해시·장기 참조/복원·원본 불변",
+        "criterion": "로컬 복원 논리 행 해시·FK·실물 해시·누락/변조/만료 검출",
+        "probes": [],
+        "future_gate_ids": [
+          "O04"
+        ]
+      }
+    ],
+    "pass_semantics": "DESIGN_APPROVED_BOUNDED only when all criteria are evidenced. Not a PASS promotion of any original test. No approval if known unresolved in-scope mandatory design defect, contradictory or missing evidence."
+  },
+  "future_gates": [
+    {
+      "id": "O01",
+      "gate": "OPERATION",
+      "tests": [
+        "T04"
+      ],
+      "requirement": "실제 운영 writer 및 cross-job 재개",
+      "acceptance": "두 별도 Job에서 고정 입력·코드·설정·결과 체크포인트 복원, 중복 0 및 중단/롤백 검증",
+      "blocking_before": "실행 재개 기능 운영 승인 전",
+      "state": "NOT_VERIFIED",
+      "separate_scope_and_plan_required": true
+    },
+    {
+      "id": "O02",
+      "gate": "OPERATION",
+      "tests": [
+        "T11",
+        "T13"
+      ],
+      "requirement": "실제 인증·권한·검수 승인·공개 정책",
+      "acceptance": "실제 호출자/역할별 허용·거절, 권리 실물 및 승인 이력, 민감정보 검사와 유효한 재사용 검색",
+      "blocking_before": "운영 검색/외부 공개/기법 확정 전",
+      "state": "NOT_VERIFIED",
+      "separate_scope_and_plan_required": true
+    },
+    {
+      "id": "O03",
+      "gate": "OPERATION",
+      "tests": [
+        "T14"
+      ],
+      "requirement": "실제 역사 CSV 정규화 및 이관",
+      "acceptance": "두 결함 원본 불변·파생 SHA·변환 및 승인 추적, 대상 전수 행 검수, 복제 이관·rollback",
+      "blocking_before": "역사 자료 운영 이관 전",
+      "state": "NOT_VERIFIED",
+      "separate_scope_and_plan_required": true
+    },
+    {
+      "id": "O04",
+      "gate": "OPERATION",
+      "tests": [
+        "T16"
+      ],
+      "requirement": "외부 장기 보존 및 cross-job 복원",
+      "acceptance": "적법한 보존 위치 실제 복구, 만료/누락 처리, manifest와 원본·코드·설정 및 전체 DB 무결성 검증",
+      "blocking_before": "운영 저장소 승인 전",
+      "state": "NOT_VERIFIED",
+      "separate_scope_and_plan_required": true
+    },
+    {
+      "id": "R01",
+      "gate": "RESEARCH",
+      "tests": [
+        "T06"
+      ],
+      "requirement": "실제 UV/회전/프레임 정확성",
+      "acceptance": "잠긴 원본의 모든 필수 UV 변환을 독립 기준과 대조, 미지원 명시",
+      "blocking_before": "해당 연구의 UV 승인 전",
+      "state": "NOT_VERIFIED",
+      "separate_scope_and_plan_required": true
+    },
+    {
+      "id": "R02",
+      "gate": "RESEARCH",
+      "tests": [
+        "T07"
+      ],
+      "requirement": "실제 상태 선택·가중 옵션·참조 해석",
+      "acceptance": "대상 버전의 잠긴 상태 분모 및 기대값 독립 비교",
+      "blocking_before": "해당 연구의 상태 승인 전",
+      "state": "NOT_VERIFIED",
+      "separate_scope_and_plan_required": true
+    },
+    {
+      "id": "R03",
+      "gate": "RESEARCH",
+      "tests": [
+        "T08"
+      ],
+      "requirement": "실제 렌더 형상·UV·상태 시각 정확성",
+      "acceptance": "생성 수와 독립 정확성 통과 수 분리, 고정 이미지/면 기준 비교",
+      "blocking_before": "해당 렌더 결과 승인 전",
+      "state": "NOT_VERIFIED",
+      "separate_scope_and_plan_required": true
+    },
+    {
+      "id": "R04",
+      "gate": "RESEARCH",
+      "tests": [
+        "T10"
+      ],
+      "requirement": "실제 스타일·형태·대칭·복잡도 측정",
+      "acceptance": "고정 측정 방법/단위·대상·원본과 독립 기준 비교, 추론 구분",
+      "blocking_before": "해당 스타일 지식 승인 전",
+      "state": "NOT_VERIFIED",
+      "separate_scope_and_plan_required": true
+    },
+    {
+      "id": "R05",
+      "gate": "RESEARCH",
+      "tests": [
+        "T11"
+      ],
+      "requirement": "실제 독립 사례·기법 일반화",
+      "acceptance": "복수 독립 원본과 적용 조건·반례·신뢰도·검수 근거, 단일 사례 일반화 금지",
+      "blocking_before": "해당 기법 재사용 승인 전",
+      "state": "NOT_VERIFIED",
+      "separate_scope_and_plan_required": true
+    }
+  ],
+  "next_stage": {
+    "id": "8",
+    "allowed_if_design_gate_approved": "VANILLA_SOURCE_PRESURVEY_ONLY",
+    "limits": "read-only inventory/version candidates, source provenance and supported/unsupported formats, exact enumeration where available; separate lock and plan before actual research; no schema deployment or model production; no arbitrary version selection."
+  },
+  "original_gate": "v1.0 16/16 PASS remains unmet and historically CLOSED_PARTIAL; no retroactive rewrite",
+  "other_contracts": "TV001, RQ001, general research contract v0.6 and data spec remain unchanged."
+}
