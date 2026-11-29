@@ -167,6 +167,99 @@ def fixture(db,folder):
     db.commit()
     return read
 
+def probe_value(fn):
+    try:return fn()
+    except ValueError:return None
+
+def probe_log(id,observed):
+    print("DBD001_DR_PROBE "+c.canonical(dict(id=id,observed=observed)),flush=True)
+
+def dr01(db,read):
+    db.execute("SAVEPOINT dr01")
+    try:
+        put(db,"research_attempt",scope_id="s",task_id="model-task",attempt_id="dr01-bad",attempt_no=2,input_sha256="b"*64,lifecycle="FINISHED",started_at=NOW,ended_at=NOW,environment_json="{}")
+        result(db,"dr01-result","structure","PASS","calculated",attempt="dr01-bad")
+        assert not c.rows(db,"SELECT * FROM task_checkpoint WHERE attempt_id='dr01-bad'")
+        selection={"structure":"dr01-result"}
+        latest=probe_value(lambda:c.latest_results(db,"s","MODEL"))
+        computed=probe_value(lambda:c.assessment(db,"s","MODEL",selection,read))
+        put(db,"run_assessment",scope_id="s",assessment_id="dr01-pass",revision=2,unit_kind="MODEL",status="PASS",expected=1,attempted=1,passed=1,partial=0,held=0,failed=0,reason="injected",assessed_at=NOW)
+        put(db,"assessment_result",scope_id="s",assessment_id="dr01-pass",requirement_id="structure",result_id="dr01-result")
+        saved=probe_value(lambda:c.validate_saved_assessment(db,"s","dr01-pass",read))
+        exported=bool(c.export(db,read,label="chair")["items"])
+        observed=dict(latest=latest,computed=computed,saved=saved,exported=exported)
+        probe_log("D-R01",observed)
+        return latest!=selection and (computed is None or computed["status"]!="PASS") and (saved is None or saved["status"]!="PASS") and not exported
+    finally:
+        db.execute("ROLLBACK TO dr01");db.execute("RELEASE dr01")
+
+def dr02(db,folder,read):
+    outcomes=[]
+    for label,raw in (("not-png",b"not a png"),("wrong-size",png(2,1)),("truncated",png()[:-1])):
+        db.execute("SAVEPOINT dr02")
+        try:
+            eid="dr02-"+label
+            ev(db,folder,eid,raw)
+            ev(db,folder,eid+"-report",c.canonical(dict(output_sha256=c.sha(raw),reference_sha256=c.sha(b"independent-expectation"),case_id="case",attempt_id="dr02-a",check_kind="ACCURACY_UV",matched=True)).encode())
+            put(db,"research_attempt",scope_id="s",task_id="task",attempt_id="dr02-a",attempt_no=3,input_sha256=H,lifecycle="FINISHED",started_at=NOW,ended_at=NOW,environment_json="{}")
+            put(db,"render_output",scope_id="s",output_id="dr02-o",case_id="case",attempt_id="dr02-a",snapshot_id="snap",object_id="app",generation_status="GENERATED",png_evidence_id=eid,environment_json="{}",reason="")
+            result(db,"dr02-gen","generation","PASS",eid,attempt="dr02-a",output="dr02-o")
+            result(db,"dr02-acc","accuracy","PASS",eid+"-report",1,"dr02-a",output="dr02-o")
+            sel={"generation":"dr02-gen","accuracy":"dr02-acc"}
+            assert c.evidence_ok(db,eid,read)
+            computed=c.assessment(db,"s","RENDER",sel,read)
+            put(db,"run_assessment",scope_id="s",assessment_id="dr02-pass",revision=2,unit_kind="RENDER",status="PASS",expected=1,attempted=1,passed=1,partial=0,held=0,failed=0,reason="injected",assessed_at=NOW)
+            for q,v in sel.items():put(db,"assessment_result",scope_id="s",assessment_id="dr02-pass",requirement_id=q,result_id=v)
+            exported=bool(c.export(db,read,label="chair")["items"])
+            outcomes.append(computed["status"]!="PASS" and not exported)
+            probe_log("D-R02-"+label,dict(computed=computed,exported=exported))
+        finally:
+            db.execute("ROLLBACK TO dr02");db.execute("RELEASE dr02")
+    db.execute("SAVEPOINT dr02snapshot")
+    try:
+        db.execute("UPDATE analysis_snapshot SET input_sha256=? WHERE snapshot_id='snap'",("b"*64,))
+        computed=c.assessment(db,"s","RENDER",{"generation":"gen","accuracy":"accurate"},read)
+        outcomes.append(computed["status"]!="PASS")
+        probe_log("D-R02-snapshot",computed)
+    finally:
+        db.execute("ROLLBACK TO dr02snapshot");db.execute("RELEASE dr02snapshot")
+    return all(outcomes)
+
+def dr03(db,folder,read):
+    # The historical local function is not a public API. This fallback records the
+    # missing boundary, not an assertion that local use was unauthorized.
+    public=getattr(c,"export_public",c.export)
+    outcomes=[]
+    db.execute("SAVEPOINT dr03")
+    try:
+        absent=public(db,read,label="chair",allowed_releases=["fixture"],confirmed_only=False)
+        outcomes.append(not absent["items"])
+        probe_log("D-R03-absent",dict(items=len(absent["items"])))
+        ev(db,folder,"dr03-rights",b"synthetic permitted provenance")
+        put(db,"release_provenance",provenance_id="dr03-rights",release_key="fixture",evidence_id="dr03-rights",origin_url="fixture",acquired_at=NOW,license_id="fixture",rights_state="ALLOWED",notes="fixture")
+        marker="PRIVATE_DR03_SENTINEL"
+        db.execute("UPDATE claim SET statement=?,conditions_json=?,limitations=? WHERE claim_id='confirmed'",(marker,c.canonical({"private":marker}),marker))
+        db.execute("UPDATE measurement SET reason=? WHERE measurement_id='height'",(marker,))
+        db.execute("DROP TRIGGER dbd_history_run_assessment_update")
+        db.execute("UPDATE run_assessment SET reason=? WHERE assessment_id='model-pass'",(marker,))
+        local=c.export(db,read,label="chair",allowed_releases=["fixture"])
+        assert local["items"] and marker in c.canonical(local)
+        exposed=public(db,read,label="chair",allowed_releases=["fixture"])
+        outcomes.append(bool(exposed["items"]) and marker not in c.canonical(exposed))
+        probe_log("D-R03-fields",dict(items=len(exposed["items"]),sentinel=marker in c.canonical(exposed)))
+        db.execute("UPDATE release_provenance SET rights_state='UNKNOWN' WHERE provenance_id='dr03-rights'")
+        unknown=public(db,read,label="chair",allowed_releases=["fixture"],confirmed_only=False)
+        outcomes.append(not unknown["items"])
+        probe_log("D-R03-unknown",dict(items=len(unknown["items"])))
+        db.execute("UPDATE release_provenance SET rights_state='ALLOWED' WHERE provenance_id='dr03-rights'")
+        db.execute("UPDATE evidence_item SET retention_state='MISSING' WHERE evidence_id='dr03-rights'")
+        missing=public(db,read,label="chair",allowed_releases=["fixture"],confirmed_only=False)
+        outcomes.append(not missing["items"])
+        probe_log("D-R03-missing-proof",dict(items=len(missing["items"])))
+    finally:
+        db.execute("ROLLBACK TO dr03");db.execute("RELEASE dr03")
+    return all(outcomes)
+
 def main(out):
     reports=[]
     def test(id,fn,limit=None):
@@ -246,7 +339,8 @@ def main(out):
                     db.execute("PRAGMA recursive_triggers="+str(recursive))
                     rollback_test(db,lambda:db.execute("INSERT OR REPLACE INTO research_scope SELECT * FROM research_scope WHERE scope_id='s'"))
                     rollback_test(db,lambda:db.execute("INSERT OR REPLACE INTO research_attempt SELECT * FROM research_attempt WHERE attempt_id='a1'"))
-                return "locked scope and terminal attempts immutable; checkpoint update/delete/replace, sequence, new attempt retry and rollback checked"
+                assert dr01(db,read),"D-R01 invalid input accepted"
+                return "locked scope, checkpoint and D-R01 input identity controls"
             test("T04",t04,"local transaction fixture; cross-job restart and full execution writer not implemented")
             def t05():
                 assert c.one(db,"SELECT provider_id,declared_element_count FROM model_definition WHERE object_id='child'")=={"provider_id":"base","declared_element_count":None}
@@ -349,7 +443,8 @@ def main(out):
                 db.execute("UPDATE validation_result SET evidence_id='render' WHERE result_id='accurate'")
                 assert c.assessment(db,"s","RENDER",{"generation":"gen","accuracy":"accurate"},read)["status"]=="PARTIAL"
                 db.execute("ROLLBACK TO wrongreport");db.execute("RELEASE wrongreport")
-                return "PNG decode and size, render unit/attempt and distinct reference/report/output body binding verified"
+                assert dr02(db,folder/"evidence",read),"D-R02 invalid render accepted"
+                return "PNG decode and size, render provenance and D-R02 assessment boundary"
             test("T08",t08,"render/result provenance fixture verified; report assertion is not independent visual accuracy")
             def t09():
                 assert c.one(db,"SELECT certainty FROM claim WHERE claim_id='unknown'")["certainty"]=="UNKNOWN"
@@ -506,6 +601,7 @@ def main(out):
                     assert not c.export(db,read,label="chair")["items"]
                     assert c.export(db,read,label="chair",confirmed_only=False)["items"][0]["usable"] is False
                 finally:p.write_bytes(raw)
+                assert dr03(db,folder/"evidence",read),"D-R03 public export boundary missing"
                 put(db,"claim_relation",claim_id="confirmed",related_claim_id="unknown",relation="CONTRADICTS",reason="fixture")
                 assert not c.export(db,read,label="chair")["items"]
                 db.commit()
