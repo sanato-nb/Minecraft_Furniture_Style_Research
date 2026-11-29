@@ -4,12 +4,14 @@ import hashlib,json,subprocess,sys,math
 from pathlib import Path
 from collections import Counter
 import van001_d1 as d
+from van001_d4_exact import facing_status, ledger, self_test
 import van001_math_compare as c
 from van001_official_oracle import get
 D=d.D
 def cross(a,b):return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]
 def sub(a,b):return [x-y for x,y in zip(a,b)]
 def main(out):
+    self_test()
     out.mkdir(parents=True,exist_ok=True);assert d.T==d.tree("HEAD")
     s=json.loads((D/"SCOPE_LOCK_V1.json").read_bytes())["source"]
     m=json.loads(get("https://piston-meta.mojang.com/v1/packages/"+s["metadata_sha1"]+"/1.21.11.json",s["metadata_sha1"]))
@@ -20,19 +22,21 @@ def main(out):
         if not a or "natives-" in x["name"]:continue
         p=out/"lib"/a["path"];p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(get(a["url"],a["sha1"],a.get("size")));libs.append(str(p))
     cp=":".join([str(jar),*libs])
-    expected={};keys={};counts=Counter();face_rows=[]
+    expected={};keys={};counts=Counter();face_rows=[];occurrences={}
     dirs={f:c.mv(c.B[f],[0,0,1]) for f in c.FACES}
     for p in sorted(d.ROOT.glob("blockstates/**/*.json")):
         j=d.doc(p);defs=list(j["variants"].values()) if "variants" in j else [v["apply"] for v in j["multipart"]]
-        for v in defs:
-            for o in v if isinstance(v,list) else [v]:
+        for ri,v in enumerate(defs):
+            for oi,o in enumerate(v if isinstance(v,list) else [v]):
                 counts["options"]+=1;nodes,_,_=d.chain(o["model"]);pv=next(((q,j["elements"]) for q,j in nodes if "elements" in j),None)
                 if pv is None:continue
                 path,els=pv;x,y=o.get("x",0),o.get("y",0);a=c.state_matrix(x,y)
                 for i,e in enumerate(els):
                     for f in e.get("faces",{}):
                         counts["faces"]+=1;k=(path,i,f,x,y)
-                        if k in keys:expected[keys[k]]["occurrences"]+=1;continue
+                        occurrence=[str(p),ri,oi,i,f]
+                        if k in keys:
+                            expected[keys[k]]["occurrences"]+=1;occurrences[keys[k]].append(occurrence);continue
                         ident=str(len(expected));keys[k]=ident;rot=e.get("rotation")
                         ps=[]
                         for p0 in c.corners(f,e["from"],e["to"]):
@@ -53,7 +57,8 @@ def main(out):
                             lo=[min(p[j] for p in ps) for j in range(3)];hi=[max(p[j] for p in ps) for j in range(3)]
                             wanted_points=c.corners(wanted[0],lo,hi)
                             order=",".join(str(11*(ps.index(list(v))+1)) for v in wanted_points)
-                        expected[ident]=dict(wanted=wanted,order=order,occurrences=1,rotated=rot is not None)
+                        expected[ident]=dict(wanted=wanted,order=order,occurrences=1,rotated=rot is not None,key=list(k),vertices=ps)
+                        occurrences[ident]=[occurrence]
                         face_rows.append(ident+"\t"+str(int(wind))+"\t"+",".join(str(t) for v in ps for t in v))
     assert counts["options"]==7592 and counts["faces"]==73610
     faces=out/"faces.tsv";faces.write_text("\n".join(face_rows)+"\n")
@@ -75,7 +80,11 @@ def main(out):
         q=line.split("\t")
         if q[0]=="FACE":
             _,i,f,order=q;assert i not in seen;seen.add(i);v=expected[i];n=v["occurrences"]
-            assert f in v["wanted"],(i,v,f)
+            status=facing_status(v["wanted"],f)
+            assert status!="FAIL",(i,v,f)
+            if status=="HOLD":
+                key=v["key"]
+                hold.append(dict(id=key,provider_blob=d.T[key[0]][0],candidate_directions=v["wanted"],official_direction=f,vertices=v["vertices"],occurrences=occurrences[i],status=status,reason="DEGENERATE_OFFICIAL_NULL" if f=="NULL" else "NEAR_TIE_NO_INDEPENDENT_UNIQUE_DIRECTION"))
             if f=="NULL":cnt["degenerate_null_occurrences"]+=n
             elif len(v["wanted"])>1:cnt["direction_tie_occurrences"]+=n
             else:cnt["unambiguous_facing_occurrences"]+=n
@@ -89,5 +98,9 @@ def main(out):
     assert seen==set(expected) and len(seen_t)==sum(map(len,ticks.values()))
     assert cnt["degenerate_null_occurrences"]==160 and sum(cnt[k] for k in ("degenerate_null_occurrences","direction_tie_occurrences","unambiguous_facing_occurrences"))==73610
     result=dict(status="PASS_BOUNDED_TICK_FACING_WINDING",unique_geometry_faces=len(seen),face_occurrences=73610,counts=dict(cnt),tick_textures=len(ticks),tick_checks=len(seen_t),cycle_wrap_checks=len(ticks),verified_libraries=len(libs),official_output_sha256=hashlib.sha256(proc.stdout.encode()).hexdigest(),limits="Actual official tick invoked with CPU-only state and null GPU resources, progress expression transcribed from bytecode, not RenderPass execution. Official facing and winding invoked on independently calculated vertices; ties not forced to a unique direction; winding only nonrotated nondegenerate faces with marker payload, not complete baked quad or culling.")
+    held=sum(len(q["occurrences"]) for q in hold)
+    assert held==cnt["direction_tie_occurrences"]+cnt["degenerate_null_occurrences"]
+    assert len({tuple(o) for q in hold for o in q["occurrences"]})==held
+    result["exact_facing_audit"]=dict(total=73610,PASS=73610-held,HOLD=held,FAIL=0,unique_held_geometry=len(hold),ledger_sha256=ledger(out/"exact_facing_holds.jsonl",hold),status="PARTIAL" if held else "PASS")
     (out/"summary.json").write_text(d.canon(result)+"\n");print("VAN001_D4_FUNCTIONS "+d.canon(result),flush=True)
 if __name__=="__main__":main(Path(sys.argv[1]).resolve())

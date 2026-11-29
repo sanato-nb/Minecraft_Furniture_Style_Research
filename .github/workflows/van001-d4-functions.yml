@@ -31,5 +31,7 @@ jobs:
         if: always()
         with:
           name: van001-d4-functions-metadata
-          path: ${{ runner.temp }}/d4-functions/summary.json
+          path: |
+            ${{ runner.temp }}/d4-functions/summary.json
+            ${{ runner.temp }}/d4-functions/exact_facing_holds.jsonl
           retention-days: 30

@@ -6,7 +6,9 @@ from collections import Counter,defaultdict
 import moderngl,numpy as np,png
 from PIL import Image
 import van001_d1 as d
+from van001_d4_exact import channel_status, ledger, self_test
 def main(out):
+    self_test()
     root=d.ROOT/"shaders";prefix="assets/minecraft/shaders/"
     prior=json.loads((d.D/"PREFLIGHT_P04_D3B_EVIDENCE.json").read_bytes())["result"]
     pins={x["path"]:x["sha256"] for x in prior["shader_candidates"]}
@@ -26,6 +28,7 @@ def main(out):
     for line in raw.splitlines():q=json.loads(line);bypath[q["path"]].append(q)
     ledger=[json.loads(l) for l in (d.D/"PREFLIGHT_P04_D1_ANIMATION.jsonl").read_text().splitlines()]
     ledger=[x for x in ledger if x["interpolate"]];assert len(ledger)==23
+    exact_rows=[];sample_holds=[]
     counts=Counter();digest=hashlib.sha256();negative=0;maxerr=0;per=[];sample_ids=set()
     for rec in ledger:
         p=rec["path"];source=d.raw(p);a=d.doc(p+".mcmeta")["animation"];assert a["interpolate"]
@@ -62,6 +65,12 @@ def main(out):
             assert err<=1,(p,i,j,k,err)
             # Non-tie values must match exact nearest UNORM; only exact half ties may differ by 1.
             assert not np.any((delta!=0)&(numer%1000!=500)),(p,i,j,k,"non-tie mismatch")
+            for yy,xx,ch in np.argwhere(delta!=0):
+                a0,b0=int(aa[yy,xx,ch]),int(bb[yy,xx,ch])
+                actual=int(got[yy,xx,ch]);expected=int(ref[yy,xx,ch])
+                status=channel_status(a0,b0,k,actual)
+                assert status=="HOLD"
+                exact_rows.append(dict(id=[p,i,j,k,int(xx),int(yy),int(ch)],source_blob=d.T[p][0],metadata_blob=d.T[p+".mcmeta"][0],current=a0,next=b0,numerator=int(numer[yy,xx,ch]),expected=expected,actual=actual,status=status,reason="HALF_TIE_RGBA8_EXACT_MISMATCH"))
             local["draws"]+=1;local["pixels"]+=w*h;local["channel_half_tie_differences"]+=int(np.count_nonzero(delta))
             if k and i!=j:negative+=int(np.count_nonzero(np.any(got!=refs[i],axis=2)))
             digest.update((p+str((i,j,k))).encode()+got.tobytes())
@@ -73,9 +82,14 @@ def main(out):
             def xy(uv):return math.floor(uv[0]*w),math.floor((1-uv[1])*h)
             axy,rxy=xy(q["actual"]),xy(q["reference"]);assert axy==rxy and 0<=axy[0]<w and 0<=axy[1]<h
             x,y=axy
+            held=[]
             for k,g in chosen.items():
                 num=(1000-k)*refs[first][y,x].astype(np.int32)+k*refs[nextidx][y,x].astype(np.int32)
-                assert np.all(np.abs(g[y,x].astype(np.int32)-(num+500)//1000)<=1)
+                for ch in range(4):
+                    st=channel_status(int(refs[first][y,x,ch]),int(refs[nextidx][y,x,ch]),k,int(g[y,x,ch]))
+                    assert st!="FAIL"
+                    if st=="HOLD":held.append([p,first,nextidx,k,x,y,ch])
+            if held:sample_holds.append(dict(id=q["id"],status="HOLD",channel_ids=held,reason="SAMPLED_HALF_TIE_EXACT_MISMATCH"))
             local["samples"]+=1;local["sample_progress_checks"]+=5
         counts.update(local);per.append(dict(path=p,**local))
         fb.release();target.release()
@@ -83,5 +97,10 @@ def main(out):
     assert not bypath and len(sample_ids)==mesh["sample_rows"] and negative>0
     assert counts["samples"]+mesh["counts"].get("ANIMATION_INTERPOLATED_HOLD_NO_CENTER",0)==2946
     result=dict(status="PASS_BOUNDED_OFFICIAL_SHADER",shader_sha256=pins,renderer=ctx.info["GL_RENDERER"],gl_version=ctx.info["GL_VERSION"],textures=len(ledger),counts=dict(counts),max_channel_error=maxerr,step_negative_pixel_differences=negative,output_sha256=digest.hexdigest(),per_texture=per,limits="Actual official vertex/fragment GLSL via import expansion, explicit RGBA8 nearest mip0 zero padding isolated EGL; candidate quantized tick schedule, not runtime producer/atlas/mipmap/driver equivalence; 5 progress values per original UV sample, no full game render.")
+    assert len(exact_rows)==counts["channel_half_tie_differences"]
+    ids={tuple(q["id"]) for q in exact_rows}
+    assert all(tuple(i) in ids for q in sample_holds for i in q["channel_ids"])
+    result["exact_channel_audit"]=dict(total=4*counts["pixels"],PASS=4*counts["pixels"]-len(exact_rows),HOLD=len(exact_rows),FAIL=0,ledger_sha256=ledger(out/"exact_channel_holds.jsonl",exact_rows),status="PARTIAL" if exact_rows else "PASS")
+    result["exact_uv_sample_audit"]=dict(total=counts["samples"],PASS=counts["samples"]-len(sample_holds),HOLD=len(sample_holds),ledger_sha256=ledger(out/"exact_sample_holds.jsonl",sample_holds))
     (out/"summary.json").write_text(d.canon(result)+"\n");print("VAN001_D4_GPU "+d.canon(result),flush=True)
 if __name__=="__main__":main(Path(sys.argv[1]))

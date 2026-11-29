@@ -33,6 +33,8 @@ jobs:
           path: |
             ${{ runner.temp }}/d4/mesh.json
             ${{ runner.temp }}/d4/summary.json
+            ${{ runner.temp }}/d4/exact_channel_holds.jsonl
+            ${{ runner.temp }}/d4/exact_sample_holds.jsonl
           retention-days: 30
   diagnostic:
     runs-on: ubuntu-24.04
