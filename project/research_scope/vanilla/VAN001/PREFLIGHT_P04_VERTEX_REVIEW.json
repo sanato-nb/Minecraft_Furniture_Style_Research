@@ -1,0 +1,266 @@
+{
+  "id": "VAN-001",
+  "stage": "11-A P04 official raw-source vertex comparison",
+  "status": "PARTIAL",
+  "tested_head": "befbc6c1508c78627a36636985cf55501063a50a",
+  "locks": [
+    {
+      "name": "SCOPE_LOCK_V1.json",
+      "sha": "f062658c88c404393befbe3cb7a796f6fb94a0f0"
+    },
+    {
+      "name": "EXECUTION_PLAN_V1.json",
+      "sha": "0a6fa978c55678680e84cceeb7fc70ba18a84521"
+    }
+  ],
+  "runs": [
+    {
+      "id": 46269089276,
+      "name": "VAN-001 P04-D5 official no-world tint providers",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46269089384,
+      "name": "VAN-001 P04-D1 special format and animation audit",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46269089162,
+      "name": "VAN-001 11-A P04 independent preflight",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46269089152,
+      "name": "VAN-001 P04-D2 metadata texels and official reference diagnostic",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46269089270,
+      "name": "VAN-001 P04-D3 official color helper and animation routes",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46269089207,
+      "name": "VAN-001 P04-D3 heavy core corrected binding render",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46269089121,
+      "name": "VAN-001 P04-D5 residual samples and tint diagnostic",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46269089278,
+      "name": "VAN-001 P04-D4 official tick facing and winding",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46269089118,
+      "name": "VAN-001 P04-D5C isolated tint pixel product",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46269089274,
+      "name": "VAN-001 P04-C2 bounded render pixel fixture",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46269089285,
+      "name": "VAN-001 P04-D4 official shader and tick diagnostic",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46269089286,
+      "name": "VAN-001 P04-D2 official slot and colormap comparison",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46269089329,
+      "name": "VAN-001 P04-C combined mesh and static texel probes",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46269089338,
+      "name": "VAN-001 P04-B state mesh comparison",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46269089282,
+      "name": "TV-001 offline render pilot (fixed 12 cases / 25 images)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46269089252,
+      "name": "VAN-001 P04-C2 independent binding and texel retry",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46269089327,
+      "name": "VAN-001 P04-B official calculation oracle",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46269089333,
+      "name": "VAN-001 P04-C3 full model pixel fixtures",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "official_vertex": {
+    "run": 46269089278,
+    "job": 141365687958,
+    "summary": {
+      "counts": {
+        "geometry_PASS": 73610,
+        "official_null": 160,
+        "old_clear_direction_match": 70014,
+        "old_clear_total": 70014,
+        "old_null_direction_match": 160,
+        "old_null_total": 160,
+        "old_official_direction_changed": 126,
+        "old_tie_direction_match": 3310,
+        "old_tie_direction_mismatch": 126,
+        "old_tie_total": 3436,
+        "rotated_faces": 5033,
+        "same_official_vertices_match": 73610
+      },
+      "ledger_rows": 1020,
+      "ledger_sha256": "2c4c5289a5a653f70a57a4889fcc2098960607b2a140eea2d0b837730434ee3a",
+      "limits": "Java independently reads source option and model chain, invokes actual official corner, element matrix, pivot and state transform helpers and facing on resulting vertices. Python independent signed matrices. Unique geometry deduplicated by provider/element/face/x/y; UV and full baked quad/atlas/culling not invoked. Historical verdicts not overwritten.",
+      "max_component_error": 9.999999994736442e-8,
+      "negative_reordered_corner_occurrences": 73610,
+      "official_output_sha256": "7ec6c5f4ad3e81684991121ac55b07f6c00b675a1ca2bf6c359555becdb5aab4",
+      "status": "PARTIAL",
+      "unique_faces": 10832,
+      "vertex_occurrences": 294440
+    }
+  },
+  "tv001": {
+    "run": 46269089282,
+    "job": 141365688518,
+    "summary": {
+      "contract": "TV-001-v1.1",
+      "t8_closure_record": true,
+      "overall_status": "PARTIAL",
+      "closed_scope": "TV-001 fixed 12 cases, 25 images",
+      "historical_pilot_run": 45986960067,
+      "latest_run_executed_by_this_workflow": true,
+      "scope_fixed": true,
+      "closure_regression_cases_passed": 14,
+      "t0_reuse_audit": "PARTIAL: existing source/DB modules identified but not fully integrated",
+      "t1_test_inputs": "PASS",
+      "t2_static_core": "PASS (fixed fixture classifications only)",
+      "t3_render_smoke": "PASS",
+      "t4_independent_reference": "PARTIAL",
+      "t5_blockbench": "OUT_OF_SCOPE (web interaction excluded; automation optional future research)",
+      "t6_github_actions": "PASS (this script reached by CI)",
+      "t7_restart_resume": "PASS (within one Actions job)",
+      "t8_closure": "CLOSED_PARTIAL",
+      "basic_pngs_verified": 25,
+      "independent_projected_geometry_images_verified": 25,
+      "face_uv_transparency_pattern": "PASS",
+      "independent_full_minecraft_visual_fidelity": false,
+      "render_batches_actual": [
+        [
+          12,
+          0,
+          13
+        ],
+        [
+          13,
+          12,
+          0
+        ],
+        [
+          0,
+          25,
+          0
+        ]
+      ],
+      "not_proven": [
+        "Minecraft-exact per-face UV/uvlock on all 25 images",
+        "GitHub Actions cross-job checkpoint restoration",
+        "Full vanilla/mod research completeness"
+      ],
+      "next_decision": "TV-001 closure is PARTIAL; record the exact UVLOCK issue and missing full independent UV oracle as bounded follow-up candidates. Do not expand TV-001 case count or claim overall PASS."
+    }
+  },
+  "artifact": {
+    "id": 15313266653,
+    "size": 64234,
+    "sha256": "50fb0143934a927bf7b564c5a77649f8378e4086a0b1ed914f34bbd69d182136",
+    "crc": "PASS",
+    "local_zip_verified": true,
+    "files": {
+      "exact_facing_holds.jsonl": "0ec12c3b78adff599556f24d7aef928502e6cb58913d193d0b0f6356cd39e2b7",
+      "vertex_summary.json": "be72c28ef44b39199e91bd75fa1d84b3da351a87c43cb6a459d41b073dc5585f",
+      "vertex_review.jsonl": "2c4c5289a5a653f70a57a4889fcc2098960607b2a140eea2d0b837730434ee3a",
+      "summary.json": "6c024f35e6cd48d99d099320db9495c85d903610a6b9614cb8e87bfb0d5c58dc"
+    },
+    "retention_days": 30
+  },
+  "local_ledger_review": {
+    "previous_hold_unique": 1020,
+    "previous_hold_occurrences": 3596,
+    "identity_and_occurrence_membership_equal": true,
+    "unique_direction_mismatches": 82,
+    "direction_mismatch_occurrences": 126,
+    "mismatch_providers": 9,
+    "null_unique": 160,
+    "null_occurrences": 160,
+    "old_official_direction_change_set_equals_new_mismatch_set": true,
+    "max_component_error_among_mismatches": 7.648318434139156e-8,
+    "provider_occurrence_counts": {
+      "big_dripleaf_full_tilt": 4,
+      "brewing_stand_bottle2": 2,
+      "brewing_stand_empty2": 2,
+      "flowerbed_1": 24,
+      "flowerbed_2": 24,
+      "flowerbed_3": 32,
+      "flowerbed_4": 8,
+      "lever": 4,
+      "tripwire_hook": 26
+    }
+  },
+  "verdict": {
+    "coordinate_comparison": "PASS_BOUNDED",
+    "discrete_direction_candidate": "FAIL_126_OCCURRENCES",
+    "historical_hold_preserved": true,
+    "geometry_tolerance_is_not_direction_tolerance": true,
+    "official_same_vertices_direction": "PASS_BOUNDED",
+    "old_tie_matching_occurrences": 3310,
+    "old_tie_mismatch_occurrences": 126,
+    "degenerate": "HOLD_160",
+    "aggregate_exact_gate": "PARTIAL",
+    "old_exact_channel_HOLD": 3279,
+    "old_exact_uv_sample_HOLD": 639,
+    "global_unsupported_records": 1362,
+    "actual_writer_integration": "NOT_DONE",
+    "research_11B": "BLOCKED"
+  },
+  "limits": [
+    "Actual official position helper chain, not complete game bake or atlas/culling/UV and world validation.",
+    "Java reads representative original state/model chain per unique geometry key; occurrence membership enumerated by Python, not 73610 individual Java calls.",
+    "Independent candidate uses signed matrices; measured exact directional mismatches remain unresolved, not waived by geometry tolerance.",
+    "Environment-specific shader diagnosis remains separate from locked exact verdict; no new environment admission policy approved.",
+    "Artifact is transport-only; no long-term source/derivative release."
+  ],
+  "next": "Investigate exact float32 matrix construction and operation order for 82 unique mismatches / 126 occurrences; retain full denominator regression, then integrate verified evidence with fail-closed actual validator and decide P04 gate."
+}
