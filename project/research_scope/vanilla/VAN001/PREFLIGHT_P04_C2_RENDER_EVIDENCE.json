@@ -1,0 +1,59 @@
+{
+  "id": "VAN-001",
+  "stage": "11-A P04-C2 render fixture",
+  "status": "PASS_BOUNDED_RENDER_FIXTURE",
+  "tested_commit": "3fc7170d1bfa0b1c7b1e862025a1852aaeb2432f",
+  "run": 46229515378,
+  "job": 141241961436,
+  "conclusion": "success",
+  "artifacts": [
+    {
+      "id": 15297626679,
+      "name": "van001-render-pixel-metadata",
+      "size": 492,
+      "digest": "sha256:9210a6b81f60d72821a4d2a3e0b98f487dfc4a411631e6a15203b20833cba8da",
+      "expires_at": "2026-12-29T05:32:17Z"
+    }
+  ],
+  "fixture": {
+    "blender": "4.0.2",
+    "source": "1.21.11/assets/minecraft/textures/block/acacia_planks.png",
+    "source_sha256": "3f84918024e190f2767e03631d8c35b31fa5cd9235d7b114738224297dca6797",
+    "resolution": 128,
+    "ortho_scale": 2,
+    "face": "up",
+    "views": 2
+  },
+  "result": {
+    "cases": {
+      "flip": {
+        "excluded": 3332,
+        "interior": 1024,
+        "interior_mismatch": 832,
+        "outside": 12028,
+        "outside_alpha_mismatch": 0,
+        "png_sha256": "281d0b3b4838248b5b7a5093e2b9c43496a177d16d3e3d6ac42e93452bb0b59d"
+      },
+      "normal": {
+        "excluded": 3332,
+        "interior": 1024,
+        "interior_mismatch": 0,
+        "outside": 12028,
+        "outside_alpha_mismatch": 0,
+        "png_sha256": "ded724e5a75659c26ce707bc4a5bd61a60153adec567a0ab58d2a3aec33192dc"
+      }
+    },
+    "limits": "One original opaque top face, orthographic unlit nearest, no atlas/animation/tint/occlusion/general camera. Excludes one pixel from texel and geometry edges.",
+    "status": "PASS_BOUNDED_RENDER"
+  },
+  "limits": [
+    "single opaque original face, not full model or target ISO camera",
+    "1024 interior RGBA pixels and 12028 outside alpha pixels per image; 3332 excluded within one pixel of texel/geometry boundaries",
+    "outside alpha only, not exact invisible RGB",
+    "actual vertical flipped negative render",
+    "source and render bytes not persisted by this workflow; metadata and hashes retained, artifact ZIP not directly inspected",
+    "Blender package version observed, P05 exact environment and cross-job validation not complete",
+    "P04 PARTIAL; no actual research or production DB changes"
+  ],
+  "next": "P04-C3 extend bounded actual render reference to original state/element transforms and explicit HOLD dispositions for special formats; P05 environment, camera and render job accuracy separately."
+}
