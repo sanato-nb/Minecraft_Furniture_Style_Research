@@ -1,0 +1,112 @@
+{
+  "id": "VAN-001",
+  "stage": "11-A P04-D2A",
+  "status": "PASS_BOUNDED_FIRST_FRAME_TEXELS",
+  "tested_commit": "e23f1a9ddda86a4bfb3fca62d025a3cfd9ca8a8a",
+  "run": 46251262748,
+  "jobs": [
+    {
+      "id": 141309782811,
+      "name": "official",
+      "conclusion": "success"
+    },
+    {
+      "id": 141309782957,
+      "name": "samples",
+      "conclusion": "success"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15306361114,
+      "name": "van001-d2-texel-metadata",
+      "size": 830,
+      "digest": "sha256:c871833af7cbcede46e9687e2a120c313f7000a21a6512a1cbf0258362708ea9",
+      "expires_at": "2026-12-29T10:14:29Z"
+    },
+    {
+      "id": 15305637738,
+      "name": "van001-d2-official-diagnostic",
+      "size": 525,
+      "digest": "sha256:fb0c7d35a90ce21db4e07dae02723034d516637d64c145dc872ad56b7b8409b0",
+      "expires_at": "2026-12-29T10:13:58Z"
+    }
+  ],
+  "mesh": {
+    "blender": "4.0.2",
+    "counts": {
+      "ANIMATION_INTERPOLATED_FACE": 982,
+      "ANIMATION_STEP_CENTER": 529,
+      "ANIMATION_STEP_FACE": 609,
+      "ANIMATION_STEP_ORIGINAL": 1298,
+      "STATIC_METADATA_CENTER": 330,
+      "STATIC_METADATA_FACE": 338,
+      "STATIC_METADATA_ORIGINAL": 684
+    },
+    "sample_rows": 2841,
+    "sample_sha256": "ad7be8d98ea0c5a796f02a26cfa7032ec2a45658631c4dde05e14477f6e22100",
+    "selected_textures": 59,
+    "status": "BOUNDED_D2_MESH"
+  },
+  "texel": {
+    "counts": {
+      "ANIMATION_STEP_CENTER": 529,
+      "ANIMATION_STEP_ORIGINAL": 1298,
+      "STATIC_METADATA_CENTER": 330,
+      "STATIC_METADATA_ORIGINAL": 684
+    },
+    "flip_different_samples": 1831,
+    "limits": "First declared frame only; no runtime animation interpolation, texture metadata sampling effects, compositing, tint, or atlas packing.",
+    "pass_samples": 2841,
+    "result_sha256": "20e07560cac4fae68d8fe945a1f05e64a4cf890bc3f693b57b4f4bb2710716f0",
+    "status": "PASS_BOUNDED_FIRST_FRAME_TEXELS",
+    "textures": 59
+  },
+  "diagnostic": {
+    "classes": {
+      "net.minecraft.client.color.block.BlockColors": "ggr",
+      "net.minecraft.client.renderer.block.model.BlockElementFace": "hqc",
+      "net.minecraft.client.renderer.block.model.BlockElementFace$Deserializer": "hqc$a",
+      "net.minecraft.client.renderer.block.model.BlockModel": "hqe",
+      "net.minecraft.client.renderer.block.model.BlockModel$Deserializer": "hqe$a",
+      "net.minecraft.client.renderer.block.model.TextureSlots": "hqp",
+      "net.minecraft.client.renderer.block.model.TextureSlots$Data": "hqp$a",
+      "net.minecraft.client.renderer.block.model.TextureSlots$Resolver": "hqp$c",
+      "net.minecraft.client.resources.model.Material": "ins",
+      "net.minecraft.util.ARGB": "bel",
+      "net.minecraft.world.level.DryFoliageColor": "dwd",
+      "net.minecraft.world.level.FoliageColor": "dwk",
+      "net.minecraft.world.level.GrassColor": "dwm",
+      "net.minecraft.world.level.block.RedStoneWireBlock": "egb"
+    },
+    "client_sha256": "1473c9489ac50fda3c435049a76a70d61a10b8610db27f5ba9d8756b686cd3bd",
+    "mapping_sha1": "031a68bebf55d824f66d6573d8c752f0e1bf232a",
+    "status": "DIAGNOSTIC_ONLY"
+  },
+  "derived": {
+    "c2_pass": 212620,
+    "d2_pass": 2841,
+    "total_bounded_pass": 215461,
+    "remaining_sample_holds": 5369,
+    "denominator": 220830
+  },
+  "official_findings": {
+    "face_deserializer": "reads texture string unchanged",
+    "slot_lookup": "optional leading # stripped, then map key lookup regardless of #",
+    "conclusion": "prior literal direct-path assumption is wrong for bare slot names; official original-model call and full binding comparison queued, not yet established by direct execution",
+    "colormap": "official grass, foliage and dry foliage classes invoke common temperature/downfall lookup; actual color cases queued"
+  },
+  "limits": [
+    "First declared frame/source RGBA, not actual sampler metadata, runtime animation or render compositing",
+    "859 samples replaced by interior centers; not same boundary point",
+    "official diagnostic bytecode inspected, no game bootstrap or binary redistribution",
+    "no runtime atlas packing or block-specific tint provider verified",
+    "previous 178 provider holds not changed",
+    "artifact ZIP not independently downloaded",
+    "scope/plan/DB/main unchanged"
+  ],
+  "next": {
+    "commit": "e73ed50c7abeb05f6db865c6d6856a5816781a0a",
+    "task": "official slot lookup for full option face bindings, colormap test"
+  }
+}
