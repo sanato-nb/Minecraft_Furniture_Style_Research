@@ -1,0 +1,541 @@
+{
+  "id": "VAN-001",
+  "stage": "11-A P04 D4 float32 진단 후속 검증",
+  "status": "PARTIAL",
+  "tested_head": "0596284f58b3a75c8cea9ccbdad86b5f16329a7e",
+  "locks": [
+    {
+      "name": "SCOPE_LOCK_V1.json",
+      "sha": "f062658c88c404393befbe3cb7a796f6fb94a0f0"
+    },
+    {
+      "name": "EXECUTION_PLAN_V1.json",
+      "sha": "0a6fa978c55678680e84cceeb7fc70ba18a84521"
+    }
+  ],
+  "runs": [
+    {
+      "id": 46265810375,
+      "name": "VAN-001 P04-D3 official color helper and animation routes",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46265810695,
+      "name": "VAN-001 P04-D4 official tick facing and winding",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46265810600,
+      "name": "VAN-001 P04-D5C isolated tint pixel product",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46265810559,
+      "name": "VAN-001 P04-C combined mesh and static texel probes",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46265810595,
+      "name": "VAN-001 P04-D5 official no-world tint providers",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46265810666,
+      "name": "VAN-001 P04-B official calculation oracle",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46265810345,
+      "name": "VAN-001 P04-D3 heavy core corrected binding render",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46265810483,
+      "name": "VAN-001 P04-D2 metadata texels and official reference diagnostic",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46265810553,
+      "name": "TV-001 offline render pilot (fixed 12 cases / 25 images)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46265810402,
+      "name": "VAN-001 P04-D4 official shader and tick diagnostic",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46265810532,
+      "name": "VAN-001 P04-D2 official slot and colormap comparison",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46265810390,
+      "name": "VAN-001 P04-D1 special format and animation audit",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46265810657,
+      "name": "VAN-001 11-A P04 independent preflight",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46265810679,
+      "name": "VAN-001 P04-B state mesh comparison",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46265810867,
+      "name": "VAN-001 P04-C3 full model pixel fixtures",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46265810383,
+      "name": "VAN-001 P04-C2 independent binding and texel retry",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46265810355,
+      "name": "VAN-001 P04-C2 bounded render pixel fixture",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46265810582,
+      "name": "VAN-001 P04-D5 residual samples and tint diagnostic",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "proofs": [
+    {
+      "run": 46265810402,
+      "job": 141355396298,
+      "summary": {
+        "counts": {
+          "channel_half_tie_differences": 3279,
+          "draws": 4702,
+          "pixels": 1203712,
+          "sample_progress_checks": 14730,
+          "samples": 2946
+        },
+        "exact_channel_audit": {
+          "FAIL": 0,
+          "HOLD": 3279,
+          "PASS": 4811569,
+          "ledger_sha256": "ac96ee939cb6a25ad5b56026f03bd9a26c2a0d491bfa6ede3c2a677e94393c67",
+          "status": "PARTIAL",
+          "total": 4814848
+        },
+        "exact_uv_sample_audit": {
+          "HOLD": 639,
+          "PASS": 2307,
+          "ledger_sha256": "74a6bb921f1017ffae6d9ecd04b18878a12415f4e54e5c299435aec80fdfa56f",
+          "total": 2946
+        },
+        "float_diagnostic": {
+          "counts": {
+            "candidate_different": 0,
+            "candidate_equal": 4814848,
+            "float_bit_equal": 4814848,
+            "non_tie_candidate_different": 0,
+            "old_hold": 3279,
+            "old_hold_reproduced": 3279,
+            "previous_equal_regressions": 0,
+            "rgba32f_round_equal": 4814848,
+            "tie_candidate_different": 0,
+            "tie_total": 19912,
+            "total": 4814848
+          },
+          "examples": [],
+          "limits": "Candidate fitted on historical HOLD rows, all channels rechecked; second float framebuffer draw is not a guaranteed internal intermediate of the UNORM draw. No exact policy or old verdict changed.",
+          "mismatch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "DIAGNOSTIC_ONLY"
+        },
+        "gl_version": "4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5",
+        "limits": "Actual official vertex/fragment GLSL via import expansion, explicit RGBA8 nearest mip0 zero padding isolated EGL; candidate quantized tick schedule, not runtime producer/atlas/mipmap/driver equivalence; 5 progress values per original UV sample, no full game render.",
+        "max_channel_error": 1,
+        "output_sha256": "3b979ef4c56e0b8334c9625eec41b10a995bb3c50b4e8baaa61d828e048e8ff8",
+        "per_texture": [
+          {
+            "channel_half_tie_differences": 6,
+            "draws": 23,
+            "path": "1.21.11/assets/minecraft/textures/block/blast_furnace_front_on.png",
+            "pixels": 5888,
+            "sample_progress_checks": 60,
+            "samples": 12
+          },
+          {
+            "channel_half_tie_differences": 266,
+            "draws": 83,
+            "path": "1.21.11/assets/minecraft/textures/block/campfire_log_lit.png",
+            "pixels": 21248,
+            "sample_progress_checks": 540,
+            "samples": 108
+          },
+          {
+            "channel_half_tie_differences": 14,
+            "draws": 43,
+            "path": "1.21.11/assets/minecraft/textures/block/chain_command_block_back.png",
+            "pixels": 11008,
+            "sample_progress_checks": 180,
+            "samples": 36
+          },
+          {
+            "channel_half_tie_differences": 3,
+            "draws": 43,
+            "path": "1.21.11/assets/minecraft/textures/block/chain_command_block_conditional.png",
+            "pixels": 11008,
+            "sample_progress_checks": 360,
+            "samples": 72
+          },
+          {
+            "channel_half_tie_differences": 3,
+            "draws": 43,
+            "path": "1.21.11/assets/minecraft/textures/block/chain_command_block_front.png",
+            "pixels": 11008,
+            "sample_progress_checks": 180,
+            "samples": 36
+          },
+          {
+            "channel_half_tie_differences": 8,
+            "draws": 43,
+            "path": "1.21.11/assets/minecraft/textures/block/chain_command_block_side.png",
+            "pixels": 11008,
+            "sample_progress_checks": 360,
+            "samples": 72
+          },
+          {
+            "channel_half_tie_differences": 4,
+            "draws": 43,
+            "path": "1.21.11/assets/minecraft/textures/block/command_block_back.png",
+            "pixels": 11008,
+            "sample_progress_checks": 180,
+            "samples": 36
+          },
+          {
+            "channel_half_tie_differences": 0,
+            "draws": 43,
+            "path": "1.21.11/assets/minecraft/textures/block/command_block_conditional.png",
+            "pixels": 11008,
+            "sample_progress_checks": 360,
+            "samples": 72
+          },
+          {
+            "channel_half_tie_differences": 4,
+            "draws": 43,
+            "path": "1.21.11/assets/minecraft/textures/block/command_block_front.png",
+            "pixels": 11008,
+            "sample_progress_checks": 180,
+            "samples": 36
+          },
+          {
+            "channel_half_tie_differences": 1,
+            "draws": 43,
+            "path": "1.21.11/assets/minecraft/textures/block/command_block_side.png",
+            "pixels": 11008,
+            "sample_progress_checks": 360,
+            "samples": 72
+          },
+          {
+            "channel_half_tie_differences": 236,
+            "draws": 53,
+            "path": "1.21.11/assets/minecraft/textures/block/crimson_stem.png",
+            "pixels": 13568,
+            "sample_progress_checks": 450,
+            "samples": 90
+          },
+          {
+            "channel_half_tie_differences": 398,
+            "draws": 25,
+            "path": "1.21.11/assets/minecraft/textures/block/magma.png",
+            "pixels": 6400,
+            "sample_progress_checks": 90,
+            "samples": 18
+          },
+          {
+            "channel_half_tie_differences": 1391,
+            "draws": 3603,
+            "path": "1.21.11/assets/minecraft/textures/block/prismarine.png",
+            "pixels": 922368,
+            "sample_progress_checks": 8610,
+            "samples": 1722
+          },
+          {
+            "channel_half_tie_differences": 6,
+            "draws": 43,
+            "path": "1.21.11/assets/minecraft/textures/block/repeating_command_block_back.png",
+            "pixels": 11008,
+            "sample_progress_checks": 180,
+            "samples": 36
+          },
+          {
+            "channel_half_tie_differences": 2,
+            "draws": 43,
+            "path": "1.21.11/assets/minecraft/textures/block/repeating_command_block_conditional.png",
+            "pixels": 11008,
+            "sample_progress_checks": 360,
+            "samples": 72
+          },
+          {
+            "channel_half_tie_differences": 4,
+            "draws": 43,
+            "path": "1.21.11/assets/minecraft/textures/block/repeating_command_block_front.png",
+            "pixels": 11008,
+            "sample_progress_checks": 180,
+            "samples": 36
+          },
+          {
+            "channel_half_tie_differences": 2,
+            "draws": 43,
+            "path": "1.21.11/assets/minecraft/textures/block/repeating_command_block_side.png",
+            "pixels": 11008,
+            "sample_progress_checks": 360,
+            "samples": 72
+          },
+          {
+            "channel_half_tie_differences": 128,
+            "draws": 83,
+            "path": "1.21.11/assets/minecraft/textures/block/sculk.png",
+            "pixels": 21248,
+            "sample_progress_checks": 360,
+            "samples": 72
+          },
+          {
+            "channel_half_tie_differences": 30,
+            "draws": 34,
+            "path": "1.21.11/assets/minecraft/textures/block/sculk_shrieker_can_summon_inner_top.png",
+            "pixels": 8704,
+            "sample_progress_checks": 15,
+            "samples": 3
+          },
+          {
+            "channel_half_tie_differences": 162,
+            "draws": 63,
+            "path": "1.21.11/assets/minecraft/textures/block/sculk_shrieker_inner_top.png",
+            "pixels": 16128,
+            "sample_progress_checks": 15,
+            "samples": 3
+          },
+          {
+            "channel_half_tie_differences": 198,
+            "draws": 83,
+            "path": "1.21.11/assets/minecraft/textures/block/sculk_vein.png",
+            "pixels": 21248,
+            "sample_progress_checks": 360,
+            "samples": 72
+          },
+          {
+            "channel_half_tie_differences": 185,
+            "draws": 83,
+            "path": "1.21.11/assets/minecraft/textures/block/soul_campfire_log_lit.png",
+            "pixels": 21248,
+            "sample_progress_checks": 540,
+            "samples": 108
+          },
+          {
+            "channel_half_tie_differences": 228,
+            "draws": 53,
+            "path": "1.21.11/assets/minecraft/textures/block/warped_stem.png",
+            "pixels": 13568,
+            "sample_progress_checks": 450,
+            "samples": 90
+          }
+        ],
+        "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "shader_sha256": {
+          "assets/minecraft/shaders/core/animate_sprite.vsh": "2ad9c5c797120add3bbd449278dd51cca9068f60eb86dca9422b7ef8804e55f3",
+          "assets/minecraft/shaders/core/animate_sprite_blit.fsh": "4acae8c63f08e7c952bb810daff3270cb3d0ca6c5df3a18e0c0059976187f5e1",
+          "assets/minecraft/shaders/core/animate_sprite_interpolate.fsh": "22f1276a9749b4b4e8503ed6e36292b5c364e2d2c4059de8421baa9ecf997b75",
+          "assets/minecraft/shaders/include/animation_sprite.glsl": "9b2685a4e8498d68a5cb88dbd02f629259eea68237db680a46c6ba446219e3e0"
+        },
+        "status": "PASS_BOUNDED_OFFICIAL_SHADER",
+        "step_negative_pixel_differences": 766266,
+        "textures": 23
+      },
+      "artifact": {
+        "id": 15312665083,
+        "sha256": "5da8caccdd43af4cd66192021454336ff3599f407797c447569b4aba6752385e",
+        "crc": "PASS",
+        "local_zip_read": true,
+        "ledger_digests_rechecked": true,
+        "size": 30379
+      }
+    },
+    {
+      "run": 46265810695,
+      "job": 141355396702,
+      "summary": {
+        "counts": {
+          "degenerate_null_occurrences": 160,
+          "direction_tie_occurrences": 3436,
+          "unambiguous_facing_occurrences": 70014,
+          "winding_occurrences": 68577,
+          "winding_reordered_occurrences": 26171
+        },
+        "cycle_wrap_checks": 23,
+        "exact_facing_audit": {
+          "FAIL": 0,
+          "HOLD": 3596,
+          "PASS": 70014,
+          "ledger_sha256": "0ec12c3b78adff599556f24d7aef928502e6cb58913d193d0b0f6356cd39e2b7",
+          "status": "PARTIAL",
+          "total": 73610,
+          "unique_held_geometry": 1020
+        },
+        "face_occurrences": 73610,
+        "float_facing_diagnostic": {
+          "counts": {
+            "clear_match": 70014,
+            "clear_total": 70014,
+            "null_match": 160,
+            "null_total": 160,
+            "tie_match": 3436,
+            "tie_total": 3436
+          },
+          "direction_order": [
+            "down",
+            "up",
+            "north",
+            "south",
+            "west",
+            "east"
+          ],
+          "examples": [],
+          "limits": "Independent float32 normal and strict direction selection on the SAME precomputed vertices submitted to Java. Not independent official full float vertex construction, actual baked quad, or runtime culling. Historical exact HOLD unchanged.",
+          "status": "DIAGNOSTIC_ONLY"
+        },
+        "limits": "Actual official tick invoked with CPU-only state and null GPU resources, progress expression transcribed from bytecode, not RenderPass execution. Official facing and winding invoked on independently calculated vertices; ties not forced to a unique direction; winding only nonrotated nondegenerate faces with marker payload, not complete baked quad or culling.",
+        "official_output_sha256": "2f7d6bd011d5e8af9dba55e7a45cc3489cc033bd124a8cd0eb5fad04205fbe97",
+        "status": "PASS_BOUNDED_TICK_FACING_WINDING",
+        "tick_checks": 7657,
+        "tick_textures": 23,
+        "unique_geometry_faces": 10832,
+        "verified_libraries": 55
+      },
+      "artifact": {
+        "id": 15312331589,
+        "sha256": "2104431c5045d8ada4cf53810dbf0fed21b0fa026ff6d34f4538286dce8cf024",
+        "crc": "PASS",
+        "local_zip_read": true,
+        "ledger_digests_rechecked": true,
+        "size": 37825
+      }
+    },
+    {
+      "run": 46265810657,
+      "job": 141355396685,
+      "summary": {
+        "HOLD": 1362,
+        "by_kind": {
+          "OPTION": 178,
+          "RENDER_SLOT": 350,
+          "TEXEL_SAMPLE": 834
+        },
+        "ledger_sha256": "db20bd9c324242623d45de8ffced968db2b506e28249af53862e143833cbf903",
+        "limits": "Distinct option/slot/sample denominators; not a combined research completion rate. Source and plan census checked by caller; prior D5 evidence joined by identity, not new runtime reproduction. Other render slots not approved. Actual writer and runtime atlas/culling not verified.",
+        "residual_reasons": {
+          "HOLD_DEGENERATE": 480,
+          "NO_REGISTERED_PROVIDER_STATIC": 108,
+          "STATE_REQUIRED_HOLD": 246
+        },
+        "status": "PARTIAL"
+      },
+      "artifact": null
+    },
+    {
+      "run": 46265810553,
+      "job": 141355396422,
+      "summary": {
+        "contract": "TV-001-v1.1",
+        "t8_closure_record": true,
+        "overall_status": "PARTIAL",
+        "closed_scope": "TV-001 fixed 12 cases, 25 images",
+        "historical_pilot_run": 45986960067,
+        "latest_run_executed_by_this_workflow": true,
+        "scope_fixed": true,
+        "closure_regression_cases_passed": 14,
+        "t0_reuse_audit": "PARTIAL: existing source/DB modules identified but not fully integrated",
+        "t1_test_inputs": "PASS",
+        "t2_static_core": "PASS (fixed fixture classifications only)",
+        "t3_render_smoke": "PASS",
+        "t4_independent_reference": "PARTIAL",
+        "t5_blockbench": "OUT_OF_SCOPE (web interaction excluded; automation optional future research)",
+        "t6_github_actions": "PASS (this script reached by CI)",
+        "t7_restart_resume": "PASS (within one Actions job)",
+        "t8_closure": "CLOSED_PARTIAL",
+        "basic_pngs_verified": 25,
+        "independent_projected_geometry_images_verified": 25,
+        "face_uv_transparency_pattern": "PASS",
+        "independent_full_minecraft_visual_fidelity": false,
+        "render_batches_actual": [
+          [
+            12,
+            0,
+            13
+          ],
+          [
+            13,
+            12,
+            0
+          ],
+          [
+            0,
+            25,
+            0
+          ]
+        ],
+        "not_proven": [
+          "Minecraft-exact per-face UV/uvlock on all 25 images",
+          "GitHub Actions cross-job checkpoint restoration",
+          "Full vanilla/mod research completeness"
+        ],
+        "next_decision": "TV-001 closure is PARTIAL; record the exact UVLOCK issue and missing full independent UV oracle as bounded follow-up candidates. Do not expand TV-001 case count or claim overall PASS."
+      },
+      "artifact": null
+    }
+  ],
+  "prior_artifact_reanalysis": {
+    "half_ties": 3279,
+    "integer_even_matches": 3231,
+    "float32_candidate_matches": 3279,
+    "facing_ties": 3436,
+    "facing_matches": 3436,
+    "degenerate_null": 160,
+    "method": "prior ZIP direct read; candidate chosen from these cases, not independent holdout"
+  },
+  "dispositions": {
+    "environment_specific_color_reproduction": "PASS_BOUNDED_DIAGNOSTIC",
+    "same_vertices_direction_selection": "PASS_BOUNDED_DIAGNOSTIC",
+    "locked_exact_channel_HOLD": 3279,
+    "locked_exact_uv_sample_HOLD": 639,
+    "locked_exact_facing_HOLD": 3596,
+    "unsupported_records": 1362,
+    "global_preflight": "PARTIAL",
+    "research_11B": "BLOCKED"
+  },
+  "limitations": [
+    "GLSL candidate fitted using existing half-tie rows and then checked against full prior population, not unseen driver/version proof",
+    "RGBA32F second draw is separate from RGBA8 draw",
+    "direction selection exact only on same precomputed vertices, not official float vertex generation",
+    "no world tint, atlas, culling, special rendering or operational writer approval",
+    "artifact 30-day retention; no raw source or derivative re-publication"
+  ],
+  "next": "official vertex construction comparison and environment-specific oracle admission/actual HOLD integration under unchanged lock"
+}
