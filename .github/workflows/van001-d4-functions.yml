@@ -5,6 +5,7 @@ on:
       - 'scripts/vanilla_presurvey/Van001D4.java'
       - 'scripts/vanilla_presurvey/Van001Vertices.java'
       - 'scripts/vanilla_presurvey/van001_d4_vertices.py'
+      - 'scripts/vanilla_presurvey/van001_d4_vertex_float.py'
       - 'scripts/vanilla_presurvey/van001_d4_functions.py'
       - '.github/workflows/van001-d4-functions.yml'
   workflow_dispatch:
@@ -39,4 +40,6 @@ jobs:
             ${{ runner.temp }}/d4-functions/exact_facing_holds.jsonl
             ${{ runner.temp }}/d4-functions/vertex_summary.json
             ${{ runner.temp }}/d4-functions/vertex_review.jsonl
+            ${{ runner.temp }}/d4-functions/vertex_float_summary.json
+            ${{ runner.temp }}/d4-functions/vertex_float_review.jsonl
           retention-days: 30
