@@ -1,0 +1,225 @@
+{
+  "id": "VAN-001",
+  "stage": "11-A P04-D3B",
+  "status": "PASS_BOUNDED_ARGB_MULTIPLY",
+  "tested_commit": "2624fabea937b472e89c41175b5efd5297a4d476",
+  "run": 46253396580,
+  "job": 141316499879,
+  "conclusion": "success",
+  "artifacts": [
+    {
+      "id": 15306997335,
+      "name": "van001-d3-color-metadata",
+      "size": 2286,
+      "digest": "sha256:c9a3b2db61ac6742076211ea5ae7dafd4e1528c29356660a93ffb310f70beba0",
+      "expires_at": "2026-12-29T10:40:31Z"
+    }
+  ],
+  "result": {
+    "client_sha256": "1473c9489ac50fda3c435049a76a70d61a10b8610db27f5ba9d8756b686cd3bd",
+    "identity_negative_differences": 720,
+    "input_pairs": 817,
+    "limits": "Generic official ARGB integer helper only; not proof of block tint render shader arithmetic or animation interpolation. Route discovery from official mapping and shader file paths only, no game startup.",
+    "mapping_sha1": "031a68bebf55d824f66d6573d8c752f0e1bf232a",
+    "official_method": {
+      "class_name": "net.minecraft.util.ARGB",
+      "method": "95:104:int multiply(int,int) -> a",
+      "obf": "bel"
+    },
+    "output_sha256": "64b20455a6f8008894c8b6397f85e780eee3ee00c8d68f93ca15d767f46604db",
+    "rounded_negative_differences": 628,
+    "routes": [
+      {
+        "methods": [
+          "int getColor(net.minecraft.world.level.block.state.BlockState,net.minecraft.world.level.BlockAndTintGetter,net.minecraft.core.BlockPos,int) -> getColor"
+        ],
+        "name": "net.minecraft.client.color.block.BlockColor",
+        "obf": "ggq"
+      },
+      {
+        "methods": [
+          "net.minecraft.core.IdMapper blockColors -> d",
+          "java.util.Map coloringStates -> e",
+          "39:116:net.minecraft.client.color.block.BlockColors createDefault() -> a",
+          "120:127:int getColor(net.minecraft.world.level.block.state.BlockState,net.minecraft.world.level.Level,net.minecraft.core.BlockPos) -> a",
+          "131:132:int getColor(net.minecraft.world.level.block.state.BlockState,net.minecraft.world.level.BlockAndTintGetter,net.minecraft.core.BlockPos,int) -> a",
+          "136:139:void register(net.minecraft.client.color.block.BlockColor,net.minecraft.world.level.block.Block[]) -> a",
+          "142:145:void addColoringStates(java.util.Set,net.minecraft.world.level.block.Block[]) -> a",
+          "148:149:void addColoringState(net.minecraft.world.level.block.state.properties.Property,net.minecraft.world.level.block.Block[]) -> a",
+          "152:152:java.util.Set getColoringProperties(net.minecraft.world.level.block.Block) -> a",
+          "110:113:int lambda$createDefault$12(net.minecraft.world.level.block.state.BlockState,net.minecraft.world.level.BlockAndTintGetter,net.minecraft.core.BlockPos,int) -> b",
+          "104:105:int lambda$createDefault$11(net.minecraft.world.level.block.state.BlockState,net.minecraft.world.level.BlockAndTintGetter,net.minecraft.core.BlockPos,int) -> c",
+          "101:101:int lambda$createDefault$10(net.minecraft.world.level.block.state.BlockState,net.minecraft.world.level.BlockAndTintGetter,net.minecraft.core.BlockPos,int) -> d",
+          "95:98:int lambda$createDefault$9(net.minecraft.world.level.block.state.BlockState,net.minecraft.world.level.BlockAndTintGetter,net.minecraft.core.BlockPos,int) -> e",
+          "91:91:int lambda$createDefault$8(net.minecraft.world.level.block.state.BlockState,net.minecraft.world.level.BlockAndTintGetter,net.minecraft.core.BlockPos,int) -> f",
+          "85:88:int lambda$createDefault$7(net.minecraft.world.level.block.state.BlockState,net.minecraft.world.level.BlockAndTintGetter,net.minecraft.core.BlockPos,int) -> g",
+          "78:81:int lambda$createDefault$6(net.minecraft.world.level.block.state.BlockState,net.minecraft.world.level.BlockAndTintGetter,net.minecraft.core.BlockPos,int) -> h",
+          "71:74:int lambda$createDefault$5(net.minecraft.world.level.block.state.BlockState,net.minecraft.world.level.BlockAndTintGetter,net.minecraft.core.BlockPos,int) -> i",
+          "68:68:int lambda$createDefault$4(net.minecraft.world.level.block.state.BlockState,net.minecraft.world.level.BlockAndTintGetter,net.minecraft.core.BlockPos,int) -> j",
+          "67:67:int lambda$createDefault$3(net.minecraft.world.level.block.state.BlockState,net.minecraft.world.level.BlockAndTintGetter,net.minecraft.core.BlockPos,int) -> k",
+          "57:63:int lambda$createDefault$2(net.minecraft.world.level.block.state.BlockState,net.minecraft.world.level.BlockAndTintGetter,net.minecraft.core.BlockPos,int) -> l",
+          "50:53:int lambda$createDefault$1(net.minecraft.world.level.block.state.BlockState,net.minecraft.world.level.BlockAndTintGetter,net.minecraft.core.BlockPos,int) -> m",
+          "42:45:int lambda$createDefault$0(net.minecraft.world.level.block.state.BlockState,net.minecraft.world.level.BlockAndTintGetter,net.minecraft.core.BlockPos,int) -> n"
+        ],
+        "name": "net.minecraft.client.color.block.BlockColors",
+        "obf": "ggr"
+      },
+      {
+        "methods": [
+          "28:34:net.minecraft.client.renderer.block.model.BlockElementFace$UVs defaultFaceUV(org.joml.Vector3fc,org.joml.Vector3fc,net.minecraft.core.Direction) -> a",
+          "39:72:net.minecraft.client.renderer.block.model.BakedQuad bakeQuad(net.minecraft.client.resources.model.ModelBaker$PartCache,org.joml.Vector3fc,org.joml.Vector3fc,net.minecraft.client.renderer.block.model.BlockElementFace,net.minecraft.client.renderer.texture.TextureAtlasSprite,net.minecraft.core.Direction,net.minecraft.client.resources.model.ModelState,net.minecraft.client.renderer.block.model.BlockElementRotation,boolean,int) -> a",
+          "80:106:void bakeVertex(int,net.minecraft.client.renderer.FaceInfo,net.minecraft.client.renderer.block.model.BlockElementFace$UVs,com.mojang.math.Quadrant,org.joml.Matrix4fc,org.joml.Vector3fc,org.joml.Vector3fc,net.minecraft.client.renderer.texture.TextureAtlasSprite,com.mojang.math.Transformation,net.minecraft.client.renderer.block.model.BlockElementRotation,org.joml.Vector3fc[],long[],net.minecraft.client.resources.model.ModelBaker$PartCache) -> a",
+          "123:125:net.minecraft.core.Direction calculateFacing(org.joml.Vector3fc[]) -> a",
+          "129:144:net.minecraft.core.Direction findClosestDirection(org.joml.Vector3f) -> a",
+          "148:198:void recalculateWinding(org.joml.Vector3fc[],long[],net.minecraft.core.Direction) -> a"
+        ],
+        "name": "net.minecraft.client.renderer.block.model.FaceBakery",
+        "obf": "hqi"
+      },
+      {
+        "methods": [
+          "int[] $SwitchMap$net$minecraft$core$Direction -> a"
+        ],
+        "name": "net.minecraft.client.renderer.block.model.FaceBakery$1",
+        "obf": "hqi$1"
+      },
+      {
+        "methods": [
+          "net.minecraft.client.renderer.texture.SpriteContents$AnimatedTexture animatedTexture -> h",
+          "64:65:void <init>(net.minecraft.resources.Identifier,net.minecraft.client.resources.metadata.animation.FrameSize,com.mojang.blaze3d.platform.NativeImage) -> <init>",
+          "67:80:void <init>(net.minecraft.resources.Identifier,net.minecraft.client.resources.metadata.animation.FrameSize,com.mojang.blaze3d.platform.NativeImage,java.util.Optional,java.util.List,java.util.Optional) -> <init>",
+          "104:104:boolean isAnimated() -> a",
+          "108:163:net.minecraft.client.renderer.texture.SpriteContents$AnimatedTexture createAnimatedTexture(net.minecraft.client.resources.metadata.animation.FrameSize,int,int,net.minecraft.client.resources.metadata.animation.AnimationMetadataSection) -> a",
+          "186:186:net.minecraft.client.renderer.texture.SpriteContents$AnimationState createAnimationState(com.mojang.blaze3d.buffers.GpuBufferSlice,int) -> a",
+          "222:223:void uploadFirstFrame(com.mojang.blaze3d.textures.GpuTexture,int) -> a",
+          "153:153:boolean lambda$createAnimatedTexture$4(it.unimi.dsi.fastutil.ints.IntSet,int) -> a",
+          "74:74:net.minecraft.client.renderer.texture.SpriteContents$AnimatedTexture lambda$new$0(net.minecraft.client.resources.metadata.animation.FrameSize,com.mojang.blaze3d.platform.NativeImage,net.minecraft.client.resources.metadata.animation.AnimationMetadataSection) -> a"
+        ],
+        "name": "net.minecraft.client.renderer.texture.SpriteContents",
+        "obf": "ilk"
+      },
+      {
+        "methods": [
+          "boolean interpolateFrames -> d",
+          "252:270:net.minecraft.client.renderer.texture.SpriteContents$AnimationState createAnimationState(com.mojang.blaze3d.buffers.GpuBufferSlice,int) -> a",
+          "257:257:java.lang.String lambda$createAnimationState$0(int) -> c"
+        ],
+        "name": "net.minecraft.client.renderer.texture.SpriteContents$AnimatedTexture",
+        "obf": "ilk$a"
+      },
+      {
+        "methods": [
+          "net.minecraft.client.renderer.texture.SpriteContents$AnimatedTexture animationInfo -> c",
+          "285:291:void <init>(net.minecraft.client.renderer.texture.SpriteContents,net.minecraft.client.renderer.texture.SpriteContents$AnimatedTexture,it.unimi.dsi.fastutil.ints.Int2ObjectMap,com.mojang.blaze3d.buffers.GpuBufferSlice[]) -> <init>",
+          "294:307:void tick() -> a"
+        ],
+        "name": "net.minecraft.client.renderer.texture.SpriteContents$AnimationState",
+        "obf": "ilk$b"
+      },
+      {
+        "methods": [
+          "61:61:net.minecraft.client.renderer.texture.SpriteContents$AnimationState createAnimationState(com.mojang.blaze3d.buffers.GpuBufferSlice,int) -> a",
+          "92:93:void uploadFirstFrame(com.mojang.blaze3d.textures.GpuTexture,int) -> a",
+          "100:100:boolean isAnimated() -> i",
+          "104:112:void uploadSpriteUbo(java.nio.ByteBuffer,int,int,int,int,int) -> a"
+        ],
+        "name": "net.minecraft.client.renderer.texture.TextureAtlasSprite",
+        "obf": "ilp"
+      }
+    ],
+    "shader_candidates": [
+      {
+        "path": "assets/minecraft/shaders/include/animation_sprite.glsl",
+        "sha256": "9b2685a4e8498d68a5cb88dbd02f629259eea68237db680a46c6ba446219e3e0"
+      },
+      {
+        "path": "assets/minecraft/shaders/core/animate_sprite.vsh",
+        "sha256": "2ad9c5c797120add3bbd449278dd51cca9068f60eb86dca9422b7ef8804e55f3"
+      },
+      {
+        "path": "assets/minecraft/shaders/core/animate_sprite_interpolate.fsh",
+        "sha256": "22f1276a9749b4b4e8503ed6e36292b5c364e2d2c4059de8421baa9ecf997b75"
+      },
+      {
+        "path": "assets/minecraft/shaders/core/animate_sprite_blit.fsh",
+        "sha256": "4acae8c63f08e7c952bb810daff3270cb3d0ca6c5df3a18e0c0059976187f5e1"
+      }
+    ],
+    "sources": [
+      {
+        "path": "1.21.11/assets/minecraft/textures/block/grass_block_top.png",
+        "positions": [
+          [
+            0,
+            0
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            15,
+            15
+          ],
+          [
+            5,
+            5
+          ]
+        ]
+      },
+      {
+        "path": "1.21.11/assets/minecraft/textures/block/oak_leaves.png",
+        "positions": [
+          [
+            0,
+            0
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            15,
+            15
+          ],
+          [
+            5,
+            5
+          ]
+        ]
+      },
+      {
+        "path": "1.21.11/assets/minecraft/textures/block/leaf_litter.png",
+        "positions": [
+          [
+            0,
+            0
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            15,
+            15
+          ],
+          [
+            5,
+            5
+          ]
+        ]
+      }
+    ],
+    "status": "PASS_BOUNDED_ARGB_MULTIPLY",
+    "verified_libraries": 55
+  },
+  "limits": [
+    "Official general ARGB helper compared for unique original-texel/color pairs and synthetic controls; not shader or block tint implementation",
+    "Mapped SpriteContents animation state and shader candidate paths/digests only, actual interpolation and GPU rendering not tested",
+    "BlockColors createDefault/getColor and FaceBakery final facing/winding mapped, actual runtime and bake not validated",
+    "No additional sample HOLD promoted; 5351 remain, 178 provider options separately HOLD",
+    "No official binary or source PNG redistributed; artifact metadata/log inspected, ZIP not directly downloaded",
+    "No original/plan/operational DB change; draft PR remains unmerged"
+  ],
+  "next": "P04-D4 inspect pinned interpolate shader and animation tick/UBO route, execute bounded independent interpolation fixture; official final facing/winding helpers and explicit unsupported disposition; avoid expansion to game startup"
+}
