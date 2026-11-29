@@ -28,9 +28,12 @@ def main(out):
         raw=get(a["url"],a["sha1"],a.get("size"));p=out/"lib"/a["path"];p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(raw);libs.append(str(p));records.append({"name":name,"sha1":a["sha1"],"size":len(raw)})
     cp=":".join([str(jar),*libs])
     subprocess.run(["javac","-cp",cp,"-d",str(out),"scripts/vanilla_presurvey/Van001Oracle.java"],check=True)
-    result=subprocess.run(["java","-cp",str(out)+":"+cp,"Van001Oracle"],check=True,capture_output=True,text=True)
+    result=subprocess.run(["java","-cp",str(out)+":"+cp,"Van001Oracle"],check=False,capture_output=True,text=True)
     (out/"oracle.tsv").write_text(result.stdout)
+    print(result.stderr,flush=True)
+    print("VAN001_ORACLE_EXIT",result.returncode,flush=True)
     print("VAN001_OFFICIAL_ORACLE "+json.dumps(dict(client_sha256=s["official_client_sha256"],metadata_sha1=s["metadata_sha1"],libs=records,lines=len(result.stdout.splitlines()),java=subprocess.check_output(["java","-version"],stderr=subprocess.STDOUT,text=True).splitlines()[0])),flush=True)
     for line in result.stdout.splitlines():
         if line.startswith(("FACE\t","STATE\t","ELEMENT\t","ELEMENT_HOLD\t")):print("VAN001_ORACLE_ROW "+line,flush=True)
+    if result.returncode:raise SystemExit(result.returncode)
 if __name__=="__main__":main(Path(sys.argv[1]).resolve())
