@@ -26,6 +26,11 @@ def main(out):
         name=x["name"]
         raw=get(a["url"],a["sha1"],a.get("size"));p=out/"lib"/a["path"];p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(raw);libs.append(str(p));records.append({"name":name,"sha1":a["sha1"],"size":len(raw)})
     cp=":".join([str(jar),*libs])
+    for name in ("hqd","hqd$a","hqd$b"):
+        p=subprocess.run(["javap","-classpath",cp,"-p","-c","-s",name],capture_output=True,text=True)
+        print("VAN001_ELEMENT_CLASS_BEGIN "+name,flush=True)
+        print(p.stdout if p.returncode==0 else p.stderr,flush=True)
+        print("VAN001_ELEMENT_CLASS_END "+name,flush=True)
     subprocess.run(["javac","-cp",cp,"-d",str(out),"scripts/vanilla_presurvey/Van001Oracle.java"],check=True)
     result=subprocess.run(["java","-cp",str(out)+":"+cp,"van001.Van001Oracle"],check=False,capture_output=True,text=True)
     (out/"oracle.tsv").write_text(result.stdout)
