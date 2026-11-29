@@ -1,0 +1,33 @@
+{
+  "id": "VAN-001",
+  "status": "PARTIAL",
+  "tested_head": "f08b67c851a778405e989396b6f88fb264267b0f",
+  "first_attempt": {
+    "commit": "6e8df79542f58000cb3e0fbb28cb6abfb86f667e",
+    "run": 46276591939,
+    "job": 141389107219,
+    "conclusion": "failure",
+    "reason": "Audit checked string 16 in description instead of checkpoint contract key; plan unchanged."
+  },
+  "corrected_attempt": {
+    "run": 46276675912,
+    "job": 141389374934,
+    "conclusion": "success",
+    "summary": {
+      "checkpoint_limit": 16,
+      "checkpoint_observed": 256,
+      "code_pins": 10,
+      "evidence_pins": 13,
+      "fixtures": 4,
+      "open_blockers": 6,
+      "p04_blockers": 2,
+      "registry": 10,
+      "regression_records": 20,
+      "research_11B": "BLOCKED",
+      "status": "PARTIAL",
+      "writer_jobs": 6
+    }
+  },
+  "review_blob": "33e4e166bbee8291656bb8887a70f5cca15861a6",
+  "limits": "Automated audit of existing evidence, not a rerun of every earlier oracle or external review. Prior 20 successful regression records refer to 2958ee455363ac3843fbfe72d2ffba701a5e6839. 11-B BLOCKED."
+}
