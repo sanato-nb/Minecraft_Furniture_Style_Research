@@ -1,0 +1,32 @@
+name: VPS-001 vanilla source presurvey
+on:
+  pull_request:
+    paths:
+      - 'scripts/vanilla_presurvey/vps001.py'
+      - '.github/workflows/vps001-presurvey.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  presurvey:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Read pinned assets and official candidate metadata
+        env:
+          PYTHONPATH: src
+        run: python scripts/vanilla_presurvey/vps001.py --out "$RUNNER_TEMP/vps001"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vps001-presurvey-evidence
+          path: ${{ runner.temp }}/vps001/*.json*
+          retention-days: 30
