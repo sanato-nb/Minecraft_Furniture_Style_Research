@@ -1,0 +1,80 @@
+name: VAN-001 P04 real evidence writer preflight
+on:
+  pull_request:
+    paths:
+      - 'scripts/vanilla_presurvey/van001_p04_writer.py'
+      - '.github/workflows/van001-p04-writer.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  vertex:
+    uses: ./.github/workflows/van001-d4-functions.yml
+  shader:
+    uses: ./.github/workflows/van001-d4.yml
+  unsupported:
+    uses: ./.github/workflows/van001-p04.yml
+  producer:
+    needs: [vertex, shader, unsupported]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - uses: actions/download-artifact@v4
+        with:
+          name: van001-d4-functions-metadata
+          path: ${{ runner.temp }}/inputs/vertex
+      - uses: actions/download-artifact@v4
+        with:
+          name: van001-d4-shader-metadata
+          path: ${{ runner.temp }}/inputs/shader
+      - uses: actions/download-artifact@v4
+        with:
+          name: van001-p04-metadata
+          path: ${{ runner.temp }}/inputs/unsupported
+      - run: PYTHONPATH=src:project/design/research_db/DBD001 python scripts/vanilla_presurvey/van001_p04_writer.py producer --inputs "$RUNNER_TEMP/inputs" --root "$RUNNER_TEMP/fixture" --transfer "$RUNNER_TEMP/transfer"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: van001-p04-real-writer-transfer
+          path: ${{ runner.temp }}/transfer/
+          retention-days: 30
+  consumer:
+    needs: producer
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - uses: actions/download-artifact@v4
+        with:
+          name: van001-d4-functions-metadata
+          path: ${{ runner.temp }}/inputs/vertex
+      - uses: actions/download-artifact@v4
+        with:
+          name: van001-d4-shader-metadata
+          path: ${{ runner.temp }}/inputs/shader
+      - uses: actions/download-artifact@v4
+        with:
+          name: van001-p04-metadata
+          path: ${{ runner.temp }}/inputs/unsupported
+      - uses: actions/download-artifact@v4
+        with:
+          name: van001-p04-real-writer-transfer
+          path: ${{ runner.temp }}/transfer
+      - run: PYTHONPATH=src:project/design/research_db/DBD001 python scripts/vanilla_presurvey/van001_p04_writer.py consumer --inputs "$RUNNER_TEMP/inputs" --root "$RUNNER_TEMP/restored" --transfer "$RUNNER_TEMP/transfer"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: van001-p04-real-writer-summary
+          path: ${{ runner.temp }}/restored/writer_summary.json
+          retention-days: 30
