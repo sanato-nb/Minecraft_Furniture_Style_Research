@@ -6,7 +6,7 @@ from collections import Counter,defaultdict
 import moderngl,numpy as np,png
 from PIL import Image
 import van001_d1 as d
-from van001_d4_exact import channel_status, ledger, self_test
+from van001_d4_exact import channel_status, ledger as write_hold_ledger, self_test
 def main(out):
     self_test()
     root=d.ROOT/"shaders";prefix="assets/minecraft/shaders/"
@@ -100,7 +100,7 @@ def main(out):
     assert len(exact_rows)==counts["channel_half_tie_differences"]
     ids={tuple(q["id"]) for q in exact_rows}
     assert all(tuple(i) in ids for q in sample_holds for i in q["channel_ids"])
-    result["exact_channel_audit"]=dict(total=4*counts["pixels"],PASS=4*counts["pixels"]-len(exact_rows),HOLD=len(exact_rows),FAIL=0,ledger_sha256=ledger(out/"exact_channel_holds.jsonl",exact_rows),status="PARTIAL" if exact_rows else "PASS")
-    result["exact_uv_sample_audit"]=dict(total=counts["samples"],PASS=counts["samples"]-len(sample_holds),HOLD=len(sample_holds),ledger_sha256=ledger(out/"exact_sample_holds.jsonl",sample_holds))
+    result["exact_channel_audit"]=dict(total=4*counts["pixels"],PASS=4*counts["pixels"]-len(exact_rows),HOLD=len(exact_rows),FAIL=0,ledger_sha256=write_hold_ledger(out/"exact_channel_holds.jsonl",exact_rows),status="PARTIAL" if exact_rows else "PASS")
+    result["exact_uv_sample_audit"]=dict(total=counts["samples"],PASS=counts["samples"]-len(sample_holds),HOLD=len(sample_holds),ledger_sha256=write_hold_ledger(out/"exact_sample_holds.jsonl",sample_holds))
     (out/"summary.json").write_text(d.canon(result)+"\n");print("VAN001_D4_GPU "+d.canon(result),flush=True)
 if __name__=="__main__":main(Path(sys.argv[1]))

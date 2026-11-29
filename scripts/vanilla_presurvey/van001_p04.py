@@ -7,6 +7,7 @@ from PIL import Image
 import PIL
 import png
 from van001_scope import main as regenerate
+from van001_p04_hold import audit_holds
 from van001_plan_census import main as plan_regenerate
 ROOT=Path("1.21.11/assets/minecraft")
 D=Path("project/research_scope/vanilla/VAN001")
@@ -224,6 +225,7 @@ def main(out):
         scope=Path(tmp)/"scope";p=Path(tmp)/"plan";regenerate(scope);plan_regenerate(p)
         require(json.loads((p/"summary.json").read_bytes())==plan["census"]["summary"],"plan regenerated")
         result=dict(status="BOUNDED_PREFLIGHT_ONLY",state=state_audit(scope,p),model=model_audit(p),pixels=pixel_audit(p),fixtures=geometry_fixture(),environment=dict(pillow=PIL.__version__,pypng=png.__version__),uvlock_independently_verified=False,element_rescale_independently_verified=False,actual_mesh_verified=False,game_registry_verified=False)
+        result["unsupported_dispositions"]=audit_holds(scope,p,out)
     (out/"summary.json").write_text(canonical(result)+"\n")
     print("VAN001_P04_SUMMARY "+canonical(result),flush=True)
 if __name__=="__main__":

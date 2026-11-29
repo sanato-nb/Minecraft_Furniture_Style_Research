@@ -4,7 +4,7 @@ import hashlib,json,subprocess,sys,math
 from pathlib import Path
 from collections import Counter
 import van001_d1 as d
-from van001_d4_exact import facing_status, ledger, self_test
+from van001_d4_exact import facing_status, ledger as write_hold_ledger, self_test
 import van001_math_compare as c
 from van001_official_oracle import get
 D=d.D
@@ -101,6 +101,6 @@ def main(out):
     held=sum(len(q["occurrences"]) for q in hold)
     assert held==cnt["direction_tie_occurrences"]+cnt["degenerate_null_occurrences"]
     assert len({tuple(o) for q in hold for o in q["occurrences"]})==held
-    result["exact_facing_audit"]=dict(total=73610,PASS=73610-held,HOLD=held,FAIL=0,unique_held_geometry=len(hold),ledger_sha256=ledger(out/"exact_facing_holds.jsonl",hold),status="PARTIAL" if held else "PASS")
+    result["exact_facing_audit"]=dict(total=73610,PASS=73610-held,HOLD=held,FAIL=0,unique_held_geometry=len(hold),ledger_sha256=write_hold_ledger(out/"exact_facing_holds.jsonl",hold),status="PARTIAL" if held else "PASS")
     (out/"summary.json").write_text(d.canon(result)+"\n");print("VAN001_D4_FUNCTIONS "+d.canon(result),flush=True)
 if __name__=="__main__":main(Path(sys.argv[1]).resolve())
