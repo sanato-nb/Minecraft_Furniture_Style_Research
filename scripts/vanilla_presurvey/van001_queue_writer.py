@@ -81,7 +81,7 @@ def prepare(root,inputs):
     # Every actual typed record belongs to exactly one fixed queue unit.
     req(sum(map(len,index.values()))==len(all_ids),"typed assignment")
     code=[Path(__file__),Path("scripts/vanilla_presurvey/van001_preflight.py"),Path("scripts/vanilla_presurvey/van001_p04_writer.py"),Path("scripts/vanilla_presurvey/van001_dispatch_audit.py"),Path("scripts/vanilla_presurvey/van001_state_mesh_pin.py"),DBD/"schema_proposal.sql",DBD/"design_contract.py",Path("src/mcfr/research_db.py"),Path(".github/workflows/van001-p02-queue-writer.yml")]+sorted(Path("src/mcfr").glob("research_schema*.sql"))
-    identity=dict(scope=blob(D/"SCOPE_LOCK_V1.json"),plan=blob(D/"EXECUTION_PLAN_V1.json"),closure=blob(D/"PREFLIGHT_P04_DISPATCH_CLOSURE.json"),queue_sha256=summary["ledgers"]["batch_queue"]["sha256"],code={str(p):sha(p.read_bytes()) for p in code},python=platform.python_version(),sqlite=sqlite3.sqlite_version,config_sha256=sha(enc(cfgs)),typed_ledger_hashes={**{k:v["ledger_sha256"] for k,v in audit["ledgers"].items()},"uv_dispatch":us["ledger_sha256"]},probe_batches=list(PROBES),max_checkpoint=MAX,max_batches=4,stop_minutes=35,approval="PREFLIGHT_ONLY")
+    identity=dict(scope=blob(D/"SCOPE_LOCK_V1.json"),plan=blob(D/"EXECUTION_PLAN_V1.json"),closure=blob(D/"PREFLIGHT_P04_DISPATCH_CLOSURE.json"),queue_sha256=summary["ledgers"]["batch_queue"]["sha256"],code={p.resolve().relative_to(Path.cwd().resolve()).as_posix():sha(p.read_bytes()) for p in code},python=platform.python_version(),sqlite=sqlite3.sqlite_version,config_sha256=sha(enc(cfgs)),typed_ledger_hashes={**{k:v["ledger_sha256"] for k,v in audit["ledgers"].items()},"uv_dispatch":us["ledger_sha256"]},probe_batches=list(PROBES),max_checkpoint=MAX,max_batches=4,stop_minutes=35,approval="PREFLIGHT_ONLY")
     return src,batches,units,index,cfgs,identity,counts
 def payload(unit,src,index,cfgs):
     path=unit["source_path"];s=src[path];p=Path("1.21.11")/path
@@ -145,7 +145,8 @@ def initialize(root,src,batches,units,cfgs,identity):
         req(db.execute("SELECT count(*) FROM scope_unit").fetchone()[0]==32750 and db.execute("SELECT count(*) FROM research_task").fetchone()[0]==275,"locked scope counts")
         return dict(v4_compatible=True,area_map=14,tables=sum(x["type"]=="table" for x in after),assets=len(assets),unregistered=len(src)-len(assets))
 def next_batch(db,batches):
-    done={x["task_id"] for x in c.rows(db,"SELECT task_id FROM research_attempt WHERE scope_id=? AND lifecycle='FINISHED'",(SID,))}
+    # Isolated probes never advance the ordered research queue.
+    done={x["task_id"] for x in c.rows(db,"SELECT task_id FROM research_attempt WHERE scope_id=? AND lifecycle='FINISHED' AND attempt_id='queue:'||task_id",(SID,))}
     return next((b for b in batches if b not in done),None)
 def start(db,batches,batch,identity,*,probe=False):
     req(batch in batches,"unknown batch")
@@ -177,7 +178,11 @@ def write(db,root,aid,want,start,end,provided,inject=False):
     with dbapi.write_transaction(db):
         pos=read_pos(db,root,aid,want)
         if end<=pos:
-            req(any(x["next_position"]==end for x in c.rows(db,"SELECT next_position FROM task_checkpoint WHERE scope_id=? AND attempt_id=?",(SID,aid))),"retry not committed boundary")
+            previous=0;matched=False
+            for cp in c.rows(db,"SELECT next_position FROM task_checkpoint WHERE scope_id=? AND attempt_id=? ORDER BY batch_no",(SID,aid)):
+                if (previous,cp["next_position"])==(start,end):matched=True
+                previous=cp["next_position"]
+            req(matched,"retry not exact committed interval")
             return False
         req(start==pos,"gap/overlap")
         eid=evidence(db,root,enc(provided))
@@ -205,6 +210,8 @@ def main(out,inputs):
             end=min(first+MAX,len(want))
             req(reject(lambda:write(db,root,aid,want,first,end,want[first:end],True)) and c.logical_db_digest(db)==before,"rollback");controls["rollback"]+=1
             req(not write(db,root,aid,want,0,first,want[:first]) and c.logical_db_digest(db)==before,"retry");controls["idempotent"]+=1
+            # A suffix of a committed chunk is not the same checkpoint replay.
+            req(reject(lambda:write(db,root,aid,want,1,first,want[1:first])) and c.logical_db_digest(db)==before,"partial replay accepted");controls["partial_replay_rejected"]+=1
             bad=json.loads(enc(want[:first]));bad[0]["source"]["sha256"]="0"*64
             req(reject(lambda:write(db,root,aid,want,0,first,bad)),"collision");controls["collision"]+=1
             req(reject(lambda:write(db,root,aid,want,0,MAX+1,want[:MAX+1])),"cap");controls["cap"]+=1
@@ -215,6 +222,7 @@ def main(out,inputs):
             req(read_pos(db,root,aid,want)==len(want),"final cursor")
             with dbapi.write_transaction(db):db.execute("UPDATE research_attempt SET lifecycle='FINISHED',ended_at=? WHERE scope_id=? AND attempt_id=?",(NOW,SID,aid))
             summaries[batch]=dict(units=len(want),typed_records=sum(len(q["typed_records"]) for q in want),statuses=dict(Counter(q["status"] for q in want)),typed_statuses=dict(Counter(r["status"] for q in want for r in q["typed_records"])),checkpoints=db.execute("SELECT count(*) FROM task_checkpoint WHERE attempt_id=?",(aid,)).fetchone()[0],last_position=len(want))
+        req(next_batch(db,batches)=="SOURCE-0001","probe advanced actual queue");controls["probe_isolation"]+=1
         req(db.execute("PRAGMA integrity_check").fetchone()[0]=="ok" and not db.execute("PRAGMA foreign_key_check").fetchall(),"integrity")
         req(not c.rows(db,"SELECT 1 FROM evidence_item WHERE rights_state<>'UNKNOWN'"),"rights")
         req(db.execute("SELECT count(*) FROM validation_result").fetchone()[0]==448 and db.execute("SELECT count(*) FROM task_checkpoint").fetchone()[0]==28,"write counts")

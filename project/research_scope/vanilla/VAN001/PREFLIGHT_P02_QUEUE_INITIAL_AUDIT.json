@@ -1,0 +1,110 @@
+{
+  "stage": "11-A P02-B01 최초 고정 큐 산출물 직접 검수",
+  "tested_head": "e51976ace54b11b886e8fe5e8531158c6c7232de",
+  "run": 46280945741,
+  "job": 141402738436,
+  "artifact": 15317587884,
+  "job_conclusion": "success",
+  "status": "PASS_BOUNDED_ARTIFACT_AUDIT",
+  "gate": "PARTIAL",
+  "scope_blob": "f062658c88c404393befbe3cb7a796f6fb94a0f0",
+  "plan_blob": "0a6fa978c55678680e84cceeb7fc70ba18a84521",
+  "zip_sha256": {
+    "15317587884": "c8f1b2443e70219de6ea372cf361a9c467fdf988e76a14fd08ff9997726813f8",
+    "15316433049": "bb082f24899b60b93537ece4dd683c77a489fb2fa50e8b37ba56edf13cf3ceb0",
+    "15317140097": "34dde7371834fe6fd942d7d57d7693412fd9cf8e8f23eace9b8732f79c15741a",
+    "15316357180": "24ef311d49f681e5ed4e1ae6058547a20d23f0950e8ee1ec1409745e231bb8dd",
+    "15317088349": "debe0cc7a74f3d6ed00fecec8e1a607560747b1e22194aa1b5b5b204912b5348",
+    "15290849959": "fae6175034520837ca7bc4d939a0f12c6660eb48d25687267b25c29bf0a50108"
+  },
+  "zip_crc_pass": 6,
+  "db_sha256": "1704d9321ed8912b2d1b62d26386590b554c3bf42def53be61eb919e22b4372c",
+  "manifest_sha256": "78cc14de3305f6fa3fbb9171e266a22b58aae5f636cd0a715d42da81f2186032",
+  "logical_db_sha256": "9b356a88becccfdb972d9f1cf476347ed41fa03fe0029abfcc8e5e9797a7d9bc",
+  "schema_entries": 108,
+  "tables": 51,
+  "application_id": 1296254546,
+  "user_version": 4,
+  "source_inventory": 10308,
+  "core_sources": 4768,
+  "assets": 10028,
+  "unregistered": 280,
+  "batches": 275,
+  "units": 32750,
+  "results": 448,
+  "unit_statuses": {
+    "PASS": 428,
+    "HOLD": 20,
+    "FAIL": 0
+  },
+  "batch_statuses": {
+    "SOURCE-0001": {
+      "PASS": 256
+    },
+    "MODEL-0001": {
+      "PASS": 61,
+      "HOLD": 3
+    },
+    "TEXTURE-0001": {
+      "PASS": 59,
+      "HOLD": 5
+    },
+    "STATE-0001": {
+      "PASS": 52,
+      "HOLD": 12
+    }
+  },
+  "typed_population": 197067,
+  "typed_population_statuses": {
+    "PASS": 194400,
+    "HOLD": 2667
+  },
+  "typed_records_written": 13612,
+  "typed_records_written_statuses": {
+    "PASS": 13563,
+    "HOLD": 49
+  },
+  "checkpoint_count": 28,
+  "max_checkpoint": 16,
+  "evidence_count": 33,
+  "all_rights": "UNKNOWN",
+  "unselected_results": 0,
+  "duplicate_typed_ids": 0,
+  "unmapped_typed_ids": 0,
+  "integrity": "ok",
+  "foreign_key_violations": 0,
+  "empty_domain_tables": [
+    "analysis_snapshot",
+    "research_object",
+    "model_definition",
+    "model_element",
+    "model_face",
+    "face_binding",
+    "texture_definition",
+    "texture_frame",
+    "state_definition",
+    "state_rule",
+    "state_option",
+    "state_application",
+    "reference_edge",
+    "render_case",
+    "render_output",
+    "claim",
+    "measurement",
+    "technique",
+    "semantic_term",
+    "run_assessment"
+  ],
+  "findings": [
+    "재입력 끝 위치만 검사하여 동일 체크포인트의 부분 suffix도 no-op으로 승인 가능; 정확한 시작/끝 구간 대조로 교정",
+    "완료된 probe 시도를 next_batch가 본 연구 완료로 해석할 수 있음; queue attempt와 분리",
+    "코드 identity의 절대 경로를 상대 경로로 정규화; 전체 실행 환경/코드 의존성 pin 검증은 P03 후속"
+  ],
+  "limits": [
+    "원본 실제 바이트 전체 재해시가 아닌 잠금 원장 및 다운로드된 원장의 DB 대조; 최초 CI의 원본 해시 검증 별도",
+    "SOURCE 원장 등록과 실제 분석 분리; 448개 제한 저장이며 연구 결과 아님",
+    "51개 테이블 존재와 14영역 스키마 연결이 실제 도메인 writer 완성은 아님",
+    "권리 UNKNOWN; ZIP 재배포/장기 보존 승인 아님",
+    "새 교정 코드의 CI는 별도로 확인해야 함"
+  ]
+}
