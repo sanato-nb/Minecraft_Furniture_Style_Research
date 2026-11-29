@@ -1,0 +1,248 @@
+{
+  "id": "VAN-001",
+  "stage": "11-A P04-D3A",
+  "status": "PASS_BOUNDED_HEAVY_CORE",
+  "tested_commit": "22897f545f7c20099ce7a99c0d549fcc0fa761fb",
+  "run": 46253285125,
+  "job": 141316140332,
+  "conclusion": "success",
+  "artifacts": [
+    {
+      "id": 15306249323,
+      "name": "van001-d3-metadata",
+      "size": 757,
+      "digest": "sha256:b428833caa08c25c501e8e12350a49dccfb5c0a6ea2c3cd642b9e0f012d147a0",
+      "expires_at": "2026-12-29T10:39:04Z"
+    }
+  ],
+  "render_logs": [
+    {
+      "id": "heavy_ne",
+      "faces": 6,
+      "model": "minecraft:block/heavy_core",
+      "sha256": "0910a2a95f4511af6d5a20a75674cc399a04eb932eff31645d734703bd925529"
+    },
+    {
+      "id": "heavy_sw",
+      "faces": 6,
+      "model": "minecraft:block/heavy_core",
+      "sha256": "d98441e584411b5f96bd380feb2218517eb1a6d3a8d7aede06c90759d2984a0f"
+    },
+    {
+      "id": "heavy_negative",
+      "faces": 6,
+      "model": "minecraft:block/heavy_core",
+      "sha256": "f50a410ea10edc289abded809d31b13493224fe4861b7e562414dc5258678977"
+    }
+  ],
+  "result": {
+    "cases": [
+      {
+        "clear_alpha_mismatch": 0,
+        "clear_pixels": 56816,
+        "depth_tie_pixels": 0,
+        "excluded": 4898,
+        "faces": 6,
+        "frames": [
+          [
+            "1.21.11/assets/minecraft/textures/block/heavy_core.png",
+            0
+          ]
+        ],
+        "front_supported_faces": 3,
+        "id": "heavy_ne",
+        "model": "minecraft:block/heavy_core",
+        "opaque_mismatch": 0,
+        "opaque_pixels": 3822,
+        "partial_alpha_faces": 0,
+        "png_sha256": "0910a2a95f4511af6d5a20a75674cc399a04eb932eff31645d734703bd925529",
+        "status": "PASS_BOUNDED",
+        "transparent_inside_pixels": 0
+      },
+      {
+        "clear_alpha_mismatch": 0,
+        "clear_pixels": 56816,
+        "depth_tie_pixels": 0,
+        "excluded": 4898,
+        "faces": 6,
+        "frames": [
+          [
+            "1.21.11/assets/minecraft/textures/block/heavy_core.png",
+            0
+          ]
+        ],
+        "front_supported_faces": 3,
+        "id": "heavy_sw",
+        "model": "minecraft:block/heavy_core",
+        "opaque_mismatch": 0,
+        "opaque_pixels": 3822,
+        "partial_alpha_faces": 0,
+        "png_sha256": "d98441e584411b5f96bd380feb2218517eb1a6d3a8d7aede06c90759d2984a0f",
+        "status": "PASS_BOUNDED",
+        "transparent_inside_pixels": 0
+      },
+      {
+        "clear_alpha_mismatch": 0,
+        "clear_pixels": 56816,
+        "depth_tie_pixels": 0,
+        "excluded": 4898,
+        "faces": 6,
+        "frames": [
+          [
+            "1.21.11/assets/minecraft/textures/block/heavy_core.png",
+            0
+          ]
+        ],
+        "front_supported_faces": 3,
+        "id": "heavy_negative",
+        "model": "minecraft:block/heavy_core",
+        "opaque_mismatch": 3523,
+        "opaque_pixels": 3822,
+        "partial_alpha_faces": 0,
+        "png_sha256": "f50a410ea10edc289abded809d31b13493224fe4861b7e562414dc5258678977",
+        "status": "NEGATIVE_DETECTED",
+        "transparent_inside_pixels": 0
+      }
+    ],
+    "limits": "Heavy core only, two ISO views; actual flipped UV negative. Independent original texture and official binding, no runtime atlas, game bake or neighbor culling.",
+    "samples": {
+      "pass_count": 18,
+      "tags": {
+        "CENTER": 6,
+        "ORIGINAL": 12
+      }
+    },
+    "status": "BOUNDED_D3"
+  },
+  "regression": {
+    "run": 46251704362,
+    "job": 141311170003,
+    "commit": "3d5c584c30fa7a3bad68a438f240a3ed852e5a55",
+    "conclusion": "success",
+    "artifacts": [
+      {
+        "id": 15305854551,
+        "name": "van001-d2-binding-metadata",
+        "size": 708,
+        "digest": "sha256:eef81336707883ac0e555492b4421d70964ab3f9024d7480fd35bd625a8c388a",
+        "expires_at": "2026-12-29T10:19:53Z"
+      }
+    ],
+    "result": {
+      "changes": [
+        {
+          "element": 0,
+          "face": "north",
+          "model": "minecraft:block/heavy_core",
+          "new": "1.21.11/assets/minecraft/textures/block/heavy_core.png",
+          "occurrences": 1,
+          "official": "minecraft:block/heavy_core",
+          "old": null,
+          "raw": "all"
+        },
+        {
+          "element": 0,
+          "face": "east",
+          "model": "minecraft:block/heavy_core",
+          "new": "1.21.11/assets/minecraft/textures/block/heavy_core.png",
+          "occurrences": 1,
+          "official": "minecraft:block/heavy_core",
+          "old": null,
+          "raw": "all"
+        },
+        {
+          "element": 0,
+          "face": "south",
+          "model": "minecraft:block/heavy_core",
+          "new": "1.21.11/assets/minecraft/textures/block/heavy_core.png",
+          "occurrences": 1,
+          "official": "minecraft:block/heavy_core",
+          "old": null,
+          "raw": "all"
+        },
+        {
+          "element": 0,
+          "face": "west",
+          "model": "minecraft:block/heavy_core",
+          "new": "1.21.11/assets/minecraft/textures/block/heavy_core.png",
+          "occurrences": 1,
+          "official": "minecraft:block/heavy_core",
+          "old": null,
+          "raw": "all"
+        },
+        {
+          "element": 0,
+          "face": "up",
+          "model": "minecraft:block/heavy_core",
+          "new": "1.21.11/assets/minecraft/textures/block/heavy_core.png",
+          "occurrences": 1,
+          "official": "minecraft:block/heavy_core",
+          "old": null,
+          "raw": "all"
+        },
+        {
+          "element": 0,
+          "face": "down",
+          "model": "minecraft:block/heavy_core",
+          "new": "1.21.11/assets/minecraft/textures/block/heavy_core.png",
+          "occurrences": 1,
+          "official": "minecraft:block/heavy_core",
+          "old": null,
+          "raw": "all"
+        }
+      ],
+      "client_sha256": "1473c9489ac50fda3c435049a76a70d61a10b8610db27f5ba9d8756b686cd3bd",
+      "color_cases": 108,
+      "color_holds": [],
+      "color_maps": [
+        "dry_foliage",
+        "foliage",
+        "grass"
+      ],
+      "counts": {
+        "face_occurrences": 73610,
+        "resolved_occurrences": 73610
+      },
+      "limits": "Official face parser, texture slot resolver and lookup plus original colormap helper on specified inputs. No game bake, runtime atlas packing, block-specific tint provider, biome sampling, or rendered tint.",
+      "official_row_sha256": "c133f03f59b27e507b6ec2c22ff03936a72c4a5eba5d30c0e5c5e2f2b23e4831",
+      "status": "PASS_BOUNDED_OFFICIAL_SLOT_AND_COLORMAP",
+      "unique_bindings": 19943,
+      "verified_libraries": 55
+    },
+    "official_row_sha256_unchanged": true
+  },
+  "derived": {
+    "previous_pass": 215461,
+    "added_pass": 18,
+    "total_pass": 215479,
+    "remaining_holds": 5351,
+    "denominator": 220830,
+    "holds": {
+      "interpolation": 2946,
+      "tint": 1749,
+      "degenerate": 480,
+      "no_center": 176
+    }
+  },
+  "gates": {
+    "P01": "PASS",
+    "P02": "PARTIAL",
+    "P03": "PARTIAL",
+    "P04": "PARTIAL",
+    "P05": "NOT_EXECUTED",
+    "P06": "NOT_EXECUTED"
+  },
+  "limits": [
+    "18 occurrences, six boundary replacements, not proof of original boundary behavior",
+    "two ISO views of one original model, 7644 exact opaque pixels and 113632 alpha-only clear pixels, 9796 boundary excluded",
+    "actual flipped UV negative detects 3523 differences",
+    "scope only, no game bake/runtime atlas/neighbor culling",
+    "original/plan/DB preserved, historical resolvers retained",
+    "artifact ZIP not directly downloaded, no source/render PNG persisted"
+  ],
+  "next": {
+    "run": 46253396580,
+    "commit": "2624fabea937b472e89c41175b5efd5297a4d476",
+    "task": "official generic ARGB multiply and route discovery; no block provider/interpolation approval"
+  }
+}
