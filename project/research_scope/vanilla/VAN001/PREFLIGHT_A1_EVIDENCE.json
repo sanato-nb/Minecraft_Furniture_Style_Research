@@ -1,0 +1,139 @@
+{
+  "id": "VAN-001",
+  "phase": "11-A",
+  "part": "A1",
+  "status": "PARTIAL",
+  "run": 46217106737,
+  "verified_commit": "5d3b7913e870e9003dac40702d956823def26aaa",
+  "conclusion": "success",
+  "jobs": {
+    "producer": 141203593084,
+    "consumer": 141203680588
+  },
+  "artifacts": [
+    {
+      "id": 15292206385,
+      "name": "van001-preflight-synthetic-transfer",
+      "size": 35902,
+      "digest": "sha256:14dacb35f53f2137c9d80e37bdd60af3477f4438e6621d93a7ff822ce1889bc8",
+      "expired": false,
+      "expires_at": "2026-12-29T02:43:39Z"
+    }
+  ],
+  "p01": {
+    "identity": {
+      "code": {
+        ".github/workflows/van001-preflight.yml": "e7c98fc04528d1b465dac78273a560a6e2482dfc291bd5f5a3c8b13563604573",
+        "project/design/research_db/DBD001/design_contract.py": "696311fb38ff8f64d286d910930473841b45c8afc0d9df01848c0489b380e4b4",
+        "project/design/research_db/DBD001/schema_proposal.sql": "69dcad13a9bff7b7ba3020820bd321fd4397d268bef5399c6b2b5198151905ef",
+        "project/research_scope/vanilla/VAN001/EXECUTION_PLAN_V1.json": "52166b1bcd742894e857a09a6ef4efe1c761ef78147dff4f61d471ec64511cb5",
+        "project/research_scope/vanilla/VAN001/SCOPE_LOCK_V1.json": "db9aab5339e4f1e326270a832e739edbad9ea707a6ba19aab5a64375e19a118d",
+        "scripts/vanilla_presurvey/van001_preflight.py": "8ca7e0792ea68c49469d3b66e980b29e2a02ce7c77f7a809e0244cb6bea73a77",
+        "src/mcfr/research_db.py": "d26c8e7f71651bfb7cc21bbfc487cd6813471de5472a595de2748479ce85c527",
+        "src/mcfr/research_schema.sql": "48c6ba64dc670b2a016cda9826d639ed2f910171eb0b56e03ad31be92be46dd3",
+        "src/mcfr/research_schema_v2.sql": "905a39271f934d9dcf5bbf8c126612e943119f5068281fa25b2abf5f1f50e5d1",
+        "src/mcfr/research_schema_v3.sql": "91a9f4551d6cfbbfcaff74c8045960528709c124e94ea06b818c15028390c056",
+        "src/mcfr/research_schema_v4.sql": "a914f48c1f16852c4861a705f7e1e56232858f3781344034255e966ca58ee792"
+      },
+      "config_sha256": "2ae013e87529534a678d8d1235a4e81096c497d7dbc4fff5ec422111fdb86cd2",
+      "input_sha256": "bedd28d86a3e07df4627e1281523e707540c31cd4630a856e96be2259adcf143",
+      "plan_sha256": "52166b1bcd742894e857a09a6ef4efe1c761ef78147dff4f61d471ec64511cb5",
+      "python": "3.12.16",
+      "scope_sha256": "db9aab5339e4f1e326270a832e739edbad9ea707a6ba19aab5a64375e19a118d",
+      "sqlite": "3.45.1"
+    },
+    "plan_blob": "0a6fa978c55678680e84cceeb7fc70ba18a84521",
+    "plan_ledgers": 8,
+    "scope_blob": "f062658c88c404393befbe3cb7a796f6fb94a0f0",
+    "scope_ledgers": 4,
+    "source_pins": 11,
+    "status": "PASS"
+  },
+  "schema": {
+    "app_id": 1296254546,
+    "area_mapping": 14,
+    "existing_tables": 8,
+    "status": "PASS",
+    "total_tables": 51,
+    "user_version": 4
+  },
+  "producer": {
+    "conflict_rejected": true,
+    "cursor": 3,
+    "gap_rejected": true,
+    "idempotent": true,
+    "job": "producer",
+    "manifest_sha256": "d3fd08360ffd7c76d48c461ef7089ec730f7a6e9ae20706e8767374fa2e014f6",
+    "quarantine": 1,
+    "rollback": true
+  },
+  "consumer": {
+    "consumer_job": "consumer",
+    "counts": {
+      "task_checkpoint": 6,
+      "validation_result": 6
+    },
+    "duplicates": 0,
+    "end": 6,
+    "negative": {
+      "code": true,
+      "config_sha256": true,
+      "evidence_missing": true,
+      "evidence_tamper": true,
+      "input_sha256": true,
+      "plan_sha256": true,
+      "scope_sha256": true
+    },
+    "producer_job": "producer",
+    "replay_writes": 0,
+    "start": 3,
+    "status": "PASS_SYNTHETIC_WRITER_CROSS_JOB",
+    "transfer_manifest_sha256": "d3fd08360ffd7c76d48c461ef7089ec730f7a6e9ae20706e8767374fa2e014f6"
+  },
+  "gates": [
+    {
+      "id": "P01",
+      "status": "PASS",
+      "limit": "11 source pins, 4 scope and 8 plan ledger full summary reproduced; execution tool/environment pins recorded; full future research tools not yet built"
+    },
+    {
+      "id": "P02",
+      "status": "PARTIAL",
+      "limit": "fresh v4+43 proposal tables and 14 mapped areas; 6 synthetic results/checkpoints actual writer; real research typed result ingestion and area validation still required"
+    },
+    {
+      "id": "P03",
+      "status": "PARTIAL",
+      "limit": "actual distinct GitHub Jobs synthetic transfer restored 3→6; tamper and retry controls; real research data and durable rights-approved recovery location not verified"
+    },
+    {
+      "id": "P04",
+      "status": "NOT_EXECUTED",
+      "limit": "independent model/UV/state/pixel oracle pending"
+    },
+    {
+      "id": "P05",
+      "status": "NOT_EXECUTED",
+      "limit": "Blender and real image correctness/storage pending"
+    },
+    {
+      "id": "P06",
+      "status": "NOT_EXECUTED",
+      "limit": "authorized durable research storage and rights/reviewer controls pending"
+    }
+  ],
+  "scope_unchanged": true,
+  "plan_unchanged": true,
+  "original_db_modified": false,
+  "real_research_started": false,
+  "production_approved": false,
+  "next": "Complete bounded real writer and independent oracle/render preflight; no 11-B until required gates pass",
+  "limitations": [
+    "synthetic arithmetic only, not original model ingestion; no actual game or raw assets transferred",
+    "artifact transfer 30 days, not durable archive",
+    "restore uses same logical attempt across different jobs; no runner crash/parallel writer or hostile authentication test",
+    "artifact ZIP not directly fetched by assistant; actual consumer downloaded and verified manifest, DB hash, evidence and logical DB",
+    "P01 verifies fixed plan census and current preflight code identity only, future full implementation needs new code/config pin",
+    "no external paid API; no main merge"
+  ]
+}
