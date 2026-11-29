@@ -1,0 +1,35 @@
+name: VAN-001 P04-D4 official tick facing and winding
+on:
+  pull_request:
+    paths:
+      - 'scripts/vanilla_presurvey/Van001D4.java'
+      - 'scripts/vanilla_presurvey/van001_d4_functions.py'
+      - '.github/workflows/van001-d4-functions.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  functions:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - run: python -m pip install 'Pillow==11.3.0' 'pypng==0.20220715.0'
+      - run: python scripts/vanilla_presurvey/van001_d4_functions.py "$RUNNER_TEMP/d4-functions"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: van001-d4-functions-metadata
+          path: ${{ runner.temp }}/d4-functions/summary.json
+          retention-days: 30
