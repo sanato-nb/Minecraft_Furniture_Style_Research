@@ -1,0 +1,160 @@
+{
+  "id": "VAN-001",
+  "stage": "11-A P04-C1",
+  "status": "PARTIAL",
+  "commit": "a9e89913cbabbf6c52e5379833d562696fe8e014",
+  "run": 46228088225,
+  "job": 141237542339,
+  "conclusion": "success",
+  "artifacts": [
+    {
+      "id": 15296576673,
+      "name": "van001-combined-metadata",
+      "size": 1347,
+      "digest": "sha256:e2f2aab227abcb6f184b67d400e8f88ea5cbbe916780f0a8f3ac1a54e692eca3",
+      "expires_at": "2026-12-29T05:13:20Z"
+    }
+  ],
+  "geometry": {
+    "blender": "4.0.2",
+    "combined_option_groups": [
+      {
+        "options": 66,
+        "uvlock": false,
+        "x": 0,
+        "y": 90
+      },
+      {
+        "options": 52,
+        "uvlock": false,
+        "x": 0,
+        "y": 180
+      },
+      {
+        "options": 52,
+        "uvlock": false,
+        "x": 0,
+        "y": 270
+      },
+      {
+        "options": 15,
+        "uvlock": false,
+        "x": 90,
+        "y": 0
+      },
+      {
+        "options": 15,
+        "uvlock": false,
+        "x": 90,
+        "y": 90
+      },
+      {
+        "options": 6,
+        "uvlock": false,
+        "x": 90,
+        "y": 180
+      },
+      {
+        "options": 6,
+        "uvlock": false,
+        "x": 90,
+        "y": 270
+      },
+      {
+        "options": 6,
+        "uvlock": false,
+        "x": 180,
+        "y": 0
+      },
+      {
+        "options": 2,
+        "uvlock": false,
+        "x": 180,
+        "y": 90
+      },
+      {
+        "options": 2,
+        "uvlock": false,
+        "x": 180,
+        "y": 180
+      },
+      {
+        "options": 2,
+        "uvlock": false,
+        "x": 180,
+        "y": 270
+      }
+    ],
+    "counts": {
+      "combined_faces": 1766,
+      "cullface_directions": 39254,
+      "degenerate_faces": 160,
+      "faces": 73610,
+      "loops": 294440,
+      "rescaled_faces": 1346,
+      "rotated_faces": 5033,
+      "winding_faces": 73450
+    },
+    "limits": "All declared option occurrences via deduplicated provider/state meshes; no runtime rebake or neighbor occlusion, no render PNG. Texture probes are UV interpolation, not rendered pixel accuracy.",
+    "max_mesh_error": 6.705522537231445e-8,
+    "negative_difference_loop_occurrences": {
+      "missing_lock_loops": 72968,
+      "wrong_order_loops": 4340
+    },
+    "option_ledger_sha256": "b4d23954a0a5d13062f9476be0c15db9b45e2eb99bf7f49f979e6e723e505da8",
+    "option_occurrences": 7592,
+    "option_status": {
+      "HOLD_NO_PROVIDER": 178,
+      "PASS_BOUNDED_GEOMETRY": 7414
+    },
+    "sample_ledger_sha256": "3200bb4bbca5c98533981bccc4fc94d74290040d7264a62efb11960d8c6f9273",
+    "status": "BOUNDED_COMBINED_GEOMETRY",
+    "texture_probe_dispositions": {
+      "HOLD_DEGENERATE": 480,
+      "HOLD_METADATA_OR_ANIMATION": 5787,
+      "HOLD_PATH_MISSING_OR_ATLAS": 18,
+      "HOLD_TINT": 1749,
+      "SAMPLE": 212796
+    },
+    "unique_meshes": 928
+  },
+  "texels": {
+    "counts": {
+      "HOLD_TEXEL_BOUNDARY": 64969,
+      "PASS_STATIC_TEXEL": 147827
+    },
+    "limits": "Actual mesh UV interpolation vs official-reference UV and two PNG decoders, static direct textures only. Not actual rendered pixels, atlas, tint, animation, or compositing.",
+    "pillow": "11.3.0",
+    "pypng": "0.20220715.0",
+    "sample_digest": "3a15aaaeb3762603c2516430626f1f97ade393afd255948338f15f9132ea560e",
+    "status": "PASS_BOUNDED_STATIC_TEXEL",
+    "textures": 953,
+    "vertical_flip_color_differences": 109779
+  },
+  "derived": {
+    "all_probe_occurrences": 220830,
+    "pass_static_texel": 147827,
+    "hold_total": 73003,
+    "combined_option_occurrences": 224,
+    "actual_nonidentity_state_plus_element_plus_uvlock_faces": 0
+  },
+  "gates": {
+    "P01": "PASS",
+    "P02": "PARTIAL",
+    "P03": "PARTIAL",
+    "P04": "PARTIAL",
+    "P05": "NOT_EXECUTED",
+    "P06": "NOT_EXECUTED"
+  },
+  "limits": [
+    "declared option occurrences with deduplicated provider/state mesh; not all 19440 applied state occurrences or assemblies or model-only contexts",
+    "178 missing provider options HOLD, 160 degenerate faces winding unverified",
+    "actual nonidentity state+element+uvlock absent from declared option candidate faces; synthetic simultaneous transform test still needed",
+    "cullface declared direction mapping only, no final game baked reordering or neighbor culling",
+    "UV texel tests use three selected barycentric points, not exhaustive texel centers nor actual rendered PNG; texture reference alias resolution shared, unsupported atlas, tint, animation and boundary held",
+    "negative differences computed against hypothetical wrong order/lock/vertical flip; not separately rendered or injected into all meshes",
+    "artifact metadata and log checked, ZIP not directly downloaded",
+    "no original asset data or rendered images uploaded by this workflow, scope and plan unchanged, no production DB changes or main merge"
+  ],
+  "next": "P04-C2 synthetic combined UV-lock, improve interior sampling and independent texture binding, actual image/texel oracle before P05 approval."
+}
