@@ -1,0 +1,682 @@
+{
+  "id": "DBD-001-H-DR01-03",
+  "verified_head": "7b9ecdd08622dfec21d28c932c07857322ab7223",
+  "scope_blob": "882b65e0704679a1d84f7287df8af1a77093679c",
+  "plan_blob": "bff73d23764fa34c73d7fff1d74b8e9d8762a3c1",
+  "scope_unchanged": true,
+  "changed_files": [
+    {
+      "filename": "project/design/research_db/DBD001/SEARCH_AND_VALIDATION.md",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 0,
+      "changes": 5,
+      "previous_filename": null
+    },
+    {
+      "filename": "project/design/research_db/DBD001/design_contract.py",
+      "status": "modified",
+      "additions": 52,
+      "deletions": 4,
+      "changes": 56,
+      "previous_filename": null
+    },
+    {
+      "filename": "project/design/research_db/DBD001/design_tests.py",
+      "status": "modified",
+      "additions": 134,
+      "deletions": 2,
+      "changes": 136,
+      "previous_filename": null
+    }
+  ],
+  "runs": [
+    {
+      "commit": "c50dd778f9e60dd4a8e19c48e548c46699f08366",
+      "run": 46209650730,
+      "job": 141180249999,
+      "conclusion": "failure",
+      "artifacts": [
+        {
+          "id": 15288724769,
+          "name": "dbd001-g-results",
+          "expired": false,
+          "size": 2073
+        }
+      ],
+      "tests": [
+        {
+          "detail": {
+            "existing_tables": 8,
+            "unchanged_rows": {
+              "ai_review": 0,
+              "asset": 25387,
+              "release": 4,
+              "research_execution": 0,
+              "research_run": 0,
+              "source_checkpoint": 0,
+              "source_job": 0,
+              "upstream_observation": 0
+            }
+          },
+          "id": "T01",
+          "limit": null,
+          "status": "PASS"
+        },
+        {
+          "detail": {
+            "initial": {
+              "assets_added": 25387,
+              "assets_added_by_release": {
+                "another-furniture-4.0.3-git": 2994,
+                "handcrafted-4.0.3-git": 13626,
+                "macaws-furniture-3.4.2-fabric": 3999,
+                "minecraft-java-1.21.11-git": 4768
+              }
+            },
+            "repeat": {
+              "assets_added": 0,
+              "assets_added_by_release": {
+                "another-furniture-4.0.3-git": 0,
+                "handcrafted-4.0.3-git": 0,
+                "macaws-furniture-3.4.2-fabric": 0,
+                "minecraft-java-1.21.11-git": 0
+              }
+            }
+          },
+          "id": "T02",
+          "limit": null,
+          "status": "PASS"
+        },
+        {
+          "detail": "version distinct; conflicting existing key/digest and cross-catalog path blocked by guard",
+          "id": "T03",
+          "limit": null,
+          "status": "PASS"
+        },
+        {
+          "detail": "D-R01 invalid input accepted",
+          "id": "T04",
+          "status": "FAIL",
+          "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/Minecraft_Furniture_Style_Research/Minecraft_Furniture_Style_Research/project/design/research_db/DBD001/design_tests.py\", line 267, in test\n    detail=fn()\n           ^^^^\n  File \"/home/runner/work/Minecraft_Furniture_Style_Research/Minecraft_Furniture_Style_Research/project/design/research_db/DBD001/design_tests.py\", line 342, in t04\n    assert dr01(db,read),\"D-R01 invalid input accepted\"\n           ^^^^^^^^^^^^^\nAssertionError: D-R01 invalid input accepted\n"
+        },
+        {
+          "detail": "actual synthetic source SHA, parent, pointer, elements/faces, coordinate mutation checked",
+          "id": "T05",
+          "limit": null,
+          "status": "PASS"
+        },
+        {
+          "detail": "asymmetric PNG, exact ordered fixture UV corners, mirrored UV rejection and frame hash verified",
+          "id": "T06",
+          "limit": "asymmetric fixture UV ordering and sampling verified; Minecraft UV-lock and other transforms remain unverified",
+          "status": "PARTIAL"
+        },
+        {
+          "detail": "scoped namespace, alias cycle/missing, nested OR, weighted options, missing model and application coverage verified",
+          "id": "T07",
+          "limit": "bounded multipart and variant predicate fixtures; full variant selection and complete game resolver not verified",
+          "status": "PARTIAL"
+        },
+        {
+          "detail": "D-R02 invalid render accepted",
+          "id": "T08",
+          "status": "FAIL",
+          "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/Minecraft_Furniture_Style_Research/Minecraft_Furniture_Style_Research/project/design/research_db/DBD001/design_tests.py\", line 267, in test\n    detail=fn()\n           ^^^^\n  File \"/home/runner/work/Minecraft_Furniture_Style_Research/Minecraft_Furniture_Style_Research/project/design/research_db/DBD001/design_tests.py\", line 446, in t08\n    assert dr02(db,folder/\"evidence\",read),\"D-R02 invalid render accepted\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: D-R02 invalid render accepted\n"
+        },
+        {
+          "detail": "UNKNOWN independent of geometry; invalid confirmation rejected",
+          "id": "T09",
+          "limit": null,
+          "status": "PASS"
+        },
+        {
+          "detail": "two independent synthetic model dimensions and comparable-unit difference; consistent but incorrect ratio rejected",
+          "id": "T10",
+          "limit": "source-derived dimensional comparison verified; broader style metrics not independently verified",
+          "status": "PARTIAL"
+        },
+        {
+          "detail": "two distinct scoped source model bodies, approval manifest, unrelated support, counterexample, cycle and changed step controls",
+          "id": "T11",
+          "limit": "two distinct scoped source fixtures and approval manifest verified; actual independent research evidence and production approval transitions not validated",
+          "status": "PARTIAL"
+        },
+        {
+          "detail": "four verdicts, denominator, latest locked task attempt including zero-result retry, cross-task rejection and stale PASS rejection",
+          "id": "T12",
+          "limit": null,
+          "status": "PASS"
+        },
+        {
+          "detail": "D-R03 public export boundary missing",
+          "id": "T13",
+          "status": "FAIL",
+          "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/Minecraft_Furniture_Style_Research/Minecraft_Furniture_Style_Research/project/design/research_db/DBD001/design_tests.py\", line 267, in test\n    detail=fn()\n           ^^^^\n  File \"/home/runner/work/Minecraft_Furniture_Style_Research/Minecraft_Furniture_Style_Research/project/design/research_db/DBD001/design_tests.py\", line 604, in t13\n    assert dr03(db,folder/\"evidence\",read),\"D-R03 public export boundary missing\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: D-R03 public export boundary missing\n"
+        },
+        {
+          "detail": "two synthetic malformed CSV fixtures quarantined; exact source blob and corrected derivative/approval binding checked; duplicate paths preserved",
+          "id": "T14",
+          "limit": "synthetic transformation approval verified; actual historical CSV correction and production import runner not performed",
+          "status": "PARTIAL"
+        },
+        {
+          "detail": "reapplication rejected atomically; partial DDL rolled back; source unchanged",
+          "id": "T15",
+          "limit": null,
+          "status": "PASS"
+        },
+        {
+          "detail": "local restore manifest including all table row digests, FK, checkpoint, modified row and missing/tampered/expired evidence rejection verified",
+          "id": "T16",
+          "limit": "local manifest and simulated expiry verified; real external archive retention and cross-job restore not exercised",
+          "status": "PARTIAL"
+        }
+      ],
+      "probes": [
+        {
+          "id": "D-R01",
+          "observed": {
+            "computed": {
+              "attempted": 1,
+              "expected": 1,
+              "failed": 0,
+              "held": 0,
+              "partial": 0,
+              "passed": 1,
+              "status": "PASS"
+            },
+            "exported": true,
+            "latest": {
+              "structure": "dr01-result"
+            },
+            "saved": {
+              "attempted": 1,
+              "expected": 1,
+              "failed": 0,
+              "held": 0,
+              "partial": 0,
+              "passed": 1,
+              "status": "PASS"
+            }
+          }
+        },
+        {
+          "id": "D-R02-not-png",
+          "observed": {
+            "computed": {
+              "attempted": 1,
+              "expected": 1,
+              "failed": 0,
+              "held": 0,
+              "partial": 0,
+              "passed": 1,
+              "status": "PASS"
+            },
+            "exported": true
+          }
+        },
+        {
+          "id": "D-R02-wrong-size",
+          "observed": {
+            "computed": {
+              "attempted": 1,
+              "expected": 1,
+              "failed": 0,
+              "held": 0,
+              "partial": 0,
+              "passed": 1,
+              "status": "PASS"
+            },
+            "exported": true
+          }
+        },
+        {
+          "id": "D-R02-truncated",
+          "observed": {
+            "computed": {
+              "attempted": 1,
+              "expected": 1,
+              "failed": 0,
+              "held": 0,
+              "partial": 0,
+              "passed": 1,
+              "status": "PASS"
+            },
+            "exported": true
+          }
+        },
+        {
+          "id": "D-R02-snapshot",
+          "observed": {
+            "attempted": 1,
+            "expected": 1,
+            "failed": 0,
+            "held": 0,
+            "partial": 0,
+            "passed": 1,
+            "status": "PASS"
+          }
+        },
+        {
+          "id": "D-R03-absent",
+          "observed": {
+            "items": 1
+          }
+        },
+        {
+          "id": "D-R03-fields",
+          "observed": {
+            "items": 1,
+            "sentinel": true
+          }
+        },
+        {
+          "id": "D-R03-unknown",
+          "observed": {
+            "items": 0
+          }
+        },
+        {
+          "id": "D-R03-missing-proof",
+          "observed": {
+            "items": 1
+          }
+        }
+      ],
+      "fixture_summary": {
+        "contract_sha256": "aef026975eadb552a4f7f08003c667222d1aff78332a3ccda877c7eeb199f834",
+        "counts": {
+          "FAIL": 3,
+          "HOLD": 0,
+          "PARTIAL": 6,
+          "PASS": 7
+        },
+        "executed": 16,
+        "gate": "7-G",
+        "oracle_sha256": "f30e07b7edb56b638c606a21a057fea252a18c5d3100658bf9b2a243f93b7b88",
+        "schema_sha256": "69dcad13a9bff7b7ba3020820bd321fd4397d268bef5399c6b2b5198151905ef",
+        "scope_sha256": "b88ba9304d2505c8901d3eeb7e860e5663e707740cd1c90901b8aa8174a2ffc1",
+        "status": "FAIL",
+        "test_sha256": "ddb87a1604178237ae8aaaf83fee4db262e3244c05b9d71e35eb5a74e9ad1889"
+      },
+      "independent_summary": null
+    },
+    {
+      "commit": "7b9ecdd08622dfec21d28c932c07857322ab7223",
+      "run": 46209735212,
+      "job": 141180518997,
+      "conclusion": "success",
+      "artifacts": [
+        {
+          "id": 15289116253,
+          "name": "dbd001-g-results",
+          "expired": false,
+          "size": 18016
+        }
+      ],
+      "tests": [
+        {
+          "detail": {
+            "existing_tables": 8,
+            "unchanged_rows": {
+              "ai_review": 0,
+              "asset": 25387,
+              "release": 4,
+              "research_execution": 0,
+              "research_run": 0,
+              "source_checkpoint": 0,
+              "source_job": 0,
+              "upstream_observation": 0
+            }
+          },
+          "id": "T01",
+          "limit": null,
+          "status": "PASS"
+        },
+        {
+          "detail": {
+            "initial": {
+              "assets_added": 25387,
+              "assets_added_by_release": {
+                "another-furniture-4.0.3-git": 2994,
+                "handcrafted-4.0.3-git": 13626,
+                "macaws-furniture-3.4.2-fabric": 3999,
+                "minecraft-java-1.21.11-git": 4768
+              }
+            },
+            "repeat": {
+              "assets_added": 0,
+              "assets_added_by_release": {
+                "another-furniture-4.0.3-git": 0,
+                "handcrafted-4.0.3-git": 0,
+                "macaws-furniture-3.4.2-fabric": 0,
+                "minecraft-java-1.21.11-git": 0
+              }
+            }
+          },
+          "id": "T02",
+          "limit": null,
+          "status": "PASS"
+        },
+        {
+          "detail": "version distinct; conflicting existing key/digest and cross-catalog path blocked by guard",
+          "id": "T03",
+          "limit": null,
+          "status": "PASS"
+        },
+        {
+          "detail": "locked scope, checkpoint and D-R01 input identity controls",
+          "id": "T04",
+          "limit": "local transaction fixture; cross-job restart and full execution writer not implemented",
+          "status": "PARTIAL"
+        },
+        {
+          "detail": "actual synthetic source SHA, parent, pointer, elements/faces, coordinate mutation checked",
+          "id": "T05",
+          "limit": null,
+          "status": "PASS"
+        },
+        {
+          "detail": "asymmetric PNG, exact ordered fixture UV corners, mirrored UV rejection and frame hash verified",
+          "id": "T06",
+          "limit": "asymmetric fixture UV ordering and sampling verified; Minecraft UV-lock and other transforms remain unverified",
+          "status": "PARTIAL"
+        },
+        {
+          "detail": "scoped namespace, alias cycle/missing, nested OR, weighted options, missing model and application coverage verified",
+          "id": "T07",
+          "limit": "bounded multipart and variant predicate fixtures; full variant selection and complete game resolver not verified",
+          "status": "PARTIAL"
+        },
+        {
+          "detail": "PNG decode and size, render provenance and D-R02 assessment boundary",
+          "id": "T08",
+          "limit": "render/result provenance fixture verified; report assertion is not independent visual accuracy",
+          "status": "PARTIAL"
+        },
+        {
+          "detail": "UNKNOWN independent of geometry; invalid confirmation rejected",
+          "id": "T09",
+          "limit": null,
+          "status": "PASS"
+        },
+        {
+          "detail": "two independent synthetic model dimensions and comparable-unit difference; consistent but incorrect ratio rejected",
+          "id": "T10",
+          "limit": "source-derived dimensional comparison verified; broader style metrics not independently verified",
+          "status": "PARTIAL"
+        },
+        {
+          "detail": "two distinct scoped source model bodies, approval manifest, unrelated support, counterexample, cycle and changed step controls",
+          "id": "T11",
+          "limit": "two distinct scoped source fixtures and approval manifest verified; actual independent research evidence and production approval transitions not validated",
+          "status": "PARTIAL"
+        },
+        {
+          "detail": "four verdicts, denominator, latest locked task attempt including zero-result retry, cross-task rejection and stale PASS rejection",
+          "id": "T12",
+          "limit": null,
+          "status": "PASS"
+        },
+        {
+          "detail": "revision/unit/source/approval, missing group, unfinished attempt, counterexample and evidence corruption controls",
+          "id": "T13",
+          "limit": "fixture allowlist, scoped source hash and rights filtering verified; production identity/permission enforcement not integrated",
+          "status": "PARTIAL"
+        },
+        {
+          "detail": "two synthetic malformed CSV fixtures quarantined; exact source blob and corrected derivative/approval binding checked; duplicate paths preserved",
+          "id": "T14",
+          "limit": "synthetic transformation approval verified; actual historical CSV correction and production import runner not performed",
+          "status": "PARTIAL"
+        },
+        {
+          "detail": "reapplication rejected atomically; partial DDL rolled back; source unchanged",
+          "id": "T15",
+          "limit": null,
+          "status": "PASS"
+        },
+        {
+          "detail": "local restore manifest including all table row digests, FK, checkpoint, modified row and missing/tampered/expired evidence rejection verified",
+          "id": "T16",
+          "limit": "local manifest and simulated expiry verified; real external archive retention and cross-job restore not exercised",
+          "status": "PARTIAL"
+        }
+      ],
+      "probes": [
+        {
+          "id": "D-R01",
+          "observed": {
+            "computed": null,
+            "exported": false,
+            "latest": null,
+            "saved": null
+          }
+        },
+        {
+          "id": "D-R01-atomic",
+          "observed": {
+            "committed_copy_reopened": true,
+            "rollback_both": true,
+            "same_transaction_positive": true
+          }
+        },
+        {
+          "id": "D-R02-not-png",
+          "observed": {
+            "computed": {
+              "attempted": 1,
+              "expected": 1,
+              "failed": 0,
+              "held": 1,
+              "partial": 0,
+              "passed": 0,
+              "status": "HOLD"
+            },
+            "exported": false
+          }
+        },
+        {
+          "id": "D-R02-wrong-size",
+          "observed": {
+            "computed": {
+              "attempted": 1,
+              "expected": 1,
+              "failed": 0,
+              "held": 1,
+              "partial": 0,
+              "passed": 0,
+              "status": "HOLD"
+            },
+            "exported": false
+          }
+        },
+        {
+          "id": "D-R02-truncated",
+          "observed": {
+            "computed": {
+              "attempted": 1,
+              "expected": 1,
+              "failed": 0,
+              "held": 1,
+              "partial": 0,
+              "passed": 0,
+              "status": "HOLD"
+            },
+            "exported": false
+          }
+        },
+        {
+          "id": "D-R02-snapshot",
+          "observed": {
+            "attempted": 1,
+            "expected": 1,
+            "failed": 0,
+            "held": 1,
+            "partial": 0,
+            "passed": 0,
+            "status": "HOLD"
+          }
+        },
+        {
+          "id": "D-R03-absent",
+          "observed": {
+            "items": 0
+          }
+        },
+        {
+          "id": "D-R03-fields",
+          "observed": {
+            "items": 1,
+            "sentinel": false
+          }
+        },
+        {
+          "id": "D-R03-unknown",
+          "observed": {
+            "items": 0
+          }
+        },
+        {
+          "id": "D-R03-missing-proof",
+          "observed": {
+            "items": 0
+          }
+        }
+      ],
+      "fixture_summary": {
+        "contract_sha256": "696311fb38ff8f64d286d910930473841b45c8afc0d9df01848c0489b380e4b4",
+        "counts": {
+          "FAIL": 0,
+          "HOLD": 0,
+          "PARTIAL": 9,
+          "PASS": 7
+        },
+        "executed": 16,
+        "gate": "7-G",
+        "oracle_sha256": "f30e07b7edb56b638c606a21a057fea252a18c5d3100658bf9b2a243f93b7b88",
+        "schema_sha256": "69dcad13a9bff7b7ba3020820bd321fd4397d268bef5399c6b2b5198151905ef",
+        "scope_sha256": "b88ba9304d2505c8901d3eeb7e860e5663e707740cd1c90901b8aa8174a2ffc1",
+        "status": "PARTIAL",
+        "test_sha256": "702bbfab09958406fc7f22abfd9c10d2466a06af14ef34732e1b4b12f1c5d68d"
+      },
+      "independent_summary": {
+        "closure": "CLOSED_PARTIAL",
+        "current_counts": {
+          "FAIL": 0,
+          "HOLD": 0,
+          "PARTIAL": 9,
+          "PASS": 7
+        },
+        "current_result_sha256": "6abfbf523c731030c16dc95cf7612b5d3dbbee3dc12f70585ada3bf0daf185cb",
+        "design_counts": {
+          "index": 11,
+          "table": 43,
+          "trigger": 39,
+          "view": 2
+        },
+        "design_quality": "PARTIAL",
+        "execution_status": "PASS",
+        "fixed_tests": 16,
+        "gate": "7-H",
+        "historical_ddl_sha256": "b33e357fedaf6b06d07693b94ce2a5a0e8bedac7ba8ebe1e949e3e67ee664802",
+        "historical_paths": 9,
+        "historical_rows": 366868,
+        "historical_tables": 134,
+        "historical_unique": 8,
+        "limits": "Physical historical DDL and row-count comparison; no semantic import or full game validation. Closure still requires reviewer disposition.",
+        "mapped_areas": 14,
+        "past_records": [
+          {
+            "commit": "2176903c4f4b30fa28cd3f11b70c12b388b9cb6a",
+            "counts": {
+              "FAIL": 0,
+              "HOLD": 0,
+              "PARTIAL": 11,
+              "PASS": 5
+            },
+            "run": 46155488364
+          },
+          {
+            "commit": "2b3881d7ac80e18549c0d12964b68b23eea1ad6f",
+            "counts": {
+              "FAIL": 0,
+              "HOLD": 0,
+              "PARTIAL": 10,
+              "PASS": 6
+            },
+            "run": 46157302810
+          },
+          {
+            "commit": "08d1afd3e489047fc4773af7b48f08d9b3e9068e",
+            "counts": {
+              "FAIL": 0,
+              "HOLD": 0,
+              "PARTIAL": 9,
+              "PASS": 7
+            },
+            "run": 46157953724
+          },
+          {
+            "commit": "ae0fc8cbb4242c96eb0b4ecedbe890891b978216",
+            "counts": {
+              "FAIL": 0,
+              "HOLD": 0,
+              "PARTIAL": 9,
+              "PASS": 7
+            },
+            "run": 46158304393
+          },
+          {
+            "commit": "25a93bb670bf31f3c87dca5419622e7a66ab1478",
+            "counts": {
+              "FAIL": 0,
+              "HOLD": 0,
+              "PARTIAL": 9,
+              "PASS": 7
+            },
+            "run": 46159077686
+          },
+          {
+            "commit": "04c7111e1f6b8a4834b06af38402b686d000dc3b",
+            "counts": {
+              "FAIL": 0,
+              "HOLD": 0,
+              "PARTIAL": 9,
+              "PASS": 7
+            },
+            "run": 46159601524
+          }
+        ],
+        "production_migration": "NOT_PERFORMED",
+        "scope_inputs": 19,
+        "semantic_validation": "NOT_PERFORMED"
+      }
+    }
+  ],
+  "dispositions": [
+    {
+      "id": "D-R01",
+      "status": "FIXTURE_REGRESSION_PASS",
+      "limits": "검증/조회 경로에서 입력 SHA 불일치 시도 차단, 임시 DB 트랜잭션 rollback 및 복제 DB commit/reopen. SQL 삽입 자체를 전부 차단하거나 실제 운영 writer/cross-job을 입증하지 않음."
+    },
+    {
+      "id": "D-R02",
+      "status": "FIXTURE_REGRESSION_PASS",
+      "limits": "제한 RGBA8 PNG decoder, 크기와 snapshot 입력 대조. 잘못된 결과의 승인 방지(HOLD); 실제 전 형식/시각 정확성 미검증."
+    },
+    {
+      "id": "D-R03",
+      "status": "FIXTURE_REGRESSION_PASS",
+      "limits": "별도 metadata-only 공개용 fixture projection, provenance 부재/UNKNOWN/근거 누락 및 명시 allowlist, 자유문 차단. 기존 신뢰 로컬 export 보존. 실제 인증/공개 허가/라이선스 심사 및 모든 데이터 유출 방지는 미입증."
+    }
+  ],
+  "closure": "CLOSED_PARTIAL",
+  "design_quality": "PARTIAL",
+  "design_approval": "WITHHELD",
+  "next_stage_authorization": "NOT_GRANTED",
+  "production_migration": "NOT_PERFORMED",
+  "artifact_verification": "실제 Actions run/Job 로그와 artifact ID 조회. ZIP 내부 직접 다운로드/검사 없음.",
+  "next_decision": "고정 16/16 PASS 승인 기준은 불변. 기존 설계 경계 3건의 회귀 완료 후 9 PARTIAL 운영/본 연구 한계 인계 및 사용자 승인에 따른 설계 전용 승인 계약 개정 여부 결정. 임의 8단계 착수 금지."
+}
