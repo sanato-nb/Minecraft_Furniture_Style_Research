@@ -7,7 +7,7 @@ from mcfr import research_db as dbapi
 import design_contract as c
 from van001_preflight import put,reader,reject,NOW,p01,schema_rows
 from van001_p04_writer import evidence
-from van001_model_domain import insert_model,audit_model,snapshot_id
+from van001_model_domain import insert_model,audit_model,snapshot_id,model_inputs,ORDER
 from van001_scope import main as scope_census
 from van001_dispatch_audit import main as audit_dispatch
 D=Path("project/research_scope/vanilla/VAN001")
@@ -84,8 +84,8 @@ def prepare(root,inputs,probes=PROBES):
     req(len(all_ids)==197067,"typed population")
     # Every actual typed record belongs to exactly one fixed queue unit.
     req(sum(map(len,index.values()))==len(all_ids),"typed assignment")
-    code=[Path(__file__),Path("scripts/vanilla_presurvey/van001_model_domain.py"),Path("scripts/vanilla_presurvey/van001_preflight.py"),Path("scripts/vanilla_presurvey/van001_p04_writer.py"),Path("scripts/vanilla_presurvey/van001_dispatch_audit.py"),Path("scripts/vanilla_presurvey/van001_state_mesh_pin.py"),DBD/"schema_proposal.sql",DBD/"design_contract.py",Path("src/mcfr/research_db.py"),Path(".github/workflows/van001-p02-queue-writer.yml")]+sorted(Path("src/mcfr").glob("research_schema*.sql"))
-    identity=dict(scope=blob(D/"SCOPE_LOCK_V1.json"),plan=blob(D/"EXECUTION_PLAN_V1.json"),closure=blob(D/"PREFLIGHT_P04_DISPATCH_CLOSURE.json"),queue_sha256=summary["ledgers"]["batch_queue"]["sha256"],code={p.resolve().relative_to(Path.cwd().resolve()).as_posix():sha(p.read_bytes()) for p in code},python=platform.python_version(),sqlite=sqlite3.sqlite_version,config_sha256=sha(enc(cfgs)),typed_ledger_hashes={**{k:v["ledger_sha256"] for k,v in audit["ledgers"].items()},"uv_dispatch":us["ledger_sha256"]},probe_batches=list(probes),max_checkpoint=MAX,max_batches=4,stop_minutes=35,approval="PREFLIGHT_ONLY")
+    code=[Path(__file__),Path("scripts/vanilla_presurvey/van001_model_domain.py"),Path("scripts/vanilla_presurvey/van001_texture_slots.py"),Path("scripts/vanilla_presurvey/van001_math_compare.py"),Path("scripts/vanilla_presurvey/van001_preflight.py"),Path("scripts/vanilla_presurvey/van001_p04_writer.py"),Path("scripts/vanilla_presurvey/van001_dispatch_audit.py"),Path("scripts/vanilla_presurvey/van001_state_mesh_pin.py"),DBD/"schema_proposal.sql",DBD/"design_contract.py",Path("src/mcfr/research_db.py"),Path(".github/workflows/van001-p02-queue-writer.yml")]+sorted(Path("src/mcfr").glob("research_schema*.sql"))
+    identity=dict(scope=blob(D/"SCOPE_LOCK_V1.json"),plan=blob(D/"EXECUTION_PLAN_V1.json"),closure=blob(D/"PREFLIGHT_P04_DISPATCH_CLOSURE.json"),queue_sha256=summary["ledgers"]["batch_queue"]["sha256"],code={p.resolve().relative_to(Path.cwd().resolve()).as_posix():sha(p.read_bytes()) for p in code},python=platform.python_version(),sqlite=sqlite3.sqlite_version,pillow=__import__("PIL").__version__,pypng=__import__("png").__version__,config_sha256=sha(enc(cfgs)),typed_ledger_hashes={**{k:v["ledger_sha256"] for k,v in audit["ledgers"].items()},"uv_dispatch":us["ledger_sha256"]},probe_batches=list(probes),max_checkpoint=MAX,max_batches=4,stop_minutes=35,approval="PREFLIGHT_ONLY")
     return src,batches,units,index,cfgs,identity,counts
 def payload(unit,src,index,cfgs):
     path=unit["source_path"];s=src[path];p=Path("1.21.11")/path
@@ -97,7 +97,9 @@ def payload(unit,src,index,cfgs):
     elif any(q["status"]=="FAIL" for q in rr):status,reason="FAIL","INDEPENDENT_FAIL"
     elif any(q["status"]=="HOLD" for q in rr):status,reason="HOLD","INDEPENDENT_HOLD_PRESERVED"
     else:status,reason="PASS","BOUNDED_TYPED_EVIDENCE_ONLY"
-    return dict(unit=unit,source=dict(path=path,git_blob=s["git_blob"],sha256=s["sha256"],bytes=s["bytes"]),status=status,reason=reason,typed_records=rr,config_ids=sorted({q["config_sha256"] for q in rr}),check_counts=dict(Counter(q["status"] for q in rr)))
+    result=dict(unit=unit,source=dict(path=path,git_blob=s["git_blob"],sha256=s["sha256"],bytes=s["bytes"]),status=status,reason=reason,typed_records=rr,config_ids=sorted({q["config_sha256"] for q in rr}),check_counts=dict(Counter(q["status"] for q in rr)))
+    if lane=="MODEL":result["model_inputs"]=model_inputs(result,src)
+    return result
 def schema_kind(k):
     if k.startswith("model_"):return "model"
     if k.startswith("png_"):return "texture"
@@ -244,13 +246,14 @@ def main(out,inputs,profile="baseline"):
         req(len(model_rows)==64 and c.one(db,"SELECT count(*) AS n FROM analysis_snapshot")["n"]==64,"model domain denominator")
         if profile=="geometry":
             req(domain["model_element"]>0 and domain["model_face"]>0,"geometry path not exercised")
-            req(c.one(db,"SELECT count(*) AS n FROM research_object WHERE object_kind='MODEL' AND asset_path='assets/minecraft/models/block/cube.json'")["n"]==1,"cube probe absent")
-        for table,n in domain.items():req(c.one(db,"SELECT count(*) AS n FROM "+table)["n"]==n,"extra domain rows")
+            req(c.one(db,"SELECT count(*) AS n FROM research_object WHERE object_kind='MODEL' AND object_id='model' AND asset_path='assets/minecraft/models/block/cube.json'")["n"]==1,"cube probe absent")
+        for table in ORDER:req(c.one(db,"SELECT count(*) AS n FROM "+table)["n"]==domain[table],"extra domain rows")
+        req(domain["root_models"]==64 and domain["root_inherited"]>0 and domain["resolved_face_bindings"]>0,"inheritance/binding not exercised")
         before=c.logical_db_digest(db)
         def tamper():
             with dbapi.write_transaction(db):
                 v=model_rows[0];q=json.loads(v["actual_json"]);snap=snapshot_id(v["attempt_id"],q)
-                db.execute("UPDATE model_definition SET parent_raw='wrong:tamper' WHERE snapshot_id=?",(snap,))
+                db.execute("UPDATE model_definition SET parent_raw='wrong:tamper' WHERE snapshot_id=? AND object_id='model'",(snap,))
                 audit_model(db,SID,v["attempt_id"],q,v["evidence_id"])
         req(reject(tamper) and c.logical_db_digest(db)==before,"domain tamper accepted");controls["domain_tamper_rejected"]+=1
         if profile=="geometry":
@@ -264,6 +267,16 @@ def main(out,inputs,profile="baseline"):
                         audit_model(db,SID,v["attempt_id"],json.loads(v["actual_json"]),v["evidence_id"])
                 req(reject(domain_mutation) and c.logical_db_digest(db)==before,"geometry/UV mutation accepted")
                 controls["geometry_tamper_rejected"]+=1
+        for table,update in (("model_definition","provider_id=NULL,resolution='UNKNOWN'"),("face_binding","transformed_uv_json='[[0,0],[0,0],[0,0],[0,0]]'"),("face_binding","texture_id=NULL,resolution='UNKNOWN',uv_status='HOLD'")):
+            where="object_id='model' AND provider_id IS NOT NULL AND provider_id<>'model'" if table=="model_definition" else "resolution='RESOLVED'"
+            rr=c.one(db,"SELECT snapshot_id,object_id FROM "+table+" WHERE "+where+" ORDER BY snapshot_id,object_id LIMIT 1")
+            def mutation():
+                with dbapi.write_transaction(db):
+                    db.execute("UPDATE "+table+" SET "+update+" WHERE snapshot_id=? AND object_id=?",(rr["snapshot_id"],rr["object_id"]))
+                    v=next(v for v in model_rows if snapshot_id(v["attempt_id"],json.loads(v["actual_json"]))==rr["snapshot_id"])
+                    audit_model(db,SID,v["attempt_id"],json.loads(v["actual_json"]),v["evidence_id"])
+            req(reject(mutation) and c.logical_db_digest(db)==before,"resolved domain mutation accepted")
+            controls["resolved_domain_tamper_rejected"]+=1
         logical=c.logical_db_digest(db)
         # Backup actual DB only after all probe writes. Orphan evidence from rollback is not transferred.
         transfer=out/"verified";transfer.mkdir()
@@ -273,7 +286,7 @@ def main(out,inputs,profile="baseline"):
         for e in manifest["evidence"]:
             p=transfer/e["locator"];p.parent.mkdir(exist_ok=True);shutil.copyfile(root/e["locator"],p)
         (transfer/"manifest.json").write_bytes(enc(dict(identity=identity,manifest=manifest,db_sha256=sha((transfer/"fixture.sqlite").read_bytes()))))
-        result=dict(status="PASS_BOUNDED_P02_QUEUE_WRITER",approval="PREFLIGHT_ONLY",registered_sources=len(src),core_sources=sum(q["disposition"]=="CORE" for q in src.values()),registered_batches=len(batches),registered_units=len(units),lane_counts=dict(Counter(q["lane"] for q in units.values())),typed_population=sum(typed.values()),typed_kinds=dict(typed),schema=schema,declared_model_domain=dict(domain),model_domain_limit="declared original fields only; inherited provider/face binding, transformed UV, texture/state/render/semantic domain writes pending; no raw original bytes copied; no design knowledge approval",probe_batches=summaries,controls=dict(controls),profile=profile,written_units=expected_units,checkpoints=expected_checkpoints,max_checkpoint=MAX,untested_units=len(units)-expected_units,typed_records_written=sum(q["typed_records"] for q in summaries.values()),rights="UNKNOWN",integrity="ok",foreign_key_violations=0,db_sha256=sha((transfer/"fixture.sqlite").read_bytes()),manifest_sha256=sha((transfer/"manifest.json").read_bytes()),logical_db_sha256=sha(enc(logical)),identity=identity,limits="Fixed probe profile in isolated DB, not execution of ordered research queue; all typed records mapped, only selected units stored. Declared model tables populated only for selected MODEL probe. No production approvals, remaining domain writes or cross-job restore. P02/P03 remain PARTIAL.")
+        result=dict(status="PASS_BOUNDED_P02_QUEUE_WRITER",approval="PREFLIGHT_ONLY",registered_sources=len(src),core_sources=sum(q["disposition"]=="CORE" for q in src.values()),registered_batches=len(batches),registered_units=len(units),lane_counts=dict(Counter(q["lane"] for q in units.values())),typed_population=sum(typed.values()),typed_kinds=dict(typed),schema=schema,model_graph_domain=dict(domain),model_domain_limit="model-local graph, texture definitions and face UV candidates only; P04 provider digest checked; no independent new state rotation/uvlock, frame, atlas, tint or render approval; no raw original bytes copied; no design knowledge approval",probe_batches=summaries,controls=dict(controls),profile=profile,written_units=expected_units,checkpoints=expected_checkpoints,max_checkpoint=MAX,untested_units=len(units)-expected_units,typed_records_written=sum(q["typed_records"] for q in summaries.values()),rights="UNKNOWN",integrity="ok",foreign_key_violations=0,db_sha256=sha((transfer/"fixture.sqlite").read_bytes()),manifest_sha256=sha((transfer/"manifest.json").read_bytes()),logical_db_sha256=sha(enc(logical)),identity=identity,limits="Fixed probe profile in isolated DB, not execution of ordered research queue; all typed records mapped, only selected units stored. Model-local graph tables populated only for selected MODEL probe. No production approvals, remaining domain writes or cross-job restore. P02/P03 remain PARTIAL.")
     (transfer/"summary.json").write_bytes(enc(result));print("VAN001_QUEUE_WRITER "+c.canonical(result),flush=True)
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--out",type=Path,required=True);p.add_argument("--inputs",type=Path,required=True);p.add_argument("--profile",choices=tuple(PROFILES),default="baseline");a=p.parse_args();main(a.out,a.inputs,a.profile)
