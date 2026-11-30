@@ -31,6 +31,7 @@ jobs:
           cp "$RUNNER_TEMP/environment.json" "$RUNNER_TEMP/synthetic/"
           python scripts/vanilla_presurvey/van001_p05_synthetic_audit.py inspect "$RUNNER_TEMP/synthetic"
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: van001-p05-synthetic-a
           path: ${{ runner.temp }}/synthetic/
@@ -58,6 +59,7 @@ jobs:
           cp "$RUNNER_TEMP/environment.json" "$RUNNER_TEMP/synthetic/"
           python scripts/vanilla_presurvey/van001_p05_synthetic_audit.py inspect "$RUNNER_TEMP/synthetic"
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: van001-p05-synthetic-b
           path: ${{ runner.temp }}/synthetic/

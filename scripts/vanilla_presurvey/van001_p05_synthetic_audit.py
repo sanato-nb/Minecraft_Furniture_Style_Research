@@ -1,5 +1,5 @@
 """Read-only candidate comparison, actual wheel tamper control and synthetic render audit."""
-import argparse,hashlib,io,json,os,shutil,subprocess,sys,tempfile
+import argparse,hashlib,io,json,os,shutil,struct,subprocess,sys,tempfile
 from pathlib import Path
 import van001_p05_env_verify as v
 def req(x,msg):v.req(x,msg)
@@ -35,6 +35,17 @@ def decode(p):
     req((w,h,data)==(pw,ph,b"".join(bytes(row) for row in rows)),"dual decode")
     return raw,w,h,data
 def color(x,y):return bytes((19+x*29,17+y*31,23+((x*3+y*5)%8)*27,255))
+def chunks(raw):
+    i=8;out=[]
+    while i<len(raw):
+        n=struct.unpack(">I",raw[i:i+4])[0];kind=raw[i+4:i+8].decode("ascii");body=raw[i+8:i+8+n]
+        req(i+12+n<=len(raw),"chunk length");out.append(dict(kind=kind,bytes=n,sha256=sha(body)));i+=n+12
+    req(i==len(raw),"chunk end");return out
+def diff(a,b):
+    ar,aw,ah,ad=decode(a);br,bw,bh,bd=decode(b)
+    req((aw,ah)==(bw,bh),"dimensions differ")
+    px=[(ad[i:i+4],bd[i:i+4]) for i in range(0,len(ad),4)]
+    return dict(png=ar==br,rgba=ad==bd,pixel_mismatches=sum(x!=y for x,y in px),visible_rgb_mismatches=sum(x[:3]!=y[:3] and (x[3] or y[3]) for x,y in px),alpha_mismatches=sum(x[3]!=y[3] for x,y in px),transparent_rgb_mismatches=sum(x[3]==y[3]==0 and x[:3]!=y[:3] for x,y in px),chunks_a=chunks(ar),chunks_b=chunks(br))
 def inspect(root):
     env=json.loads((root/"environment.json").read_bytes())
     r=json.loads((root/"render.json").read_bytes())
@@ -60,17 +71,18 @@ def inspect(root):
                 req(bad==0 and flipped==4096,"plane independent oracle "+str((bad,flipped)))
                 metrics.update(oracle_mismatch=bad,flipped_mismatch=flipped)
             cases[f]=metrics
-        req(cases[name+"_0.png"]==cases[name+"_1.png"],"within job repeat mismatch "+name)
     req(set(r["cases"])==set(cases),"case set")
-    return dict(environment=env,render=r,cases=cases)
+    repeats={name:diff(root/(name+"_0.png"),root/(name+"_1.png")) for name in ("plane","assembly")}
+    return dict(environment=env,render=r,cases=cases,repeats=repeats)
 def compare(a,b):
     x,y=inspect(a),inspect(b);e,f=x["environment"],y["environment"]
     req(e["job"]["GITHUB_RUN_ID"]==f["job"]["GITHUB_RUN_ID"] and e["job"]["GITHUB_SHA"]==f["job"]["GITHUB_SHA"] and e["job"]["GITHUB_JOB"]!=f["job"]["GITHUB_JOB"],"not separate jobs")
     drift=v.compare(e,f);req(set(drift)<= {"platform"},"unexpected cross job environment difference")
-    matches={}
-    for name in x["cases"]:
-        a_=x["cases"][name];b_=y["cases"][name];matches[name]=dict(png=a_["png_sha256"]==b_["png_sha256"],rgba=a_["rgba_sha256"]==b_["rgba_sha256"])
-    report=dict(status="PASS_SYNTHETIC_MATCH" if all(m["rgba"] and m["png"] for m in matches.values()) else "HOLD_SYNTHETIC_DRIFT",strict_candidate_status="HOLD_IF_PLATFORM_DIFFERS",host_distinct=e["platform"]!=f["platform"],platforms=[e["platform"],f["platform"]],candidate_differences=[e["strict_differences"],f["strict_differences"]],cross_job_drift=drift,jobs=[e["job"],f["job"]],devices=[x["render"]["device"],y["render"]["device"]],cases=[x["cases"],y["cases"]],matches=matches,synthetic_renders=8,minecraft_renders=0,gate="PARTIAL_READ_ONLY")
+    matches={name:diff(a/name,b/name) for name in x["cases"]}
+    all_pairs=list(matches.values())+list(x["repeats"].values())+list(y["repeats"].values())
+    pixel_pass=all(m["rgba"] for m in all_pairs)
+    byte_pass=all(m["png"] for m in all_pairs)
+    report=dict(status="PASS_SYNTHETIC_MATCH" if pixel_pass and byte_pass else "HOLD_PNG_BYTE_DRIFT" if pixel_pass else "HOLD_SYNTHETIC_PIXEL_DRIFT",pixel_pass=pixel_pass,byte_pass=byte_pass,repeats=[x["repeats"],y["repeats"]],strict_candidate_status="HOLD_IF_PLATFORM_DIFFERS",host_distinct=e["platform"]!=f["platform"],platforms=[e["platform"],f["platform"]],candidate_differences=[e["strict_differences"],f["strict_differences"]],cross_job_drift=drift,jobs=[e["job"],f["job"]],devices=[x["render"]["device"],y["render"]["device"]],cases=[x["cases"],y["cases"]],matches=matches,synthetic_renders=8,minecraft_renders=0,gate="PARTIAL_READ_ONLY")
     print("VAN001_P05_SYNTHETIC "+canon(report),flush=True)
     req(report["status"]=="PASS_SYNTHETIC_MATCH","synthetic output drift")
 if __name__=="__main__":
@@ -78,5 +90,5 @@ if __name__=="__main__":
     if a.mode=="preinstall":preinstall(a.paths[0])
     elif a.mode=="env":env(a.paths[0])
     elif a.mode=="inspect":
-        q=inspect(a.paths[0]);print("VAN001_P05_SYNTHETIC_LOCAL "+canon({k:q[k] for k in ("render","cases")}),flush=True)
+        q=inspect(a.paths[0]);print("VAN001_P05_SYNTHETIC_LOCAL "+canon({k:q[k] for k in ("render","cases","repeats")}),flush=True)
     else:compare(*a.paths)
