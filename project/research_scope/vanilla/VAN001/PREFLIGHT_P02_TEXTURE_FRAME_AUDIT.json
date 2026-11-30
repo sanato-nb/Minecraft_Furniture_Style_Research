@@ -1,0 +1,945 @@
+{
+  "stage": "11-A P02-B01 PNG·애니메이션 프레임 및 선언 재생순서 writer 제한 검증",
+  "gate": "PARTIAL",
+  "tested_head": "0a71730fc4cc7738e93669e95f8c6ca7fb9a0ec8",
+  "run": 46350927596,
+  "conclusion": "success",
+  "locks": [
+    {
+      "name": "SCOPE_LOCK_V1.json",
+      "sha": "f062658c88c404393befbe3cb7a796f6fb94a0f0"
+    },
+    {
+      "name": "EXECUTION_PLAN_V1.json",
+      "sha": "0a6fa978c55678680e84cceeb7fc70ba18a84521"
+    }
+  ],
+  "results": [
+    {
+      "job": 141624032848,
+      "profile": "state",
+      "summary": {
+        "approval": "PREFLIGHT_ONLY",
+        "checkpoints": 4,
+        "controls": {
+          "cap": 1,
+          "collision": 1,
+          "dependency_barrier": 1,
+          "gap": 1,
+          "idempotent": 1,
+          "operation_barrier": 1,
+          "partial_replay_rejected": 1,
+          "probe_isolation": 1,
+          "rollback": 1,
+          "state_domain_tamper_rejected": 4
+        },
+        "core_sources": 4768,
+        "db_sha256": "611a39001718f5fc0527acfbeaeb3b7df3b9e28b32d6ebd55020b080513ce2b9",
+        "foreign_key_violations": 0,
+        "identity": {
+          "approval": "PREFLIGHT_ONLY",
+          "closure": "a5c4cbb1d41402cb79e417df167d546c1207950d",
+          "code": {
+            ".github/workflows/van001-p02-queue-writer.yml": "2516698174e3df1e4cbda4026fdebe6462627d609cebe55f998112e17c2de722",
+            "project/design/research_db/DBD001/design_contract.py": "696311fb38ff8f64d286d910930473841b45c8afc0d9df01848c0489b380e4b4",
+            "project/design/research_db/DBD001/schema_proposal.sql": "69dcad13a9bff7b7ba3020820bd321fd4397d268bef5399c6b2b5198151905ef",
+            "project/research_scope/vanilla/VAN001/PREFLIGHT_P04_B1_OFFICIAL.tsv": "19e03f220055bf9f912b94666becc9109434baf4a232862b8d6822e5441da8ee",
+            "project/research_scope/vanilla/VAN001/PREFLIGHT_P04_B3_OFFICIAL.tsv": "f9fc859f48cc6e84c57ca7ddd074ec00fe1cdf3e9342e2adec20b0ff5a530815",
+            "project/research_scope/vanilla/VAN001/PREFLIGHT_P04_D1_ANIMATION.jsonl": "e4595ab89e198d38018888f1de6e2a8b889204b2fb7a14c9e51b165b9b988aca",
+            "scripts/vanilla_presurvey/van001_dispatch_audit.py": "258f2c370aa66d7e70bc07cb6397556cac6e577684c2d74d6aefe09f3877f126",
+            "scripts/vanilla_presurvey/van001_math_compare.py": "272fa8f5b5fb5ef37543c40ec3e2a780cd6bdfbc2530ff44ac0a7e2b54f1566f",
+            "scripts/vanilla_presurvey/van001_model_domain.py": "fb932e047b7399f40cae381eff56158a68ea28e86eba95f08ed13f003a9b6e3b",
+            "scripts/vanilla_presurvey/van001_p04_writer.py": "b59215020d1bfe16d36784dd73add16f25b2cdd283513a0dd984641aa4cb4362",
+            "scripts/vanilla_presurvey/van001_preflight.py": "8ca7e0792ea68c49469d3b66e980b29e2a02ce7c77f7a809e0244cb6bea73a77",
+            "scripts/vanilla_presurvey/van001_queue_writer.py": "18c47eff4efcfeaa8105000773bedeb62acea0caf0a1167b78f1acd620af5a2c",
+            "scripts/vanilla_presurvey/van001_state_domain.py": "44ce6f6580e26cdb2003d4a15722dc41d2874f985650f8138a0baab215dd14f7",
+            "scripts/vanilla_presurvey/van001_state_mesh_pin.py": "584d2ce8aedfeeb11c45107aed44eb6bdce5ba9250d0bfa9b1f722201c4e8d93",
+            "scripts/vanilla_presurvey/van001_texture_domain.py": "85e4b9a7bccf8820b7031fb40d24e589e7253fe2f0c9ecd7a6f085e6ffeaef34",
+            "scripts/vanilla_presurvey/van001_texture_slots.py": "06b548f28462952cc7ac857f9711106a639387e05c2cca70ec1e0b126fe4ce1e",
+            "scripts/vanilla_presurvey/van001_texture_trace.py": "fe97cea3a5f93875b0a45e23321730cb50ba038d128ba83115c320abbeda9591",
+            "scripts/vanilla_presurvey/van001_texture_trace_audit.py": "05f39a31661f9a73a0b93d4ae4bcf6fd30159b5c9d52a6e36a6b1538b5acfe6e",
+            "src/mcfr/research_db.py": "d26c8e7f71651bfb7cc21bbfc487cd6813471de5472a595de2748479ce85c527",
+            "src/mcfr/research_schema.sql": "48c6ba64dc670b2a016cda9826d639ed2f910171eb0b56e03ad31be92be46dd3",
+            "src/mcfr/research_schema_v2.sql": "905a39271f934d9dcf5bbf8c126612e943119f5068281fa25b2abf5f1f50e5d1",
+            "src/mcfr/research_schema_v3.sql": "91a9f4551d6cfbbfcaff74c8045960528709c124e94ea06b818c15028390c056",
+            "src/mcfr/research_schema_v4.sql": "a914f48c1f16852c4861a705f7e1e56232858f3781344034255e966ca58ee792"
+          },
+          "config_sha256": "c9b84c4d201220d5b27e615cbc1877c4c2f9d5e1deeed079cc7995cc54ad65e0",
+          "max_batches": 4,
+          "max_checkpoint": 16,
+          "pillow": "11.3.0",
+          "plan": "0a6fa978c55678680e84cceeb7fc70ba18a84521",
+          "probe_batches": [
+            "STATE-0001"
+          ],
+          "pypng": "0.20220715.0",
+          "python": "3.12.16",
+          "queue_sha256": "fce322a49f7b6501ab3bbf31973c5774dc7e8ceff7af456196a3318cd94e0d85",
+          "scope": "f062658c88c404393befbe3cb7a796f6fb94a0f0",
+          "sqlite": "3.45.1",
+          "stop_minutes": 35,
+          "typed_ledger_hashes": {
+            "census_dispatch": "2ff3df37bfe60b594b38bc74b8cc22eb1932b737d17af820da28e9ee24eba684",
+            "shader_draw_dispatch": "05dffba7237141e6ac9f480d46253f4c07dadd2b9deaf66fde3af0374eefe7c6",
+            "shader_sample_dispatch": "edb012b625ab1b4d81adcf868981fac5891fc6d06596c863b4cba0e00e43684f",
+            "uv_dispatch": "bc6995524d42e4712c3d52d2a7ad9f290da3dc7d8369853feda78f067455546b",
+            "vertex_dispatch": "8e3d3bb6a68920227be6fc549a53a4062d61c2d7fb2d67f84934b4725244f86c"
+          }
+        },
+        "integrity": "ok",
+        "lane_counts": {
+          "MODEL": 2390,
+          "RENDER": 15284,
+          "SEMANTIC": 2390,
+          "SOURCE": 10308,
+          "STATE": 1168,
+          "TEXTURE": 1210
+        },
+        "limits": "Fixed probe profile in isolated DB, not execution of ordered research queue; all typed records mapped, only selected units stored. Model-local graph tables populated only for selected MODEL probe. No production approvals, remaining domain writes or cross-job restore. P02/P03 remain PARTIAL.",
+        "logical_db_sha256": "df727af3f55005c536d5ab353104fac9afdbb9e8485b15e5e237f72d0c8d9467",
+        "manifest_sha256": "c79e956964964e3f6c639de6d2c0afd91195fd2afe97eaf3367bb8f89230fff7",
+        "max_checkpoint": 16,
+        "model_domain_limit": "model-local graph, texture definitions and face UV candidates only; P04 provider digest checked; no independent new state rotation/uvlock, frame, atlas, tint or render approval; no raw original bytes copied; no design knowledge approval",
+        "model_graph_domain": {},
+        "probe_batches": {
+          "STATE-0001": {
+            "checkpoints": 4,
+            "last_position": 64,
+            "statuses": {
+              "HOLD": 12,
+              "PASS": 52
+            },
+            "typed_records": 13430,
+            "typed_statuses": {
+              "HOLD": 46,
+              "PASS": 13384
+            },
+            "units": 64
+          }
+        },
+        "profile": "state",
+        "registered_batches": 275,
+        "registered_sources": 10308,
+        "registered_units": 32750,
+        "rights": "UNKNOWN",
+        "schema": {
+          "area_map": 14,
+          "assets": 10028,
+          "tables": 51,
+          "unregistered": 280,
+          "v4_compatible": true
+        },
+        "state_domain_limit": "declared option snapshots only, original P04 row identities and new fixture comparison; no selected runtime or syntactic assembly, no final UV PASS",
+        "state_option_domain": {
+          "face_PARTIAL": 5618,
+          "faces": 5618,
+          "lock_changes_faces": 1432,
+          "mesh_PASS": 5618,
+          "options": 595,
+          "provider_hold": 10,
+          "provider_resolved": 585,
+          "rotated_options": 425,
+          "rows_analysis_snapshot": 595,
+          "rows_face_binding": 5618,
+          "rows_geometry_instance": 1205,
+          "rows_model_definition": 1439,
+          "rows_model_element": 1205,
+          "rows_model_face": 5618,
+          "rows_model_slot": 2464,
+          "rows_object_evidence": 17831,
+          "rows_reference_edge": 6462,
+          "rows_research_object": 17831,
+          "rows_state_application": 595,
+          "rows_state_definition": 595,
+          "rows_state_option": 595,
+          "rows_state_rule": 595,
+          "rows_texture_definition": 961,
+          "state_units": 64,
+          "uvlock_options": 184
+        },
+        "status": "PASS_BOUNDED_P02_QUEUE_WRITER",
+        "texture_domain": {},
+        "texture_domain_limit": "PNG/frame bytes and declared schedule only; sidecar units retain original typed verdict; no runtime animation/atlas/render approval",
+        "typed_kinds": {
+          "MESH_UV_CULLFACE": 73610,
+          "MODEL_PROVIDER": 2390,
+          "PNG_DECODE": 1111,
+          "PNG_FRAME_CENSUS": 1111,
+          "POSITION_DIRECTION": 73610,
+          "SHADER_DRAW": 4702,
+          "SHADER_UV_SAMPLE": 2946,
+          "STATE_APPLICATION": 19440,
+          "STATE_OPTION": 7592,
+          "STATE_SYNTAX": 9193,
+          "UNSUPPORTED_OPTION": 178,
+          "UNSUPPORTED_RENDER_SLOT": 350,
+          "UNSUPPORTED_TEXEL_SAMPLE": 834
+        },
+        "typed_population": 197067,
+        "typed_records_written": 13430,
+        "untested_units": 32686,
+        "written_units": 64
+      },
+      "local_direct_audit": {
+        "artifact": 15345853971,
+        "zip": "3bab00f079118c42104dfdc4d442f04773fcf407a9ad0bc62a799d86cef22d77",
+        "db": "611a39001718f5fc0527acfbeaeb3b7df3b9e28b32d6ebd55020b080513ce2b9",
+        "manifest": "c79e956964964e3f6c639de6d2c0afd91195fd2afe97eaf3367bb8f89230fff7",
+        "logical": "df727af3f55005c536d5ab353104fac9afdbb9e8485b15e5e237f72d0c8d9467",
+        "evidence": 9,
+        "results": 64,
+        "checkpoints": 4,
+        "typed": 13430,
+        "statuses": {
+          "HOLD": 12,
+          "PASS": 52
+        },
+        "crc": "PASS",
+        "integrity": "ok",
+        "foreign_key_violations": 0,
+        "logical_table_digests_verified": 51,
+        "schema": "MATCH",
+        "evidence_files": "MATCH",
+        "checkpoint_payload_identity": "MATCH",
+        "rights": "UNKNOWN"
+      }
+    },
+    {
+      "job": 141624033082,
+      "profile": "baseline",
+      "summary": {
+        "approval": "PREFLIGHT_ONLY",
+        "checkpoints": 28,
+        "controls": {
+          "cap": 4,
+          "collision": 4,
+          "dependency_barrier": 1,
+          "domain_tamper_rejected": 1,
+          "gap": 4,
+          "idempotent": 4,
+          "operation_barrier": 1,
+          "partial_replay_rejected": 4,
+          "probe_isolation": 1,
+          "resolved_domain_tamper_rejected": 3,
+          "rollback": 4
+        },
+        "core_sources": 4768,
+        "db_sha256": "2a7696342bd05fd4bb1c52086688ea99dae3e38b5d32d6748ea4de03029ff2eb",
+        "foreign_key_violations": 0,
+        "identity": {
+          "approval": "PREFLIGHT_ONLY",
+          "closure": "a5c4cbb1d41402cb79e417df167d546c1207950d",
+          "code": {
+            ".github/workflows/van001-p02-queue-writer.yml": "2516698174e3df1e4cbda4026fdebe6462627d609cebe55f998112e17c2de722",
+            "project/design/research_db/DBD001/design_contract.py": "696311fb38ff8f64d286d910930473841b45c8afc0d9df01848c0489b380e4b4",
+            "project/design/research_db/DBD001/schema_proposal.sql": "69dcad13a9bff7b7ba3020820bd321fd4397d268bef5399c6b2b5198151905ef",
+            "project/research_scope/vanilla/VAN001/PREFLIGHT_P04_B1_OFFICIAL.tsv": "19e03f220055bf9f912b94666becc9109434baf4a232862b8d6822e5441da8ee",
+            "project/research_scope/vanilla/VAN001/PREFLIGHT_P04_B3_OFFICIAL.tsv": "f9fc859f48cc6e84c57ca7ddd074ec00fe1cdf3e9342e2adec20b0ff5a530815",
+            "project/research_scope/vanilla/VAN001/PREFLIGHT_P04_D1_ANIMATION.jsonl": "e4595ab89e198d38018888f1de6e2a8b889204b2fb7a14c9e51b165b9b988aca",
+            "scripts/vanilla_presurvey/van001_dispatch_audit.py": "258f2c370aa66d7e70bc07cb6397556cac6e577684c2d74d6aefe09f3877f126",
+            "scripts/vanilla_presurvey/van001_math_compare.py": "272fa8f5b5fb5ef37543c40ec3e2a780cd6bdfbc2530ff44ac0a7e2b54f1566f",
+            "scripts/vanilla_presurvey/van001_model_domain.py": "fb932e047b7399f40cae381eff56158a68ea28e86eba95f08ed13f003a9b6e3b",
+            "scripts/vanilla_presurvey/van001_p04_writer.py": "b59215020d1bfe16d36784dd73add16f25b2cdd283513a0dd984641aa4cb4362",
+            "scripts/vanilla_presurvey/van001_preflight.py": "8ca7e0792ea68c49469d3b66e980b29e2a02ce7c77f7a809e0244cb6bea73a77",
+            "scripts/vanilla_presurvey/van001_queue_writer.py": "18c47eff4efcfeaa8105000773bedeb62acea0caf0a1167b78f1acd620af5a2c",
+            "scripts/vanilla_presurvey/van001_state_domain.py": "44ce6f6580e26cdb2003d4a15722dc41d2874f985650f8138a0baab215dd14f7",
+            "scripts/vanilla_presurvey/van001_state_mesh_pin.py": "584d2ce8aedfeeb11c45107aed44eb6bdce5ba9250d0bfa9b1f722201c4e8d93",
+            "scripts/vanilla_presurvey/van001_texture_domain.py": "85e4b9a7bccf8820b7031fb40d24e589e7253fe2f0c9ecd7a6f085e6ffeaef34",
+            "scripts/vanilla_presurvey/van001_texture_slots.py": "06b548f28462952cc7ac857f9711106a639387e05c2cca70ec1e0b126fe4ce1e",
+            "scripts/vanilla_presurvey/van001_texture_trace.py": "fe97cea3a5f93875b0a45e23321730cb50ba038d128ba83115c320abbeda9591",
+            "scripts/vanilla_presurvey/van001_texture_trace_audit.py": "05f39a31661f9a73a0b93d4ae4bcf6fd30159b5c9d52a6e36a6b1538b5acfe6e",
+            "src/mcfr/research_db.py": "d26c8e7f71651bfb7cc21bbfc487cd6813471de5472a595de2748479ce85c527",
+            "src/mcfr/research_schema.sql": "48c6ba64dc670b2a016cda9826d639ed2f910171eb0b56e03ad31be92be46dd3",
+            "src/mcfr/research_schema_v2.sql": "905a39271f934d9dcf5bbf8c126612e943119f5068281fa25b2abf5f1f50e5d1",
+            "src/mcfr/research_schema_v3.sql": "91a9f4551d6cfbbfcaff74c8045960528709c124e94ea06b818c15028390c056",
+            "src/mcfr/research_schema_v4.sql": "a914f48c1f16852c4861a705f7e1e56232858f3781344034255e966ca58ee792"
+          },
+          "config_sha256": "c9b84c4d201220d5b27e615cbc1877c4c2f9d5e1deeed079cc7995cc54ad65e0",
+          "max_batches": 4,
+          "max_checkpoint": 16,
+          "pillow": "11.3.0",
+          "plan": "0a6fa978c55678680e84cceeb7fc70ba18a84521",
+          "probe_batches": [
+            "SOURCE-0001",
+            "MODEL-0001",
+            "TEXTURE-0001",
+            "STATE-0001"
+          ],
+          "pypng": "0.20220715.0",
+          "python": "3.12.16",
+          "queue_sha256": "fce322a49f7b6501ab3bbf31973c5774dc7e8ceff7af456196a3318cd94e0d85",
+          "scope": "f062658c88c404393befbe3cb7a796f6fb94a0f0",
+          "sqlite": "3.45.1",
+          "stop_minutes": 35,
+          "typed_ledger_hashes": {
+            "census_dispatch": "2ff3df37bfe60b594b38bc74b8cc22eb1932b737d17af820da28e9ee24eba684",
+            "shader_draw_dispatch": "05dffba7237141e6ac9f480d46253f4c07dadd2b9deaf66fde3af0374eefe7c6",
+            "shader_sample_dispatch": "edb012b625ab1b4d81adcf868981fac5891fc6d06596c863b4cba0e00e43684f",
+            "uv_dispatch": "bc6995524d42e4712c3d52d2a7ad9f290da3dc7d8369853feda78f067455546b",
+            "vertex_dispatch": "8e3d3bb6a68920227be6fc549a53a4062d61c2d7fb2d67f84934b4725244f86c"
+          }
+        },
+        "integrity": "ok",
+        "lane_counts": {
+          "MODEL": 2390,
+          "RENDER": 15284,
+          "SEMANTIC": 2390,
+          "SOURCE": 10308,
+          "STATE": 1168,
+          "TEXTURE": 1210
+        },
+        "limits": "Fixed probe profile in isolated DB, not execution of ordered research queue; all typed records mapped, only selected units stored. Model-local graph tables populated only for selected MODEL probe. No production approvals, remaining domain writes or cross-job restore. P02/P03 remain PARTIAL.",
+        "logical_db_sha256": "d34a945302dc18b1f6adf660a99b7ce48df5b3596f2b9c845aac40e62ef7eb0e",
+        "manifest_sha256": "10dc16f917f465b1f735754e1e8215c5bd212044e280fd6deb80e549f4e71234",
+        "max_checkpoint": 16,
+        "model_domain_limit": "model-local graph, texture definitions and face UV candidates only; P04 provider digest checked; no independent new state rotation/uvlock, frame, atlas, tint or render approval; no raw original bytes copied; no design knowledge approval",
+        "model_graph_domain": {
+          "analysis_snapshot": 64,
+          "face_binding": 540,
+          "geometry_instance": 113,
+          "hold_face_bindings": 0,
+          "model_definition": 158,
+          "model_element": 113,
+          "model_face": 540,
+          "model_slot": 206,
+          "object_evidence": 1609,
+          "reference_edge": 634,
+          "research_object": 1609,
+          "resolved_face_bindings": 540,
+          "root_inherited": 61,
+          "root_models": 64,
+          "root_provider_resolved": 61,
+          "texture_definition": 81
+        },
+        "probe_batches": {
+          "MODEL-0001": {
+            "checkpoints": 4,
+            "last_position": 64,
+            "statuses": {
+              "HOLD": 3,
+              "PASS": 61
+            },
+            "typed_records": 64,
+            "typed_statuses": {
+              "HOLD": 3,
+              "PASS": 61
+            },
+            "units": 64
+          },
+          "SOURCE-0001": {
+            "checkpoints": 16,
+            "last_position": 256,
+            "statuses": {
+              "PASS": 256
+            },
+            "typed_records": 0,
+            "typed_statuses": {},
+            "units": 256
+          },
+          "STATE-0001": {
+            "checkpoints": 4,
+            "last_position": 64,
+            "statuses": {
+              "HOLD": 12,
+              "PASS": 52
+            },
+            "typed_records": 13430,
+            "typed_statuses": {
+              "HOLD": 46,
+              "PASS": 13384
+            },
+            "units": 64
+          },
+          "TEXTURE-0001": {
+            "checkpoints": 4,
+            "last_position": 64,
+            "statuses": {
+              "HOLD": 5,
+              "PASS": 59
+            },
+            "typed_records": 118,
+            "typed_statuses": {
+              "PASS": 118
+            },
+            "units": 64
+          }
+        },
+        "profile": "baseline",
+        "registered_batches": 275,
+        "registered_sources": 10308,
+        "registered_units": 32750,
+        "rights": "UNKNOWN",
+        "schema": {
+          "area_map": 14,
+          "assets": 10028,
+          "tables": 51,
+          "unregistered": 280,
+          "v4_compatible": true
+        },
+        "state_domain_limit": "declared option snapshots only, original P04 row identities and new fixture comparison; no selected runtime or syntactic assembly, no final UV PASS",
+        "state_option_domain": {},
+        "status": "PASS_BOUNDED_P02_QUEUE_WRITER",
+        "texture_domain": {},
+        "texture_domain_limit": "PNG/frame bytes and declared schedule only; sidecar units retain original typed verdict; no runtime animation/atlas/render approval",
+        "typed_kinds": {
+          "MESH_UV_CULLFACE": 73610,
+          "MODEL_PROVIDER": 2390,
+          "PNG_DECODE": 1111,
+          "PNG_FRAME_CENSUS": 1111,
+          "POSITION_DIRECTION": 73610,
+          "SHADER_DRAW": 4702,
+          "SHADER_UV_SAMPLE": 2946,
+          "STATE_APPLICATION": 19440,
+          "STATE_OPTION": 7592,
+          "STATE_SYNTAX": 9193,
+          "UNSUPPORTED_OPTION": 178,
+          "UNSUPPORTED_RENDER_SLOT": 350,
+          "UNSUPPORTED_TEXEL_SAMPLE": 834
+        },
+        "typed_population": 197067,
+        "typed_records_written": 13612,
+        "untested_units": 32302,
+        "written_units": 448
+      },
+      "local_direct_audit": {
+        "artifact": 15346890043,
+        "zip": "8f65b627426704dfbb06cbb3429737158f026f1aeb9ff0b0ff57b656d4cfd77e",
+        "db": "2a7696342bd05fd4bb1c52086688ea99dae3e38b5d32d6748ea4de03029ff2eb",
+        "manifest": "10dc16f917f465b1f735754e1e8215c5bd212044e280fd6deb80e549f4e71234",
+        "logical": "d34a945302dc18b1f6adf660a99b7ce48df5b3596f2b9c845aac40e62ef7eb0e",
+        "evidence": 33,
+        "results": 448,
+        "checkpoints": 28,
+        "typed": 13612,
+        "statuses": {
+          "HOLD": 20,
+          "PASS": 428
+        },
+        "crc": "PASS",
+        "integrity": "ok",
+        "foreign_key_violations": 0,
+        "logical_table_digests_verified": 51,
+        "schema": "MATCH",
+        "evidence_files": "MATCH",
+        "checkpoint_payload_identity": "MATCH",
+        "rights": "UNKNOWN"
+      }
+    },
+    {
+      "job": 141624033109,
+      "profile": "geometry",
+      "summary": {
+        "approval": "PREFLIGHT_ONLY",
+        "checkpoints": 4,
+        "controls": {
+          "cap": 1,
+          "collision": 1,
+          "dependency_barrier": 1,
+          "domain_tamper_rejected": 1,
+          "gap": 1,
+          "geometry_tamper_rejected": 2,
+          "idempotent": 1,
+          "operation_barrier": 1,
+          "partial_replay_rejected": 1,
+          "probe_isolation": 1,
+          "resolved_domain_tamper_rejected": 3,
+          "rollback": 1
+        },
+        "core_sources": 4768,
+        "db_sha256": "1ca616db03dac88dc22fcfbeca6c358eaa64a36a2432f0ba24edb76dbe23c5b6",
+        "foreign_key_violations": 0,
+        "identity": {
+          "approval": "PREFLIGHT_ONLY",
+          "closure": "a5c4cbb1d41402cb79e417df167d546c1207950d",
+          "code": {
+            ".github/workflows/van001-p02-queue-writer.yml": "2516698174e3df1e4cbda4026fdebe6462627d609cebe55f998112e17c2de722",
+            "project/design/research_db/DBD001/design_contract.py": "696311fb38ff8f64d286d910930473841b45c8afc0d9df01848c0489b380e4b4",
+            "project/design/research_db/DBD001/schema_proposal.sql": "69dcad13a9bff7b7ba3020820bd321fd4397d268bef5399c6b2b5198151905ef",
+            "project/research_scope/vanilla/VAN001/PREFLIGHT_P04_B1_OFFICIAL.tsv": "19e03f220055bf9f912b94666becc9109434baf4a232862b8d6822e5441da8ee",
+            "project/research_scope/vanilla/VAN001/PREFLIGHT_P04_B3_OFFICIAL.tsv": "f9fc859f48cc6e84c57ca7ddd074ec00fe1cdf3e9342e2adec20b0ff5a530815",
+            "project/research_scope/vanilla/VAN001/PREFLIGHT_P04_D1_ANIMATION.jsonl": "e4595ab89e198d38018888f1de6e2a8b889204b2fb7a14c9e51b165b9b988aca",
+            "scripts/vanilla_presurvey/van001_dispatch_audit.py": "258f2c370aa66d7e70bc07cb6397556cac6e577684c2d74d6aefe09f3877f126",
+            "scripts/vanilla_presurvey/van001_math_compare.py": "272fa8f5b5fb5ef37543c40ec3e2a780cd6bdfbc2530ff44ac0a7e2b54f1566f",
+            "scripts/vanilla_presurvey/van001_model_domain.py": "fb932e047b7399f40cae381eff56158a68ea28e86eba95f08ed13f003a9b6e3b",
+            "scripts/vanilla_presurvey/van001_p04_writer.py": "b59215020d1bfe16d36784dd73add16f25b2cdd283513a0dd984641aa4cb4362",
+            "scripts/vanilla_presurvey/van001_preflight.py": "8ca7e0792ea68c49469d3b66e980b29e2a02ce7c77f7a809e0244cb6bea73a77",
+            "scripts/vanilla_presurvey/van001_queue_writer.py": "18c47eff4efcfeaa8105000773bedeb62acea0caf0a1167b78f1acd620af5a2c",
+            "scripts/vanilla_presurvey/van001_state_domain.py": "44ce6f6580e26cdb2003d4a15722dc41d2874f985650f8138a0baab215dd14f7",
+            "scripts/vanilla_presurvey/van001_state_mesh_pin.py": "584d2ce8aedfeeb11c45107aed44eb6bdce5ba9250d0bfa9b1f722201c4e8d93",
+            "scripts/vanilla_presurvey/van001_texture_domain.py": "85e4b9a7bccf8820b7031fb40d24e589e7253fe2f0c9ecd7a6f085e6ffeaef34",
+            "scripts/vanilla_presurvey/van001_texture_slots.py": "06b548f28462952cc7ac857f9711106a639387e05c2cca70ec1e0b126fe4ce1e",
+            "scripts/vanilla_presurvey/van001_texture_trace.py": "fe97cea3a5f93875b0a45e23321730cb50ba038d128ba83115c320abbeda9591",
+            "scripts/vanilla_presurvey/van001_texture_trace_audit.py": "05f39a31661f9a73a0b93d4ae4bcf6fd30159b5c9d52a6e36a6b1538b5acfe6e",
+            "src/mcfr/research_db.py": "d26c8e7f71651bfb7cc21bbfc487cd6813471de5472a595de2748479ce85c527",
+            "src/mcfr/research_schema.sql": "48c6ba64dc670b2a016cda9826d639ed2f910171eb0b56e03ad31be92be46dd3",
+            "src/mcfr/research_schema_v2.sql": "905a39271f934d9dcf5bbf8c126612e943119f5068281fa25b2abf5f1f50e5d1",
+            "src/mcfr/research_schema_v3.sql": "91a9f4551d6cfbbfcaff74c8045960528709c124e94ea06b818c15028390c056",
+            "src/mcfr/research_schema_v4.sql": "a914f48c1f16852c4861a705f7e1e56232858f3781344034255e966ca58ee792"
+          },
+          "config_sha256": "c9b84c4d201220d5b27e615cbc1877c4c2f9d5e1deeed079cc7995cc54ad65e0",
+          "max_batches": 4,
+          "max_checkpoint": 16,
+          "pillow": "11.3.0",
+          "plan": "0a6fa978c55678680e84cceeb7fc70ba18a84521",
+          "probe_batches": [
+            "MODEL-0010"
+          ],
+          "pypng": "0.20220715.0",
+          "python": "3.12.16",
+          "queue_sha256": "fce322a49f7b6501ab3bbf31973c5774dc7e8ceff7af456196a3318cd94e0d85",
+          "scope": "f062658c88c404393befbe3cb7a796f6fb94a0f0",
+          "sqlite": "3.45.1",
+          "stop_minutes": 35,
+          "typed_ledger_hashes": {
+            "census_dispatch": "2ff3df37bfe60b594b38bc74b8cc22eb1932b737d17af820da28e9ee24eba684",
+            "shader_draw_dispatch": "05dffba7237141e6ac9f480d46253f4c07dadd2b9deaf66fde3af0374eefe7c6",
+            "shader_sample_dispatch": "edb012b625ab1b4d81adcf868981fac5891fc6d06596c863b4cba0e00e43684f",
+            "uv_dispatch": "bc6995524d42e4712c3d52d2a7ad9f290da3dc7d8369853feda78f067455546b",
+            "vertex_dispatch": "8e3d3bb6a68920227be6fc549a53a4062d61c2d7fb2d67f84934b4725244f86c"
+          }
+        },
+        "integrity": "ok",
+        "lane_counts": {
+          "MODEL": 2390,
+          "RENDER": 15284,
+          "SEMANTIC": 2390,
+          "SOURCE": 10308,
+          "STATE": 1168,
+          "TEXTURE": 1210
+        },
+        "limits": "Fixed probe profile in isolated DB, not execution of ordered research queue; all typed records mapped, only selected units stored. Model-local graph tables populated only for selected MODEL probe. No production approvals, remaining domain writes or cross-job restore. P02/P03 remain PARTIAL.",
+        "logical_db_sha256": "d9d48bbc5d1bf87bcff033b5efe39dfeef1662389a557ae4caf6f69e869c259b",
+        "manifest_sha256": "2096381fd68a1136b19f2182ac91dc5bc713741445af70ec7f6eef42d383d42a",
+        "max_checkpoint": 16,
+        "model_domain_limit": "model-local graph, texture definitions and face UV candidates only; P04 provider digest checked; no independent new state rotation/uvlock, frame, atlas, tint or render approval; no raw original bytes copied; no design knowledge approval",
+        "model_graph_domain": {
+          "analysis_snapshot": 64,
+          "face_binding": 630,
+          "geometry_instance": 149,
+          "hold_face_bindings": 220,
+          "model_definition": 160,
+          "model_element": 152,
+          "model_face": 648,
+          "model_slot": 267,
+          "object_evidence": 1857,
+          "reference_edge": 726,
+          "research_object": 1857,
+          "resolved_face_bindings": 410,
+          "root_inherited": 44,
+          "root_models": 64,
+          "root_provider_resolved": 63,
+          "texture_definition": 54
+        },
+        "probe_batches": {
+          "MODEL-0010": {
+            "checkpoints": 4,
+            "last_position": 64,
+            "statuses": {
+              "HOLD": 1,
+              "PASS": 63
+            },
+            "typed_records": 64,
+            "typed_statuses": {
+              "HOLD": 1,
+              "PASS": 63
+            },
+            "units": 64
+          }
+        },
+        "profile": "geometry",
+        "registered_batches": 275,
+        "registered_sources": 10308,
+        "registered_units": 32750,
+        "rights": "UNKNOWN",
+        "schema": {
+          "area_map": 14,
+          "assets": 10028,
+          "tables": 51,
+          "unregistered": 280,
+          "v4_compatible": true
+        },
+        "state_domain_limit": "declared option snapshots only, original P04 row identities and new fixture comparison; no selected runtime or syntactic assembly, no final UV PASS",
+        "state_option_domain": {},
+        "status": "PASS_BOUNDED_P02_QUEUE_WRITER",
+        "texture_domain": {},
+        "texture_domain_limit": "PNG/frame bytes and declared schedule only; sidecar units retain original typed verdict; no runtime animation/atlas/render approval",
+        "typed_kinds": {
+          "MESH_UV_CULLFACE": 73610,
+          "MODEL_PROVIDER": 2390,
+          "PNG_DECODE": 1111,
+          "PNG_FRAME_CENSUS": 1111,
+          "POSITION_DIRECTION": 73610,
+          "SHADER_DRAW": 4702,
+          "SHADER_UV_SAMPLE": 2946,
+          "STATE_APPLICATION": 19440,
+          "STATE_OPTION": 7592,
+          "STATE_SYNTAX": 9193,
+          "UNSUPPORTED_OPTION": 178,
+          "UNSUPPORTED_RENDER_SLOT": 350,
+          "UNSUPPORTED_TEXEL_SAMPLE": 834
+        },
+        "typed_population": 197067,
+        "typed_records_written": 64,
+        "untested_units": 32686,
+        "written_units": 64
+      },
+      "local_direct_audit": {
+        "artifact": 15346381320,
+        "zip": "0ebfff87f8f26adc540c36a45a3ef34f31f4d0a3303b7ae7f9544c8dc29b1f87",
+        "db": "1ca616db03dac88dc22fcfbeca6c358eaa64a36a2432f0ba24edb76dbe23c5b6",
+        "manifest": "2096381fd68a1136b19f2182ac91dc5bc713741445af70ec7f6eef42d383d42a",
+        "logical": "d9d48bbc5d1bf87bcff033b5efe39dfeef1662389a557ae4caf6f69e869c259b",
+        "evidence": 9,
+        "results": 64,
+        "checkpoints": 4,
+        "typed": 64,
+        "statuses": {
+          "HOLD": 1,
+          "PASS": 63
+        },
+        "crc": "PASS",
+        "integrity": "ok",
+        "foreign_key_violations": 0,
+        "logical_table_digests_verified": 51,
+        "schema": "MATCH",
+        "evidence_files": "MATCH",
+        "checkpoint_payload_identity": "MATCH",
+        "rights": "UNKNOWN"
+      }
+    },
+    {
+      "job": 141624033140,
+      "profile": "texture",
+      "summary": {
+        "approval": "PREFLIGHT_ONLY",
+        "checkpoints": 12,
+        "controls": {
+          "cap": 3,
+          "collision": 3,
+          "dependency_barrier": 1,
+          "gap": 3,
+          "idempotent": 3,
+          "operation_barrier": 1,
+          "partial_replay_rejected": 3,
+          "probe_isolation": 1,
+          "rollback": 3,
+          "texture_domain_tamper_rejected": 5
+        },
+        "core_sources": 4768,
+        "db_sha256": "7b36cdd6e02c7397dc87e2750ace57557783d95d5b0c2a1b29f31771cd4f320d",
+        "foreign_key_violations": 0,
+        "identity": {
+          "approval": "PREFLIGHT_ONLY",
+          "closure": "a5c4cbb1d41402cb79e417df167d546c1207950d",
+          "code": {
+            ".github/workflows/van001-p02-queue-writer.yml": "2516698174e3df1e4cbda4026fdebe6462627d609cebe55f998112e17c2de722",
+            "project/design/research_db/DBD001/design_contract.py": "696311fb38ff8f64d286d910930473841b45c8afc0d9df01848c0489b380e4b4",
+            "project/design/research_db/DBD001/schema_proposal.sql": "69dcad13a9bff7b7ba3020820bd321fd4397d268bef5399c6b2b5198151905ef",
+            "project/research_scope/vanilla/VAN001/PREFLIGHT_P04_B1_OFFICIAL.tsv": "19e03f220055bf9f912b94666becc9109434baf4a232862b8d6822e5441da8ee",
+            "project/research_scope/vanilla/VAN001/PREFLIGHT_P04_B3_OFFICIAL.tsv": "f9fc859f48cc6e84c57ca7ddd074ec00fe1cdf3e9342e2adec20b0ff5a530815",
+            "project/research_scope/vanilla/VAN001/PREFLIGHT_P04_D1_ANIMATION.jsonl": "e4595ab89e198d38018888f1de6e2a8b889204b2fb7a14c9e51b165b9b988aca",
+            "scripts/vanilla_presurvey/van001_dispatch_audit.py": "258f2c370aa66d7e70bc07cb6397556cac6e577684c2d74d6aefe09f3877f126",
+            "scripts/vanilla_presurvey/van001_math_compare.py": "272fa8f5b5fb5ef37543c40ec3e2a780cd6bdfbc2530ff44ac0a7e2b54f1566f",
+            "scripts/vanilla_presurvey/van001_model_domain.py": "fb932e047b7399f40cae381eff56158a68ea28e86eba95f08ed13f003a9b6e3b",
+            "scripts/vanilla_presurvey/van001_p04_writer.py": "b59215020d1bfe16d36784dd73add16f25b2cdd283513a0dd984641aa4cb4362",
+            "scripts/vanilla_presurvey/van001_preflight.py": "8ca7e0792ea68c49469d3b66e980b29e2a02ce7c77f7a809e0244cb6bea73a77",
+            "scripts/vanilla_presurvey/van001_queue_writer.py": "18c47eff4efcfeaa8105000773bedeb62acea0caf0a1167b78f1acd620af5a2c",
+            "scripts/vanilla_presurvey/van001_state_domain.py": "44ce6f6580e26cdb2003d4a15722dc41d2874f985650f8138a0baab215dd14f7",
+            "scripts/vanilla_presurvey/van001_state_mesh_pin.py": "584d2ce8aedfeeb11c45107aed44eb6bdce5ba9250d0bfa9b1f722201c4e8d93",
+            "scripts/vanilla_presurvey/van001_texture_domain.py": "85e4b9a7bccf8820b7031fb40d24e589e7253fe2f0c9ecd7a6f085e6ffeaef34",
+            "scripts/vanilla_presurvey/van001_texture_slots.py": "06b548f28462952cc7ac857f9711106a639387e05c2cca70ec1e0b126fe4ce1e",
+            "scripts/vanilla_presurvey/van001_texture_trace.py": "fe97cea3a5f93875b0a45e23321730cb50ba038d128ba83115c320abbeda9591",
+            "scripts/vanilla_presurvey/van001_texture_trace_audit.py": "05f39a31661f9a73a0b93d4ae4bcf6fd30159b5c9d52a6e36a6b1538b5acfe6e",
+            "src/mcfr/research_db.py": "d26c8e7f71651bfb7cc21bbfc487cd6813471de5472a595de2748479ce85c527",
+            "src/mcfr/research_schema.sql": "48c6ba64dc670b2a016cda9826d639ed2f910171eb0b56e03ad31be92be46dd3",
+            "src/mcfr/research_schema_v2.sql": "905a39271f934d9dcf5bbf8c126612e943119f5068281fa25b2abf5f1f50e5d1",
+            "src/mcfr/research_schema_v3.sql": "91a9f4551d6cfbbfcaff74c8045960528709c124e94ea06b818c15028390c056",
+            "src/mcfr/research_schema_v4.sql": "a914f48c1f16852c4861a705f7e1e56232858f3781344034255e966ca58ee792"
+          },
+          "config_sha256": "c9b84c4d201220d5b27e615cbc1877c4c2f9d5e1deeed079cc7995cc54ad65e0",
+          "max_batches": 4,
+          "max_checkpoint": 16,
+          "pillow": "11.3.0",
+          "plan": "0a6fa978c55678680e84cceeb7fc70ba18a84521",
+          "probe_batches": [
+            "TEXTURE-0001",
+            "TEXTURE-0009",
+            "TEXTURE-0013"
+          ],
+          "pypng": "0.20220715.0",
+          "python": "3.12.16",
+          "queue_sha256": "fce322a49f7b6501ab3bbf31973c5774dc7e8ceff7af456196a3318cd94e0d85",
+          "scope": "f062658c88c404393befbe3cb7a796f6fb94a0f0",
+          "sqlite": "3.45.1",
+          "stop_minutes": 35,
+          "typed_ledger_hashes": {
+            "census_dispatch": "2ff3df37bfe60b594b38bc74b8cc22eb1932b737d17af820da28e9ee24eba684",
+            "shader_draw_dispatch": "05dffba7237141e6ac9f480d46253f4c07dadd2b9deaf66fde3af0374eefe7c6",
+            "shader_sample_dispatch": "edb012b625ab1b4d81adcf868981fac5891fc6d06596c863b4cba0e00e43684f",
+            "uv_dispatch": "bc6995524d42e4712c3d52d2a7ad9f290da3dc7d8369853feda78f067455546b",
+            "vertex_dispatch": "8e3d3bb6a68920227be6fc549a53a4062d61c2d7fb2d67f84934b4725244f86c"
+          }
+        },
+        "integrity": "ok",
+        "lane_counts": {
+          "MODEL": 2390,
+          "RENDER": 15284,
+          "SEMANTIC": 2390,
+          "SOURCE": 10308,
+          "STATE": 1168,
+          "TEXTURE": 1210
+        },
+        "limits": "Fixed probe profile in isolated DB, not execution of ordered research queue; all typed records mapped, only selected units stored. Model-local graph tables populated only for selected MODEL probe. No production approvals, remaining domain writes or cross-job restore. P02/P03 remain PARTIAL.",
+        "logical_db_sha256": "1d25b327467cf808cdd7bb24f6952b7405070882de7033a8bc5d7c4f40497694",
+        "manifest_sha256": "265f2affb5e9d0138e698ceab9cae02393ff0371ab51233ba87b8ef3f3b5fc7a",
+        "max_checkpoint": 16,
+        "model_domain_limit": "model-local graph, texture definitions and face UV candidates only; P04 provider digest checked; no independent new state rotation/uvlock, frame, atlas, tint or render approval; no raw original bytes copied; no design knowledge approval",
+        "model_graph_domain": {},
+        "probe_batches": {
+          "TEXTURE-0001": {
+            "checkpoints": 4,
+            "last_position": 64,
+            "statuses": {
+              "HOLD": 5,
+              "PASS": 59
+            },
+            "typed_records": 118,
+            "typed_statuses": {
+              "PASS": 118
+            },
+            "units": 64
+          },
+          "TEXTURE-0009": {
+            "checkpoints": 4,
+            "last_position": 64,
+            "statuses": {
+              "HOLD": 7,
+              "PASS": 57
+            },
+            "typed_records": 114,
+            "typed_statuses": {
+              "PASS": 114
+            },
+            "units": 64
+          },
+          "TEXTURE-0013": {
+            "checkpoints": 4,
+            "last_position": 64,
+            "statuses": {
+              "HOLD": 3,
+              "PASS": 61
+            },
+            "typed_records": 3727,
+            "typed_statuses": {
+              "HOLD": 23,
+              "PASS": 3704
+            },
+            "units": 64
+          }
+        },
+        "profile": "texture",
+        "registered_batches": 275,
+        "registered_sources": 10308,
+        "registered_units": 32750,
+        "rights": "UNKNOWN",
+        "schema": {
+          "area_map": 14,
+          "assets": 10028,
+          "tables": 51,
+          "unregistered": 280,
+          "v4_compatible": true
+        },
+        "state_domain_limit": "declared option snapshots only, original P04 row identities and new fixture comparison; no selected runtime or syntactic assembly, no final UV PASS",
+        "state_option_domain": {},
+        "status": "PASS_BOUNDED_P02_QUEUE_WRITER",
+        "texture_domain": {
+          "D1_animation_match": 6,
+          "alpha_opaque": 59187,
+          "alpha_partial": 1344,
+          "alpha_transparent": 19341,
+          "animated_png": 6,
+          "animated_sidecar_units": 6,
+          "animation_ticks": 6828,
+          "explicit_frames": 2,
+          "interpolate_declared": 1,
+          "metadata_only_png": 8,
+          "pixels": 79872,
+          "playback_entries": 291,
+          "png_units": 178,
+          "repeated_playback_entries": 36,
+          "rows_analysis_snapshot": 192,
+          "rows_measurement": 817,
+          "rows_measurement_evidence": 817,
+          "rows_object_evidence": 447,
+          "rows_reference_edge": 28,
+          "rows_research_object": 447,
+          "rows_texture_definition": 178,
+          "rows_texture_frame": 255,
+          "sidecar_units": 14,
+          "source_frames": 255,
+          "static_png": 172
+        },
+        "texture_domain_limit": "PNG/frame bytes and declared schedule only; sidecar units retain original typed verdict; no runtime animation/atlas/render approval",
+        "typed_kinds": {
+          "MESH_UV_CULLFACE": 73610,
+          "MODEL_PROVIDER": 2390,
+          "PNG_DECODE": 1111,
+          "PNG_FRAME_CENSUS": 1111,
+          "POSITION_DIRECTION": 73610,
+          "SHADER_DRAW": 4702,
+          "SHADER_UV_SAMPLE": 2946,
+          "STATE_APPLICATION": 19440,
+          "STATE_OPTION": 7592,
+          "STATE_SYNTAX": 9193,
+          "UNSUPPORTED_OPTION": 178,
+          "UNSUPPORTED_RENDER_SLOT": 350,
+          "UNSUPPORTED_TEXEL_SAMPLE": 834
+        },
+        "typed_population": 197067,
+        "typed_records_written": 3959,
+        "untested_units": 32558,
+        "written_units": 192
+      },
+      "local_direct_audit": {
+        "artifact": 15346725504,
+        "zip": "f47759e7e3b4bc59f668b7245a4fde1384b0231483a4b5eea0afd7741f007da1",
+        "db": "7b36cdd6e02c7397dc87e2750ace57557783d95d5b0c2a1b29f31771cd4f320d",
+        "manifest": "265f2affb5e9d0138e698ceab9cae02393ff0371ab51233ba87b8ef3f3b5fc7a",
+        "logical": "1d25b327467cf808cdd7bb24f6952b7405070882de7033a8bc5d7c4f40497694",
+        "evidence": 17,
+        "results": 192,
+        "checkpoints": 12,
+        "typed": 3959,
+        "statuses": {
+          "HOLD": 15,
+          "PASS": 177
+        },
+        "sql_readback": {
+          "png": 178,
+          "sidecars": 14,
+          "animated": 6,
+          "static": 172,
+          "metadata_only": 8,
+          "frames": 255,
+          "entries": 291,
+          "ticks": 6828,
+          "pixels": 79872,
+          "opaque": 59187,
+          "transparent": 19341,
+          "partial": 1344,
+          "explicit": 2,
+          "interpolate": 1,
+          "repeats": 36,
+          "png_proof_hashes": 356,
+          "hold_sidecars": 14,
+          "hold_png": "prismarine.png",
+          "retained_shader_draw_hold": 23
+        },
+        "crc": "PASS",
+        "integrity": "ok",
+        "foreign_key_violations": 0,
+        "logical_table_digests_verified": 51,
+        "schema": "MATCH",
+        "evidence_files": "MATCH",
+        "checkpoint_payload_identity": "MATCH",
+        "rights": "UNKNOWN"
+      }
+    }
+  ],
+  "distinct_probe_scope": {
+    "batches": 7,
+    "units": 640,
+    "previous_batches": 5,
+    "previous_units": 512,
+    "new_batches": [
+      "TEXTURE-0009",
+      "TEXTURE-0013"
+    ],
+    "new_units": 128,
+    "texture_profile_units": 192,
+    "meaning": "STATE-0001과 TEXTURE-0001의 중복 재시험은 고유 분모에 합산하지 않음. 본 연구 큐는 여전히 시작하지 않음."
+  },
+  "direct_D1_readback": [
+    {
+      "name": "kelp",
+      "frames": 20,
+      "entries": 20,
+      "ticks": 40,
+      "frame_digest": "8c47c222ed06da85a2ad38f835e81cae211aea0c4d771b5de66127cae1900776",
+      "schedule_digest": "92ee99f64b5e28d413fb6f030815103102f893831e98a5ceb589f9fe1e1ee89b",
+      "interpolate": false,
+      "nondefault_durations": 0,
+      "match": true
+    },
+    {
+      "name": "kelp_plant",
+      "frames": 20,
+      "entries": 20,
+      "ticks": 40,
+      "frame_digest": "ce7531046f109834b0c23f2d6f197ef265fad447e20ecbd39917f196550ecab7",
+      "schedule_digest": "92ee99f64b5e28d413fb6f030815103102f893831e98a5ceb589f9fe1e1ee89b",
+      "interpolate": false,
+      "nondefault_durations": 0,
+      "match": true
+    },
+    {
+      "name": "lantern",
+      "frames": 3,
+      "entries": 3,
+      "ticks": 24,
+      "frame_digest": "1ed25acf3009f13af7db449fb0c3651b3fbe88a2f22c32dee47ffdecfca36d7c",
+      "schedule_digest": "1a44bb7bc7e406d2087b360619a029c74666f15af546700c3e76be341bea68f2",
+      "interpolate": false,
+      "nondefault_durations": 0,
+      "match": true
+    },
+    {
+      "name": "lava_flow",
+      "frames": 16,
+      "entries": 16,
+      "ticks": 48,
+      "frame_digest": "0cbfa2bab940d7f7264eee4039af48417221979e458dd748d4f6aade4bfa9c2e",
+      "schedule_digest": "b68d4c9f540ea5a248c7e2ce35cd220adc7f1b7e367cac9ceebede45ffc42637",
+      "interpolate": false,
+      "nondefault_durations": 0,
+      "match": true
+    },
+    {
+      "name": "lava_still",
+      "frames": 20,
+      "entries": 38,
+      "ticks": 76,
+      "frame_digest": "638beb1868b193682dd08ada54234aa491b16573741aba6c689ad6f34def9303",
+      "schedule_digest": "a58b984d3143f60245144d4bcf08ffe62321c5c899e2c5308eb3d11f24a436d4",
+      "interpolate": false,
+      "nondefault_durations": 0,
+      "match": true
+    },
+    {
+      "name": "prismarine",
+      "frames": 4,
+      "entries": 22,
+      "ticks": 6600,
+      "frame_digest": "2dbef94c7183b393160ebf8c90f8e39ed2317b7092496f49afadd3a78a0727d5",
+      "schedule_digest": "6d682af1586c43abab62db38a469d7805099e0d135e932b986704c62ca9b070d",
+      "interpolate": true,
+      "nondefault_durations": 0,
+      "match": true
+    }
+  ],
+  "limits": [
+    "고정 텍스처 3배치, PNG 178개 및 sidecar 14개. 전체 1,111 PNG / 99 sidecar 전수 writer 아님. 원본 PNG 이중 디코딩·개별 프레임 바이트 대조는 CI에서 수행.",
+    "직접 다운로드한 4 ZIP에 대해 CRC/SHA256, SQLite 물리·외래키·schema·51테이블 논리 지문·근거 실물과 checkpoint payload 대조. texture SQL에서 프레임 사각형/alpha 분할/재생 순서 및 시간/프레임·schedule digest/356개 PNG P04 hash 재구성. 6개 D1 행과 frame/schedule digest GitHub 직접 재대조. 로컬에서 원본 PNG를 별도 디코딩한 것은 아님.",
+    "기존 51개 테이블 그대로. 별도 재생 테이블을 신설하지 않고 measurement.value_json에 순서 있는 항목(프레임 ID/지속시간/시작·끝 tick)을 저장하고 frame row와 readback 대조. .mcmeta 고정 단위는 별도 OTHER 원본 객체와 PNG 참조, 프레임 중복 생성 안 함.",
+    "14개 sidecar unit 기존 NO_INDEPENDENT_P04_RECORD HOLD 유지. prismarine PNG는 기존 SHADER_DRAW HOLD 23건으로 unit HOLD 유지. 원본/프레임/선언 일정의 제한 PASS는 게임 runtime 보간/atlas/렌더 PASS 아님.",
+    "실제 선택 애니메이션 6개는 frame별 개별 duration override 0개. parser는 override를 읽지만 해당 실물 사례의 별도 시험 미수행. 향후 synthetic fixture 또는 별도 범위 검증 필요.",
+    "P02 상태 조합/참조·render·semantic writer와 P03 cross-job, P05/P06 미완료. 권리 UNKNOWN, 임시 30일 아티팩트. 운영 DB/장기공개/main 병합 미승인."
+  ],
+  "P01": "PASS",
+  "P02": "PARTIAL",
+  "P03": "PARTIAL",
+  "P04": "PASS_PREFLIGHT_ONLY",
+  "P05": "NOT_EXECUTED",
+  "P06": "NOT_EXECUTED",
+  "research_11B": "BLOCKED"
+}
