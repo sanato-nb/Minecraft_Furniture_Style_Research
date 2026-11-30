@@ -37,9 +37,9 @@ def main(out):
             cam.location=origin+right*(offset*2.5/128);bpy.context.view_layer.update()
             dep=bpy.context.evaluated_depsgraph_get()
             item=dict(mode=mode,index=i,offset=offset,camera_world=matrix(cam.matrix_world),projection=matrix(cam.calc_matrix_camera(dep,x=N,y=N,scale_x=1,scale_y=1)),files={})
-            for mode in ("CLIP","UV"):
+            for pass_kind in ("CLIP","UV"):
                 for link in list(em.inputs["Color"].links):n.links.remove(link)
-                if mode=="UV":
+                if pass_kind=="UV":
                     n.links.new(encoded,em.inputs["Color"])
                     s.render.image_settings.file_format="OPEN_EXR";s.render.image_settings.color_depth="32";s.render.image_settings.exr_codec="ZIP"
                     p=out/f"camera_{mode}_{i}_uv.exr"
@@ -49,7 +49,7 @@ def main(out):
                     p=out/f"camera_{mode}_{i}_clip.png"
                 s.render.image_settings.color_mode="RGBA";s.render.filepath=str(p.resolve())
                 bpy.ops.render.render(write_still=True);item["files"][p.name]=f.sha(p.read_bytes())
-                if mode=="UV":
+                if pass_kind=="UV":
                     im=bpy.data.images.load(str(p.resolve()),check_existing=False)
                     if tuple(im.size)!=(N,N) or im.channels!=4 or not im.is_float:raise ValueError("float shape")
                     vals=list(im.pixels);p=out/f"camera_{mode}_{i}_uv.bin";p.write_bytes(struct.pack("<"+"f"*len(vals),*vals));item["files"][p.name]=f.sha(p.read_bytes());bpy.data.images.remove(im)

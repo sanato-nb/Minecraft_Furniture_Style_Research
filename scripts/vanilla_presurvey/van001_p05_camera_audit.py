@@ -10,6 +10,8 @@ OFFSETS=(-.02,-.002,-.0005,0,.0005,.002,.02)
 MODES=("analytic_euler","analytic_quaternion")
 N=384
 def req(v,m):o.req(v,m)
+def orientation_ok(right,up,direction):
+    return max(abs(a-b) for v,t in ((right,o.RIGHT),(up,o.UP),(direction,o.D)) for a,b in zip(v,t))<2e-6
 def run(root):
     pins={"SCOPE_LOCK_V1.json":"f062658c88c404393befbe3cb7a796f6fb94a0f0","EXECUTION_PLAN_V1.json":"0a6fa978c55678680e84cceeb7fc70ba18a84521","PREFLIGHT_P05_STAGE_DIRECT_AUDIT.json":"237d73ec8d474f66317d1af124c1d151666e36e0","PREFLIGHT_P05_CENTER_RAY_AUDIT.json":"aac3c3c631e396ad20a40ebf8c4a0ac3b396743f"}
     for n,h in pins.items():req(o.git((ROOT/n).read_bytes())==h,"pin "+n)
@@ -39,7 +41,7 @@ def run(root):
             shift=o.mul(o.RIGHT,offset*2.5/128);req(max(abs(a-b) for a,b in zip(origin,o.add(o.mul(o.CAM,5),shift)))<2e-6,"camera position")
             # Preserve actual location across candidates, not a tuned pixel-specific offset.
             if mode==MODES[1]:req(origin==vec(p["rows"][i]["camera_world"],3),"location changed")
-            req(max(abs(a-b) for v,t in ((right,o.RIGHT),(up,o.UP),(direction,o.D)) for a,b in zip(v,t))<2e-6,"orientation identity")
+            req(orientation_ok(right,up,direction),"orientation identity")
             world=cp_triangles(objects,direction,"world")
             counts=Counter();expected=bytearray();actual=bytearray();details=[]
             for y in range(128):
@@ -66,7 +68,7 @@ def run(root):
         totals[mode]=dict(c)
     exact=[m for m in MODES if all(totals[m][k]==0 for k in ("alpha_mismatch","rgba_mismatch","cpu_face_diff","cpu_color_diff","observed_face_diff","observed_uv_outside"))]
     # Explicit negative control: direction reversal cannot retain ideal camera basis.
-    req(o.dot(o.D,o.mul(o.D,-1))<0,"direction control");controls.append("reversed_direction_rejected_by_orientation_check")
+    req(orientation_ok(o.RIGHT,o.UP,o.D) and not orientation_ok(o.RIGHT,o.UP,o.mul(o.D,-1)),"direction control");controls.append("reversed_direction_rejected_by_orientation_check")
     result=dict(status="CANDIDATE_EXACT_FIXED_RAYS" if exact else "HOLD_CAMERA_INTERVENTION",gate="PARTIAL_READ_ONLY",rows=rows,totals=totals,exact_modes=exact,controls=controls,synthetic_renders=34,minecraft_renders=0,limits="Two camera parameterizations of same ideal basis. CPU capture and separate diagnostic shader not GPU vertex capture. No production change or UV tolerance waiver.")
     (root/"summary.json").write_text(a.canon(result),encoding="utf-8");print("VAN001_P05_CAMERA "+a.canon(result),flush=True)
 if __name__=="__main__":
