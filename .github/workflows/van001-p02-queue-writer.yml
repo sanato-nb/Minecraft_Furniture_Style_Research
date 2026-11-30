@@ -5,6 +5,7 @@ on:
       - 'scripts/vanilla_presurvey/van001_queue_writer.py'
       - 'scripts/vanilla_presurvey/van001_model_domain.py'
       - 'scripts/vanilla_presurvey/van001_state_domain.py'
+      - 'scripts/vanilla_presurvey/van001_texture_trace*.py'
       - '.github/workflows/van001-p02-queue-writer.yml'
   workflow_dispatch:
 permissions:
@@ -65,6 +66,15 @@ jobs:
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/inputs/uv
       - run: PYTHONPATH=src:project/design/research_db/DBD001 python scripts/vanilla_presurvey/van001_queue_writer.py --out "$RUNNER_TEMP/queue" --inputs "$RUNNER_TEMP/inputs" --profile ${{ matrix.profile }}
+      - uses: actions/download-artifact@v4
+        if: matrix.profile == 'geometry'
+        with:
+          name: van001-p02-queue-writer-geometry
+          run-id: 46338718458
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/previous-geometry
+      - if: matrix.profile == 'geometry'
+        run: PYTHONPATH=src:project/design/research_db/DBD001 python scripts/vanilla_presurvey/van001_texture_trace_audit.py --old "$RUNNER_TEMP/previous-geometry/fixture.sqlite" --new "$RUNNER_TEMP/queue/verified/fixture.sqlite" --inventory "$RUNNER_TEMP/queue/census/scope/source_scope.jsonl" --out "$RUNNER_TEMP/queue/verified"
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.artifact }}

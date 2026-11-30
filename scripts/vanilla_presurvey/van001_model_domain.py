@@ -8,6 +8,7 @@ import png
 import design_contract as c
 from van001_preflight import put
 from van001_texture_slots import resolve_slot
+from van001_texture_trace import trace
 import van001_math_compare as mc
 
 ROOT=Path("1.21.11")
@@ -146,6 +147,11 @@ def build(db,sid,aid,q,eid):
             for direction,f in e.get("faces",{}).items():
                 fid=oid+":"+direction;bid=inst+":"+direction;obj(bid,"BINDING",p,ptr+"/faces/"+direction,":local-binding")
                 tid,status=texture(f["texture"]);rect,uv=candidate_uv(e,direction,f)
+                diagnostic=trace(nodes,f["texture"],resource,lambda p:p in pins)
+                req((diagnostic["resolution"]=="RESOLVED")==bool(tid),"texture trace disagreement")
+                status=diagnostic["resolution"]
+                target=diagnostic["target_path"] if tid else None
+                row("reference_edge",edge_id=bid+":texture",from_object_id=bid,edge_kind="TEXTURE",declared_reference=f["texture"],declared_namespace=target.split("/")[1] if target else None,target_release=sid if tid else None,target_path=target,resolution=status,detail=c.canonical(diagnostic))
                 # Local UV is computed, not a state-specific baked result. No atlas/tint/frame PASS.
                 row("face_binding",object_id=bid,instance_id=inst,element_id=oid,face_id=fid,context_key="MODEL_LOCAL_NO_STATE",texture_id=tid,frame_id=None,resolution=status,base_uv_json=c.canonical(rect),base_uv_method="DECLARED" if "uv" in f else "DEFAULT",transformed_uv_json=c.canonical(uv),transform_method="MODEL_LOCAL_FACE_ROTATION_TOP_LEFT_NORMALIZED",uv_status="PARTIAL" if tid else "HOLD")
     obj("assembly","ASSEMBLY",path,"",":local-assembly")
