@@ -1,0 +1,161 @@
+{
+  "stage": "11-A P03-H 종료 심사",
+  "review_completed": true,
+  "gate": "PARTIAL",
+  "disposition": "REVIEW_COMPLETED_WITH_BLOCKER",
+  "tested_head": "f6fe9c4f5238a6174d655250734217acc609fc87",
+  "locks": {
+    "SCOPE_LOCK_V1.json": "f062658c88c404393befbe3cb7a796f6fb94a0f0",
+    "EXECUTION_PLAN_V1.json": "0a6fa978c55678680e84cceeb7fc70ba18a84521",
+    "PREFLIGHT_P02_INTEGRATION_CLOSURE.json": "9129cf6d03597d9485e871ebee7f0a133ac0d837",
+    "PREFLIGHT_P03_CROSS_JOB_RESTORE_AUDIT.json": "c2ceb00381f4f99e5ce6a82f6f6e0809a522f752",
+    "PREFLIGHT_P03_EXECUTION_POLICY_AUDIT.json": "6b61122e63dc448cd7e1770f7455b5625fb9b8f8",
+    "PREFLIGHT_P03_RETENTION_AUDIT.json": "168e9e6c3af3fe40a473fa9ce1f309078e9a2eb6",
+    "PREFLIGHT_P02_RENDER_WRITER_AUDIT.json": "78525e28d70fa2e00496ff516d0e52b92883c256"
+  },
+  "criteria": [
+    {
+      "name": "두 독립 Actions Job 실제 checkpoint 복원",
+      "status": "PASS_BOUNDED"
+    },
+    {
+      "name": "변경 input/code/config/파일 해시 거절",
+      "status": "PASS_BOUNDED"
+    },
+    {
+      "name": "중복 0",
+      "status": "PASS_BOUNDED"
+    },
+    {
+      "name": "저장 권리 및 복구 위치 확인",
+      "status": "HOLD_RIGHTS_AND_DESTINATION"
+    }
+  ],
+  "status": {
+    "A": "PASS_BOUNDED",
+    "B": "PASS_BOUNDED",
+    "C": "PASS_BOUNDED",
+    "D": "PASS_BOUNDED",
+    "E": "PASS_BOUNDED",
+    "F": "PASS_BOUNDED",
+    "G": "HOLD_RIGHTS_AND_DESTINATION",
+    "H": "REVIEW_COMPLETED_WITH_BLOCKER"
+  },
+  "local_reaudit": {
+    "archives": [
+      {
+        "artifact": 15353900699,
+        "tables": 51,
+        "evidence": 6,
+        "checkpoints": 1,
+        "results": 16,
+        "status": {
+          "PASS": 16
+        },
+        "manifest_sha256": "14af003f5e7fcf13f2a2b729c17d2e01b31d2a1c97145be7ae7a1f91b7e1526d",
+        "db_sha256": "d810dc62fb36c99e4e02c84f899f421fd3acce62bcc1f4a810e05507305648b4",
+        "crc": "PASS",
+        "physical_hash": "PASS",
+        "schema": "PASS",
+        "logical_tables": "PASS",
+        "foreign_key_violations": 0,
+        "checkpoint_payload_exact": true,
+        "evidence_rights": "UNKNOWN",
+        "release_provenance_rows": 0
+      },
+      {
+        "artifact": 15353990717,
+        "tables": 51,
+        "evidence": 9,
+        "checkpoints": 4,
+        "results": 64,
+        "status": {
+          "PASS": 63,
+          "HOLD": 1
+        },
+        "manifest_sha256": "da10259a7e8a7ed400d3d5e1f6346bcbbdee6a4f56ad92f6061526d987d8d620",
+        "db_sha256": "5abb9be980151d2472dd99acb467cde087f4edd6e0a1fd0a8ac6297edb323a78",
+        "crc": "PASS",
+        "physical_hash": "PASS",
+        "schema": "PASS",
+        "logical_tables": "PASS",
+        "foreign_key_violations": 0,
+        "checkpoint_payload_exact": true,
+        "evidence_rights": "UNKNOWN",
+        "release_provenance_rows": 0
+      },
+      {
+        "artifact": 15355655813,
+        "tables": 51,
+        "evidence": 9,
+        "checkpoints": 4,
+        "results": 64,
+        "status": {
+          "PASS": 63,
+          "HOLD": 1
+        },
+        "manifest_sha256": "92613664910a339fc9d6fdf5109395a19b092c80e959de90d98086f51046023c",
+        "db_sha256": "53166be9d102f47278234f886fca9dc947ea436e71e6f90e2154ee7b5067d67f",
+        "crc": "PASS",
+        "physical_hash": "PASS",
+        "schema": "PASS",
+        "logical_tables": "PASS",
+        "foreign_key_violations": 0,
+        "checkpoint_payload_exact": true,
+        "evidence_rights": "UNKNOWN",
+        "release_provenance_rows": 0
+      },
+      {
+        "artifact": 15347491158,
+        "tables": 51,
+        "evidence": 15,
+        "checkpoints": 8,
+        "results": 128,
+        "status": {
+          "HOLD": 128
+        },
+        "manifest_sha256": "1a5fd399e11db3d9e282f04ff6215bb9f3e95e1d828181013f8babaff86c6f28",
+        "db_sha256": "c05502bb5d79efb7e51cc6eee938d683bc7e815bdee5f53c74cbbd9518095fbd",
+        "crc": "PASS",
+        "physical_hash": "PASS",
+        "schema": "PASS",
+        "logical_tables": "PASS",
+        "foreign_key_violations": 0,
+        "checkpoint_payload_exact": true,
+        "evidence_rights": "UNKNOWN",
+        "release_provenance_rows": 0
+      }
+    ],
+    "tables": 204,
+    "evidence_occurrences": 39,
+    "checkpoint_occurrences": 17,
+    "result_occurrences": 272,
+    "matching_payloads": 272,
+    "prefix_rows_preserved": 16,
+    "prefix_checkpoint_preserved": 1,
+    "prefix_evidence_preserved": 6,
+    "original_research_run_preserved": true,
+    "restore_identity_preserved": true,
+    "policy_payloads_match": 64,
+    "policy_events": 39
+  },
+  "blocked_by": [
+    "실제 장기 보존 권리 승인 근거 및 비공개 승인 위치 없음",
+    "지정 위치의 접근·보존·실제 복원 시험 미수행"
+  ],
+  "earliest_dependency_expiry_utc": "2026-12-29T15:14:46Z",
+  "next": "P05 기존 렌더 산출물 읽기 전용 검토만; 신규 Minecraft 렌더/외부 이전 금지. P03-G 권리/목적지 확보 후 재심.",
+  "P01": "PASS",
+  "P02": "PASS_PREFLIGHT_ONLY",
+  "P03": "PARTIAL",
+  "P04": "PASS_PREFLIGHT_ONLY",
+  "P05": "PARTIAL_READ_ONLY",
+  "P06": "NOT_EXECUTED",
+  "research_11B": "BLOCKED",
+  "limits": [
+    "새 Actions 실행 없음. 기존 로컬 ZIP에 독립 SQL/payload readback 수행.",
+    "전체 runner 종료/35분 실제 경과/분산 writer 미검증이라는 기존 제한 유지.",
+    "H 심사 수행 완료는 P03 통과 의미 아님. A~F 6/8 제한 통과, G 보류, H 미충족 조건 확인.",
+    "장기 권리 UNKNOWN을 임의 승인하지 않음. 승인 목적지 미확정. 파일 이전·공유 권한 변경 없음."
+  ]
+}
