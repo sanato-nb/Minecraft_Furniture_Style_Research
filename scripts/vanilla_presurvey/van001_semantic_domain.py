@@ -51,18 +51,19 @@ def ratio(v):
 def geom(els):
     if not els:return None
     boxes=[tuple(Fraction(str(x)) for x in e["from"]+e["to"]) for e in els]
-    req(all(all(b[i]<=b[i+3] for i in range(3)) for b in boxes),"negative declared extent")
-    lo=[min(b[i] for b in boxes) for i in range(3)];hi=[max(b[i+3] for b in boxes) for i in range(3)]
+    inverted=sum(any(b[i]>b[i+3] for i in range(3)) for b in boxes)
+    # Preserve oriented endpoints in model_element; only coordinate interval bounds here.
+    lo=[min(min(b[i],b[i+3]) for b in boxes) for i in range(3)];hi=[max(max(b[i],b[i+3]) for b in boxes) for i in range(3)]
     ext=[b-a for a,b in zip(lo,hi)];rot=sum(e.get("rotation") is not None for e in els)
     axes={}
     # Declaration-box multiset symmetry around its own bounds; not a render/UV symmetry test.
     for i,axis in enumerate("xyz"):
-        if rot:axes[axis]=None;continue
+        if rot or inverted:axes[axis]=None;continue
         reflected=[]
         for b in boxes:
             bb=list(b);bb[i]=lo[i]+hi[i]-b[i+3];bb[i+3]=lo[i]+hi[i]-b[i];reflected.append(tuple(bb))
         axes[axis]=Counter(boxes)==Counter(reflected)
-    return dict(minimum=list(map(float,lo)),maximum=list(map(float,hi)),extent=list(map(float,ext)),extent_blocks=[float(v/16) for v in ext],elements=len(els),faces=sum(len(e.get("faces",{})) for e in els),rotated_elements=rot,degenerate_elements=sum(any(b[i]==b[i+3] for i in range(3)) for b in boxes),declaration_box_symmetry=axes)
+    return dict(minimum=list(map(float,lo)),maximum=list(map(float,hi)),extent=list(map(float,ext)),extent_blocks=[float(v/16) for v in ext],elements=len(els),faces=sum(len(e.get("faces",{})) for e in els),rotated_elements=rot,inverted_endpoint_elements=inverted,degenerate_elements=sum(any(b[i]==b[i+3] for i in range(3)) for b in boxes),declaration_box_symmetry=axes)
 def pixels(pin):
     raw=m.read(pin)
     with Image.open(io.BytesIO(raw)) as im:
@@ -100,8 +101,8 @@ def expected(db,sid,aid,q,eid):
     g=geom(els)
     if g:
         req(g["elements"]==len(data["geometry_instance"]) and g["faces"]==len(data["face_binding"]),"geometry census mismatch")
-        measure("model","declared_geometry_metrics",g,"MC units and blocks","MC_BLOCK_0_16","DECLARED_BOX_NOT_FINAL_RENDER")
-        stats["geometry_measured"]=1;stats["rotated_model_symmetry_unknown"]=int(g["rotated_elements"]>0)
+        measure("model","declared_geometry_metrics",g,"MC units and blocks","MC_BLOCK_0_16","DECLARED_ENDPOINT_INTERVAL_NOT_FINAL_RENDER")
+        stats["geometry_measured"]=1;stats["rotated_model_symmetry_unknown"]=int(g["rotated_elements"]>0);stats["inverted_model_symmetry_unknown"]=int(g["inverted_endpoint_elements"]>0);stats["inverted_elements"]=g["inverted_endpoint_elements"]
     else:
         measure("model","declared_geometry_metrics",None,"MC units and blocks","MC_BLOCK_0_16","NO_NONEMPTY_PROVIDER_ELEMENTS","HOLD","UNKNOWN")
         stats["geometry_hold"]=1
@@ -109,8 +110,9 @@ def expected(db,sid,aid,q,eid):
     claim("model","style","디자인 스타일 미확인",{"provider":pv},"시각 관찰 및 비교 근거 미확보")
     for inst in data["geometry_instance"]:
         i=inst["instance_ordinal"];e=els[i];oid=inst["object_id"]
-        ext=[float(Fraction(str(b))-Fraction(str(a))) for a,b in zip(e["from"],e["to"])]
-        measure(oid,"declared_element_dimensions",dict(extent_mc=ext,extent_blocks=ratio(ext),face_count=len(e.get("faces",{})),rotation_declared=e.get("rotation") is not None),"MC units and blocks","MC_BLOCK_0_16","DECLARED_ELEMENT_NOT_SEMANTIC_PART")
+        delta=[float(Fraction(str(b))-Fraction(str(a))) for a,b in zip(e["from"],e["to"])]
+        ext=list(map(abs,delta))
+        measure(oid,"declared_element_dimensions",dict(signed_to_minus_from_mc=delta,inverted_axes=[a for a,v in zip("xyz",delta) if v<0],extent_mc=ext,extent_blocks=ratio(ext),face_count=len(e.get("faces",{})),rotation_declared=e.get("rotation") is not None),"MC units and blocks","MC_BLOCK_0_16","DECLARED_ELEMENT_NOT_SEMANTIC_PART")
         claim(oid,"part","기능적 부품 역할 미확인",{"element_ordinal":i},"요소 하나가 부품 하나라는 의미가 아님")
         stats["element_dimensions"]+=1
     # Only actual resolved face textures; don't infer material from the resource name.
