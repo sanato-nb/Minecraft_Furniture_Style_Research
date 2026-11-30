@@ -1,0 +1,36 @@
+name: VAN-001 P02 inventory slot context
+on:
+  pull_request:
+    paths:
+      - 'scripts/vanilla_presurvey/van001_inventory_slot_context.py'
+      - '.github/workflows/van001-p02-inventory-context.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - run: python -m pip install 'Pillow==11.3.0' 'pypng==0.20220715.0'
+      - uses: actions/download-artifact@v4
+        with:
+          name: van001-p02-queue-writer-geometry
+          run-id: 46341104218
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/geometry
+      - run: PYTHONPATH=src:project/design/research_db/DBD001 python scripts/vanilla_presurvey/van001_inventory_slot_context.py --artifact "$RUNNER_TEMP/geometry" --out "$RUNNER_TEMP/context"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: van001-p02-inventory-context
+          path: ${{ runner.temp }}/context/
+          retention-days: 30
