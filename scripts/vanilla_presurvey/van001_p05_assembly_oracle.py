@@ -107,7 +107,9 @@ def run(roots):
         req(root.is_dir(),"extracted directory required")
         req({p.name for p in root.iterdir()}=={"environment.json","render.json","synthetic_texture.png","assembly_0.png","assembly_1.png","plane_0.png","plane_1.png"},"member set")
         env=json.loads((root/"environment.json").read_bytes());ren=json.loads((root/"render.json").read_bytes())
-        req(env["job"]["GITHUB_JOB"]==arc["job"] and env["job"]["GITHUB_RUN_ID"]=="46386433252" and env["job"]["GITHUB_SHA"]=="81c5a62e6433b0a766fe03ec26723260741841e5","job identity")
+        # pull_request GITHUB_SHA is the test merge commit, not the checkout head.
+        original_job=next(v for v in prior["ci"]["jobs"] if v["GITHUB_JOB"]==arc["job"])
+        req(env["job"]==original_job and original_job["GITHUB_RUN_ID"]=="46386433252","job identity")
         jobs.append(env["job"])
         req(ren["minecraft_renders"]==0 and ren["raw_png_rewritten"] is False and all(v is False for v in ren["stamp_flags"].values()),"source provenance")
         raw=(root/"synthetic_texture.png").read_bytes();w,h,tex=decode(raw)
