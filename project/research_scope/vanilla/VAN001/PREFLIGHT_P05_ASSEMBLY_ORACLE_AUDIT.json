@@ -1,0 +1,192 @@
+{
+  "stage": "11-A P05-F 합성 회전 조립 모델 독립 정확성 검수",
+  "gate": "PARTIAL_READ_ONLY",
+  "tested_head": "838a3154c34b8cf56b6024026ef28c61368c9840",
+  "locks": {
+    "SCOPE_LOCK_V1.json": "f062658c88c404393befbe3cb7a796f6fb94a0f0",
+    "EXECUTION_PLAN_V1.json": "0a6fa978c55678680e84cceeb7fc70ba18a84521",
+    "PREFLIGHT_P05_STAMP_REPRO_AUDIT.json": "90f0509bfe7c159adc1e65be73f4421476b8ab2e",
+    "PREFLIGHT_P03_FINAL_REVIEW.json": "c4cd33004ee1cddcc5e07a8fd0c08c90dd643bfa"
+  },
+  "fixture_source_blob": "ed5996955a9fd71fe4c861cec08ae0927db96bad",
+  "oracle_code": "abd9ef8ae8c78c07e148644ba280f99b39bc9e33",
+  "workflow_blob": "4e09a1d720067250e25ea3de486c388639e09217",
+  "ci": {
+    "run": 46388035412,
+    "job": 141743197897,
+    "status": "completed",
+    "conclusion": "failure",
+    "result": null
+  },
+  "local_direct_readback": {
+    "archives": [
+      {
+        "job": "render_a",
+        "artifact": 15361226385,
+        "zip_sha256": "f2b83ed378ebfb52378652f0b54cfdb85638ce058577c0eec319d3df77d008f3",
+        "crc": "PASS",
+        "assembly_images": 2,
+        "decoded_rgba_equal": true
+      },
+      {
+        "job": "render_b",
+        "artifact": 15361181424,
+        "zip_sha256": "31824f2a877e6699101fbfd43b7c1f4c10f12118c8e1078b3b3f9c3628dde689",
+        "crc": "PASS",
+        "assembly_images": 2,
+        "decoded_rgba_equal": true
+      },
+      {
+        "job": "render_c",
+        "artifact": 15360363648,
+        "zip_sha256": "c251951fa06952dbb683e5b4464b95b94b19e03d282fec5b2affa7b5886dd993",
+        "crc": "PASS",
+        "assembly_images": 2,
+        "decoded_rgba_equal": true
+      },
+      {
+        "job": "render_d",
+        "artifact": 15361605656,
+        "zip_sha256": "7d1f93116a1386476a1a3993150e8cbab195c49fef4fe2a56600f84aa4769687",
+        "crc": "PASS",
+        "assembly_images": 2,
+        "decoded_rgba_equal": true
+      }
+    ],
+    "prior_run": 46386433252,
+    "unique_fixture_count": 1,
+    "images": 8,
+    "methods": [
+      "NumPy inverse rotated box slab ray intersection",
+      "NumPy independent world-space triangle ray equation solve with barycentric UV"
+    ],
+    "oracle_rgba_sha256": "4d55a3ede1f2889adf9bd8d82d3aa755014e88f9f32c25e3ceec128104f6569a",
+    "actual_rgba_sha256": "1f2d171f233279385eb285188cb4c9cecfefbede23d72187cc8951eaf50ff5da",
+    "method_pixel_mismatch": 0,
+    "max_uv_delta": 7.330941409477987e-15,
+    "pixels": 16384,
+    "opaque": 2846,
+    "background": 13538,
+    "alpha_mismatches": 0,
+    "rgb_exact": 2845,
+    "occluded_pixels": 1045,
+    "occluded_rgb_exact": 1045,
+    "hit_count_census": {
+      "0": 13538,
+      "1": 1801,
+      "2": 909,
+      "3": 136
+    },
+    "visible_faces": [
+      {
+        "object": "base",
+        "face": "right",
+        "pixels": 202,
+        "rgb_exact": 202
+      },
+      {
+        "object": "base",
+        "face": "front",
+        "pixels": 519,
+        "rgb_exact": 519
+      },
+      {
+        "object": "base",
+        "face": "top",
+        "pixels": 334,
+        "rgb_exact": 334
+      },
+      {
+        "object": "upright",
+        "face": "right",
+        "pixels": 541,
+        "rgb_exact": 541
+      },
+      {
+        "object": "upright",
+        "face": "front",
+        "pixels": 222,
+        "rgb_exact": 222
+      },
+      {
+        "object": "upright",
+        "face": "top",
+        "pixels": 230,
+        "rgb_exact": 229
+      },
+      {
+        "object": "angled",
+        "face": "right",
+        "pixels": 84,
+        "rgb_exact": 84
+      },
+      {
+        "object": "angled",
+        "face": "front",
+        "pixels": 400,
+        "rgb_exact": 400
+      },
+      {
+        "object": "angled",
+        "face": "top",
+        "pixels": 314,
+        "rgb_exact": 314
+      }
+    ],
+    "diagnostic_boundary_threshold_texels": 0.001,
+    "near_boundary": 9,
+    "near_boundary_exact": 8,
+    "stable_pixels": 2837,
+    "stable_rgb_exact": 2837,
+    "mismatch": {
+      "x": 58,
+      "y": 33,
+      "coordinate_origin": "upper-left zero-based",
+      "object": "upright",
+      "face": "top",
+      "u_times_8": 7.999734239742881,
+      "v_times_8": 4.99456029,
+      "nearest_texel_edge_distance": 0.0002657602571192186,
+      "expected_rgba": [
+        222,
+        110,
+        131,
+        255
+      ],
+      "actual_rgba": [
+        0,
+        0,
+        0,
+        255
+      ],
+      "object_hits": 1
+    },
+    "negative_controls": {
+      "ignore_rotation": 2696,
+      "farthest_object": 1028,
+      "flip_u": 2846,
+      "swap_uv": 2486
+    }
+  },
+  "verdicts": {
+    "geometry": "PASS_BOUNDED",
+    "visible_occlusion_rgb": "PASS_BOUNDED",
+    "pixel_rgb": "HOLD_ONE_EDGE_PIXEL",
+    "P05_F": "PARTIAL_SYNTHETIC_ONLY"
+  },
+  "limits": [
+    "8개 출력은 동일한 한 형상/카메라의 반복 표본; 독립 형상 8개 아님. 모델의 가려진 면/기하 전체 정확성 입증 아님.",
+    "UV 텍셀 경계 0.001 기준은 실제 불일치 발견 후 진단 목적으로 선택; 합격 허용 오차 아님. 불일치 원인 미확정. CLIP 샘플링/래스터 정밀도 가능성은 가설.",
+    "기존 synthetic source의 수학적 회전/카메라/UV 선언을 그대로 사용, Blender와 독립 계산. 원본 게임 에셋 신규 렌더 0. 기존 128 HOLD 유지.",
+    "별도 CI scalar Moller-Trumbore oracle은 코드 반영 및 실제 실행 요청; 결과는 ci 필드 상태 기준. 로컬 두 수치 방식 실물 검수와 구분.",
+    "투명/반투명·상태 조합·다른 형상은 미실행. 기존 엄격 환경 HOLD와 장기 저장 권리 HOLD 유지. 운영 DB/main/원본/잠금 범위 변경 없음."
+  ],
+  "next": "합성 CLIP 경계 픽셀 원인 분리 시험(동일 fixture, CLIP 대 EXTEND 등 명시적 대조, 독립 oracle) 및 투명/반투명·상태 조합 제한 시험. P05-F 전체 PASS 금지.",
+  "P01": "PASS",
+  "P02": "PASS_PREFLIGHT_ONLY",
+  "P03": "PARTIAL",
+  "P04": "PASS_PREFLIGHT_ONLY",
+  "P05": "PARTIAL_READ_ONLY",
+  "P06": "NOT_EXECUTED",
+  "research_11B": "BLOCKED"
+}
