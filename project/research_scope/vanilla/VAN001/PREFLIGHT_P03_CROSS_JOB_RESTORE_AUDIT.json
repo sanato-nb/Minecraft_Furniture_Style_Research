@@ -1,0 +1,211 @@
+{
+  "stage": "11-A P03-A~E 독립 Job 체크포인트 복원 제한 시험",
+  "gate": "PARTIAL",
+  "tested_head": "ded26bc67ad777e60262d9ad0772842b64cce8e7",
+  "run": 46368481624,
+  "jobs": [
+    {
+      "id": 141679601029,
+      "name": "producer",
+      "conclusion": "success"
+    },
+    {
+      "id": 141680225413,
+      "name": "consumer",
+      "conclusion": "success"
+    }
+  ],
+  "locks": [
+    {
+      "name": "SCOPE_LOCK_V1.json",
+      "sha": "f062658c88c404393befbe3cb7a796f6fb94a0f0"
+    },
+    {
+      "name": "EXECUTION_PLAN_V1.json",
+      "sha": "0a6fa978c55678680e84cceeb7fc70ba18a84521"
+    },
+    {
+      "name": "PREFLIGHT_P02_INTEGRATION_CLOSURE.json",
+      "sha": "9129cf6d03597d9485e871ebee7f0a133ac0d837"
+    }
+  ],
+  "logs": {
+    "producer": {
+      "crash_exit": 73,
+      "crash_rollback": true,
+      "cursor": 16,
+      "db_sha256": "d810dc62fb36c99e4e02c84f899f421fd3acce62bcc1f4a810e05507305648b4",
+      "evidence": 6,
+      "gap_rejected": true,
+      "job": {
+        "GITHUB_JOB": "producer",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_RUN_ID": "46368481624",
+        "GITHUB_SHA": "1f014ccfead430396a85678bd458fe1b0a7339ab"
+      },
+      "logical_sha256": "2d145a28d6c49573a82f9fc018cbbd2c4264e1a7d13b97c6f0f5b9222c3e50ad",
+      "manifest_sha256": "14af003f5e7fcf13f2a2b729c17d2e01b31d2a1c97145be7ae7a1f91b7e1526d",
+      "orphan_excluded": [
+        "evidence/p04-6cfee12ca428b614547dafef954e2e9363cdcc19f7372b7a9155972863a6bd79.json"
+      ],
+      "producer_replay_noop": true,
+      "status": "PASS_PRODUCER"
+    },
+    "consumer": {
+      "checkpoint_count": 4,
+      "consumer_job": {
+        "GITHUB_JOB": "consumer",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_RUN_ID": "46368481624",
+        "GITHUB_SHA": "1f014ccfead430396a85678bd458fe1b0a7339ab"
+      },
+      "controls": {
+        "code_rejected": 1,
+        "collision_rejected": 1,
+        "config_sha256_rejected": 1,
+        "db_rejected": 1,
+        "evidence_changed_rejected": 1,
+        "evidence_missing_rejected": 1,
+        "exact_replay_noop": 1,
+        "gap_rejected": 1,
+        "manifest_rejected": 1,
+        "p03_source_ledger_rejected": 1,
+        "partial_replay_rejected": 1,
+        "plan_rejected": 1,
+        "queue_sha256_rejected": 1,
+        "source_payload_rejected": 1
+      },
+      "db_sha256": "5abb9be980151d2472dd99acb467cde087f4edd6e0a1fd0a8ac6297edb323a78",
+      "duplicates": 0,
+      "end": 64,
+      "evidence": 9,
+      "gate": "PARTIAL",
+      "limits": "One model batch, isolated; injected abrupt process exit, not runner termination. 35-minute actual deadline and transient retry policy untested; artifact transport only; no durable rights approval.",
+      "logical_sha256": "fa91cebe00ea0669a455e64622059429b9962943881db05f4d30b05967df4e40",
+      "manifest_sha256": "da10259a7e8a7ed400d3d5e1f6346bcbbdee6a4f56ad92f6061526d987d8d620",
+      "new_units": 48,
+      "producer_job": {
+        "GITHUB_JOB": "producer",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_RUN_ID": "46368481624",
+        "GITHUB_SHA": "1f014ccfead430396a85678bd458fe1b0a7339ab"
+      },
+      "producer_manifest_sha256": "14af003f5e7fcf13f2a2b729c17d2e01b31d2a1c97145be7ae7a1f91b7e1526d",
+      "rights": "UNKNOWN",
+      "start": 16,
+      "status": "PASS_BOUNDED_P03_RESTORE",
+      "uninterrupted_comparison": {
+        "different_tables": [
+          "research_run"
+        ],
+        "exact_tables": 50,
+        "only_allowed_field": "research_run.created_at",
+        "reference_created_at": "2026-11-30T06:46:52.798Z",
+        "reference_logical_sha256": "eb47c2bce9f1be759379236ce5862c58167b8292a7b88f2afe4bbbf5355cc999",
+        "restored_created_at": "2026-11-30T06:45:44.611Z",
+        "total_tables": 51
+      },
+      "verdicts": {
+        "HOLD": 1,
+        "PASS": 63
+      }
+    }
+  },
+  "local_direct_audits": [
+    {
+      "role": "producer",
+      "artifact": 15353900699,
+      "zip_sha256": "1aaf3229c42ffbc7753ae932ded58121039c1240f60ac48e290335425cf39f6f",
+      "manifest_sha256": "14af003f5e7fcf13f2a2b729c17d2e01b31d2a1c97145be7ae7a1f91b7e1526d",
+      "db_sha256": "d810dc62fb36c99e4e02c84f899f421fd3acce62bcc1f4a810e05507305648b4",
+      "logical_sha256": "2d145a28d6c49573a82f9fc018cbbd2c4264e1a7d13b97c6f0f5b9222c3e50ad",
+      "cursor": 16,
+      "checkpoints": 1,
+      "evidence": 6,
+      "verdicts": {
+        "PASS": 16
+      },
+      "lifecycle": "RUNNING",
+      "tables": 51,
+      "crc": "PASS",
+      "integrity": "ok",
+      "foreign_key_violations": 0,
+      "rights": "UNKNOWN"
+    },
+    {
+      "role": "consumer",
+      "artifact": 15353990717,
+      "zip_sha256": "e20f8971172e3dfb2d320b608c3d7feafdc6f25c8f4a888487ff1b190d313ee8",
+      "manifest_sha256": "da10259a7e8a7ed400d3d5e1f6346bcbbdee6a4f56ad92f6061526d987d8d620",
+      "db_sha256": "5abb9be980151d2472dd99acb467cde087f4edd6e0a1fd0a8ac6297edb323a78",
+      "logical_sha256": "fa91cebe00ea0669a455e64622059429b9962943881db05f4d30b05967df4e40",
+      "cursor": 64,
+      "checkpoints": 4,
+      "evidence": 9,
+      "verdicts": {
+        "PASS": 63,
+        "HOLD": 1
+      },
+      "lifecycle": "FINISHED",
+      "tables": 51,
+      "crc": "PASS",
+      "integrity": "ok",
+      "foreign_key_violations": 0,
+      "rights": "UNKNOWN"
+    }
+  ],
+  "prefix_readback": {
+    "identical_results": 16,
+    "identical_checkpoints": 1,
+    "identical_evidence_records": 6,
+    "identical_identity": true,
+    "original_research_run_created_at": "2026-11-30T06:45:44.611Z",
+    "unchanged_after_restore": true,
+    "previous_p02_geometry_artifact": 15349516582,
+    "previous_p02_results_equal": 16,
+    "previous_p02_domain_rows_equal": 1214
+  },
+  "initial_failure": {
+    "commit": "8a2ac15dec2644abab874217411f0c80655eca39",
+    "run": 46367862397,
+    "producer_job": 141677647831,
+    "consumer_job": 141678099002,
+    "producer_artifact": 15352384466,
+    "producer_zip_sha256": "a0a3e59ab7bb1f426b0b8cb54319fb0a120166bbaaa31d42706112c9c5a22856",
+    "failure": "uninterrupted comparison mismatch",
+    "correction": "research_run.created_at만 허용 가능한 독립 생성 시간 차이로 분리; 다른 필드와 50개 나머지 테이블, schema 및 근거 manifest는 정확히 동일해야 함. 동일 길이 payload 원본 해시 충돌 시험 보완.",
+    "note": "최초 실패는 그대로 보존. 최초 실패의 테이블별 실제 diff는 보존되지 않았으며 수정 후 재시험에서 유일한 차이가 research_run.created_at임을 확인."
+  },
+  "probe": {
+    "batch": "MODEL-0010",
+    "units": 64,
+    "previously_tested": true,
+    "new_distinct_units": 0,
+    "distinct_P02_probes": 1024,
+    "locked_units": 32750
+  },
+  "status": {
+    "A": "PASS_BOUNDED",
+    "B": "PASS_BOUNDED",
+    "C": "PASS_BOUNDED",
+    "D": "PASS_BOUNDED",
+    "E": "PASS_BOUNDED",
+    "F": "PARTIAL",
+    "G": "HOLD_RIGHTS_UNKNOWN",
+    "H": "NOT_EXECUTED"
+  },
+  "limits": [
+    "실제 별도 Actions Job 복원이나 하나의 MODEL 배치에 한정. 강제 종료는 SQL 트랜잭션 도중 os._exit(73)한 자식 프로세스이며 전체 runner 강제 종료/전원 손실 시험은 아님.",
+    "실제 원본과 코드/설정 pin은 두 Job에서 재계산. 부정 시험은 identity 해시 변경값 주입과 복사된 backup/manifest/evidence 실제 바이트 변조 및 삭제. 서로 다른 소스/코드 checkout을 재실행한 시험은 아님.",
+    "독립 uninterrupted DB 비교는 CI에서 수행, 50/51 테이블 정확히 일치, 나머지 research_run은 생성 시각 외 전체 필드 일치. 해당 비교용 DB 자체는 별도 artifact로 전달하지 않았음. 전달된 두 ZIP의 각 51테이블 지문 및 prefix는 직접 재계산.",
+    "권리 UNKNOWN, 30일 artifact 전달 전용. 승인된 장기 복구 위치 및 권리 미확인. 실제 35분 제한·transient max2 retry·동시 writer 시험은 미완료. P03 전체 PASS 아님. 11-B 본 연구 차단."
+  ],
+  "P01": "PASS",
+  "P02": "PASS_PREFLIGHT_ONLY",
+  "P03": "PARTIAL",
+  "P04": "PASS_PREFLIGHT_ONLY",
+  "P05": "NOT_EXECUTED",
+  "P06": "NOT_EXECUTED",
+  "research_11B": "BLOCKED",
+  "next": "P03-F 실행 제한/재시도/동시 writer 실제 시험, G 복구 위치·권리 승인 검토, H 종료 심사"
+}
