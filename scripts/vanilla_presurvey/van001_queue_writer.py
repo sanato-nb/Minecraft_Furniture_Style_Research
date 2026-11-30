@@ -11,6 +11,7 @@ from van001_model_domain import insert_model,audit_model,snapshot_id,model_input
 from van001_state_domain import insert_state,audit_state,state_inputs,ORDER as STATE_ORDER
 from van001_texture_domain import insert_texture,audit_texture,inputs as texture_inputs,ORDER as TEXTURE_ORDER
 from van001_state_combinations import insert_combinations,audit_combinations,inputs as combination_inputs,ORDER as COMBINATION_ORDER
+from van001_render_domain import insert_render,audit_render,inputs as render_inputs,case_row
 from van001_scope import main as scope_census
 from van001_dispatch_audit import main as audit_dispatch
 D=Path("project/research_scope/vanilla/VAN001")
@@ -18,7 +19,7 @@ DBD=Path("project/design/research_db/DBD001")
 SID="van001-queue-writer-preflight-v1"; MAX=16
 PROBES=("SOURCE-0001","MODEL-0001","TEXTURE-0001","STATE-0001")
 GEOMETRY_PROBES=("MODEL-0010",)
-PROFILES={"baseline":PROBES,"geometry":GEOMETRY_PROBES,"state":("STATE-0001",),"texture":("TEXTURE-0001","TEXTURE-0009","TEXTURE-0013"),"combinations":("STATE-0001","STATE-0007","STATE-0014")}
+PROFILES={"baseline":PROBES,"geometry":GEOMETRY_PROBES,"state":("STATE-0001",),"texture":("TEXTURE-0001","TEXTURE-0009","TEXTURE-0013"),"combinations":("STATE-0001","STATE-0007","STATE-0014"),"render":("RENDER-0083",)}
 LANES=("SOURCE","MODEL","TEXTURE","STATE","RENDER","SEMANTIC")
 def enc(q):return c.canonical(q).encode()
 def sha(b):return hashlib.sha256(b).hexdigest()
@@ -87,10 +88,10 @@ def prepare(root,inputs,probes=PROBES):
     req(len(all_ids)==197067,"typed population")
     # Every actual typed record belongs to exactly one fixed queue unit.
     req(sum(map(len,index.values()))==len(all_ids),"typed assignment")
-    code=[Path(__file__),Path("scripts/vanilla_presurvey/van001_model_domain.py"),Path("scripts/vanilla_presurvey/van001_state_domain.py"),Path("scripts/vanilla_presurvey/van001_texture_domain.py"),Path("scripts/vanilla_presurvey/van001_state_combinations.py"),D/"PREFLIGHT_P04_D1_ANIMATION.jsonl",D/"PREFLIGHT_P04_B1_OFFICIAL.tsv",D/"PREFLIGHT_P04_B3_OFFICIAL.tsv",Path("scripts/vanilla_presurvey/van001_texture_slots.py"),Path("scripts/vanilla_presurvey/van001_texture_trace.py"),Path("scripts/vanilla_presurvey/van001_texture_trace_audit.py"),Path("scripts/vanilla_presurvey/van001_math_compare.py"),Path("scripts/vanilla_presurvey/van001_preflight.py"),Path("scripts/vanilla_presurvey/van001_p04_writer.py"),Path("scripts/vanilla_presurvey/van001_dispatch_audit.py"),Path("scripts/vanilla_presurvey/van001_state_mesh_pin.py"),DBD/"schema_proposal.sql",DBD/"design_contract.py",Path("src/mcfr/research_db.py"),Path(".github/workflows/van001-p02-queue-writer.yml")]+sorted(Path("src/mcfr").glob("research_schema*.sql"))
+    code=[Path(__file__),Path("scripts/vanilla_presurvey/van001_model_domain.py"),Path("scripts/vanilla_presurvey/van001_state_domain.py"),Path("scripts/vanilla_presurvey/van001_texture_domain.py"),Path("scripts/vanilla_presurvey/van001_state_combinations.py"),Path("scripts/vanilla_presurvey/van001_render_domain.py"),Path("scripts/vanilla_presurvey/van001_render_generate.py"),Path(".github/workflows/van001-p02-render-writer.yml"),D/"PREFLIGHT_P04_D1_ANIMATION.jsonl",D/"PREFLIGHT_P04_B1_OFFICIAL.tsv",D/"PREFLIGHT_P04_B3_OFFICIAL.tsv",Path("scripts/vanilla_presurvey/van001_texture_slots.py"),Path("scripts/vanilla_presurvey/van001_texture_trace.py"),Path("scripts/vanilla_presurvey/van001_texture_trace_audit.py"),Path("scripts/vanilla_presurvey/van001_math_compare.py"),Path("scripts/vanilla_presurvey/van001_preflight.py"),Path("scripts/vanilla_presurvey/van001_p04_writer.py"),Path("scripts/vanilla_presurvey/van001_dispatch_audit.py"),Path("scripts/vanilla_presurvey/van001_state_mesh_pin.py"),DBD/"schema_proposal.sql",DBD/"design_contract.py",Path("src/mcfr/research_db.py"),Path(".github/workflows/van001-p02-queue-writer.yml")]+sorted(Path("src/mcfr").glob("research_schema*.sql"))
     identity=dict(scope=blob(D/"SCOPE_LOCK_V1.json"),plan=blob(D/"EXECUTION_PLAN_V1.json"),closure=blob(D/"PREFLIGHT_P04_DISPATCH_CLOSURE.json"),queue_sha256=summary["ledgers"]["batch_queue"]["sha256"],code={p.resolve().relative_to(Path.cwd().resolve()).as_posix():sha(p.read_bytes()) for p in code},python=platform.python_version(),sqlite=sqlite3.sqlite_version,pillow=__import__("PIL").__version__,pypng=__import__("png").__version__,config_sha256=sha(enc(cfgs)),typed_ledger_hashes={**{k:v["ledger_sha256"] for k,v in audit["ledgers"].items()},"uv_dispatch":us["ledger_sha256"]},probe_batches=list(probes),max_checkpoint=MAX,max_batches=4,stop_minutes=35,approval="PREFLIGHT_ONLY")
     return src,batches,units,index,cfgs,identity,counts
-def payload(unit,src,index,cfgs,profile="baseline"):
+def payload(unit,src,index,cfgs,profile="baseline",render=None):
     path=unit["source_path"];s=src[path];p=Path("1.21.11")/path
     raw=p.read_bytes();req(not p.is_symlink() and len(raw)==s["bytes"] and c.git_blob(raw)==s["git_blob"] and sha(raw)==s["sha256"],"source drift")
     lane,key=unit["lane"],unit["key"];rr=index.get((lane,key),[])
@@ -105,6 +106,7 @@ def payload(unit,src,index,cfgs,profile="baseline"):
     if lane=="STATE" and profile=="state":result["state_model_inputs"]=state_inputs(result,src,index)
     if lane=="TEXTURE" and profile=="texture":result["texture_inputs"]=texture_inputs(result,src,index)
     if lane=="STATE" and profile=="combinations":result["combination_inputs"]=combination_inputs(result,src,index)
+    if lane=="RENDER" and profile=="render":result["render_inputs"]=render[unit["key"]]
     return result
 def schema_kind(k):
     if k.startswith("model_"):return "model"
@@ -115,7 +117,7 @@ def schema_kind(k):
 def resource_id(path,k):
     _,ns,folder,rest=path.split("/",3)
     return ns+":"+rest.removesuffix(".json" if k in ("model","blockstate","item_definition") else ".png.mcmeta" if k=="texture_sidecar" else ".png")
-def initialize(root,src,batches,units,cfgs,identity):
+def initialize(root,src,batches,units,cfgs,identity,render=None):
     req(not root.exists(),"existing fixture");root.mkdir(parents=True)
     dbapi.initialize(root/"fixture.sqlite")
     with closing(dbapi.open_db(root/"fixture.sqlite","rw")) as db:
@@ -152,6 +154,8 @@ def initialize(root,src,batches,units,cfgs,identity):
                     uid=q["unit_id"]
                     put(db,"scope_unit",scope_id=SID,unit_id=uid,unit_kind=q["lane"],unit_key=q["key"],source_ordinal=ords[q["source_path"]],required=1,definition_json=c.canonical(q))
                     put(db,"validation_requirement",scope_id=SID,requirement_id=uid,unit_id=uid,task_id=batch,check_kind="BOUNDED_QUEUE_INGEST",mandatory=1,expected_json=c.canonical({"unit":q,"source_blob":src[q["source_path"]]["git_blob"],"approval":"PREFLIGHT_ONLY"}),reference_evidence_id=oracle)
+            if render is not None:
+                for key,v in render.items():put(db,"render_case",**case_row(SID,units["RENDER",key],v["slot"],load(D/"EXECUTION_PLAN_V1.json")))
             raw=enc({"scope_fingerprint":c.scope_fingerprint(db,SID)});mid=evidence(db,root,raw)
             db.execute("UPDATE research_scope SET manifest_evidence_id=?,manifest_sha256=?,lifecycle='LOCKED',locked_at=?,approved_by=? WHERE scope_id=?",(mid,sha(raw),NOW,"isolated-preflight-not-11B",SID))
         req(db.execute("SELECT count(*) FROM scope_unit").fetchone()[0]==32750 and db.execute("SELECT count(*) FROM research_task").fetchone()[0]==275,"locked scope counts")
@@ -186,6 +190,7 @@ def read_pos(db,root,aid,want):
             if "state_model_inputs" in q:audit_state(db,SID,aid,q,ev["evidence_id"])
             if "texture_inputs" in q:audit_texture(db,SID,aid,q,ev["evidence_id"])
             if "combination_inputs" in q:audit_combinations(db,SID,aid,q,ev["evidence_id"])
+            if "render_inputs" in q:audit_render(db,root,SID,aid,q,ev["evidence_id"])
         start=end
     req(pos==start and db.execute("SELECT count(*) FROM validation_result WHERE scope_id=? AND attempt_id=?",(SID,aid)).fetchone()[0]==pos,"cursor")
     return pos
@@ -210,6 +215,7 @@ def write(db,root,aid,want,start,end,provided,inject=False):
             if "state_model_inputs" in q:insert_state(db,SID,aid,q,eid)
             if "texture_inputs" in q:insert_texture(db,SID,aid,q,eid)
             if "combination_inputs" in q:insert_combinations(db,SID,aid,q,eid)
+            if "render_inputs" in q:insert_render(db,root,SID,aid,q,eid)
         if inject:raise ValueError("injected rollback")
         req(c.append_checkpoint(db,SID,aid,end,eid,reader(root),committed_at=NOW),"append")
     return True
@@ -220,14 +226,26 @@ def main(out,inputs,profile="baseline"):
     src,batches,units,index,cfgs,identity,typed=prepare(out/"census",inputs,probes)
     expected_units=sum(len(batches[b]["units"]) for b in probes)
     expected_checkpoints=sum((len(batches[b]["units"])+MAX-1)//MAX for b in probes)
-    root=out/"store";schema=initialize(root,src,batches,units,cfgs,identity)
+    render=None
+    if profile=="render":
+        plan=load(D/"EXECUTION_PLAN_V1.json")["census"]["summary"]
+        slots={v["case_id"]:v for v in checked_rows(out/"census/scope/render_slots.jsonl",plan["locked_ledgers"]["render"])}
+        geom={v["case_id"]:v for v in checked_rows(out/"census/plan/render_candidates.jsonl",plan["ledgers"]["render_candidates"])}
+        manifest=load(inputs/"render/manifest.json");selected={v["key"] for batch in probes for v in batches[batch]["units"]}
+        req(len(manifest)==2 and set(manifest)<=selected and len(selected)==128,"render probe coverage")
+        render={k:render_inputs(slots[k],geom[k],manifest,src) for k in sorted(selected)}
+        identity["render_manifest_sha256"]=sha(enc(manifest))
+    root=out/"store";schema=initialize(root,src,batches,units,cfgs,identity,render)
+    if profile=="render":
+        import shutil
+        shutil.copytree(inputs/"render",root/"incoming_render")
     summaries={};controls=Counter();used=0
     with closing(dbapi.open_db(root/"fixture.sqlite","rw")) as db:
         req(reject(lambda:start(db,batches,"MODEL-0001",identity,probe=False)),"dependency barrier");controls["dependency_barrier"]+=1
         req(reject(lambda:start(db,batches,"SOURCE-0001",identity,probe=False)),"operation barrier");controls["operation_barrier"]+=1
         for batch in probes:
             req(used<4 and time.monotonic()-started<35*60,"job budget")
-            used+=1;aid=start(db,batches,batch,identity,probe=True);want=[payload(q,src,index,cfgs,profile) for q in batches[batch]["units"]]
+            used+=1;aid=start(db,batches,batch,identity,probe=True);want=[payload(q,src,index,cfgs,profile,render) for q in batches[batch]["units"]]
             first=min(MAX,len(want))
             req(write(db,root,aid,want,0,first,want[:first]),"first commit")
             before=c.logical_db_digest(db)
@@ -251,8 +269,28 @@ def main(out,inputs,profile="baseline"):
         req(not c.rows(db,"SELECT 1 FROM evidence_item WHERE rights_state<>'UNKNOWN'"),"rights")
         req(db.execute("SELECT count(*) FROM validation_result").fetchone()[0]==expected_units and db.execute("SELECT count(*) FROM task_checkpoint").fetchone()[0]==expected_checkpoints,"write counts")
         req(not c.rows(db,"SELECT 1 FROM validation_result v JOIN validation_requirement q USING(scope_id,requirement_id) WHERE q.task_id NOT IN ("+",".join("?" for _ in probes)+")",probes),"unselected writes")
-        domain=Counter();state_domain=Counter();texture_domain=Counter();combination_domain=Counter()
-        if profile=="combinations":
+        domain=Counter();state_domain=Counter();texture_domain=Counter();combination_domain=Counter();render_domain=Counter()
+        if profile=="render":
+            rr=c.rows(db,"SELECT * FROM validation_result ORDER BY result_id")
+            for v in rr:render_domain.update(audit_render(db,root,SID,v["attempt_id"],json.loads(v["actual_json"]),v["evidence_id"]))
+            req(len(rr)==128 and render_domain["generated"]==2 and render_domain["zero_geometry"]>0 and render_domain["accuracy_hold"]==128,"render coverage")
+            req(c.one(db,"SELECT count(*) AS n FROM render_output")["n"]==c.one(db,"SELECT count(*) AS n FROM render_case")["n"]==128,"render rows")
+            before=c.logical_db_digest(db)
+            def mutate_case():
+                with dbapi.write_transaction(db):db.execute("UPDATE render_case SET width=1")
+            req(reject(mutate_case) and c.logical_db_digest(db)==before,"locked case mutation accepted");controls["render_case_tamper_rejected"]+=1
+            def mutate_output():
+                with dbapi.write_transaction(db):db.execute("UPDATE render_output SET reason='tamper'")
+            req(reject(mutate_output) and c.logical_db_digest(db)==before,"immutable output mutation accepted");controls["render_output_tamper_rejected"]+=1
+            v=next(v for v in rr if json.loads(v["actual_json"])["render_inputs"]["generated"])
+            q=json.loads(v["actual_json"]);pngid="render-png-"+q["render_inputs"]["generated"]["png_sha256"]
+            ev=c.one(db,"SELECT * FROM evidence_item WHERE evidence_id=?",(pngid,));f=root/ev["locator"];raw=f.read_bytes()
+            try:
+                f.write_bytes(raw+b"tamper")
+                req(reject(lambda:audit_render(db,root,SID,v["attempt_id"],q,v["evidence_id"])),"PNG tamper accepted")
+            finally:f.write_bytes(raw)
+            audit_render(db,root,SID,v["attempt_id"],q,v["evidence_id"]);req(c.logical_db_digest(db)==before,"PNG restore drift");controls["render_png_tamper_rejected"]+=1
+        elif profile=="combinations":
             cr=c.rows(db,"SELECT * FROM validation_result ORDER BY result_id")
             for v in cr:combination_domain.update(audit_combinations(db,SID,v["attempt_id"],json.loads(v["actual_json"]),v["evidence_id"]))
             req(len(cr)==192 and all(combination_domain[k]>0 for k in ("variant_files","multipart_files","multi_rule_cases","multi_option_rules","OR")),"combination coverage")
@@ -345,7 +383,7 @@ def main(out,inputs,profile="baseline"):
         for e in manifest["evidence"]:
             p=transfer/e["locator"];p.parent.mkdir(exist_ok=True);shutil.copyfile(root/e["locator"],p)
         (transfer/"manifest.json").write_bytes(enc(dict(identity=identity,manifest=manifest,db_sha256=sha((transfer/"fixture.sqlite").read_bytes()))))
-        result=dict(status="PASS_BOUNDED_P02_QUEUE_WRITER",approval="PREFLIGHT_ONLY",registered_sources=len(src),core_sources=sum(q["disposition"]=="CORE" for q in src.values()),registered_batches=len(batches),registered_units=len(units),lane_counts=dict(Counter(q["lane"] for q in units.values())),typed_population=sum(typed.values()),typed_kinds=dict(typed),schema=schema,model_graph_domain=dict(domain),state_option_domain=dict(state_domain),texture_domain=dict(texture_domain),combination_domain=dict(combination_domain),combination_domain_limit="syntactic state cases and all eligible declared options; no registered state or runtime weighted selection; no geometry duplication",texture_domain_limit="PNG/frame bytes and declared schedule only; sidecar units retain original typed verdict; no runtime animation/atlas/render approval",state_domain_limit="declared option snapshots only, original P04 row identities and new fixture comparison; no selected runtime or syntactic assembly, no final UV PASS",model_domain_limit="model-local graph, texture definitions and face UV candidates only; P04 provider digest checked; no independent new state rotation/uvlock, frame, atlas, tint or render approval; no raw original bytes copied; no design knowledge approval",probe_batches=summaries,controls=dict(controls),profile=profile,written_units=expected_units,checkpoints=expected_checkpoints,max_checkpoint=MAX,untested_units=len(units)-expected_units,typed_records_written=sum(q["typed_records"] for q in summaries.values()),rights="UNKNOWN",integrity="ok",foreign_key_violations=0,db_sha256=sha((transfer/"fixture.sqlite").read_bytes()),manifest_sha256=sha((transfer/"manifest.json").read_bytes()),logical_db_sha256=sha(enc(logical)),identity=identity,limits="Fixed probe profile in isolated DB, not execution of ordered research queue; all typed records mapped, only selected units stored. Model-local graph tables populated only for selected MODEL probe. No production approvals, remaining domain writes or cross-job restore. P02/P03 remain PARTIAL.")
+        result=dict(status="PASS_BOUNDED_P02_QUEUE_WRITER",approval="PREFLIGHT_ONLY",registered_sources=len(src),core_sources=sum(q["disposition"]=="CORE" for q in src.values()),registered_batches=len(batches),registered_units=len(units),lane_counts=dict(Counter(q["lane"] for q in units.values())),typed_population=sum(typed.values()),typed_kinds=dict(typed),schema=schema,model_graph_domain=dict(domain),state_option_domain=dict(state_domain),texture_domain=dict(texture_domain),combination_domain=dict(combination_domain),render_domain=dict(render_domain),render_domain_limit="only two fixed opaque cube outputs; all 128 accuracy HOLD; other slots NOT_GENERATED; no P05 approval",combination_domain_limit="syntactic state cases and all eligible declared options; no registered state or runtime weighted selection; no geometry duplication",texture_domain_limit="PNG/frame bytes and declared schedule only; sidecar units retain original typed verdict; no runtime animation/atlas/render approval",state_domain_limit="declared option snapshots only, original P04 row identities and new fixture comparison; no selected runtime or syntactic assembly, no final UV PASS",model_domain_limit="model-local graph, texture definitions and face UV candidates only; P04 provider digest checked; no independent new state rotation/uvlock, frame, atlas, tint or render approval; no raw original bytes copied; no design knowledge approval",probe_batches=summaries,controls=dict(controls),profile=profile,written_units=expected_units,checkpoints=expected_checkpoints,max_checkpoint=MAX,untested_units=len(units)-expected_units,typed_records_written=sum(q["typed_records"] for q in summaries.values()),rights="UNKNOWN",integrity="ok",foreign_key_violations=0,db_sha256=sha((transfer/"fixture.sqlite").read_bytes()),manifest_sha256=sha((transfer/"manifest.json").read_bytes()),logical_db_sha256=sha(enc(logical)),identity=identity,limits="Fixed probe profile in isolated DB, not execution of ordered research queue; all typed records mapped, only selected units stored. Model-local graph tables populated only for selected MODEL probe. No production approvals, remaining domain writes or cross-job restore. P02/P03 remain PARTIAL.")
     (transfer/"summary.json").write_bytes(enc(result));print("VAN001_QUEUE_WRITER "+c.canonical(result),flush=True)
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--out",type=Path,required=True);p.add_argument("--inputs",type=Path,required=True);p.add_argument("--profile",choices=tuple(PROFILES),default="baseline");a=p.parse_args();main(a.out,a.inputs,a.profile)
