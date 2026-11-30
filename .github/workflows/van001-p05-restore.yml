@@ -1,0 +1,67 @@
+name: VAN-001 P05 synthetic render restore
+on:
+  pull_request:
+    paths:
+      - 'scripts/vanilla_presurvey/van001_p05_restore.py'
+      - '.github/workflows/van001-p05-restore.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  producer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    outputs:
+      manifest_sha256: ${{ steps.produce.outputs.manifest_sha256 }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - uses: actions/download-artifact@v4
+        with:
+          name: van001-p05-sweep
+          run-id: 46399968869
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/inputs/sweep
+      - uses: actions/download-artifact@v4
+        with:
+          name: van001-p05-state-fixture
+          run-id: 46399968869
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/inputs/state
+      - id: produce
+        run: python scripts/vanilla_presurvey/van001_p05_restore.py produce "$RUNNER_TEMP/inputs" "$RUNNER_TEMP/transfer"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: van001-p05-synthetic-transfer
+          path: ${{ runner.temp }}/transfer/
+          retention-days: 30
+          if-no-files-found: error
+  consumer:
+    needs: producer
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - uses: actions/download-artifact@v4
+        with:
+          name: van001-p05-synthetic-transfer
+          path: ${{ runner.temp }}/transfer
+      - run: python scripts/vanilla_presurvey/van001_p05_restore.py consume "$RUNNER_TEMP/transfer" "$RUNNER_TEMP/verified" --manifest-sha "${{ needs.producer.outputs.manifest_sha256 }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: van001-p05-synthetic-restored
+          path: ${{ runner.temp }}/verified/
+          retention-days: 30
+          if-no-files-found: error
