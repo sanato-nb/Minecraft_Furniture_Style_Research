@@ -1,0 +1,378 @@
+{
+  "stage": "11-A P05-F 합성 투명·반투명 실물 검수 및 UV 진단 착수",
+  "gate": "PARTIAL_READ_ONLY",
+  "verdict": "PASS_BOUNDED_SYNTHETIC_ALPHA",
+  "tested_head": "c519eb57fa603b9036ec215db7f557fecb957584",
+  "run": 46396402793,
+  "job": 141771402811,
+  "locks": {
+    "SCOPE_LOCK_V1.json": "f062658c88c404393befbe3cb7a796f6fb94a0f0",
+    "EXECUTION_PLAN_V1.json": "0a6fa978c55678680e84cceeb7fc70ba18a84521",
+    "PREFLIGHT_P05_EDGE_INTERVENTION_AUDIT.json": "59b95c064877508b76cdf7016915297329438b80",
+    "PREFLIGHT_P03_FINAL_REVIEW.json": "c4cd33004ee1cddcc5e07a8fd0c08c90dd643bfa"
+  },
+  "ci": {
+    "acceptance": "Exact alpha; RGB <=1 code value for expected alpha>0; raw repeat exact. Alpha=0 RGB diagnostic only.",
+    "cases": {
+      "binary_0.png": {
+        "actual_alpha": {
+          "0": 14336,
+          "255": 2048
+        },
+        "counts": {
+          "alpha_mismatch": 0,
+          "pixels": 16384,
+          "transparent_rgb_nonzero": 0,
+          "visible": 2048,
+          "visible_rgb_exact": 2048,
+          "visible_rgb_gt1": 0
+        },
+        "examples": [],
+        "expected_alpha": {
+          "0": 14336,
+          "255": 2048
+        },
+        "max_visible_rgb_error": 0,
+        "png_sha256": "082e5909597e1f34706a2c07fbf38fa04c65338c80974f2f54a4797af27acf87",
+        "rgba_sha256": "da259f60884a4002c28d0ced7e69175a7171046156c96079cc46af985b2a12c9",
+        "source_alpha_groups": {
+          "0": {
+            "alpha_mismatch": 0,
+            "pixels": 1024,
+            "visible_rgb_gt1": 0
+          },
+          "64": {
+            "alpha_mismatch": 0,
+            "pixels": 1024,
+            "visible_rgb_gt1": 0
+          },
+          "128": {
+            "alpha_mismatch": 0,
+            "pixels": 1024,
+            "visible_rgb_gt1": 0
+          },
+          "255": {
+            "alpha_mismatch": 0,
+            "pixels": 1024,
+            "visible_rgb_gt1": 0
+          }
+        }
+      },
+      "binary_1.png": {
+        "actual_alpha": {
+          "0": 14336,
+          "255": 2048
+        },
+        "counts": {
+          "alpha_mismatch": 0,
+          "pixels": 16384,
+          "transparent_rgb_nonzero": 0,
+          "visible": 2048,
+          "visible_rgb_exact": 2048,
+          "visible_rgb_gt1": 0
+        },
+        "examples": [],
+        "expected_alpha": {
+          "0": 14336,
+          "255": 2048
+        },
+        "max_visible_rgb_error": 0,
+        "png_sha256": "082e5909597e1f34706a2c07fbf38fa04c65338c80974f2f54a4797af27acf87",
+        "rgba_sha256": "da259f60884a4002c28d0ced7e69175a7171046156c96079cc46af985b2a12c9",
+        "source_alpha_groups": {
+          "0": {
+            "alpha_mismatch": 0,
+            "pixels": 1024,
+            "visible_rgb_gt1": 0
+          },
+          "64": {
+            "alpha_mismatch": 0,
+            "pixels": 1024,
+            "visible_rgb_gt1": 0
+          },
+          "128": {
+            "alpha_mismatch": 0,
+            "pixels": 1024,
+            "visible_rgb_gt1": 0
+          },
+          "255": {
+            "alpha_mismatch": 0,
+            "pixels": 1024,
+            "visible_rgb_gt1": 0
+          }
+        }
+      },
+      "blend_0.png": {
+        "actual_alpha": {
+          "0": 13312,
+          "64": 1024,
+          "128": 1024,
+          "255": 1024
+        },
+        "counts": {
+          "alpha_mismatch": 0,
+          "pixels": 16384,
+          "transparent_rgb_nonzero": 0,
+          "visible": 3072,
+          "visible_rgb_exact": 3072,
+          "visible_rgb_gt1": 0
+        },
+        "examples": [],
+        "expected_alpha": {
+          "0": 13312,
+          "64": 1024,
+          "128": 1024,
+          "255": 1024
+        },
+        "max_visible_rgb_error": 0,
+        "png_sha256": "90f1c80aa1a277e64718668ad429f97b1b3d273790a2017839b8c04bbff3a252",
+        "rgba_sha256": "c6f1e4fceb911a82f84409effd724915908625e94ac73818182eb2c8f6d73dab",
+        "source_alpha_groups": {
+          "0": {
+            "alpha_mismatch": 0,
+            "pixels": 1024,
+            "visible_rgb_gt1": 0
+          },
+          "64": {
+            "alpha_mismatch": 0,
+            "pixels": 1024,
+            "visible_rgb_gt1": 0
+          },
+          "128": {
+            "alpha_mismatch": 0,
+            "pixels": 1024,
+            "visible_rgb_gt1": 0
+          },
+          "255": {
+            "alpha_mismatch": 0,
+            "pixels": 1024,
+            "visible_rgb_gt1": 0
+          }
+        }
+      },
+      "blend_1.png": {
+        "actual_alpha": {
+          "0": 13312,
+          "64": 1024,
+          "128": 1024,
+          "255": 1024
+        },
+        "counts": {
+          "alpha_mismatch": 0,
+          "pixels": 16384,
+          "transparent_rgb_nonzero": 0,
+          "visible": 3072,
+          "visible_rgb_exact": 3072,
+          "visible_rgb_gt1": 0
+        },
+        "examples": [],
+        "expected_alpha": {
+          "0": 13312,
+          "64": 1024,
+          "128": 1024,
+          "255": 1024
+        },
+        "max_visible_rgb_error": 0,
+        "png_sha256": "90f1c80aa1a277e64718668ad429f97b1b3d273790a2017839b8c04bbff3a252",
+        "rgba_sha256": "c6f1e4fceb911a82f84409effd724915908625e94ac73818182eb2c8f6d73dab",
+        "source_alpha_groups": {
+          "0": {
+            "alpha_mismatch": 0,
+            "pixels": 1024,
+            "visible_rgb_gt1": 0
+          },
+          "64": {
+            "alpha_mismatch": 0,
+            "pixels": 1024,
+            "visible_rgb_gt1": 0
+          },
+          "128": {
+            "alpha_mismatch": 0,
+            "pixels": 1024,
+            "visible_rgb_gt1": 0
+          },
+          "255": {
+            "alpha_mismatch": 0,
+            "pixels": 1024,
+            "visible_rgb_gt1": 0
+          }
+        }
+      },
+      "over_opaque_0.png": {
+        "actual_alpha": {
+          "0": 12288,
+          "255": 4096
+        },
+        "counts": {
+          "alpha_mismatch": 0,
+          "pixels": 16384,
+          "transparent_rgb_nonzero": 0,
+          "visible": 4096,
+          "visible_rgb_exact": 4096,
+          "visible_rgb_gt1": 0
+        },
+        "examples": [],
+        "expected_alpha": {
+          "0": 12288,
+          "255": 4096
+        },
+        "max_visible_rgb_error": 0,
+        "png_sha256": "dc9398010c6e7f4f615d7d7d8d8dc319bc0f914f7d57d8f0e4a580801a864ec5",
+        "rgba_sha256": "6089b8c33feccbe273f90565c4d805c53be7ba3aef67c3d2aed62d622f2a287c",
+        "source_alpha_groups": {
+          "0": {
+            "alpha_mismatch": 0,
+            "pixels": 1024,
+            "visible_rgb_gt1": 0
+          },
+          "64": {
+            "alpha_mismatch": 0,
+            "pixels": 1024,
+            "visible_rgb_gt1": 0
+          },
+          "128": {
+            "alpha_mismatch": 0,
+            "pixels": 1024,
+            "visible_rgb_gt1": 0
+          },
+          "255": {
+            "alpha_mismatch": 0,
+            "pixels": 1024,
+            "visible_rgb_gt1": 0
+          }
+        }
+      },
+      "over_opaque_1.png": {
+        "actual_alpha": {
+          "0": 12288,
+          "255": 4096
+        },
+        "counts": {
+          "alpha_mismatch": 0,
+          "pixels": 16384,
+          "transparent_rgb_nonzero": 0,
+          "visible": 4096,
+          "visible_rgb_exact": 4096,
+          "visible_rgb_gt1": 0
+        },
+        "examples": [],
+        "expected_alpha": {
+          "0": 12288,
+          "255": 4096
+        },
+        "max_visible_rgb_error": 0,
+        "png_sha256": "dc9398010c6e7f4f615d7d7d8d8dc319bc0f914f7d57d8f0e4a580801a864ec5",
+        "rgba_sha256": "6089b8c33feccbe273f90565c4d805c53be7ba3aef67c3d2aed62d622f2a287c",
+        "source_alpha_groups": {
+          "0": {
+            "alpha_mismatch": 0,
+            "pixels": 1024,
+            "visible_rgb_gt1": 0
+          },
+          "64": {
+            "alpha_mismatch": 0,
+            "pixels": 1024,
+            "visible_rgb_gt1": 0
+          },
+          "128": {
+            "alpha_mismatch": 0,
+            "pixels": 1024,
+            "visible_rgb_gt1": 0
+          },
+          "255": {
+            "alpha_mismatch": 0,
+            "pixels": 1024,
+            "visible_rgb_gt1": 0
+          }
+        }
+      }
+    },
+    "device": {
+      "backend_type_get": "OPENGL",
+      "device_type_get": "SOFTWARE",
+      "renderer_get": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "vendor_get": "Mesa",
+      "version_get": "4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5"
+    },
+    "gate": "PARTIAL_READ_ONLY",
+    "limits": "One planar 4x4 texture; explicit shader threshold, not native Minecraft alpha test; one layer over opaque background; no overlapping translucent sorting.",
+    "minecraft_renders": 0,
+    "repeats": {
+      "binary": {
+        "pixel_mismatches": 0,
+        "png": true,
+        "rgba": true
+      },
+      "blend": {
+        "pixel_mismatches": 0,
+        "png": true,
+        "rgba": true
+      },
+      "over_opaque": {
+        "pixel_mismatches": 0,
+        "png": true,
+        "rgba": true
+      }
+    },
+    "status": "PASS_BOUNDED_SYNTHETIC_ALPHA",
+    "synthetic_renders": 6
+  },
+  "local_direct_readback": {
+    "artifact": 15367201313,
+    "zip_sha256": "629df17558cb70b210ce32f15b38da1a140fa8c422c8e9a649e8ff619a66d338",
+    "crc": "PASS",
+    "exact_members": 10,
+    "source_png_sha256": "18b3c722414e7f70cac5a31f46e0f7b0359ac2077c629d5fecc3250625cc7f29",
+    "source_size": [
+      4,
+      4
+    ],
+    "png_hash_matches": 6,
+    "rgba_hash_matches": 6,
+    "images": 6,
+    "pixel_comparisons": 98304,
+    "visible_pixels": 18432,
+    "transparent_pixels": 79872,
+    "rgba_mismatch": 0,
+    "method": "Pillow decode actual source texels, independent sRGB-to-linear and composite formula, exact RGBA comparison of each of six images including zero-alpha RGB."
+  },
+  "uv_diagnostic": {
+    "commit": "9da7de5638cb3a22be954f75fa6ba9237793b8a6",
+    "run": 46397651198,
+    "jobs_at_review": [
+      {
+        "id": 141775651864,
+        "name": "uvdiag",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "code": {
+      "render": "0c0a26e623698708a112613cd3ca78025708c384",
+      "audit": "257ad7e72f171f22169324ec30e316db67842527",
+      "workflow": "7e1e6bc756010203024c87072712fd17447aea29"
+    },
+    "planned": "Existing 4 baseline PNG, explicit UV PNG, 32-bit EXR with encoded UV and face ID, Blender-decoded float buffer. Compare to independent triangle ray and record 5x5 region at (58,33). Diagnostic thresholds not render acceptance."
+  },
+  "status": {
+    "geometry": "PASS_BOUNDED",
+    "rotation": "PASS_BOUNDED",
+    "occlusion": "PASS_BOUNDED",
+    "uv_edge": "HOLD",
+    "alpha": "PASS_BOUNDED",
+    "state_combinations": "NOT_EXECUTED"
+  },
+  "limits": [
+    "합성 평면 1개, alpha 0/64/128/255, 3 모드 각 2회 반복. 고유 형상 6개 아님.",
+    "명시적 threshold 및 한 층 over opaque만 검증. 다층 반투명 정렬 및 Minecraft shader 미검증.",
+    "UV EXR 별도 shader 및 Blender decoder 관측은 원래 texture sample 내부 명령 추적 아님. 실제 CI 결과 확인 전 판정 금지.",
+    "기존 CLIP/EXTEND 오류 HOLD 및 권리/장기 보존/엄격 환경 HOLD 유지. 신규 Minecraft 렌더 0. main/운영 DB/잠금 범위 불변."
+  ],
+  "P01": "PASS",
+  "P02": "PASS_PREFLIGHT_ONLY",
+  "P03": "PARTIAL",
+  "P04": "PASS_PREFLIGHT_ONLY",
+  "P05": "PARTIAL_READ_ONLY",
+  "P06": "NOT_EXECUTED",
+  "research_11B": "BLOCKED"
+}
