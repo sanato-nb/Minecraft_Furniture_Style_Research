@@ -1,0 +1,1040 @@
+{
+  "stage": "11-A P05-F 공유 모서리 UV/면 선택 float EXR 관측",
+  "gate": "PARTIAL_READ_ONLY",
+  "verdict": "HOLD_EDGE_FACE_SELECTION_CAUSE_NARROWED",
+  "tested_head": "9da7de5638cb3a22be954f75fa6ba9237793b8a6",
+  "run": 46397651198,
+  "job": 141775651864,
+  "locks": {
+    "SCOPE_LOCK_V1.json": "f062658c88c404393befbe3cb7a796f6fb94a0f0",
+    "EXECUTION_PLAN_V1.json": "0a6fa978c55678680e84cceeb7fc70ba18a84521",
+    "PREFLIGHT_P05_ALPHA_AUDIT.json": "0ecff24bc17b28e2b55ad2461ae780f561dcb314",
+    "PREFLIGHT_P05_EDGE_INTERVENTION_AUDIT.json": "59b95c064877508b76cdf7016915297329438b80",
+    "PREFLIGHT_P05_STAMP_REPRO_AUDIT.json": "90f0509bfe7c159adc1e65be73f4421476b8ab2e",
+    "PREFLIGHT_P03_FINAL_REVIEW.json": "c4cd33004ee1cddcc5e07a8fd0c08c90dd643bfa"
+  },
+  "ci": {
+    "counts": {
+      "coverage_mismatch": 0,
+      "face_match": 2845,
+      "face_or_uv_anomalies": 1,
+      "opaque": 2846,
+      "pixels": 16384,
+      "uv_within_0_002": 2845
+    },
+    "device": {
+      "backend_type_get": "OPENGL",
+      "device_type_get": "SOFTWARE",
+      "renderer_get": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "vendor_get": "Mesa",
+      "version_get": "4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5"
+    },
+    "explicit_change_count": 0,
+    "explicit_changes_first50": [],
+    "exr_alpha_mode": "PREMUL",
+    "exr_colorspace": "Linear Rec.709",
+    "exr_sha256": "320eb2291f9ef381f1d568d7ef4f85975752b72f12253dcefe5c4995cc24e961",
+    "first_anomalies": [
+      {
+        "alpha": 1,
+        "expected_face": [
+          "upright",
+          "top"
+        ],
+        "expected_uv": [
+          0.9999667799678619,
+          0.624320036838513
+        ],
+        "observed_face": [
+          "upright",
+          "right"
+        ],
+        "observed_uv": [
+          0.6243081092834473,
+          1.0000094175338745
+        ],
+        "uv_max_delta": 0.3756893806953615,
+        "x": 58,
+        "y": 33
+      }
+    ],
+    "float_sha256": "0ab936b524c8ef74e6b7970938ad51319a31d6b1000a53a0a4a6a9914960c413",
+    "gate": "PARTIAL_READ_ONLY",
+    "limits": "Separate diagnostic shader changes material and uses explicit UV; float readback via Blender EXR decoder, not internal sampling instruction trace. Diagnostic thresholds only validate encoding, not pixel accuracy acceptance. Original HOLD unchanged.",
+    "max_uv_delta": 0.3756893806953615,
+    "minecraft_renders": 0,
+    "neighborhood": [
+      {
+        "alpha": 1,
+        "expected_face": [
+          "upright",
+          "top"
+        ],
+        "expected_uv": [
+          0.7028474916633524,
+          0.6268489184558133
+        ],
+        "explicit": [
+          164,
+          79,
+          50,
+          255
+        ],
+        "face_code_float": 8,
+        "implicit": [
+          164,
+          79,
+          50,
+          255
+        ],
+        "observed_face": [
+          "upright",
+          "top"
+        ],
+        "observed_uv": [
+          0.702850341796875,
+          0.6268479824066162
+        ],
+        "x": 56,
+        "y": 31
+      },
+      {
+        "alpha": 1,
+        "expected_face": [
+          "upright",
+          "top"
+        ],
+        "expected_uv": [
+          0.7498280888987486,
+          0.655951342302214
+        ],
+        "explicit": [
+          164,
+          79,
+          50,
+          255
+        ],
+        "face_code_float": 8,
+        "implicit": [
+          164,
+          79,
+          50,
+          255
+        ],
+        "observed_face": [
+          "upright",
+          "top"
+        ],
+        "observed_uv": [
+          0.7498311996459961,
+          0.6559503078460693
+        ],
+        "x": 57,
+        "y": 31
+      },
+      {
+        "alpha": 1,
+        "expected_face": [
+          "upright",
+          "top"
+        ],
+        "expected_uv": [
+          0.7968086861341439,
+          0.6850537661486124
+        ],
+        "explicit": [
+          193,
+          79,
+          131,
+          255
+        ],
+        "face_code_float": 8,
+        "implicit": [
+          193,
+          79,
+          131,
+          255
+        ],
+        "observed_face": [
+          "upright",
+          "top"
+        ],
+        "observed_uv": [
+          0.7968120574951172,
+          0.6850528717041016
+        ],
+        "x": 58,
+        "y": 31
+      },
+      {
+        "alpha": 1,
+        "expected_face": [
+          "upright",
+          "top"
+        ],
+        "expected_uv": [
+          0.8437892833695434,
+          0.7141561899950112
+        ],
+        "explicit": [
+          193,
+          79,
+          131,
+          255
+        ],
+        "face_code_float": 8,
+        "implicit": [
+          193,
+          79,
+          131,
+          255
+        ],
+        "observed_face": [
+          "upright",
+          "top"
+        ],
+        "observed_uv": [
+          0.8437929153442383,
+          0.7141551971435547
+        ],
+        "x": 59,
+        "y": 31
+      },
+      {
+        "alpha": 1,
+        "expected_face": [
+          "upright",
+          "top"
+        ],
+        "expected_uv": [
+          0.8907698806049384,
+          0.7432586138414113
+        ],
+        "explicit": [
+          222,
+          79,
+          212,
+          255
+        ],
+        "face_code_float": 8,
+        "implicit": [
+          222,
+          79,
+          212,
+          255
+        ],
+        "observed_face": [
+          "upright",
+          "top"
+        ],
+        "observed_uv": [
+          0.890772819519043,
+          0.7432577610015869
+        ],
+        "x": 60,
+        "y": 31
+      },
+      {
+        "alpha": 1,
+        "expected_face": [
+          "upright",
+          "top"
+        ],
+        "expected_uv": [
+          0.80442653858021,
+          0.5964820538007625
+        ],
+        "explicit": [
+          193,
+          110,
+          50,
+          255
+        ],
+        "face_code_float": 8,
+        "implicit": [
+          193,
+          110,
+          50,
+          255
+        ],
+        "observed_face": [
+          "upright",
+          "top"
+        ],
+        "observed_uv": [
+          0.8044294118881226,
+          0.596481204032898
+        ],
+        "x": 56,
+        "y": 32
+      },
+      {
+        "alpha": 1,
+        "expected_face": [
+          "upright",
+          "top"
+        ],
+        "expected_uv": [
+          0.8514071358156098,
+          0.6255844776471635
+        ],
+        "explicit": [
+          193,
+          79,
+          131,
+          255
+        ],
+        "face_code_float": 8,
+        "implicit": [
+          193,
+          79,
+          131,
+          255
+        ],
+        "observed_face": [
+          "upright",
+          "top"
+        ],
+        "observed_uv": [
+          0.8514102697372437,
+          0.6255835294723511
+        ],
+        "x": 57,
+        "y": 32
+      },
+      {
+        "alpha": 1,
+        "expected_face": [
+          "upright",
+          "top"
+        ],
+        "expected_uv": [
+          0.8983877330510057,
+          0.654686901493562
+        ],
+        "explicit": [
+          222,
+          79,
+          212,
+          255
+        ],
+        "face_code_float": 8,
+        "implicit": [
+          222,
+          79,
+          212,
+          255
+        ],
+        "observed_face": [
+          "upright",
+          "top"
+        ],
+        "observed_uv": [
+          0.8983911275863647,
+          0.6546859741210938
+        ],
+        "x": 58,
+        "y": 32
+      },
+      {
+        "alpha": 1,
+        "expected_face": [
+          "upright",
+          "top"
+        ],
+        "expected_uv": [
+          0.9453683302863998,
+          0.6837893253399612
+        ],
+        "explicit": [
+          222,
+          79,
+          212,
+          255
+        ],
+        "face_code_float": 8,
+        "implicit": [
+          222,
+          79,
+          212,
+          255
+        ],
+        "observed_face": [
+          "upright",
+          "top"
+        ],
+        "observed_uv": [
+          0.9453719854354858,
+          0.6837884187698364
+        ],
+        "x": 59,
+        "y": 32
+      },
+      {
+        "alpha": 1,
+        "expected_face": [
+          "upright",
+          "top"
+        ],
+        "expected_uv": [
+          0.9923489275217996,
+          0.7128917491863602
+        ],
+        "explicit": [
+          222,
+          79,
+          212,
+          255
+        ],
+        "face_code_float": 8,
+        "implicit": [
+          222,
+          79,
+          212,
+          255
+        ],
+        "observed_face": [
+          "upright",
+          "top"
+        ],
+        "observed_uv": [
+          0.9923518896102905,
+          0.7128908634185791
+        ],
+        "x": 60,
+        "y": 32
+      },
+      {
+        "alpha": 1,
+        "expected_face": [
+          "upright",
+          "top"
+        ],
+        "expected_uv": [
+          0.9060055854970663,
+          0.5661151891457149
+        ],
+        "explicit": [
+          222,
+          110,
+          131,
+          255
+        ],
+        "face_code_float": 8,
+        "implicit": [
+          222,
+          110,
+          131,
+          255
+        ],
+        "observed_face": [
+          "upright",
+          "top"
+        ],
+        "observed_uv": [
+          0.9060084819793701,
+          0.5661143064498901
+        ],
+        "x": 56,
+        "y": 33
+      },
+      {
+        "alpha": 1,
+        "expected_face": [
+          "upright",
+          "top"
+        ],
+        "expected_uv": [
+          0.9529861827324655,
+          0.5952176129921134
+        ],
+        "explicit": [
+          222,
+          110,
+          131,
+          255
+        ],
+        "face_code_float": 8,
+        "implicit": [
+          222,
+          110,
+          131,
+          255
+        ],
+        "observed_face": [
+          "upright",
+          "top"
+        ],
+        "observed_uv": [
+          0.9529893398284912,
+          0.5952166318893433
+        ],
+        "x": 57,
+        "y": 33
+      },
+      {
+        "alpha": 1,
+        "expected_face": [
+          "upright",
+          "top"
+        ],
+        "expected_uv": [
+          0.9999667799678619,
+          0.624320036838513
+        ],
+        "explicit": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "face_code_float": 10,
+        "implicit": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "observed_face": [
+          "upright",
+          "right"
+        ],
+        "observed_uv": [
+          0.6243081092834473,
+          1.0000094175338745
+        ],
+        "x": 58,
+        "y": 33
+      },
+      {
+        "alpha": 1,
+        "expected_face": [
+          "upright",
+          "right"
+        ],
+        "expected_uv": [
+          0.6707844453710179,
+          0.9853744110992928
+        ],
+        "explicit": [
+          164,
+          17,
+          212,
+          255
+        ],
+        "face_code_float": 10,
+        "implicit": [
+          164,
+          17,
+          212,
+          255
+        ],
+        "observed_face": [
+          "upright",
+          "right"
+        ],
+        "observed_uv": [
+          0.6707849502563477,
+          0.9853733777999878
+        ],
+        "x": 59,
+        "y": 33
+      },
+      {
+        "alpha": 1,
+        "expected_face": [
+          "upright",
+          "right"
+        ],
+        "expected_uv": [
+          0.7172611392690479,
+          0.9707384731106847
+        ],
+        "explicit": [
+          164,
+          17,
+          212,
+          255
+        ],
+        "face_code_float": 10,
+        "implicit": [
+          164,
+          17,
+          212,
+          255
+        ],
+        "observed_face": [
+          "upright",
+          "right"
+        ],
+        "observed_uv": [
+          0.717261552810669,
+          0.9707374572753906
+        ],
+        "x": 60,
+        "y": 33
+      },
+      {
+        "alpha": 1,
+        "expected_face": [
+          "upright",
+          "right"
+        ],
+        "expected_uv": [
+          0.538553258006974,
+          0.9976371477544175
+        ],
+        "explicit": [
+          135,
+          17,
+          131,
+          255
+        ],
+        "face_code_float": 10,
+        "implicit": [
+          135,
+          17,
+          131,
+          255
+        ],
+        "observed_face": [
+          "upright",
+          "right"
+        ],
+        "observed_uv": [
+          0.5385537147521973,
+          0.9976361989974976
+        ],
+        "x": 56,
+        "y": 34
+      },
+      {
+        "alpha": 1,
+        "expected_face": [
+          "upright",
+          "right"
+        ],
+        "expected_uv": [
+          0.5850299519050032,
+          0.9830012097658086
+        ],
+        "explicit": [
+          135,
+          17,
+          131,
+          255
+        ],
+        "face_code_float": 10,
+        "implicit": [
+          135,
+          17,
+          131,
+          255
+        ],
+        "observed_face": [
+          "upright",
+          "right"
+        ],
+        "observed_uv": [
+          0.5850303173065186,
+          0.9830002784729004
+        ],
+        "x": 57,
+        "y": 34
+      },
+      {
+        "alpha": 1,
+        "expected_face": [
+          "upright",
+          "right"
+        ],
+        "expected_uv": [
+          0.6315066458030323,
+          0.9683652717772004
+        ],
+        "explicit": [
+          164,
+          17,
+          212,
+          255
+        ],
+        "face_code_float": 10,
+        "implicit": [
+          164,
+          17,
+          212,
+          255
+        ],
+        "observed_face": [
+          "upright",
+          "right"
+        ],
+        "observed_uv": [
+          0.6315070390701294,
+          0.9683643579483032
+        ],
+        "x": 58,
+        "y": 34
+      },
+      {
+        "alpha": 1,
+        "expected_face": [
+          "upright",
+          "right"
+        ],
+        "expected_uv": [
+          0.6779833397010606,
+          0.9537293337885915
+        ],
+        "explicit": [
+          164,
+          17,
+          212,
+          255
+        ],
+        "face_code_float": 10,
+        "implicit": [
+          164,
+          17,
+          212,
+          255
+        ],
+        "observed_face": [
+          "upright",
+          "right"
+        ],
+        "observed_uv": [
+          0.6779837608337402,
+          0.9537283182144165
+        ],
+        "x": 59,
+        "y": 34
+      },
+      {
+        "alpha": 1,
+        "expected_face": [
+          "upright",
+          "right"
+        ],
+        "expected_uv": [
+          0.7244600335990898,
+          0.9390933957999833
+        ],
+        "explicit": [
+          164,
+          17,
+          212,
+          255
+        ],
+        "face_code_float": 10,
+        "implicit": [
+          164,
+          17,
+          212,
+          255
+        ],
+        "observed_face": [
+          "upright",
+          "right"
+        ],
+        "observed_uv": [
+          0.7244604825973511,
+          0.9390923976898193
+        ],
+        "x": 60,
+        "y": 34
+      },
+      {
+        "alpha": 1,
+        "expected_face": [
+          "upright",
+          "right"
+        ],
+        "expected_uv": [
+          0.5457521523370167,
+          0.9659920704437128
+        ],
+        "explicit": [
+          135,
+          17,
+          131,
+          255
+        ],
+        "face_code_float": 10,
+        "implicit": [
+          135,
+          17,
+          131,
+          255
+        ],
+        "observed_face": [
+          "upright",
+          "right"
+        ],
+        "observed_uv": [
+          0.5457526445388794,
+          0.9659910202026367
+        ],
+        "x": 56,
+        "y": 35
+      },
+      {
+        "alpha": 1,
+        "expected_face": [
+          "upright",
+          "right"
+        ],
+        "expected_uv": [
+          0.5922288462350459,
+          0.9513561324551072
+        ],
+        "explicit": [
+          135,
+          17,
+          131,
+          255
+        ],
+        "face_code_float": 10,
+        "implicit": [
+          135,
+          17,
+          131,
+          255
+        ],
+        "observed_face": [
+          "upright",
+          "right"
+        ],
+        "observed_uv": [
+          0.5922292470932007,
+          0.9513550996780396
+        ],
+        "x": 57,
+        "y": 35
+      },
+      {
+        "alpha": 1,
+        "expected_face": [
+          "upright",
+          "right"
+        ],
+        "expected_uv": [
+          0.638705540133075,
+          0.9367201944664981
+        ],
+        "explicit": [
+          164,
+          17,
+          212,
+          255
+        ],
+        "face_code_float": 10,
+        "implicit": [
+          164,
+          17,
+          212,
+          255
+        ],
+        "observed_face": [
+          "upright",
+          "right"
+        ],
+        "observed_uv": [
+          0.6387059688568115,
+          0.9367191791534424
+        ],
+        "x": 58,
+        "y": 35
+      },
+      {
+        "alpha": 1,
+        "expected_face": [
+          "upright",
+          "right"
+        ],
+        "expected_uv": [
+          0.685182234031105,
+          0.9220842564778876
+        ],
+        "explicit": [
+          164,
+          17,
+          212,
+          255
+        ],
+        "face_code_float": 10,
+        "implicit": [
+          164,
+          17,
+          212,
+          255
+        ],
+        "observed_face": [
+          "upright",
+          "right"
+        ],
+        "observed_uv": [
+          0.6851826906204224,
+          0.9220831394195557
+        ],
+        "x": 59,
+        "y": 35
+      },
+      {
+        "alpha": 1,
+        "expected_face": [
+          "upright",
+          "right"
+        ],
+        "expected_uv": [
+          0.7316589279291326,
+          0.9074483184892819
+        ],
+        "explicit": [
+          164,
+          17,
+          212,
+          255
+        ],
+        "face_code_float": 10,
+        "implicit": [
+          164,
+          17,
+          212,
+          255
+        ],
+        "observed_face": [
+          "upright",
+          "right"
+        ],
+        "observed_uv": [
+          0.7316594123840332,
+          0.9074472188949585
+        ],
+        "x": 60,
+        "y": 35
+      }
+    ],
+    "status": "OBSERVED_UV_DIAGNOSTIC",
+    "suspect": {
+      "alpha": 1,
+      "expected_face": [
+        "upright",
+        "top"
+      ],
+      "expected_uv": [
+        0.9999667799678619,
+        0.624320036838513
+      ],
+      "explicit": [
+        0,
+        0,
+        0,
+        255
+      ],
+      "face_code_float": 10,
+      "implicit": [
+        0,
+        0,
+        0,
+        255
+      ],
+      "observed_face": [
+        "upright",
+        "right"
+      ],
+      "observed_uv": [
+        0.6243081092834473,
+        1.0000094175338745
+      ],
+      "x": 58,
+      "y": 33
+    },
+    "synthetic_renders": 6
+  },
+  "local_direct_readback": {
+    "artifact": 15368686054,
+    "zip_sha256": "a8414d399ab0b693250c15b6cb25e8731260f25e1b49940e83c01722573cdaea",
+    "crc": "PASS",
+    "exact_member_count": 11,
+    "baseline_png_hash_matches": 4,
+    "explicit_png_equal_to_implicit": true,
+    "exr_sha256": "320eb2291f9ef381f1d568d7ef4f85975752b72f12253dcefe5c4995cc24e961",
+    "float_sha256": "0ab936b524c8ef74e6b7970938ad51319a31d6b1000a53a0a4a6a9914960c413",
+    "float_channels": 65536,
+    "independent_exr_decoder": "OpenCV imdecode IMREAD_UNCHANGED, BGRA to RGBA; compare Blender-decoded float32 buffer after bottom-up row reversal",
+    "max_channel_difference": 0,
+    "all_finite": true,
+    "opaque": 2846,
+    "background": 13538,
+    "face_counts": {
+      "base/top": 334,
+      "base/front": 519,
+      "base/right": 202,
+      "upright/top": 229,
+      "upright/front": 222,
+      "upright/right": 542,
+      "angled/top": 314,
+      "angled/front": 400,
+      "angled/right": 84
+    },
+    "suspect_encoded_rgba": [
+      0.5621540546417236,
+      0.7500047087669373,
+      0.3125,
+      1
+    ],
+    "shared_edge_screen_projection": {
+      "method": "independent NumPy rotation matrix Rz*Ry and orthographic camera projection of upright local x=.11,z=.46 edge, pixel-center (58.5,33.5)",
+      "endpoints_approx": [
+        [
+          44.03068739,
+          40.19242515
+        ],
+        [
+          67.20717048,
+          29.473236
+        ]
+      ],
+      "signed_distance_pixels": -0.000296826637042931,
+      "segment_parameter": 0.6243154819883175
+    }
+  },
+  "interpretation": {
+    "expected_face": "upright/top",
+    "observed_diagnostic_face": "upright/right",
+    "expected_uv": [
+      0.9999667799678619,
+      0.624320036838513
+    ],
+    "observed_uv": [
+      0.6243081092834473,
+      1.0000094175338745
+    ],
+    "clip_black_reproduced": true,
+    "explicit_uv_input_no_change": true,
+    "extend_color_consistent_with_clamped_diagnostic_uv": "floor(0.6243081093*8)=4, clamped V=1 => top-down texel row 0, source (4,0) matches earlier observed EXTEND color [135,17,131,255]. This is consistency of separate runs, not internal sampler trace.",
+    "conclusion": "Shared-edge raster coverage / face selection differs from exact mathematical center ray. Separate shader diagnostic and edge distance constrain cause; raster subpixel precision rule not identified."
+  },
+  "limits": [
+    "EXR diagnostic uses separate shader and per-corner face attribute; not direct trace of original GPU texture instruction. Matching baseline, explicit texture, and prior EXTEND color supports explanation but does not establish exact GPU internal rounding rule.",
+    "Diagnostic comparison UV threshold .002 is encoding sanity check, not approval tolerance. 2845/2846 face/UV match; one real mismatch remains, no original verdict promotion.",
+    "Synthetic single assembly/camera. No new game rendering; no new approved long-term destination. Existing strict environment, rights and 128 HOLD unchanged."
+  ],
+  "status": {
+    "geometry": "PASS_BOUNDED",
+    "rotation": "PASS_BOUNDED",
+    "occlusion": "PASS_BOUNDED",
+    "uv_edge": "HOLD_CAUSE_NARROWED",
+    "alpha": "PASS_BOUNDED",
+    "state_combinations": "NOT_EXECUTED"
+  },
+  "next": "Synthetic shared-edge sweep: move camera/fixture by predeclared subpixel offsets around (58,33), compare face ID/UV and original CLIP/EXTEND; add state combination fixture independently. Do not change production texture extension or waive mismatches.",
+  "P01": "PASS",
+  "P02": "PASS_PREFLIGHT_ONLY",
+  "P03": "PARTIAL",
+  "P04": "PASS_PREFLIGHT_ONLY",
+  "P05": "PARTIAL_READ_ONLY",
+  "P06": "NOT_EXECUTED",
+  "research_11B": "BLOCKED"
+}
