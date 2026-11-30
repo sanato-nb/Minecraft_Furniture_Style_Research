@@ -5,6 +5,7 @@ on:
       - 'scripts/vanilla_presurvey/van001_queue_writer.py'
       - 'scripts/vanilla_presurvey/van001_model_domain.py'
       - 'scripts/vanilla_presurvey/van001_state_domain.py'
+      - 'scripts/vanilla_presurvey/van001_texture_domain.py'
       - 'scripts/vanilla_presurvey/van001_texture_trace*.py'
       - '.github/workflows/van001-p02-queue-writer.yml'
   workflow_dispatch:
@@ -25,6 +26,8 @@ jobs:
             artifact: van001-p02-queue-writer-geometry
           - profile: state
             artifact: van001-p02-queue-writer-state
+          - profile: texture
+            artifact: van001-p02-queue-writer-texture
     steps:
       - uses: actions/checkout@v4
         with:
