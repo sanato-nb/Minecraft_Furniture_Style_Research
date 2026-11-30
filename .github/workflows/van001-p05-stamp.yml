@@ -1,0 +1,152 @@
+name: VAN-001 P05 raw PNG stamp-control reproduction
+on:
+  pull_request:
+    paths:
+      - 'scripts/vanilla_presurvey/van001_p05_stamp_*.py'
+      - '.github/workflows/van001-p05-stamp.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render_a:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - run: |
+          mkdir "$RUNNER_TEMP/wheels"
+          python -m pip download --only-binary=:all: --no-deps --dest "$RUNNER_TEMP/wheels" 'Pillow==11.3.0' 'pypng==0.20220715.0'
+          python scripts/vanilla_presurvey/van001_p05_synthetic_audit.py preinstall "$RUNNER_TEMP/wheels"
+          python -m pip install --no-index --no-deps "$RUNNER_TEMP"/wheels/*.whl
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends 'blender=4.0.2+dfsg-1ubuntu8' 'blender-data=4.0.2+dfsg-1ubuntu8' xvfb xauth mesa-utils
+          P05_WHEELS="$RUNNER_TEMP/wheels" python scripts/vanilla_presurvey/van001_p05_synthetic_audit.py env "$RUNNER_TEMP/environment.json"
+          xvfb-run -a blender --background --factory-startup --threads 2 --python-exit-code 1 --python scripts/vanilla_presurvey/van001_p05_stamp_render.py -- --out "$RUNNER_TEMP/synthetic"
+          cp "$RUNNER_TEMP/environment.json" "$RUNNER_TEMP/synthetic/"
+          python scripts/vanilla_presurvey/van001_p05_stamp_audit.py inspect "$RUNNER_TEMP/synthetic"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: van001-p05-stamp-a
+          path: ${{ runner.temp }}/synthetic/
+          retention-days: 30
+  render_b:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - run: |
+          mkdir "$RUNNER_TEMP/wheels"
+          python -m pip download --only-binary=:all: --no-deps --dest "$RUNNER_TEMP/wheels" 'Pillow==11.3.0' 'pypng==0.20220715.0'
+          python scripts/vanilla_presurvey/van001_p05_synthetic_audit.py preinstall "$RUNNER_TEMP/wheels"
+          python -m pip install --no-index --no-deps "$RUNNER_TEMP"/wheels/*.whl
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends 'blender=4.0.2+dfsg-1ubuntu8' 'blender-data=4.0.2+dfsg-1ubuntu8' xvfb xauth mesa-utils
+          P05_WHEELS="$RUNNER_TEMP/wheels" python scripts/vanilla_presurvey/van001_p05_synthetic_audit.py env "$RUNNER_TEMP/environment.json"
+          xvfb-run -a blender --background --factory-startup --threads 2 --python-exit-code 1 --python scripts/vanilla_presurvey/van001_p05_stamp_render.py -- --out "$RUNNER_TEMP/synthetic"
+          cp "$RUNNER_TEMP/environment.json" "$RUNNER_TEMP/synthetic/"
+          python scripts/vanilla_presurvey/van001_p05_stamp_audit.py inspect "$RUNNER_TEMP/synthetic"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: van001-p05-stamp-b
+          path: ${{ runner.temp }}/synthetic/
+          retention-days: 30
+  render_c:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - run: |
+          mkdir "$RUNNER_TEMP/wheels"
+          python -m pip download --only-binary=:all: --no-deps --dest "$RUNNER_TEMP/wheels" 'Pillow==11.3.0' 'pypng==0.20220715.0'
+          python scripts/vanilla_presurvey/van001_p05_synthetic_audit.py preinstall "$RUNNER_TEMP/wheels"
+          python -m pip install --no-index --no-deps "$RUNNER_TEMP"/wheels/*.whl
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends 'blender=4.0.2+dfsg-1ubuntu8' 'blender-data=4.0.2+dfsg-1ubuntu8' xvfb xauth mesa-utils
+          P05_WHEELS="$RUNNER_TEMP/wheels" python scripts/vanilla_presurvey/van001_p05_synthetic_audit.py env "$RUNNER_TEMP/environment.json"
+          xvfb-run -a blender --background --factory-startup --threads 2 --python-exit-code 1 --python scripts/vanilla_presurvey/van001_p05_stamp_render.py -- --out "$RUNNER_TEMP/synthetic"
+          cp "$RUNNER_TEMP/environment.json" "$RUNNER_TEMP/synthetic/"
+          python scripts/vanilla_presurvey/van001_p05_stamp_audit.py inspect "$RUNNER_TEMP/synthetic"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: van001-p05-stamp-c
+          path: ${{ runner.temp }}/synthetic/
+          retention-days: 30
+  render_d:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - run: |
+          mkdir "$RUNNER_TEMP/wheels"
+          python -m pip download --only-binary=:all: --no-deps --dest "$RUNNER_TEMP/wheels" 'Pillow==11.3.0' 'pypng==0.20220715.0'
+          python scripts/vanilla_presurvey/van001_p05_synthetic_audit.py preinstall "$RUNNER_TEMP/wheels"
+          python -m pip install --no-index --no-deps "$RUNNER_TEMP"/wheels/*.whl
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends 'blender=4.0.2+dfsg-1ubuntu8' 'blender-data=4.0.2+dfsg-1ubuntu8' xvfb xauth mesa-utils
+          P05_WHEELS="$RUNNER_TEMP/wheels" python scripts/vanilla_presurvey/van001_p05_synthetic_audit.py env "$RUNNER_TEMP/environment.json"
+          xvfb-run -a blender --background --factory-startup --threads 2 --python-exit-code 1 --python scripts/vanilla_presurvey/van001_p05_stamp_render.py -- --out "$RUNNER_TEMP/synthetic"
+          cp "$RUNNER_TEMP/environment.json" "$RUNNER_TEMP/synthetic/"
+          python scripts/vanilla_presurvey/van001_p05_stamp_audit.py inspect "$RUNNER_TEMP/synthetic"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: van001-p05-stamp-d
+          path: ${{ runner.temp }}/synthetic/
+          retention-days: 30
+  compare:
+    needs: [render_a, render_b, render_c, render_d]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - run: python -m pip install 'Pillow==11.3.0' 'pypng==0.20220715.0'
+      - uses: actions/download-artifact@v4
+        with:
+          name: van001-p05-stamp-a
+          path: ${{ runner.temp }}/a
+      - uses: actions/download-artifact@v4
+        with:
+          name: van001-p05-stamp-b
+          path: ${{ runner.temp }}/b
+      - uses: actions/download-artifact@v4
+        with:
+          name: van001-p05-stamp-c
+          path: ${{ runner.temp }}/c
+      - uses: actions/download-artifact@v4
+        with:
+          name: van001-p05-stamp-d
+          path: ${{ runner.temp }}/d
+      - run: python scripts/vanilla_presurvey/van001_p05_stamp_audit.py compare "$RUNNER_TEMP/a" "$RUNNER_TEMP/b" "$RUNNER_TEMP/c" "$RUNNER_TEMP/d"
