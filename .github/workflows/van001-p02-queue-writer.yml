@@ -7,6 +7,7 @@ on:
       - 'scripts/vanilla_presurvey/van001_state_domain.py'
       - 'scripts/vanilla_presurvey/van001_texture_domain.py'
       - 'scripts/vanilla_presurvey/van001_state_combinations.py'
+      - 'scripts/vanilla_presurvey/van001_semantic_domain.py'
       - 'scripts/vanilla_presurvey/van001_texture_trace*.py'
       - '.github/workflows/van001-p02-queue-writer.yml'
   workflow_dispatch:
@@ -31,6 +32,8 @@ jobs:
             artifact: van001-p02-queue-writer-texture
           - profile: combinations
             artifact: van001-p02-queue-writer-combinations
+          - profile: semantic
+            artifact: van001-p02-queue-writer-semantic
     steps:
       - uses: actions/checkout@v4
         with:
