@@ -1,0 +1,61 @@
+name: VAN-001 P03 execution policy
+on:
+  pull_request:
+    paths:
+      - 'scripts/vanilla_presurvey/van001_p03_execution_policy.py'
+      - 'scripts/vanilla_presurvey/van001_p03_policy_probe.py'
+      - '.github/workflows/van001-p03-policy.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  policy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - run: python -m pip install 'Pillow==11.3.0' 'pypng==0.20220715.0'
+      - uses: actions/download-artifact@v4
+        with:
+          name: van001-p04-metadata
+          run-id: 46277275136
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/inputs/census
+      - uses: actions/download-artifact@v4
+        with:
+          name: van001-d4-functions-metadata
+          run-id: 46277274946
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/inputs/vertex
+      - uses: actions/download-artifact@v4
+        with:
+          name: van001-d4-shader-metadata
+          run-id: 46277275167
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/inputs/shader
+      - uses: actions/download-artifact@v4
+        with:
+          name: van001-p04-real-writer-summary
+          run-id: 46277275251
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/inputs/writer
+      - uses: actions/download-artifact@v4
+        with:
+          name: van001-uv-dispatch
+          run-id: 46278662027
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/inputs/uv
+      - run: PYTHONPATH=src:project/design/research_db/DBD001 python scripts/vanilla_presurvey/van001_p03_policy_probe.py run --out "$RUNNER_TEMP/p03-policy" --inputs "$RUNNER_TEMP/inputs"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: van001-p03-policy
+          path: ${{ runner.temp }}/p03-policy/verified/
+          retention-days: 30
