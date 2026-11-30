@@ -43,7 +43,7 @@ def edge(start, end, x, y):
     return dx * (y - start[1]) - dy * (x - start[0])
 
 
-def coverage(faces, x, y, diagonal, grid):
+def coverage(faces, x, y, diagonal, grid, *, depth_key=None, prefer_later=False):
     nearest = np.full(x.shape, np.inf)
     winners = np.zeros(x.shape, dtype=np.int16)
     margins = {}
@@ -76,8 +76,10 @@ def coverage(faces, x, y, diagonal, grid):
             w_a = edge(b, c, x, y) / area
             w_b = edge(c, a, x, y) / area
             depth = c[2] + w_a * (a[2] - c[2]) + w_b * (b[2] - c[2])
-            update = includes & (depth < nearest)
-            nearest[update] = depth[update]
+            rank = depth if depth_key is None else depth_key(depth)
+            closer = rank <= nearest if prefer_later else rank < nearest
+            update = includes & closer
+            nearest[update] = rank[update]
             winners[update] = face_id
             ua, ub, uc = uv[list(indices)]
             winner_uv[update] = uc + w_a[update, None] * (ua - uc) + w_b[update, None] * (ub - uc)
