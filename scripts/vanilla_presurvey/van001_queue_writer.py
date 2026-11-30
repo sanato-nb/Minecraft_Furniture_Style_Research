@@ -13,6 +13,7 @@ from van001_texture_domain import insert_texture,audit_texture,inputs as texture
 from van001_state_combinations import insert_combinations,audit_combinations,inputs as combination_inputs,ORDER as COMBINATION_ORDER
 from van001_render_domain import insert_render,audit_render,inputs as render_inputs,case_row
 from van001_semantic_domain import insert_semantic,audit_semantic,inputs as semantic_inputs,ORDER as SEMANTIC_ORDER,TERMS
+from van001_integrated_audit import audit as audit_integrated
 from van001_scope import main as scope_census
 from van001_dispatch_audit import main as audit_dispatch
 D=Path("project/research_scope/vanilla/VAN001")
@@ -20,7 +21,7 @@ DBD=Path("project/design/research_db/DBD001")
 SID="van001-queue-writer-preflight-v1"; MAX=16
 PROBES=("SOURCE-0001","MODEL-0001","TEXTURE-0001","STATE-0001")
 GEOMETRY_PROBES=("MODEL-0010",)
-PROFILES={"baseline":PROBES,"geometry":GEOMETRY_PROBES,"state":("STATE-0001",),"texture":("TEXTURE-0001","TEXTURE-0009","TEXTURE-0013"),"combinations":("STATE-0001","STATE-0007","STATE-0014"),"render":("RENDER-0083",),"semantic":("SEMANTIC-0001","SEMANTIC-0010")}
+PROFILES={"baseline":PROBES,"geometry":GEOMETRY_PROBES,"state":("STATE-0001",),"texture":("TEXTURE-0001","TEXTURE-0009","TEXTURE-0013"),"combinations":("STATE-0001","STATE-0007","STATE-0014"),"render":("RENDER-0083",),"semantic":("SEMANTIC-0001","SEMANTIC-0010"),"integrated":("MODEL-0001","TEXTURE-0001","STATE-0001","SEMANTIC-0001")}
 LANES=("SOURCE","MODEL","TEXTURE","STATE","RENDER","SEMANTIC")
 def enc(q):return c.canonical(q).encode()
 def sha(b):return hashlib.sha256(b).hexdigest()
@@ -89,7 +90,7 @@ def prepare(root,inputs,probes=PROBES):
     req(len(all_ids)==197067,"typed population")
     # Every actual typed record belongs to exactly one fixed queue unit.
     req(sum(map(len,index.values()))==len(all_ids),"typed assignment")
-    code=[Path(__file__),Path("scripts/vanilla_presurvey/van001_model_domain.py"),Path("scripts/vanilla_presurvey/van001_state_domain.py"),Path("scripts/vanilla_presurvey/van001_texture_domain.py"),Path("scripts/vanilla_presurvey/van001_state_combinations.py"),Path("scripts/vanilla_presurvey/van001_render_domain.py"),Path("scripts/vanilla_presurvey/van001_semantic_domain.py"),Path("scripts/vanilla_presurvey/van001_render_generate.py"),Path(".github/workflows/van001-p02-render-writer.yml"),D/"PREFLIGHT_P04_D1_ANIMATION.jsonl",D/"PREFLIGHT_P04_B1_OFFICIAL.tsv",D/"PREFLIGHT_P04_B3_OFFICIAL.tsv",Path("scripts/vanilla_presurvey/van001_texture_slots.py"),Path("scripts/vanilla_presurvey/van001_texture_trace.py"),Path("scripts/vanilla_presurvey/van001_texture_trace_audit.py"),Path("scripts/vanilla_presurvey/van001_math_compare.py"),Path("scripts/vanilla_presurvey/van001_preflight.py"),Path("scripts/vanilla_presurvey/van001_p04_writer.py"),Path("scripts/vanilla_presurvey/van001_dispatch_audit.py"),Path("scripts/vanilla_presurvey/van001_state_mesh_pin.py"),DBD/"schema_proposal.sql",DBD/"design_contract.py",Path("src/mcfr/research_db.py"),Path(".github/workflows/van001-p02-queue-writer.yml")]+sorted(Path("src/mcfr").glob("research_schema*.sql"))
+    code=[Path(__file__),Path("scripts/vanilla_presurvey/van001_model_domain.py"),Path("scripts/vanilla_presurvey/van001_state_domain.py"),Path("scripts/vanilla_presurvey/van001_texture_domain.py"),Path("scripts/vanilla_presurvey/van001_state_combinations.py"),Path("scripts/vanilla_presurvey/van001_render_domain.py"),Path("scripts/vanilla_presurvey/van001_semantic_domain.py"),Path("scripts/vanilla_presurvey/van001_integrated_audit.py"),Path("scripts/vanilla_presurvey/van001_render_generate.py"),Path(".github/workflows/van001-p02-render-writer.yml"),D/"PREFLIGHT_P04_D1_ANIMATION.jsonl",D/"PREFLIGHT_P04_B1_OFFICIAL.tsv",D/"PREFLIGHT_P04_B3_OFFICIAL.tsv",Path("scripts/vanilla_presurvey/van001_texture_slots.py"),Path("scripts/vanilla_presurvey/van001_texture_trace.py"),Path("scripts/vanilla_presurvey/van001_texture_trace_audit.py"),Path("scripts/vanilla_presurvey/van001_math_compare.py"),Path("scripts/vanilla_presurvey/van001_preflight.py"),Path("scripts/vanilla_presurvey/van001_p04_writer.py"),Path("scripts/vanilla_presurvey/van001_dispatch_audit.py"),Path("scripts/vanilla_presurvey/van001_state_mesh_pin.py"),DBD/"schema_proposal.sql",DBD/"design_contract.py",Path("src/mcfr/research_db.py"),Path(".github/workflows/van001-p02-queue-writer.yml")]+sorted(Path("src/mcfr").glob("research_schema*.sql"))
     identity=dict(scope=blob(D/"SCOPE_LOCK_V1.json"),plan=blob(D/"EXECUTION_PLAN_V1.json"),closure=blob(D/"PREFLIGHT_P04_DISPATCH_CLOSURE.json"),queue_sha256=summary["ledgers"]["batch_queue"]["sha256"],code={p.resolve().relative_to(Path.cwd().resolve()).as_posix():sha(p.read_bytes()) for p in code},python=platform.python_version(),sqlite=sqlite3.sqlite_version,pillow=__import__("PIL").__version__,pypng=__import__("png").__version__,config_sha256=sha(enc(cfgs)),typed_ledger_hashes={**{k:v["ledger_sha256"] for k,v in audit["ledgers"].items()},"uv_dispatch":us["ledger_sha256"]},probe_batches=list(probes),max_checkpoint=MAX,max_batches=4,stop_minutes=35,approval="PREFLIGHT_ONLY")
     return src,batches,units,index,cfgs,identity,counts
 def payload(unit,src,index,cfgs,profile="baseline",render=None):
@@ -104,11 +105,11 @@ def payload(unit,src,index,cfgs,profile="baseline",render=None):
     else:status,reason="PASS","BOUNDED_TYPED_EVIDENCE_ONLY"
     result=dict(unit=unit,source=dict(path=path,git_blob=s["git_blob"],sha256=s["sha256"],bytes=s["bytes"]),status=status,reason=reason,typed_records=rr,config_ids=sorted({q["config_sha256"] for q in rr}),check_counts=dict(Counter(q["status"] for q in rr)))
     if lane=="MODEL":result["model_inputs"]=model_inputs(result,src)
-    if lane=="STATE" and profile=="state":result["state_model_inputs"]=state_inputs(result,src,index)
-    if lane=="TEXTURE" and profile=="texture":result["texture_inputs"]=texture_inputs(result,src,index)
-    if lane=="STATE" and profile=="combinations":result["combination_inputs"]=combination_inputs(result,src,index)
+    if lane=="STATE" and profile in ("state","integrated"):result["state_model_inputs"]=state_inputs(result,src,index)
+    if lane=="TEXTURE" and profile in ("texture","integrated"):result["texture_inputs"]=texture_inputs(result,src,index)
+    if lane=="STATE" and profile in ("combinations","integrated"):result["combination_inputs"]=combination_inputs(result,src,index)
     if lane=="RENDER" and profile=="render":result["render_inputs"]=render[unit["key"]]
-    if lane=="SEMANTIC" and profile=="semantic":result["semantic_inputs"]=semantic_inputs(result,src,index)
+    if lane=="SEMANTIC" and profile in ("semantic","integrated"):result["semantic_inputs"]=semantic_inputs(result,src,index)
     return result
 def schema_kind(k):
     if k.startswith("model_"):return "model"
@@ -273,8 +274,30 @@ def main(out,inputs,profile="baseline"):
         req(not c.rows(db,"SELECT 1 FROM evidence_item WHERE rights_state<>'UNKNOWN'"),"rights")
         req(db.execute("SELECT count(*) FROM validation_result").fetchone()[0]==expected_units and db.execute("SELECT count(*) FROM task_checkpoint").fetchone()[0]==expected_checkpoints,"write counts")
         req(not c.rows(db,"SELECT 1 FROM validation_result v JOIN validation_requirement q USING(scope_id,requirement_id) WHERE q.task_id NOT IN ("+",".join("?" for _ in probes)+")",probes),"unselected writes")
-        domain=Counter();state_domain=Counter();texture_domain=Counter();combination_domain=Counter();render_domain=Counter();semantic_domain=Counter()
-        if profile=="semantic":
+        domain=Counter();state_domain=Counter();texture_domain=Counter();combination_domain=Counter();render_domain=Counter();semantic_domain=Counter();integrated_domain=Counter()
+        if profile=="integrated":
+            rr=c.rows(db,"SELECT * FROM validation_result ORDER BY result_id")
+            totals=Counter()
+            for v in rr:
+                q=json.loads(v["actual_json"]);aid=v["attempt_id"];eid=v["evidence_id"]
+                if q["unit"]["lane"]=="MODEL":
+                    z=audit_model(db,SID,aid,q,eid);domain.update(z);totals.update({t:z[t] for t in ORDER})
+                for name,fn,order,stats in (("state_model_inputs",audit_state,STATE_ORDER,state_domain),("combination_inputs",audit_combinations,COMBINATION_ORDER,combination_domain),("texture_inputs",audit_texture,TEXTURE_ORDER,texture_domain),("semantic_inputs",audit_semantic,SEMANTIC_ORDER,semantic_domain)):
+                    if name in q:
+                        z=fn(db,root,SID,aid,q,eid) if name=="semantic_inputs" else fn(db,SID,aid,q,eid)
+                        stats.update(z);totals.update({t:z["rows_"+t] for t in order})
+            for t,n in totals.items():req(c.one(db,"SELECT count(*) AS n FROM "+t)["n"]==n,"integrated domain total "+t)
+            integrated_domain.update(audit_integrated(db,root,SID,rr))
+            before=c.logical_db_digest(db)
+            # A change local to one domain must be detected across the same-asset snapshots.
+            def tamper():
+                with dbapi.write_transaction(db):
+                    s=c.one(db,"SELECT snapshot_id FROM analysis_snapshot WHERE attempt_id='probe:SEMANTIC-0001' ORDER BY snapshot_id LIMIT 1")["snapshot_id"]
+                    db.execute("UPDATE model_definition SET parent_raw='wrong:integration' WHERE snapshot_id=? AND object_id='model'",(s,))
+                    audit_integrated(db,root,SID,rr)
+            req(reject(tamper) and c.logical_db_digest(db)==before,"cross-domain tamper accepted");controls["integrated_tamper_rejected"]+=1
+            req(c.one(db,"SELECT count(*) AS n FROM semantic_term")["n"]==len(TERMS),"term count")
+        elif profile=="semantic":
             sr=c.rows(db,"SELECT * FROM validation_result ORDER BY result_id")
             for v in sr:semantic_domain.update(audit_semantic(db,root,SID,v["attempt_id"],json.loads(v["actual_json"]),v["evidence_id"]))
             req(len(sr)==128 and all(v["status"]=="HOLD" for v in sr) and semantic_domain["technique_candidates"]==1 and all(semantic_domain[k]>0 for k in ("geometry_measured","geometry_hold","element_dimensions","texture_metrics","unknown_claims")),"semantic coverage")
@@ -411,7 +434,7 @@ def main(out,inputs,profile="baseline"):
         for e in manifest["evidence"]:
             p=transfer/e["locator"];p.parent.mkdir(exist_ok=True);shutil.copyfile(root/e["locator"],p)
         (transfer/"manifest.json").write_bytes(enc(dict(identity=identity,manifest=manifest,db_sha256=sha((transfer/"fixture.sqlite").read_bytes()))))
-        result=dict(status="PASS_BOUNDED_P02_QUEUE_WRITER",approval="PREFLIGHT_ONLY",registered_sources=len(src),core_sources=sum(q["disposition"]=="CORE" for q in src.values()),registered_batches=len(batches),registered_units=len(units),lane_counts=dict(Counter(q["lane"] for q in units.values())),typed_population=sum(typed.values()),typed_kinds=dict(typed),schema=schema,model_graph_domain=dict(domain),state_option_domain=dict(state_domain),texture_domain=dict(texture_domain),combination_domain=dict(combination_domain),render_domain=dict(render_domain),semantic_domain=dict(semantic_domain),semantic_domain_limit="objective model-local measurements and unreviewed candidate only; no confirmed semantic claims or approved techniques",render_domain_limit="only two fixed opaque cube outputs; all 128 accuracy HOLD; other slots NOT_GENERATED; no P05 approval",combination_domain_limit="syntactic state cases and all eligible declared options; no registered state or runtime weighted selection; no geometry duplication",texture_domain_limit="PNG/frame bytes and declared schedule only; sidecar units retain original typed verdict; no runtime animation/atlas/render approval",state_domain_limit="declared option snapshots only, original P04 row identities and new fixture comparison; no selected runtime or syntactic assembly, no final UV PASS",model_domain_limit="model-local graph, texture definitions and face UV candidates only; P04 provider digest checked; no independent new state rotation/uvlock, frame, atlas, tint or render approval; no raw original bytes copied; no design knowledge approval",probe_batches=summaries,controls=dict(controls),profile=profile,written_units=expected_units,checkpoints=expected_checkpoints,max_checkpoint=MAX,untested_units=len(units)-expected_units,typed_records_written=sum(q["typed_records"] for q in summaries.values()),rights="UNKNOWN",integrity="ok",foreign_key_violations=0,db_sha256=sha((transfer/"fixture.sqlite").read_bytes()),manifest_sha256=sha((transfer/"manifest.json").read_bytes()),logical_db_sha256=sha(enc(logical)),identity=identity,limits="Fixed probe profile in isolated DB, not execution of ordered research queue; all typed records mapped, only selected units stored. Model-local graph tables populated only for selected MODEL probe. No production approvals, remaining domain writes or cross-job restore. P02/P03 remain PARTIAL.")
+        result=dict(status="PASS_BOUNDED_P02_QUEUE_WRITER",approval="PREFLIGHT_ONLY",registered_sources=len(src),core_sources=sum(q["disposition"]=="CORE" for q in src.values()),registered_batches=len(batches),registered_units=len(units),lane_counts=dict(Counter(q["lane"] for q in units.values())),typed_population=sum(typed.values()),typed_kinds=dict(typed),schema=schema,model_graph_domain=dict(domain),state_option_domain=dict(state_domain),texture_domain=dict(texture_domain),combination_domain=dict(combination_domain),render_domain=dict(render_domain),semantic_domain=dict(semantic_domain),integrated_domain=dict(integrated_domain),integrated_domain_limit="four existing batches in same fixture, model/texture/state/semantic with state option and combination contexts; source registration but no source or render execution in this profile; no P03 or full search approval",semantic_domain_limit="objective model-local measurements and unreviewed candidate only; no confirmed semantic claims or approved techniques",render_domain_limit="only two fixed opaque cube outputs; all 128 accuracy HOLD; other slots NOT_GENERATED; no P05 approval",combination_domain_limit="syntactic state cases and all eligible declared options; no registered state or runtime weighted selection; no geometry duplication",texture_domain_limit="PNG/frame bytes and declared schedule only; sidecar units retain original typed verdict; no runtime animation/atlas/render approval",state_domain_limit="declared option snapshots only, original P04 row identities and new fixture comparison; no selected runtime or syntactic assembly, no final UV PASS",model_domain_limit="model-local graph, texture definitions and face UV candidates only; P04 provider digest checked; no independent new state rotation/uvlock, frame, atlas, tint or render approval; no raw original bytes copied; no design knowledge approval",probe_batches=summaries,controls=dict(controls),profile=profile,written_units=expected_units,checkpoints=expected_checkpoints,max_checkpoint=MAX,untested_units=len(units)-expected_units,typed_records_written=sum(q["typed_records"] for q in summaries.values()),rights="UNKNOWN",integrity="ok",foreign_key_violations=0,db_sha256=sha((transfer/"fixture.sqlite").read_bytes()),manifest_sha256=sha((transfer/"manifest.json").read_bytes()),logical_db_sha256=sha(enc(logical)),identity=identity,limits="Fixed probe profile in isolated DB, not execution of ordered research queue; all typed records mapped, only selected units stored. Model-local graph tables populated only for selected MODEL probe. No production approvals, remaining domain writes or cross-job restore. P02/P03 remain PARTIAL.")
     (transfer/"summary.json").write_bytes(enc(result));print("VAN001_QUEUE_WRITER "+c.canonical(result),flush=True)
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--out",type=Path,required=True);p.add_argument("--inputs",type=Path,required=True);p.add_argument("--profile",choices=tuple(PROFILES),default="baseline");a=p.parse_args();main(a.out,a.inputs,a.profile)
