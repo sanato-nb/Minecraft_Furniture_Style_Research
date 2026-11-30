@@ -1,6 +1,7 @@
 """P03 real process interruption and independent Actions Job restore, isolated preflight."""
 import argparse,copy,json,os,shutil,sqlite3,subprocess,sys,time
 from collections import Counter
+from datetime import datetime
 from contextlib import closing
 from pathlib import Path
 import design_contract as c
@@ -115,19 +116,32 @@ def consume(out,inputs,transfer,expected):
         req(not w.write(db,root,AID,want,0,N,want[:N]) and before==c.logical_db_digest(db),"restore replay")
         controls["exact_replay_noop"]+=1
         req(reject(lambda:w.write(db,root,AID,want,1,N,want[1:N])),"partial replay");controls["partial_replay_rejected"]+=1
-        req(reject(lambda:w.write(db,root,AID,want,N,2*N,bad[N:2*N-1])),"payload collision");controls["collision_rejected"]+=1
+        conflict=copy.deepcopy(want[N:2*N]);conflict[0]["source"]["sha256"]="0"*64
+        req(len(conflict)==N and reject(lambda:w.write(db,root,AID,want,N,2*N,conflict)),"payload collision");controls["collision_rejected"]+=1
         req(reject(lambda:w.write(db,root,AID,want,2*N,3*N,want[2*N:3*N])),"gap");controls["gap_rejected"]+=1
         finish(db,root,N)
-        logical=c.logical_db_digest(db);req(w.next_batch(db,batches)=="SOURCE-0001","production advanced")
+        logical=c.logical_db_digest(db);run_rows=c.rows(db,"SELECT * FROM research_run ORDER BY run_id");req(w.next_batch(db,batches)=="SOURCE-0001","production advanced")
         req(db.execute("SELECT count(*) FROM validation_result").fetchone()[0]==64 and db.execute("SELECT count(*) FROM task_checkpoint").fetchone()[0]==4,"result/checkpoint count")
         final=backup(db,root,out/"verified",identity,64,dict(producer=m["job"],producer_manifest_sha256=expected))
     # Independently write the exact same bounded batch without interruption; compare all logical tables.
     ref=out/"uninterrupted";w.initialize(ref,src,batches,units,cfgs,identity)
     with closing(dbapi.open_db(ref/"fixture.sqlite","rw")) as db:
         w.start(db,batches,BATCH,identity,probe=True);finish(db,ref,0)
-        req(c.logical_db_digest(db)==logical,"uninterrupted comparison mismatch")
-        req(c.backup_manifest(db,reader(ref))==final["manifest"],"uninterrupted manifest mismatch")
-    result=dict(status="PASS_BOUNDED_P03_RESTORE",gate="PARTIAL",producer_job=m["job"],consumer_job=j,producer_manifest_sha256=expected,start=16,end=64,new_units=48,duplicates=0,checkpoint_count=4,uninterrupted_logical_tables_match=len(logical["tables"]),controls=dict(controls),db_sha256=final["db_sha256"],manifest_sha256=sha(out/"verified/manifest.json"),logical_sha256=w.sha(w.enc(logical)),evidence=len(final["manifest"]["evidence"]),verdicts=dict(Counter(v["status"] for v in want)),rights="UNKNOWN",limits="One model batch, isolated; injected abrupt process exit, not runner termination. 35-minute actual deadline and transient retry policy untested; artifact transport only; no durable rights approval.")
+        reference_logical=c.logical_db_digest(db);reference_manifest=c.backup_manifest(db,reader(ref))
+        different=sorted(k for k,v in logical["tables"].items() if reference_logical["tables"].get(k)!=v)
+        ref_rows=c.rows(db,"SELECT * FROM research_run ORDER BY run_id")
+        req(len(run_rows)==len(ref_rows)==1,"run row count")
+        for v in (run_rows[0],ref_rows[0]):
+            req(datetime.fromisoformat(v["created_at"].replace("Z","+00:00")).tzinfo is not None,"run timestamp")
+        # Independently created reference has an actual wall-clock registration time.
+        # Do not mutate either DB, and permit exactly this one metadata field.
+        req({k:v for k,v in run_rows[0].items() if k!="created_at"}=={k:v for k,v in ref_rows[0].items() if k!="created_at"},"run metadata differs beyond creation time")
+        print("VAN001_P03_COMPARISON "+c.canonical(dict(different_tables=different,restored_created_at=run_rows[0]["created_at"],reference_created_at=ref_rows[0]["created_at"])),flush=True)
+        req(set(different)<={"research_run"},"uninterrupted comparison mismatch "+str(different))
+        req({k:v for k,v in logical.items() if k!="tables"}=={k:v for k,v in reference_logical.items() if k!="tables"} and set(logical["tables"])==set(reference_logical["tables"]),"logical schema drift")
+        req({k:v for k,v in reference_manifest.items() if k!="logical_db"}=={k:v for k,v in final["manifest"].items() if k!="logical_db"},"uninterrupted schema/evidence manifest mismatch")
+        comparison=dict(exact_tables=len(logical["tables"])-len(different),total_tables=len(logical["tables"]),different_tables=different,only_allowed_field="research_run.created_at",restored_created_at=run_rows[0]["created_at"],reference_created_at=ref_rows[0]["created_at"],reference_logical_sha256=w.sha(w.enc(reference_logical)))
+    result=dict(status="PASS_BOUNDED_P03_RESTORE",gate="PARTIAL",producer_job=m["job"],consumer_job=j,producer_manifest_sha256=expected,start=16,end=64,new_units=48,duplicates=0,checkpoint_count=4,uninterrupted_comparison=comparison,controls=dict(controls),db_sha256=final["db_sha256"],manifest_sha256=sha(out/"verified/manifest.json"),logical_sha256=w.sha(w.enc(logical)),evidence=len(final["manifest"]["evidence"]),verdicts=dict(Counter(v["status"] for v in want)),rights="UNKNOWN",limits="One model batch, isolated; injected abrupt process exit, not runner termination. 35-minute actual deadline and transient retry policy untested; artifact transport only; no durable rights approval.")
     (out/"verified/summary.json").write_bytes(w.enc(result));print("VAN001_P03_CONSUMER "+c.canonical(result),flush=True)
 if __name__=="__main__":
     a=argparse.ArgumentParser();a.add_argument("mode",choices=("produce","consume","crash"));a.add_argument("--out",type=Path);a.add_argument("--inputs",type=Path);a.add_argument("--transfer",type=Path);a.add_argument("--manifest-sha");a.add_argument("--root",type=Path);a.add_argument("--want",type=Path);v=a.parse_args()
