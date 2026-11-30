@@ -13,6 +13,14 @@ jobs:
   writer:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - profile: baseline
+            artifact: van001-p02-queue-writer
+          - profile: geometry
+            artifact: van001-p02-queue-writer-geometry
     steps:
       - uses: actions/checkout@v4
         with:
@@ -52,9 +60,9 @@ jobs:
           run-id: 46278662027
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/inputs/uv
-      - run: PYTHONPATH=src:project/design/research_db/DBD001 python scripts/vanilla_presurvey/van001_queue_writer.py --out "$RUNNER_TEMP/queue" --inputs "$RUNNER_TEMP/inputs"
+      - run: PYTHONPATH=src:project/design/research_db/DBD001 python scripts/vanilla_presurvey/van001_queue_writer.py --out "$RUNNER_TEMP/queue" --inputs "$RUNNER_TEMP/inputs" --profile ${{ matrix.profile }}
       - uses: actions/upload-artifact@v4
         with:
-          name: van001-p02-queue-writer
+          name: ${{ matrix.artifact }}
           path: ${{ runner.temp }}/queue/verified/
           retention-days: 30
