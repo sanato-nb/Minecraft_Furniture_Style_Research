@@ -1,0 +1,114 @@
+{
+  "stage": "11-A P05-B 독립 환경 후보 재설치·불일치 차단 검수",
+  "gate": "PARTIAL_READ_ONLY",
+  "environment_verdict": "HOLD_ENVIRONMENT_DRIFT",
+  "tested_head": "48632d745ad3221ff987cdf106a27038cda42adb",
+  "run": 46383264790,
+  "job": 141727215443,
+  "job_conclusion": "failure",
+  "locks": {
+    "SCOPE_LOCK_V1.json": "f062658c88c404393befbe3cb7a796f6fb94a0f0",
+    "EXECUTION_PLAN_V1.json": "0a6fa978c55678680e84cceeb7fc70ba18a84521",
+    "PREFLIGHT_P05_ENV_CANDIDATE.json": "f12b619370e87035e1fadd40425f95bcfa5c2a19",
+    "PREFLIGHT_P05_PIXEL_AUDIT.json": "6820544c926acdf7f6a35f02055fdd6c4fd054d2",
+    "PREFLIGHT_P03_FINAL_REVIEW.json": "c4cd33004ee1cddcc5e07a8fd0c08c90dd643bfa"
+  },
+  "code": {
+    "verify": "01c56589cddf7949c93c66a49b96d34aca9f5c1c",
+    "workflow": "fde8751ed9afdc715adb24585fa5cef8e29d0300"
+  },
+  "prior_candidate": {
+    "run": 46382029163,
+    "job": 141723171479,
+    "log_all_18_top_level_fields_equal": true,
+    "library_entries": 339
+  },
+  "preinstall": {
+    "python": true,
+    "wheel_hashes": {
+      "pillow-11.3.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": "676b2815362456b5b3216b4fd5bd89d362100dc6f4945154ff172e206a22c024",
+      "pypng-0.20220715.0-py3-none-any.whl": "4a43e969b8f5aaafb2a415536c1a8ec7e341cd6a3f957fd5b5f32a4cfeed902c"
+    }
+  },
+  "observed": {
+    "blender_sha256": "aab13f2e20400a7bc161813151acfe4586889aa964624f7a0bcfdfc066f9749d",
+    "candidate_blob": "f12b619370e87035e1fadd40425f95bcfa5c2a19",
+    "compared_fields": 20,
+    "controls": {
+      "blender_sha256": true,
+      "embedded": true,
+      "graphics": true,
+      "libraries_changed": true,
+      "libraries_extra": true,
+      "libraries_missing": true,
+      "platform": true,
+      "python_executable_sha256": true,
+      "runner_image_version": true,
+      "wheel_hashes_changed": true,
+      "wheel_hashes_extra": true,
+      "wheel_hashes_missing": true
+    },
+    "differences": {
+      "platform": {
+        "actual": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+        "expected": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39"
+      }
+    },
+    "gate": "PARTIAL_READ_ONLY",
+    "graphics": {
+      "OpenGL ES profile version string": "OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.5",
+      "OpenGL core profile shading language version string": "4.50",
+      "OpenGL core profile version string": "4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5",
+      "OpenGL renderer string": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "OpenGL vendor string": "Mesa",
+      "OpenGL version string": "4.5 (Compatibility Profile) Mesa 25.2.8-0ubuntu0.24.04.5"
+    },
+    "library_actual": 339,
+    "library_equal": 339,
+    "library_expected": 339,
+    "limits": "Candidate fields only; no full dependency closure, actual Blender rendering device, or image reproducibility. Volatile GLX display and memory counters excluded by explicit allowlist.",
+    "new_renders": 0,
+    "python_sha256": "a9daa2903823e8bc0ce562bcf07be5a9ae27cf5d9d6dccf492438f0a310c0982",
+    "runner_image": "20261122.23.1",
+    "status": "HOLD_ENVIRONMENT_DRIFT",
+    "wheel_hashes": {
+      "pillow-11.3.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": "676b2815362456b5b3216b4fd5bd89d362100dc6f4945154ff172e206a22c024",
+      "pypng-0.20220715.0-py3-none-any.whl": "4a43e969b8f5aaafb2a415536c1a8ec7e341cd6a3f957fd5b5f32a4cfeed902c"
+    }
+  },
+  "classification": {
+    "scalar_and_group_fields": 20,
+    "matching": 19,
+    "mismatch": 1,
+    "library_hashes_matching": 339,
+    "wheels_matching": 2,
+    "synthetic_comparison_controls": 12,
+    "actual_drift_blocked": true
+  },
+  "decision": "원래 후보 유지. 커널/호스트 차이를 무시하거나 새 후보로 자동 갱신하지 않음. 실제 렌더 환경 재현 승인 없음.",
+  "next": "호스트 커널 의존성을 분리한 별도 렌더 환경 고정 전략 검토 및 실제 무자산 합성 렌더 재현 시험. 기존 후보 엄격 비교 유지. P03-G 및 P06 권리·장기 저장 승인 전 신규 Minecraft 이미지 생성/저장 금지.",
+  "limits": [
+    "단일 독립 Job 재설치 비교. 실제 커널 차이로 실패; PASS는 아님.",
+    "339개 ldd 경로와 hash 대조는 전체 동적 의존성 closure/설치 파일 트리 pin 아님.",
+    "12개 변경 검출은 메모리 내 후보 딕셔너리 변조 비교 시험. 실제 wheel 파일 변조/설치 차단 음성 시험 아님. 실제 다운로드 휠 2개와 Python 실행 파일은 설치 전 hash 일치 확인.",
+    "GLX 안정 식별 정보 6종 비교; 디스플레이 번호/메모리 통계 등 제외. 실제 Blender 렌더 장치 및 동일 이미지 생성 검증 아님.",
+    "새 Minecraft 렌더 0, 외부 저장 이전 없음. 기존 128 HOLD 및 연구 범위 유지."
+  ],
+  "status": {
+    "A": "PASS_BOUNDED",
+    "B": "HOLD_ENVIRONMENT_DRIFT",
+    "C": "PASS_BOUNDED",
+    "D": "PASS_BOUNDED",
+    "E": "PASS_BOUNDED",
+    "F": "NOT_EXECUTED",
+    "G": "NOT_EXECUTED",
+    "H": "NOT_EXECUTED"
+  },
+  "P01": "PASS",
+  "P02": "PASS_PREFLIGHT_ONLY",
+  "P03": "PARTIAL",
+  "P04": "PASS_PREFLIGHT_ONLY",
+  "P05": "PARTIAL_READ_ONLY",
+  "P06": "NOT_EXECUTED",
+  "research_11B": "BLOCKED"
+}
