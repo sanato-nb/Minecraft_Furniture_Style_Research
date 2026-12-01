@@ -19,7 +19,7 @@ import van001_model_domain as models
 import van001_state_domain as state
 from van001_render_cutout_frame import material_loader
 from van001_render_bridge_audit import expected
-from van001_original_writer_probe import queue_positions, run as run_writer
+from van001_original_writer_probe import PINS, queue_positions, run as run_writer
 
 JAR = "1473c9489ac50fda3c435049a76a70d61a10b8610db27f5ba9d8756b686cd3bd"
 SCOPE = "6dfdeffb90490f1a017d661574303c716f3a067730bb91d937d669e75a7725a1"
@@ -214,6 +214,13 @@ def first_frame_controls(slot, read, record, ref):
 
     target=next(p for p,v in ref["materials"].items() if v.get("interpolate_declared"))
     sidecar=target+".mcmeta"
+    width,height=ref["materials"][target]["size"]
+    with Image.open(io.BytesIO(read(target))) as sheet:
+        sheet=sheet.convert("RGBA")
+        x,y=(width,0) if sheet.width>width else (0,height)
+        require(x+width<=sheet.width and y+height<=sheet.height,"second frame control shape")
+        next_frame=digest(sheet.crop((x,y,x+width,y+height)).tobytes())
+    require(next_frame!=ref["materials"][target]["rgba_sha256"],"second frame control must differ")
 
     def altered_metadata(change):
         def modified(path, optional=False):
@@ -234,7 +241,7 @@ def first_frame_controls(slot, read, record, ref):
         ("index",lambda:reference(slot,altered_metadata(lambda m:m["animation"].update(frames=[1,0])),
                                   static_first_frame=True)),
         ("position",lambda:check_geometry(altered_record("frame_rect",[1,0,*ref["materials"][target]["size"]]),ref)),
-        ("different_frame",lambda:check_geometry(altered_record("rgba_sha256","0"*64),ref)),
+        ("different_frame",lambda:check_geometry(altered_record("rgba_sha256",next_frame),ref)),
         ("progress",lambda:check_geometry(altered_record("interpolation_progress",1),ref)),
         ("expectation",lambda:check_geometry(record,dict(ref,materials={}))),
         ("metadata",lambda:reference(slot,altered_metadata(lambda m:m.update(texture={"unknown":True})),
@@ -252,10 +259,25 @@ def first_frame_controls(slot, read, record, ref):
 
 
 def run(args):
-    require(digest(args.jar.read_bytes())==JAR and digest(args.scope.read_bytes())==SCOPE,"source archive pin")
-    with ZipFile(args.scope) as z:
-        pins={v["path"]:v for v in map(json.loads,z.open("source_scope.jsonl"))}
-        slots=list(map(json.loads,z.open("render_slots.jsonl")))
+    require(digest(args.jar.read_bytes())==JAR,"source archive pin")
+    if args.scope_dir:
+        from van001_preflight import SCOPE as SCOPE_LOCK, c
+        raw=SCOPE_LOCK.read_bytes()
+        require(c.git_blob(raw)==PINS["scope"],"scope contract")
+        locked=json.loads(raw)["census"]["summary"]
+        ledgers=[]
+        for file,key in (("source_scope.jsonl","source"),("render_slots.jsonl","render")):
+            data=(args.scope_dir/file).read_bytes()
+            rows=list(map(json.loads,data.splitlines()))
+            require(dict(rows=len(rows),sha256=digest(data))==locked[key],"rebuilt scope ledger "+key)
+            ledgers.append(rows)
+        source,slots=ledgers
+        pins={v["path"]:v for v in source}
+    else:
+        require(digest(args.scope.read_bytes())==SCOPE,"scope archive pin")
+        with ZipFile(args.scope) as z:
+            pins={v["path"]:v for v in map(json.loads,z.open("source_scope.jsonl"))}
+            slots=list(map(json.loads,z.open("render_slots.jsonl")))
     require(len(pins)==10308 and len(slots)==15284,"scope denominator")
     table={bridge.digest([s[k] for k in ("group","path","key","view")]):s for s in slots}
     require(len(table)==len(slots) and all(k==s["case_id"] for k,s in table.items()),"slot identity")
@@ -282,7 +304,10 @@ def run(args):
             raw=read(name)
             p=models.ROOT/name
             p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(raw)
-        basic_load=material_loader(materials,static_first_frame=args.static_first_frame_candidate or args.first_frame_render)
+        # The locked plan is a static image of the first declared playback frame.
+        # Keep a legacy gate for regression checks and leave other readers unchanged.
+        static_first_frame=not args.legacy_interpolation_hold
+        basic_load=material_loader(materials,static_first_frame=static_first_frame)
         saved={}
         issues={}
         def load(tp,pin):
@@ -305,20 +330,24 @@ def run(args):
         wanted={v["case_id"] for v in selected}
         for slot in (slots if args.all else selected):
             try:
-                rec=bridge.prepare(slot,pins.get,material_loader=load)
+                rec=bridge.prepare(slot,pins.get,material_loader=load,
+                                   omit_exact_zero_area=args.zero_area_candidate)
                 status=rec["status"] if rec["status"]!="HOLD" else rec["reason"]
             except (ValueError,KeyError,TypeError,AssertionError) as exc:
                 status="PREPARATION_REVIEW_"+type(exc).__name__
                 rec=None
             counter[status]+=1
             if args.all:
-                rows.append(dict(case_id=slot["case_id"],status=status))
+                row=dict(case_id=slot["case_id"],status=status)
+                if args.zero_area_candidate and rec and rec.get("zero_area_declarations"):
+                    row["zero_area_declarations"]=len(rec["zero_area_declarations"])
+                rows.append(row)
             cid=slot["case_id"]
             if cid in wanted:
                 summaries[cid]=dict(path=slot["path"],view=slot["view"],group=slot["group"],key=slot["key"],status=status)
                 prepared[cid]=rec
                 if rec and rec["status"]=="READY_BOUNDED_INPUT_ONLY":
-                    ref,tex=reference(slot,read,static_first_frame=args.first_frame_render)
+                    ref,tex=reference(slot,read,static_first_frame=static_first_frame)
                     check_geometry(rec,ref)
                     if not checks:
                         checks=shape_controls(rec,ref)
@@ -384,7 +413,9 @@ def run(args):
         preparation_status=dict(counter),registered_cases=summaries,source_first_cases=len(refs),renders=renders,runtime=runtime,
         production_batches=0,media_transferred=False,writer=writer,oracle_controls=checks,
         static_first_frame_candidate=args.static_first_frame_candidate,
-        first_frame_render=args.first_frame_render,first_frame_controls=frame_checks,first_frame_sources=frame_sources)
+        first_frame_render=args.first_frame_render,first_frame_controls=frame_checks,first_frame_sources=frame_sources,
+        static_first_frame_enabled=static_first_frame,
+        zero_area_candidate=args.zero_area_candidate)
     (args.out/"summary.json").write_bytes(models.enc(result)+b"\n")
     if args.all:
         (args.out/"slots.jsonl").write_bytes(b"".join(models.enc(row)+b"\n" for row in rows))
@@ -393,23 +424,31 @@ def run(args):
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
-    for key in ("jar","scope","out"):
+    for key in ("jar","out"):
         parser.add_argument("--"+key,type=Path,required=True)
+    sources=parser.add_mutually_exclusive_group(required=True)
+    sources.add_argument("--scope",type=Path)
+    sources.add_argument("--scope-dir",type=Path)
     parser.add_argument("--all",action="store_true")
     parser.add_argument("--lock",type=Path)
     parser.add_argument("--writer",action="store_true")
     parser.add_argument("--first-frame-render",action="store_true")
-    parser.add_argument("--static-first-frame-candidate",action="store_true")
-    parser.add_argument("--plan",type=Path)
+    parser.add_argument("--zero-area-candidate",action="store_true")
+    policy=parser.add_mutually_exclusive_group()
+    policy.add_argument("--static-first-frame-candidate",action="store_true")
+    policy.add_argument("--legacy-interpolation-hold",action="store_true")
+    plans=parser.add_mutually_exclusive_group()
+    plans.add_argument("--plan",type=Path)
+    plans.add_argument("--plan-dir",type=Path)
     parser.add_argument("--previous",type=Path)
     parser.add_argument("--config")
     parser.add_argument("--archive-sha256")
     args=parser.parse_args()
-    if args.writer and (args.all or not all((args.lock,args.plan,args.previous,args.config,args.archive_sha256))):
+    if args.writer and (args.all or not all((args.lock,(args.plan or args.plan_dir),args.config,args.archive_sha256))):
         parser.error("--writer requires the bounded run and all OCI/plan/prior pins")
-    if args.static_first_frame_candidate and (not args.all or args.lock or args.writer):
-        parser.error("the static first-frame candidate is read-only and requires --all")
-    if args.first_frame_render and (args.all or args.writer or args.static_first_frame_candidate or
+    if (args.static_first_frame_candidate or args.zero_area_candidate) and (not args.all or args.lock or args.writer):
+        parser.error("read-only candidates require --all and cannot be used in rendering or writer")
+    if args.first_frame_render and (args.all or args.writer or args.static_first_frame_candidate or args.legacy_interpolation_hold or
                                     not all((args.lock,args.config,args.archive_sha256))):
         parser.error("--first-frame-render requires approved OCI and the two-case isolated trial")
     run(args)

@@ -10,6 +10,7 @@ import van001_preflight as pre
 import van001_render_domain as render
 import van001_state_domain as state
 from van001_archive_restore import pack, restore
+from van001_queue_writer import register_queue_positions
 from van001_research_render_writer import ORIGINAL_SCOPE, normalized_digest, write
 
 C, put, require = pre.c, pre.put, pre.require
@@ -59,26 +60,35 @@ def validate_admission(admission, runtime):
 
 
 def queue_positions(args, slots, selected):
-    require(pre.digest(args.plan) == PINS["plan_zip"] and pre.digest(args.previous) == PINS["previous_zip"],
-            "original preflight archive pins")
-    with ZipFile(args.previous) as z:
-        previous = json.loads(z.read("summary.json"))
+    if args.previous:
+        require(pre.digest(args.previous) == PINS["previous_zip"], "prior render archive pin")
+        with ZipFile(args.previous) as z:
+            previous = json.loads(z.read("summary.json"))
+    else:
+        report = (pre.D / "PREFLIGHT_11A_ORIGINAL_WRITER_REVIEW.json").read_bytes()
+        require(C.git_blob(report) == "de542c73a56494b99f2d78b65f7306e109f95087", "prior writer report pin")
+        previous = json.loads(report)["original"]
     ids = {s["case_id"] for s in selected}
     require(set(previous["registered_cases"]) == ids and len(ids) == 7, "seven case lock")
-    ordered = [s["case_id"] for s in slots]
-    result = {}
-    with ZipFile(args.plan) as z:
-        for batch in map(json.loads, z.open("batch_queue.jsonl")):
-            if batch["lane"] != "RENDER":
-                continue
-            start = batch["start"]
-            group = ordered[start:start+batch["count"]]
-            require(fingerprint(group) == batch["unit_ids_sha256"], "render batch membership")
-            for local, cid in enumerate(group):
-                if cid in ids:
-                    require(cid not in result, "duplicated render position")
-                    result[cid] = dict(batch=batch["batch_id"], ordinal=local, global_ordinal=start+local)
-    require(set(result) == ids, "original queue cases")
+    if args.scope:
+        with ZipFile(args.scope) as z:
+            source = list(map(json.loads,z.open("source_scope.jsonl")))
+    else:
+        source = list(map(json.loads,(args.scope_dir / "source_scope.jsonl").read_bytes().splitlines()))
+    if args.plan:
+        require(pre.digest(args.plan) == PINS["plan_zip"], "plan archive pin")
+        with ZipFile(args.plan) as z:
+            queue = list(map(json.loads,z.open("batch_queue.jsonl")))
+            models = list(map(json.loads,z.open("model_candidates.jsonl")))
+    else:
+        from van001_queue_writer import checked_rows
+        pinned = json.loads(pre.PLAN.read_bytes())["census"]["summary"]["ledgers"]
+        queue = checked_rows(args.plan_dir / "batch_queue.jsonl", pinned["batch_queue"])
+        models = checked_rows(args.plan_dir / "model_candidates.jsonl", pinned["model_candidates"])
+    locked = json.loads(pre.PLAN.read_bytes())
+    _,_,units = register_queue_positions(source,slots,queue,models,locked)
+    result = {cid:{key:units["RENDER",cid][key] for key in ("batch","ordinal","global_ordinal")}
+              for cid in ids}
     return result, previous
 
 
@@ -376,10 +386,17 @@ def run(root, pins, selected, queue, previous, prepared, frames, renders, runtim
             """SELECT generation_status,v.status,v.reason FROM render_output r JOIN validation_result v
             ON v.render_output_id=r.output_id AND v.scope_id=r.scope_id WHERE r.case_id=? AND r.scope_id=?""",
             (item["slot"]["case_id"], SID)))) for item in items]
+        # These normalized tables carry declarations and bindings. Exclude
+        # per-attempt environment/evidence logs and SQLite file layout.
+        structural_tables = ("asset","asset_hash","model_definition","model_element","model_face","model_slot",
+                             "texture_definition","texture_frame","state_definition","state_rule","state_option",
+                             "state_application","geometry_instance","face_binding")
+        structural_sha256 = fingerprint({table:final["tables"][table] for table in structural_tables})
         summary = dict(mode=plan["mode"], results=results, prior_output_matches=comparisons, controls=controls,
             restored_cursor=1, resumed_cursor=cursor, duplicate_writes=0, archive_sha256=pin,
             integrity="ok", foreign_key_violations=0, logical_tables=len(final["tables"]),
-            logical_sha256=fingerprint(final), identity=identity, code=code,
+            logical_sha256=fingerprint(final), structural_sha256=structural_sha256,
+            identity=identity, code=code,
             normalized_counts={table:final["tables"][table]["rows"] for table in
                 ("asset","asset_hash","model_definition","model_element","model_face","texture_frame",
                  "state_definition","state_option","state_application","geometry_instance","face_binding","task_checkpoint")},

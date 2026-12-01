@@ -39,7 +39,7 @@ def camera(points,view):
     scale=1.125*max(1,extent(right),extent(up))
     return dict(view=view,center=center,direction=n,right=right,up=up,scale=scale,distance=4*scale,near=.01,far=16*scale+1,resolution=[256,256])
 def blender(v):return [(v[0]-8)/16,-(v[2]-8)/16,(v[1]-8)/16]
-def prepare(slot,lookup,*,material_loader=None):
+def prepare(slot,lookup,*,material_loader=None,omit_exact_zero_area=False):
     group,path,key,view=(slot[k] for k in ("group","path","key","view"))
     cid=digest([group,path,key,view])
     exact(cid==slot["case_id"],"SLOT_ID_DRIFT")
@@ -86,7 +86,7 @@ def prepare(slot,lookup,*,material_loader=None):
                 require(bool(hits),"EMPTY_ASSEMBLY")
                 selected=[option(valid_options(defs[i][1])[0],i,0) for i in hits]
         else:raise Hold("UNSUPPORTED_SLOT_GROUP")
-        faces=[];materials={};maxpos=maxuv=0.;objects=[]
+        faces=[];materials={};maxpos=maxuv=0.;objects=[];omitted=[]
         for instance,o in enumerate(selected):
             nodes,end,_=m.chain(o["path"],pin)
             require(bool(nodes) and end=="UNKNOWN","PARENT_"+end)
@@ -129,9 +129,15 @@ def prepare(slot,lookup,*,material_loader=None):
                     require(all(0<=v<=1 for q in uv for v in q),"UV_OUTSIDE_UNSUPPORTED")
                     a,b,c=xyz[:3];ab=[v-u for u,v in zip(a,b)];ac=[v-u for u,v in zip(a,c)]
                     cross=[ab[1]*ac[2]-ab[2]*ac[1],ab[2]*ac[0]-ab[0]*ac[2],ab[0]*ac[1]-ab[1]*ac[0]]
-                    require(sum(v*v for v in cross)>1e-18,"DEGENERATE_FACE")
+                    if sum(v*v for v in cross)<=1e-18:
+                        require(omit_exact_zero_area
+                                and len(set(map(tuple,xyz)))<=2
+                                and len(set(map(tuple,rxyz)))<=2,"DEGENERATE_FACE")
+                        omitted.append(dict(instance=instance,element=i,face=f))
+                        continue
                     faces.append(dict(instance=instance,element=i,face=f,texture=tp,vertices=[blender(v) for v in xyz],uv=[[u,1-v] for u,v in uv],declared_cullface=fd.get("cullface")))
         require(bool(faces),"NO_VISIBLE_GEOMETRY")
-        return dict(case_id=cid,status="READY_BOUNDED_INPUT_ONLY",objects=objects,faces=faces,materials=materials,pins=pins,camera=camera([v for f in faces for v in f["vertices"]],view),max_position_error_blocks=maxpos,max_uv_error=maxuv,neighbor_culling=False,runtime_selection=False,render_executed=False)
+        return dict(case_id=cid,status="READY_BOUNDED_INPUT_ONLY",objects=objects,faces=faces,materials=materials,pins=pins,camera=camera([v for f in faces for v in f["vertices"]],view),max_position_error_blocks=maxpos,max_uv_error=maxuv,neighbor_culling=False,runtime_selection=False,render_executed=False,
+                    **({"zero_area_declarations":omitted} if omit_exact_zero_area else {}))
     except Hold as exc:
         return dict(case_id=cid,status="HOLD",reason=str(exc),pins=pins,render_executed=False)

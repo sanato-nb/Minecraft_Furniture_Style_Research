@@ -7,6 +7,12 @@ on:
       - 'scripts/vanilla_presurvey/van001_original_preflight.py'
       - 'scripts/vanilla_presurvey/van001_original_writer_probe.py'
   workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [first-frame, writer]
+        default: writer
+        description: Restricted 11-A preflight mode
 permissions:
   contents: read
   actions: read
@@ -22,7 +28,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        replica: [producer, verifier]
+        replica: ${{ fromJSON(inputs.mode == 'first-frame' && '["first-frame-a","first-frame-b"]' || '["writer-a","writer-b"]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -34,20 +40,20 @@ jobs:
             scripts/vanilla_presurvey
             project/research_scope/vanilla/VAN001
             project/design/research_db/DBD001
+            project/audits/vanilla_presurvey/VPS001
+            docs/research_governance
+            research/vanilla_models/phase_1-2-G/final
+            .github/workflows
             src
       - uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/handoff
           key: van001-p05-blender-46564090521-1
           fail-on-cache-miss: true
-      - uses: actions/download-artifact@v4
-        with:
-          name: van001-blender-image-a
-          run-id: 46564090521
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/previous
       - name: Reuse exact previous image and prior runtime lock (no rebuild fallback)
         run: |
+          mkdir "$RUNNER_TEMP/previous"
+          cp scripts/vanilla_presurvey/blender_image/approved-runtime-lock.json "$RUNNER_TEMP/previous/runtime-lock.json"
           cd "$RUNNER_TEMP/handoff"
           printf '%s  image.tar\n%s  oci-manifest.json\n' "$IMAGE_ARCHIVE" "${IMAGE_MANIFEST#sha256:}" | sha256sum --check --strict
           printf '%s  %s\n' "$LOCK_SHA" "$RUNNER_TEMP/previous/runtime-lock.json" | sha256sum --check --strict
@@ -62,15 +68,18 @@ jobs:
             cp "scripts/vanilla_presurvey/van001_p05_$script.py" "$RUNNER_TEMP/probe/"
           done
 
-      - name: Retrieve official input directly and keep media temporary
+      - name: Rebuild locked ledgers from official input and keep media temporary
         env:
-          GH_TOKEN: ${{ github.token }}
+          PREFLIGHT_REPLICA: ${{ matrix.replica }}
         run: |
           mkdir "$RUNNER_TEMP/input" "$RUNNER_TEMP/summary"
           curl -fsSL "https://piston-data.mojang.com/v1/objects/ba2df812c2d12e0219c489c4cd9a5e1f0760f5bd/client.jar" --output "$RUNNER_TEMP/input/client.jar"
-          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" \
-            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/15290564154/zip" \
-            --output "$RUNNER_TEMP/input/scope.zip"
+          PYTHONPATH=src python3 scripts/vanilla_presurvey/van001_rebuild_ledgers.py \
+            --jar "$RUNNER_TEMP/input/client.jar" --out "$RUNNER_TEMP/input/rebuilt"
+          args=(--first-frame-render)
+          if [[ "$PREFLIGHT_REPLICA" == writer-* ]]; then
+            args=(--writer --plan-dir /input/rebuilt/plan)
+          fi
           docker run --rm --network none --platform linux/amd64 -w /repo \
             -v "$GITHUB_WORKSPACE:/repo:ro" -v "$RUNNER_TEMP/probe:/probe:ro" \
             -v "$RUNNER_TEMP/summary:/out" -v "$RUNNER_TEMP/previous:/previous:ro" \
@@ -78,12 +87,12 @@ jobs:
             -e GITHUB_RUN_ID -e GITHUB_JOB -e GITHUB_RUN_ATTEMPT -e GITHUB_SHA="$CHECKED_HEAD" \
             -e "PYTHONPATH=/probe:/repo/src:/repo/project/design/research_db/DBD001:/repo/scripts/vanilla_presurvey" \
             "$IMAGE_CONFIG" python scripts/vanilla_presurvey/van001_original_preflight.py \
-              --jar /input/client.jar --scope /input/scope.zip --lock /previous/runtime-lock.json --out /out \
-              --first-frame-render \
+              --jar /input/client.jar --scope-dir /input/rebuilt/scope --lock /previous/runtime-lock.json --out /out \
+              "${args[@]}" \
               --config "$IMAGE_CONFIG" --archive-sha256 "$IMAGE_ARCHIVE"
       - uses: actions/upload-artifact@v4
         with:
-          name: van001-original-first-frame-${{ matrix.replica }}
+          name: van001-original-preflight-${{ matrix.replica }}
           path: ${{ runner.temp }}/summary/summary.json
           retention-days: 30
           if-no-files-found: error

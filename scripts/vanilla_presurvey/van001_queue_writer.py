@@ -33,19 +33,8 @@ def checked_rows(p,meta):
     raw=p.read_bytes();rr=list(map(json.loads,raw.splitlines()))
     req(sha(raw)==meta["sha256"] and len(rr)==meta["rows"],"locked ledger "+str(p))
     return rr
-def prepare(root,inputs,probes=PROBES):
-    req(probes in PROFILES.values(),"unknown isolated probe profile")
-    root.mkdir(parents=True,exist_ok=True)
-    plan=load(D/"EXECUTION_PLAN_V1.json");lock=load(D/"SCOPE_LOCK_V1.json")
-    req(blob(D/"PREFLIGHT_P04_DISPATCH_CLOSURE.json")=="a5c4cbb1d41402cb79e417df167d546c1207950d","closure drift")
-    closure=load(D/"PREFLIGHT_P04_DISPATCH_CLOSURE.json")
-    req(closure["status"]=="PASS" and closure["research_11B"]=="BLOCKED","preflight gate")
-    p01(root/"plan");scope_census(root/"scope")
-    summary=plan["census"]["summary"]
-    source=checked_rows(root/"scope/source_scope.jsonl",summary["locked_ledgers"]["source"])
-    slots=checked_rows(root/"scope/render_slots.jsonl",summary["locked_ledgers"]["render"])
-    queue=checked_rows(root/"plan/batch_queue.jsonl",summary["ledgers"]["batch_queue"])
-    models=checked_rows(root/"plan/model_candidates.jsonl",summary["ledgers"]["model_candidates"])
+def register_queue_positions(source,slots,queue,models,plan):
+    """Derive ordered unit identities from the locked ledgers without opening SQLite."""
     src={q["path"]:q for q in source}
     ids={"SOURCE":[q["path"] for q in source],"MODEL":[q["path"] for q in models],"TEXTURE":sorted(p for p,q in src.items() if q["kind"] in ("png_block","mcmeta_block")),"STATE":sorted(p for p,q in src.items() if q["kind"]=="blockstate" and q["disposition"]=="CORE"),"RENDER":[q["case_id"] for q in slots],"SEMANTIC":[q["path"] for q in models]}
     req({k:len(v) for k,v in ids.items()}=={"SOURCE":10308,"MODEL":2390,"TEXTURE":1210,"STATE":1168,"RENDER":15284,"SEMANTIC":2390},"lane denominator")
@@ -61,6 +50,22 @@ def prepare(root,inputs,probes=PROBES):
             req((lane,name) not in units,"duplicate lane unit");units[lane,name]=q;batches[batch]["units"].append(q)
     req(len(units)==32750 and len(batches)==275,"queue total")
     req(list(batches)==[b["batch_id"] for b in queue] and Counter(b["lane"] for b in queue)==plan["batches"]["lanes"],"queue order")
+    return src,batches,units
+
+def prepare(root,inputs,probes=PROBES):
+    req(probes in PROFILES.values(),"unknown isolated probe profile")
+    root.mkdir(parents=True,exist_ok=True)
+    plan=load(D/"EXECUTION_PLAN_V1.json");lock=load(D/"SCOPE_LOCK_V1.json")
+    req(blob(D/"PREFLIGHT_P04_DISPATCH_CLOSURE.json")=="a5c4cbb1d41402cb79e417df167d546c1207950d","closure drift")
+    closure=load(D/"PREFLIGHT_P04_DISPATCH_CLOSURE.json")
+    req(closure["status"]=="PASS" and closure["research_11B"]=="BLOCKED","preflight gate")
+    p01(root/"plan");scope_census(root/"scope")
+    summary=plan["census"]["summary"]
+    source=checked_rows(root/"scope/source_scope.jsonl",summary["locked_ledgers"]["source"])
+    slots=checked_rows(root/"scope/render_slots.jsonl",summary["locked_ledgers"]["render"])
+    queue=checked_rows(root/"plan/batch_queue.jsonl",summary["ledgers"]["batch_queue"])
+    models=checked_rows(root/"plan/model_candidates.jsonl",summary["ledgers"]["model_candidates"])
+    src,batches,units=register_queue_positions(source,slots,queue,models,plan)
     # Re-audit the exact completed P04 artifact set. No aggregate PASS reused.
     audit_dispatch(inputs,root/"dispatch_audit.json")
     audit=load(root/"dispatch_audit.json");req(audit==closure["audit"],"prior audit drift")
