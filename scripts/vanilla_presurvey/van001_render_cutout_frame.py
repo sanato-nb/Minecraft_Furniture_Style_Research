@@ -16,22 +16,24 @@ def req(ok,msg):b.exact(ok,msg)
 def hold(ok,msg):b.require(ok,msg)
 def sha(raw):return m.sha(raw)
 
-def material_loader(target, *, static_first_frame=False):
+def material_loader(target, *, static_first_frame=False, mean_mip0_only=False):
     def load(tp,pin):
         source_pin=pin(tp);hold(source_pin is not None,"SOURCE_MISSING")
-        raw=m.read(source_pin);meta=pin(tp+".mcmeta");md=None
+        raw=m.read(source_pin);meta=pin(tp+".mcmeta");md=None;source_mip0=False
         if meta is not None:
             meta_raw=m.read(meta)
             try:md=json.loads(meta_raw)
             except (UnicodeDecodeError,json.JSONDecodeError) as exc:raise b.Hold("METADATA_UNSUPPORTED") from exc
-            hold(isinstance(md,dict) and set(md)=={"animation"} and isinstance(md["animation"],dict),"METADATA_UNSUPPORTED")
+            source_mip0=mean_mip0_only and md=={"texture":{"mipmap_strategy":"mean"}}
+            hold(source_mip0 or (isinstance(md,dict) and set(md)=={"animation"} and
+                                 isinstance(md["animation"],dict)),"METADATA_UNSUPPORTED")
         try:
             with Image.open(io.BytesIO(raw)) as source:
                 hold(source.format=="PNG","TEXTURE_FORMAT");im=source.convert("RGBA")
         except (OSError,Image.DecompressionBombError) as exc:raise b.Hold("TEXTURE_FORMAT") from exc
         w,h=im.size;pw,ph,rows,_=png.Reader(bytes=raw).asRGBA8();rows=[bytes(row) for row in rows]
         req((w,h,im.tobytes())==(pw,ph,b"".join(rows)),"dual decoder")
-        a=md["animation"] if md is not None else None
+        a=md.get("animation") if md is not None else None
         if a is not None:
             hold(set(a)<={"width","height","frametime","frames","interpolate"},"ANIMATION_FIELDS")
             # Only the declared frame at elapsed time zero is used in this opt-in trial.
@@ -52,7 +54,8 @@ def material_loader(target, *, static_first_frame=False):
         hold(kind in ("OPAQUE","BINARY"),"PARTIAL_ALPHA_SORTING_UNSUPPORTED")
         hold(alpha["opaque"]>0,"ALL_TRANSPARENT_UNSUPPORTED")
         dest=target/tp;dest.parent.mkdir(parents=True,exist_ok=True);frame.save(dest,format="PNG")
-        return dict(path=tp,sha256=sha(dest.read_bytes()),rgba_sha256=sha(ref),size=[fw,fh],source_sha256=sha(raw),metadata_sha256=meta["sha256"] if meta else None,source_size=[w,h],first_playback_index=index,first_duration_ticks=seq[0][1],declared_schedule=seq,interpolate_declared=interp,interpolation_progress=0,frame_rect=[x,y,fw,fh],alpha_class=kind,alpha_counts=alpha,runtime_animation=False)
+        return dict(path=tp,sha256=sha(dest.read_bytes()),rgba_sha256=sha(ref),size=[fw,fh],source_sha256=sha(raw),metadata_sha256=meta["sha256"] if meta else None,source_size=[w,h],first_playback_index=index,first_duration_ticks=seq[0][1],declared_schedule=seq,interpolate_declared=interp,interpolation_progress=0,frame_rect=[x,y,fw,fh],alpha_class=kind,alpha_counts=alpha,runtime_animation=False,
+                    **({"mean_source_mip0_candidate":True} if source_mip0 else {}))
     return load
 
 def fixtures(out):

@@ -268,8 +268,9 @@ def run(args):
         ledgers=[]
         for file,key in (("source_scope.jsonl","source"),("render_slots.jsonl","render")):
             data=(args.scope_dir/file).read_bytes()
+            require(digest(data)==locked[key]["sha256"],"rebuilt scope ledger "+key)
             rows=list(map(json.loads,data.splitlines()))
-            require(dict(rows=len(rows),sha256=digest(data))==locked[key],"rebuilt scope ledger "+key)
+            require(len(rows)==locked[key]["rows"],"rebuilt scope ledger count "+key)
             ledgers.append(rows)
         source,slots=ledgers
         pins={v["path"]:v for v in source}
@@ -307,7 +308,8 @@ def run(args):
         # The locked plan is a static image of the first declared playback frame.
         # Keep a legacy gate for regression checks and leave other readers unchanged.
         static_first_frame=not args.legacy_interpolation_hold
-        basic_load=material_loader(materials,static_first_frame=static_first_frame)
+        basic_load=material_loader(materials,static_first_frame=static_first_frame,
+                                   mean_mip0_only=args.mean_mip0_candidate)
         saved={}
         issues={}
         def load(tp,pin):
@@ -415,7 +417,7 @@ def run(args):
         static_first_frame_candidate=args.static_first_frame_candidate,
         first_frame_render=args.first_frame_render,first_frame_controls=frame_checks,first_frame_sources=frame_sources,
         static_first_frame_enabled=static_first_frame,
-        zero_area_candidate=args.zero_area_candidate)
+        zero_area_candidate=args.zero_area_candidate,mean_mip0_candidate=args.mean_mip0_candidate)
     (args.out/"summary.json").write_bytes(models.enc(result)+b"\n")
     if args.all:
         (args.out/"slots.jsonl").write_bytes(b"".join(models.enc(row)+b"\n" for row in rows))
@@ -434,6 +436,7 @@ if __name__=="__main__":
     parser.add_argument("--writer",action="store_true")
     parser.add_argument("--first-frame-render",action="store_true")
     parser.add_argument("--zero-area-candidate",action="store_true")
+    parser.add_argument("--mean-mip0-candidate",action="store_true")
     policy=parser.add_mutually_exclusive_group()
     policy.add_argument("--static-first-frame-candidate",action="store_true")
     policy.add_argument("--legacy-interpolation-hold",action="store_true")
@@ -446,7 +449,7 @@ if __name__=="__main__":
     args=parser.parse_args()
     if args.writer and (args.all or not all((args.lock,(args.plan or args.plan_dir),args.config,args.archive_sha256))):
         parser.error("--writer requires the bounded run and all OCI/plan/prior pins")
-    if (args.static_first_frame_candidate or args.zero_area_candidate) and (not args.all or args.lock or args.writer):
+    if (args.static_first_frame_candidate or args.zero_area_candidate or args.mean_mip0_candidate) and (not args.all or args.lock or args.writer):
         parser.error("read-only candidates require --all and cannot be used in rendering or writer")
     if args.first_frame_render and (args.all or args.writer or args.static_first_frame_candidate or args.legacy_interpolation_hold or
                                     not all((args.lock,args.config,args.archive_sha256))):

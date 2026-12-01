@@ -35,7 +35,16 @@ def child(root, stage, pin):
                 expected = stage == "after_commit"
                 pre.require(pre.write_one(db, root / "db", i, pre.EXPECTED[i]) is expected, "retry result")
                 killed()
-    if stage == "pack":
+    if stage == "pack_write":
+        real_write = archive.ZipFile.writestr
+
+        def stop_mid_zip(z, *args, **kwargs):
+            real_write(z, *args, **kwargs)
+            killed()
+
+        with patch.object(archive.ZipFile, "writestr", stop_mid_zip):
+            archive.pack(root / "snapshot", root / "crashed.zip")
+    if stage == "pack_publish":
         real_audit = archive.audit
 
         def stop_after_audit(path, expected):
@@ -53,6 +62,9 @@ def child(root, stage, pin):
 
         with patch.object(shutil, "copyfileobj", stop_after_extract):
             archive.restore(root / "baseline.zip", pin, root / "crashed-restore")
+    if stage == "restore_publish":
+        with patch.object(Path, "rename", lambda *_: killed()):
+            archive.restore(root / "baseline.zip", pin, root / "abandoned-reservation")
     raise AssertionError("crash point not reached")
 
 
@@ -88,10 +100,15 @@ def run(root):
     after = cursor(2)
     crash("replay")
     pre.require(cursor(2) == after, "duplicate replay changed SQLite")
-    crash("pack")
+    crash("pack_write")
+    crash("pack_publish")
     pre.require(not (root / "crashed.zip").exists(), "interrupted ZIP published")
     crash("restore", pin)
     pre.require(not (root / "crashed-restore").exists(), "interrupted restore published")
+    crash("restore_publish", pin)
+    reserved = root / "abandoned-reservation"
+    pre.require(reserved.is_dir() and not any(reserved.iterdir()), "partial restore reservation")
+    pre.reject(lambda: archive.restore(root / "baseline.zip", pin, reserved))
     truncated = root / "truncated.zip"
     truncated.write_bytes((root / "baseline.zip").read_bytes()[:-1])
     pre.reject(lambda: archive.restore(truncated, pin, root / "invalid-restore"))
@@ -102,9 +119,9 @@ def run(root):
         pre.require(pre.c.logical_db_digest(db) == baseline, "restored logical tables")
         pre.require(pre.write_one(db, restored, 1, pre.EXPECTED[1]), "restored resume")
         pre.require(pre.c.logical_db_digest(db) == after, "resumed logical tables")
-    return dict(fixture="synthetic", killed_stages=["before_commit","after_commit","replay","pack","restore"],
+    return dict(fixture="synthetic", killed_stages=["before_commit","after_commit","replay","pack_write","pack_publish","restore","restore_publish"],
                 verified_cursor=[1,2], logical_tables=len(after["tables"]), duplicates=0, quarantined=1,
-                truncated_rejected=True, original_media_transferred=False)
+                truncated_rejected=True, empty_reservation_rejected=True, original_media_transferred=False)
 
 
 if __name__ == "__main__":

@@ -30,8 +30,10 @@ def req(v,m):c.require(v,m)
 def load(p):return json.loads(p.read_bytes())
 def rows(p):return list(map(json.loads,p.read_bytes().splitlines()))
 def checked_rows(p,meta):
-    raw=p.read_bytes();rr=list(map(json.loads,raw.splitlines()))
-    req(sha(raw)==meta["sha256"] and len(rr)==meta["rows"],"locked ledger "+str(p))
+    raw=p.read_bytes()
+    req(sha(raw)==meta["sha256"],"locked ledger "+str(p))
+    rr=list(map(json.loads,raw.splitlines()))
+    req(len(rr)==meta["rows"],"locked ledger row count "+str(p))
     return rr
 def register_queue_positions(source,slots,queue,models,plan):
     """Derive ordered unit identities from the locked ledgers without opening SQLite."""
