@@ -51,9 +51,13 @@ def run(out):
                                  clip_start=camera.data.clip_start, clip_end=camera.data.clip_end,
                                  camera_world=matrix(camera.matrix_world), projection=matrix(projection),
                                  mesh_depth_interval=interval, files=files))
+    try:
+        device_renderer = gpu.platform.renderer_get()
+    except SystemError as error:
+        device_renderer = f"unavailable: {error}"
     (out / "manifest.json").write_text(json.dumps(dict(
         blender=bpy.app.version_string, engine=scene.render.engine, platform=platform.platform(),
-        renderer=gpu.platform.renderer_get(), samples=scene.eevee.taa_render_samples,
+        renderer=device_renderer, samples=scene.eevee.taa_render_samples,
         resolution=[SIZE, SIZE], synthetic_renders=2 * len(rows), minecraft_renders=0, rows=rows,
     ), indent=2, allow_nan=False) + "\n")
 

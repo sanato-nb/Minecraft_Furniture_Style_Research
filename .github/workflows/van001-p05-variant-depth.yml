@@ -45,9 +45,11 @@ jobs:
       - name: Render isolated procedural fixture
         run: |
           xvfb-run -a blender --background --factory-startup --threads 2 --python-exit-code 1 --python scripts/vanilla_presurvey/van001_p05_variant_depth_render.py -- --out "$RUNNER_TEMP/variant"
-          cp "$RUNNER_TEMP/environment/"* "$RUNNER_TEMP/variant/"
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: van001-p05-variant-depth
-          path: ${{ runner.temp }}/variant/
+          path: |
+            ${{ runner.temp }}/variant/
+            ${{ runner.temp }}/environment/
           retention-days: 30
