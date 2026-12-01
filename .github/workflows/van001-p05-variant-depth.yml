@@ -1,0 +1,53 @@
+name: VAN-001 P05 variant depth and environment audit
+on:
+  pull_request:
+    paths:
+      - 'scripts/vanilla_presurvey/van001_p05_variant_depth_*.py'
+      - '.github/workflows/van001-p05-variant-depth.yml'
+permissions:
+  contents: read
+jobs:
+  variant-depth:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - name: Install pinned Blender and probes
+        run: |
+          mkdir "$RUNNER_TEMP/wheels" "$RUNNER_TEMP/environment"
+          python -m pip download --only-binary=:all: --no-deps --dest "$RUNNER_TEMP/wheels" 'Pillow==11.3.0' 'pypng==0.20220715.0'
+          set +e
+          python scripts/vanilla_presurvey/van001_p05_env_verify.py preinstall --wheels "$RUNNER_TEMP/wheels" > "$RUNNER_TEMP/environment/preinstall.log" 2>&1
+          preinstall=$?
+          set -e
+          echo "$preinstall" > "$RUNNER_TEMP/environment/preinstall.exit"
+          if [ "$preinstall" -ne 0 ]; then cat "$RUNNER_TEMP/environment/preinstall.log"; exit "$preinstall"; fi
+          python -m pip install --no-index --no-deps "$RUNNER_TEMP"/wheels/*.whl
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends 'blender=4.0.2+dfsg-1ubuntu8' 'blender-data=4.0.2+dfsg-1ubuntu8' xvfb xauth mesa-utils
+      - name: Record independent strict gate decision
+        env:
+          P05_WHEELS: ${{ runner.temp }}/wheels
+        run: |
+          set +e
+          python scripts/vanilla_presurvey/van001_p05_env_verify.py verify > "$RUNNER_TEMP/environment/strict.log" 2>&1
+          strict=$?
+          set -e
+          echo "$strict" > "$RUNNER_TEMP/environment/strict.exit"
+          cat "$RUNNER_TEMP/environment/strict.log"
+          grep -q '^VAN001_P05_ENV_VERIFY ' "$RUNNER_TEMP/environment/strict.log"
+      - name: Render isolated procedural fixture
+        run: |
+          xvfb-run -a blender --background --factory-startup --threads 2 --python-exit-code 1 --python scripts/vanilla_presurvey/van001_p05_variant_depth_render.py -- --out "$RUNNER_TEMP/variant"
+          cp "$RUNNER_TEMP/environment/"* "$RUNNER_TEMP/variant/"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: van001-p05-variant-depth
+          path: ${{ runner.temp }}/variant/
+          retention-days: 30
