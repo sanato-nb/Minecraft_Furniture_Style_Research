@@ -34,6 +34,10 @@ def expected(rec,textures,*,cutout=False):
     # Separate analytic screen projection: fit affine coordinates from three
     # corners of each quad, not Blender rasterizer or generated mesh loop data.
     frames=[None]*(S*S);geom=set();ties=set();all_texels=set()
+    for path, material in rec["materials"].items():
+        width,height=material["size"]
+        req(type(width)==type(height)==int and width>0 and height>0,"texture dimensions")
+        req(len(textures[path])==width*height,"texel count")
     for idx,f in enumerate(rec["faces"]):
         v=f["vertices"];normal=cross(sub(v[1],v[0]),sub(v[3],v[0]))
         if dot(normal,n)<=1e-14:continue
@@ -41,6 +45,7 @@ def expected(rec,textures,*,cutout=False):
         a,b,d=pp[0],pp[1],pp[3];ex,ey=b[0]-a[0],b[1]-a[1];fx,fy=d[0]-a[0],d[1]-a[1];det=ex*fy-ey*fx
         req(abs(det)>1e-12,"front face projection")
         gx=(fy/det,-fx/det);gy=(-ey/det,ex/det);hx=math.hypot(*gx);hy=math.hypot(*gy)
+        path=f["texture"];width,height=rec["materials"][path]["size"];pixels=textures[path]
         uv=f["uv"];du=sub(uv[1],uv[0]);dv=sub(uv[3],uv[0])
         gu=math.hypot(du[0]*gx[0]+dv[0]*gy[0],du[0]*gx[1]+dv[0]*gy[1])
         gv=math.hypot(du[1]*gx[0]+dv[1]*gy[0],du[1]*gx[1]+dv[1]*gy[1])
@@ -56,9 +61,9 @@ def expected(rec,textures,*,cutout=False):
                 if edge:geom.add(i)
                 if not (0<=u<=1 and 0<=w<=1):continue
                 z=a[2]+u*(b[2]-a[2])+w*(d[2]-a[2]);U=uv[0][0]+u*du[0]+w*dv[0];V=uv[0][1]+u*du[1]+w*dv[1]
-                ix=min(7,max(0,math.floor(U*8)));iy=min(7,max(0,math.floor((1-V)*8)))
-                tex=(gu>0 and abs(U-round(U*8)/8)<=gu) or (gv>0 and abs(V-round(V*8)/8)<=gv)
-                color=textures[f["texture"]][iy*8+ix]
+                ix=min(width-1,max(0,math.floor(U*width)));iy=min(height-1,max(0,math.floor((1-V)*height)))
+                tex=(gu>0 and abs(U-round(U*width)/width)<=gu) or (gv>0 and abs(V-round(V*height)/height)<=gv)
+                color=pixels[iy*width+ix]
                 if cutout:
                     req(color[3] in (0,255),"nonbinary oracle")
                     if tex:all_texels.add(i)

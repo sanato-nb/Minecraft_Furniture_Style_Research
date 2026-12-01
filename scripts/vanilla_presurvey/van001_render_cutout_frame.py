@@ -18,11 +18,17 @@ def sha(raw):return m.sha(raw)
 
 def material_loader(target):
     def load(tp,pin):
-        raw=m.read(pin(tp));meta=pin(tp+".mcmeta");md=None
+        source_pin=pin(tp);hold(source_pin is not None,"SOURCE_MISSING")
+        raw=m.read(source_pin);meta=pin(tp+".mcmeta");md=None
         if meta is not None:
-            md=json.loads(m.read(meta));hold(isinstance(md,dict) and set(md)=={"animation"} and isinstance(md["animation"],dict),"METADATA_UNSUPPORTED")
-        with Image.open(io.BytesIO(raw)) as source:
-            hold(source.format=="PNG","TEXTURE_FORMAT");im=source.convert("RGBA")
+            meta_raw=m.read(meta)
+            try:md=json.loads(meta_raw)
+            except (UnicodeDecodeError,json.JSONDecodeError) as exc:raise b.Hold("METADATA_UNSUPPORTED") from exc
+            hold(isinstance(md,dict) and set(md)=={"animation"} and isinstance(md["animation"],dict),"METADATA_UNSUPPORTED")
+        try:
+            with Image.open(io.BytesIO(raw)) as source:
+                hold(source.format=="PNG","TEXTURE_FORMAT");im=source.convert("RGBA")
+        except (OSError,Image.DecompressionBombError) as exc:raise b.Hold("TEXTURE_FORMAT") from exc
         w,h=im.size;pw,ph,rows,_=png.Reader(bytes=raw).asRGBA8();rows=[bytes(row) for row in rows]
         req((w,h,im.tobytes())==(pw,ph,b"".join(rows)),"dual decoder")
         a=md["animation"] if md is not None else None
@@ -32,7 +38,7 @@ def material_loader(target):
             hold("frames" not in a or isinstance(a["frames"],list) and bool(a["frames"]),"ANIMATION_SCHEDULE")
         try:fw,fh,seq,interp=td.schedule(a,w,h)
         except (ValueError,TypeError,KeyError,ZeroDivisionError):raise b.Hold("ANIMATION_SCHEDULE")
-        hold(bool(seq) and fw==fh==8,"FIXTURE_FRAME_SIZE_UNSUPPORTED")
+        hold(bool(seq),"ANIMATION_SCHEDULE")
         index=seq[0][0];x=index%(w//fw)*fw;y=index//(w//fw)*fh
         frame=im.crop((x,y,x+fw,y+fh));ref=b"".join(row[x*4:(x+fw)*4] for row in rows[y:y+fh])
         req(frame.tobytes()==ref,"frame decoder disagreement")
