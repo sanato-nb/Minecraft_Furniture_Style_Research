@@ -213,7 +213,7 @@ def run(args):
             raw=read(name)
             p=models.ROOT/name
             p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(raw)
-        basic_load=material_loader(materials)
+        basic_load=material_loader(materials,static_first_frame=args.static_first_frame_candidate)
         saved={}
         issues={}
         def load(tp,pin):
@@ -306,7 +306,8 @@ def run(args):
     args.out.mkdir(exist_ok=True,parents=True)
     result=dict(source_sha256=JAR,source_verified_count=len(pins),slot_denominator=len(slots),processed_slots=sum(counter.values()),
         preparation_status=dict(counter),registered_cases=summaries,source_first_cases=len(refs),renders=renders,runtime=runtime,
-        production_batches=0,media_transferred=False,writer=writer,oracle_controls=checks)
+        production_batches=0,media_transferred=False,writer=writer,oracle_controls=checks,
+        static_first_frame_candidate=args.static_first_frame_candidate)
     (args.out/"summary.json").write_bytes(models.enc(result)+b"\n")
     if args.all:
         (args.out/"slots.jsonl").write_bytes(b"".join(models.enc(row)+b"\n" for row in rows))
@@ -320,6 +321,7 @@ if __name__=="__main__":
     parser.add_argument("--all",action="store_true")
     parser.add_argument("--lock",type=Path)
     parser.add_argument("--writer",action="store_true")
+    parser.add_argument("--static-first-frame-candidate",action="store_true")
     parser.add_argument("--plan",type=Path)
     parser.add_argument("--previous",type=Path)
     parser.add_argument("--config")
@@ -327,4 +329,6 @@ if __name__=="__main__":
     args=parser.parse_args()
     if args.writer and (args.all or not all((args.lock,args.plan,args.previous,args.config,args.archive_sha256))):
         parser.error("--writer requires the bounded run and all OCI/plan/prior pins")
+    if args.static_first_frame_candidate and (not args.all or args.lock or args.writer):
+        parser.error("the static first-frame candidate is read-only and requires --all")
     run(args)

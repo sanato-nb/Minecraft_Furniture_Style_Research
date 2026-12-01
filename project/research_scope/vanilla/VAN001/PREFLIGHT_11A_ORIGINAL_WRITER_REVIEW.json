@@ -1,0 +1,716 @@
+{
+  "actions_artifact": 15502152808,
+  "actions_artifact_sha256": "edd8c6241dbbe27fca28ce65f555aab923dc5af14730e7c2fefa8471ff4ce52b",
+  "actions_expires_utc": "2026-12-31T15:07:01Z",
+  "actions_run": 46674563823,
+  "applicability": {
+    "candidate_counts": {
+      "DEGENERATE_FACE": 21,
+      "ELEMENT_COORDINATES": 75,
+      "METADATA_UNSUPPORTED": 214,
+      "NO_PROVIDER": 350,
+      "PARTIAL_ALPHA_SORTING_UNSUPPORTED": 720,
+      "READY_BOUNDED_INPUT_ONLY": 13138,
+      "TEXTURE_SLOT_UNDECLARED": 300,
+      "TINT_UNSUPPORTED": 466
+    },
+    "candidate_only_ready": 288,
+    "candidate_regressions": 0,
+    "distinct_source_refs": {
+      "DEGENERATE_FACE": 7,
+      "ELEMENT_COORDINATES": 3,
+      "INTERPOLATION_UNSUPPORTED": 23,
+      "METADATA_UNSUPPORTED": 34,
+      "NO_PROVIDER": 86,
+      "PARTIAL_ALPHA_SORTING_UNSUPPORTED": 47,
+      "TEXTURE_SLOT_UNDECLARED": 150,
+      "TINT_UNSUPPORTED": 89
+    },
+    "first_counts": {
+      "DEGENERATE_FACE": 21,
+      "ELEMENT_COORDINATES": 75,
+      "INTERPOLATION_UNSUPPORTED": 288,
+      "METADATA_UNSUPPORTED": 214,
+      "NO_PROVIDER": 350,
+      "PARTIAL_ALPHA_SORTING_UNSUPPORTED": 720,
+      "READY_BOUNDED_INPUT_ONLY": 12850,
+      "TEXTURE_SLOT_UNDECLARED": 300,
+      "TINT_UNSUPPORTED": 466
+    },
+    "held_examined": 2434,
+    "observed": {
+      "DEGENERATE_FACE": {
+        "ZERO_AREA_FACE_DECLARED_ON_THIN_ELEMENT": 21
+      },
+      "ELEMENT_COORDINATES": {
+        "INVERTED_ENDPOINTS": 75
+      },
+      "INTERPOLATION_UNSUPPORTED": {
+        "FIRST_DECLARED_FRAME_ZERO": 288
+      },
+      "METADATA_UNSUPPORTED": {
+        "SIDECAR_KEYS:animation,texture": 6,
+        "SIDECAR_KEYS:texture": 208
+      },
+      "NO_PROVIDER": {
+        "PARENT_OF_MODEL_NO_GEOMETRY": 4,
+        "REFERENCED_BY_BLOCKSTATE_NO_GEOMETRY": 346
+      },
+      "PARTIAL_ALPHA_SORTING_UNSUPPORTED": {
+        "MULTIPLE_PARTIAL_FACES_IN_MODEL": 580,
+        "ONE_PARTIAL_FACE_IN_MODEL": 380
+      },
+      "TEXTURE_SLOT_UNDECLARED": {
+        "PARENT_WITH_UNBOUND_SLOT": 300
+      },
+      "TINT_UNSUPPORTED": {
+        "DECLARED_TINT_INDEX_0": 394,
+        "DECLARED_TINT_INDEX_1": 72
+      }
+    },
+    "overlap": {
+      "DEGENERATE_FACE": {
+        "DEGENERATE_FACE": 21,
+        "EXTENDS_BLOCK": 6
+      },
+      "ELEMENT_COORDINATES": {
+        "ELEMENT_COORDINATES": 75
+      },
+      "INTERPOLATION_UNSUPPORTED": {
+        "EXTENDS_BLOCK": 12,
+        "INTERPOLATION_UNSUPPORTED": 288
+      },
+      "METADATA_UNSUPPORTED": {
+        "METADATA_UNSUPPORTED": 214
+      },
+      "NO_PROVIDER": {
+        "NO_PROVIDER": 350
+      },
+      "PARTIAL_ALPHA_SORTING_UNSUPPORTED": {
+        "PARTIAL_ALPHA_SORTING_UNSUPPORTED": 720
+      },
+      "TEXTURE_SLOT_UNDECLARED": {
+        "ELEMENT_COORDINATES": 6,
+        "EXTENDS_BLOCK": 30,
+        "TEXTURE_SLOT_UNDECLARED": 300,
+        "TINT_UNSUPPORTED": 8
+      },
+      "TINT_UNSUPPORTED": {
+        "EXTENDS_BLOCK": 138,
+        "METADATA_UNSUPPORTED": 133,
+        "PARTIAL_ALPHA_SORTING_UNSUPPORTED": 9,
+        "TEXTURE_SLOT_UNDECLARED": 42,
+        "TINT_UNSUPPORTED": 466
+      }
+    },
+    "unchanged_slot_order": true
+  },
+  "first_frame": {
+    "default_rejections": 23,
+    "historical_frame_census_match": 23,
+    "nonzero_index_rejections": 1,
+    "pixels": 5888,
+    "scope": "STATIC_FIRST_FRAME_ONLY",
+    "textures": 23
+  },
+  "gates": {
+    "P01": "PASS",
+    "P02": "PASS_PREFLIGHT_ONLY",
+    "P03": "PARTIAL",
+    "P04": "PASS_PREFLIGHT_ONLY",
+    "P05": "PARTIAL_READ_ONLY",
+    "P06": "HOLD",
+    "overall": [
+      3,
+      6
+    ],
+    "p05": [
+      5,
+      8
+    ],
+    "research_batches": [
+      0,
+      275
+    ],
+    "stage_11b": "BLOCKED",
+    "t1": [
+      4,
+      4
+    ],
+    "t2": [
+      4,
+      5
+    ],
+    "t3": [
+      3,
+      4
+    ],
+    "t4": [
+      4,
+      4
+    ]
+  },
+  "implementation_sha": "d5414c4622862ef20e2a644eb5471db203ad42f6",
+  "job": 142738709229,
+  "next_preflight_case_ids": [
+    "e83fe219dc5ad19f610c2861fdf80f0e925dae6430fb64b27a5e0f1b85e950ea",
+    "d8d22d64ca1192a213d8a31fa0be0d88f20e31b151968d44135abc51e22b041e"
+  ],
+  "original": {
+    "media_transferred": false,
+    "oracle_controls": [
+      "face_count",
+      "vertex_count",
+      "vertex_width",
+      "uv_count",
+      "texture_size",
+      "far_clip"
+    ],
+    "preparation_status": {
+      "READY_BOUNDED_INPUT_ONLY": 6,
+      "TINT_UNSUPPORTED": 1
+    },
+    "processed_slots": 7,
+    "production_batches": 0,
+    "registered_cases": {
+      "06e0dd5bfd2fe6c09cb007636598591a0a073b9d4c11d40b405cd3451d3d46a1": {
+        "faces": 6,
+        "group": "MODEL",
+        "key": "canonical",
+        "path": "assets/minecraft/models/block/torch.json",
+        "sources": {
+          "assets/minecraft/models/block/template_torch.json": "645907f63ebec37cee35dc50a44ed869204a44c38fb52097f78edb43640a8780",
+          "assets/minecraft/models/block/torch.json": "834b8a24a98d2a2c3505de5a33a734fb327cd036086abd2f9f8141c2d309ba89",
+          "assets/minecraft/textures/block/torch.png": "1e0a18d6a5f4e839f07b3a7cbe2703f98d7db1c65eb1c96e1e575eec61410e16"
+        },
+        "status": "READY_BOUNDED_INPUT_ONLY",
+        "view": "ISO_NE"
+      },
+      "1b97c056c88570849bc612e4e83e2262dfeb6ed7dd03bfc43c1ceb09c98e0a9a": {
+        "faces": 6,
+        "group": "MODEL",
+        "key": "canonical",
+        "path": "assets/minecraft/models/block/acacia_planks.json",
+        "sources": {
+          "assets/minecraft/models/block/acacia_planks.json": "d373b2600164fa2c557ab568b799dc6fb35dfec9bd6343f801ca52fc18f2d12d",
+          "assets/minecraft/models/block/block.json": "212df16c5aa3e6aef3f4d3e080532d28a86cf9b2071618e4ca587ee9ef3c6d09",
+          "assets/minecraft/models/block/cube.json": "3e4aacd02e816aeba38f83076596e18ded4cf49c01e17c62d1fce79850ffb84e",
+          "assets/minecraft/models/block/cube_all.json": "be3205d629ffb9e03834c3d1d083f8a2c62e9f9ae80820755129408634e9144a",
+          "assets/minecraft/textures/block/acacia_planks.png": "3f84918024e190f2767e03631d8c35b31fa5cd9235d7b114738224297dca6797"
+        },
+        "status": "READY_BOUNDED_INPUT_ONLY",
+        "view": "ISO_NE"
+      },
+      "544c1451d6c565ea90e2a0d6852a2a79e226e20d02ff35d4357dc0aa24d963e7": {
+        "faces": 15,
+        "group": "STATE_OPTION",
+        "key": [
+          0,
+          0
+        ],
+        "path": "assets/minecraft/blockstates/oak_stairs.json",
+        "sources": {
+          "assets/minecraft/blockstates/oak_stairs.json": "b569dcddb0c8b1841bdb939ff4e3f6dce622bc2d08f5110797e853c2dbdd6eb8",
+          "assets/minecraft/models/block/inner_stairs.json": "fcb56ce59da95e5c1a77e49149caa3c72c18195141554a2c063d24b7962648d8",
+          "assets/minecraft/models/block/oak_stairs_inner.json": "8bd0b0dae998b873d1a1e36eb142c5c50c008fd3ea9ee97f412ed47e7bdff6b2",
+          "assets/minecraft/textures/block/oak_planks.png": "65665943ef9c8bcf63fc67d2083ed0c50243f724106d0e4bb1abea5d921b16d3"
+        },
+        "status": "READY_BOUNDED_INPUT_ONLY",
+        "view": "ISO_NE"
+      },
+      "648ee2d158fa1bc133d06993805d7b82df83a1e56c1304deeb5dd9377c4f3952": {
+        "faces": 6,
+        "group": "MODEL",
+        "key": "canonical",
+        "path": "assets/minecraft/models/block/sea_lantern.json",
+        "sources": {
+          "assets/minecraft/models/block/block.json": "212df16c5aa3e6aef3f4d3e080532d28a86cf9b2071618e4ca587ee9ef3c6d09",
+          "assets/minecraft/models/block/cube.json": "3e4aacd02e816aeba38f83076596e18ded4cf49c01e17c62d1fce79850ffb84e",
+          "assets/minecraft/models/block/cube_all.json": "be3205d629ffb9e03834c3d1d083f8a2c62e9f9ae80820755129408634e9144a",
+          "assets/minecraft/models/block/sea_lantern.json": "147925c1ef7c7fea3bc88806068e53395f742f519cdb9680f4eefe2eee98252f",
+          "assets/minecraft/textures/block/sea_lantern.png": "4211d9c9d541f7b83357643882d0d90d74114c4e5a4f9daf088fc62fec3ace6c",
+          "assets/minecraft/textures/block/sea_lantern.png.mcmeta": "57c55f7b85346438e703539bab897c535ea52a1b9a5cdf11c4b7921ae81bff2c"
+        },
+        "status": "READY_BOUNDED_INPUT_ONLY",
+        "view": "ISO_NE"
+      },
+      "8a15dc4568d140d885f436d5c5436b34e20eda2850881f2417afbd09843ad79c": {
+        "faces": 6,
+        "group": "MODEL",
+        "key": "canonical",
+        "path": "assets/minecraft/models/block/acacia_planks.json",
+        "sources": {
+          "assets/minecraft/models/block/acacia_planks.json": "d373b2600164fa2c557ab568b799dc6fb35dfec9bd6343f801ca52fc18f2d12d",
+          "assets/minecraft/models/block/block.json": "212df16c5aa3e6aef3f4d3e080532d28a86cf9b2071618e4ca587ee9ef3c6d09",
+          "assets/minecraft/models/block/cube.json": "3e4aacd02e816aeba38f83076596e18ded4cf49c01e17c62d1fce79850ffb84e",
+          "assets/minecraft/models/block/cube_all.json": "be3205d629ffb9e03834c3d1d083f8a2c62e9f9ae80820755129408634e9144a",
+          "assets/minecraft/textures/block/acacia_planks.png": "3f84918024e190f2767e03631d8c35b31fa5cd9235d7b114738224297dca6797"
+        },
+        "status": "READY_BOUNDED_INPUT_ONLY",
+        "view": "ISO_SW"
+      },
+      "ca014827c7e5c72db018da5c0e18db585b10975d6d44db69444874a144edef8d": {
+        "group": "MODEL",
+        "key": "canonical",
+        "path": "assets/minecraft/models/block/spruce_leaves.json",
+        "status": "TINT_UNSUPPORTED",
+        "view": "ISO_NE"
+      },
+      "dcb7eff5ff3b772afbbc566edfd99f0ac73caab7d34ef9625732c23e3442f3b3": {
+        "faces": 16,
+        "group": "MULTIPART_ASSEMBLY",
+        "key": {
+          "east": "true",
+          "north": "false",
+          "south": "false",
+          "west": "false"
+        },
+        "path": "assets/minecraft/blockstates/oak_fence.json",
+        "sources": {
+          "assets/minecraft/blockstates/oak_fence.json": "8baa0ab562c6deacef56a1d26530117d9bda8104d76a4fb71e4318443968142a",
+          "assets/minecraft/models/block/fence_post.json": "f445d1cf4f8d81dffc8cddc6e237031d6e064e80a916b396e3d16aab73e7fe6b",
+          "assets/minecraft/models/block/fence_side.json": "da3a9c2ea79551badf65c4d2da9f7bc26650534cda39a98c4ceda19b367c3f85",
+          "assets/minecraft/models/block/oak_fence_post.json": "65b93d1705e9d287a5fe153729c6a111645300b9a5e80776e1babe824f87d8dc",
+          "assets/minecraft/models/block/oak_fence_side.json": "8cd3ea75337013b8c4c098471afc2331fd574310de3eb6a2f1e5749a6d80b4b4",
+          "assets/minecraft/textures/block/oak_planks.png": "65665943ef9c8bcf63fc67d2083ed0c50243f724106d0e4bb1abea5d921b16d3"
+        },
+        "status": "READY_BOUNDED_INPUT_ONLY",
+        "view": "ISO_NE"
+      }
+    },
+    "renders": {
+      "06e0dd5bfd2fe6c09cb007636598591a0a073b9d4c11d40b405cd3451d3d46a1": {
+        "alpha_errors": 0,
+        "boundary_errors": 0,
+        "disposition": "PASS_EXACT",
+        "expected_rgba_sha256": "464510b78a8634dbc5dfd56d3a665ff38b4d3e63194ac6e928e28ac365b6e514",
+        "interior_errors": 0,
+        "interior_pixels": 64300,
+        "pixels": 65536,
+        "png_sha256": "e15ca843700665eda2555ccd05bde89841b0ceede279802549e7be859ebacec7",
+        "rgba_errors": 0,
+        "rgba_sha256": "464510b78a8634dbc5dfd56d3a665ff38b4d3e63194ac6e928e28ac365b6e514",
+        "ties": 0
+      },
+      "1b97c056c88570849bc612e4e83e2262dfeb6ed7dd03bfc43c1ceb09c98e0a9a": {
+        "alpha_errors": 0,
+        "boundary_errors": 0,
+        "disposition": "PASS_EXACT",
+        "expected_rgba_sha256": "e6f7785fbadfcd1d9e7daf36332ff6a93563740faa20a584476ac5fef604c775",
+        "interior_errors": 0,
+        "interior_pixels": 46524,
+        "pixels": 65536,
+        "png_sha256": "5d0c3fc4eee62653f8e6c2ca05ff28cd668303d7d00733a57277025c29b5ae4c",
+        "rgba_errors": 0,
+        "rgba_sha256": "e6f7785fbadfcd1d9e7daf36332ff6a93563740faa20a584476ac5fef604c775",
+        "ties": 0
+      },
+      "544c1451d6c565ea90e2a0d6852a2a79e226e20d02ff35d4357dc0aa24d963e7": {
+        "alpha_errors": 0,
+        "boundary_errors": 0,
+        "disposition": "PASS_EXACT",
+        "expected_rgba_sha256": "05e4dd97523fa550c2d83598a5909a120188f3839eb90572d512a4700df80353",
+        "interior_errors": 0,
+        "interior_pixels": 46360,
+        "pixels": 65536,
+        "png_sha256": "4f2d5ee1898b602a7b850adbb0d625e2192f0645b7d11576724da3382b6fe67c",
+        "rgba_errors": 0,
+        "rgba_sha256": "05e4dd97523fa550c2d83598a5909a120188f3839eb90572d512a4700df80353",
+        "ties": 0
+      },
+      "648ee2d158fa1bc133d06993805d7b82df83a1e56c1304deeb5dd9377c4f3952": {
+        "alpha_errors": 0,
+        "boundary_errors": 0,
+        "disposition": "PASS_EXACT",
+        "expected_rgba_sha256": "e8fd985a607bf6746bf46350cf0885597513c5ab5994b4a00c6b48329e5cf325",
+        "interior_errors": 0,
+        "interior_pixels": 46524,
+        "pixels": 65536,
+        "png_sha256": "ae34e3ac89378e82c3931b2dd589fdda539e1b981ae45d12b347839025d56105",
+        "rgba_errors": 0,
+        "rgba_sha256": "e8fd985a607bf6746bf46350cf0885597513c5ab5994b4a00c6b48329e5cf325",
+        "ties": 0
+      },
+      "8a15dc4568d140d885f436d5c5436b34e20eda2850881f2417afbd09843ad79c": {
+        "alpha_errors": 0,
+        "boundary_errors": 0,
+        "disposition": "PASS_EXACT",
+        "expected_rgba_sha256": "b7f11931ea9bbaac012579d3f29439a4d7bb44819975c87cfab1a91909e4e546",
+        "interior_errors": 0,
+        "interior_pixels": 46524,
+        "pixels": 65536,
+        "png_sha256": "69cf7e393bc28091a0dd6d9c9b57f78150837c392a9d1fbf777c0dfbb640dbe9",
+        "rgba_errors": 0,
+        "rgba_sha256": "b7f11931ea9bbaac012579d3f29439a4d7bb44819975c87cfab1a91909e4e546",
+        "ties": 0
+      },
+      "dcb7eff5ff3b772afbbc566edfd99f0ac73caab7d34ef9625732c23e3442f3b3": {
+        "alpha_errors": 1,
+        "boundary_errors": 1,
+        "disposition": "PASS_BOUNDED",
+        "expected_rgba_sha256": "c4136113f9fa9e8183cd20a7e7c976f1966d9ddade8dd01ec07723044a09fd7f",
+        "interior_errors": 0,
+        "interior_pixels": 60115,
+        "pixels": 65536,
+        "png_sha256": "673d85ae35a42d8e04d38cf618b6dcb4a1237a05375034a72d533ebbe7b3a8b8",
+        "rgba_errors": 1,
+        "rgba_sha256": "af32ad254472a2cb6973f56e2402351d50b0ad0eecfdb03784230c905453fbd5",
+        "ties": 0
+      }
+    },
+    "runtime": {
+      "actions": {
+        "GITHUB_JOB": "render",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_RUN_ID": "46674563823",
+        "GITHUB_SHA": "d5414c4622862ef20e2a644eb5471db203ad42f6"
+      },
+      "architecture": "x86_64",
+      "archive_sha256": "2ed8f2b077fb4fbca6940ed613bd09d3bb5b1f96eca5c2d906aa130dd6d88024",
+      "blender": "4.0.2",
+      "config": "sha256:8f441826c6dc85cc1d89810aa50909d353fd0359314b55c73fd73ad22138928d",
+      "device": {
+        "backend_type_get": "OPENGL",
+        "device_type_get": "SOFTWARE",
+        "renderer_get": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "vendor_get": "Mesa",
+        "version_get": "4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5"
+      },
+      "engine": "BLENDER_EEVEE",
+      "glx": {
+        "OpenGL ES profile version string": "OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.5",
+        "OpenGL core profile shading language version string": "4.50",
+        "OpenGL core profile version string": "4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5",
+        "OpenGL renderer string": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "OpenGL vendor string": "Mesa",
+        "OpenGL version string": "4.5 (Compatibility Profile) Mesa 25.2.8-0ubuntu0.24.04.5"
+      },
+      "host": "7.0.0-1020-azure",
+      "host_cpu": "AMD EPYC 9V74 80-Core Processor",
+      "manifest": "sha256:09331cb77ffc7d180e418606ae0484556d05a16202cc20f55c66fc5ce6e37fe6",
+      "runtime_lock": "fe50c306359bb3d58a3d453b7572b0c774ce4c1b46e7d31656e96ef279b07592",
+      "settings": {
+        "engine": "BLENDER_EEVEE",
+        "input_sha256": "b7e193c1f149ae244e73c93ef9745766720626571c04667bf5e22fff69d947ce",
+        "samples": 1,
+        "stamp_flags": {
+          "use_stamp": false,
+          "use_stamp_camera": false,
+          "use_stamp_date": false,
+          "use_stamp_filename": false,
+          "use_stamp_frame": false,
+          "use_stamp_frame_range": false,
+          "use_stamp_hostname": false,
+          "use_stamp_labels": false,
+          "use_stamp_lens": false,
+          "use_stamp_marker": false,
+          "use_stamp_memory": false,
+          "use_stamp_note": false,
+          "use_stamp_render_time": false,
+          "use_stamp_scene": false,
+          "use_stamp_sequencer_strip": false,
+          "use_stamp_time": false
+        },
+        "threads": 2
+      }
+    },
+    "slot_denominator": 15284,
+    "source_first_cases": 6,
+    "source_sha256": "1473c9489ac50fda3c435049a76a70d61a10b8610db27f5ba9d8756b686cd3bd",
+    "source_verified_count": 10308,
+    "writer": {
+      "archive_sha256": "71c8c92a972c24676c49859440a4d887b4357a611f6ae844e8c527fce0344047",
+      "code": {
+        "contract": "696311fb38ff8f64d286d910930473841b45c8afc0d9df01848c0489b380e4b4",
+        "schema": "69dcad13a9bff7b7ba3020820bd321fd4397d268bef5399c6b2b5198151905ef",
+        "van001_archive_restore.py": "3498ac963bcfb8815f6a2fec3e0773f19fb46c29edaf4a3205e92f978b1035d8",
+        "van001_c2_mesh.py": "56fc3e1ec67348e4f06d23d824e4aeab23237ebb1f584b3113e2aee5231bf366",
+        "van001_c2_probe.py": "80bb3d1ce708e3f99c4ee6af2c94c40f7af84dab444225e1b29b316526ac3c24",
+        "van001_c3_frames.py": "703af7acf20cfefb2252322bf7764d76a8cc1785b2e0ee6a3e53baac540c8d61",
+        "van001_c3_oracle.py": "d8f95ed8fe91f563ed781b0ed8ee8ddfd596866f6510a7c5fa2a2d3d44c0ca16",
+        "van001_c3_render.py": "25584a29640b901a4103a94f1073643f76772bde7c3cce06502cb62b6dd74928",
+        "van001_combined_mesh.py": "8311ec3ab13d1f6b66b8149e032f8b7edf03d57b1cefdbd708221b5fc25005d0",
+        "van001_common_render_writer.py": "d04731dccb26a6c9b4f73f4ecb10c9bce83f30b2eacab1e5b15f07b4ca529e63",
+        "van001_d1.py": "1f1b39d253d133a1513e6a56e333a708c14e367a31e4d5723ff3e257eb32bed8",
+        "van001_d2_binding.py": "c9ecb4164b06f4d7c31950464cc2745a014c989e3231537ec14f394a704b69c5",
+        "van001_d2_mesh.py": "0aa9111f106546eecee15a3b7fe80d0ff4bfb8b06f3933918ccb5e2c0d9eb10d",
+        "van001_d2_official.py": "d86e4c7c78808af9a84db1736d2831d2fa0e74170f54e196f619d166447e420a",
+        "van001_d2_probe.py": "4b1aff1d9801fd5ff54e2f97d2769ef700d07b544e35ee23754b135a90b203a3",
+        "van001_d3_color.py": "45aa31f2bc37d84ba0636d0cae4f08fb0de320176df537b3ef6915d74a9fe2df",
+        "van001_d3_frames.py": "0655b5ff836756ba2a25b8f300d2e95aff92215d94fb528b6a9ea150d841e78f",
+        "van001_d3_oracle.py": "75c827719993f5d0053b615e32674d4c395df754623039a4a7bfd7bd391c7c0b",
+        "van001_d3_render.py": "5ea7d465ff21f4f39f915976cd70ab14c970af0353a72c239a1fc2a5b90529c2",
+        "van001_d4_diag.py": "aed84e143eed2dd3593a39c8de84214057d4bcc07af259de8f27762e96c5991b",
+        "van001_d4_exact.py": "7e208a020c1ed7f1ee03121861e0786428961d0cb16f1c0f538c9a1fddd345d2",
+        "van001_d4_float.py": "8e3dae9705852375289efd5d1722ec47fcd446c9a3f66f8539a145e5da8312a5",
+        "van001_d4_functions.py": "885c19f69682ffb89b9c96b11d46f4aa516329ffec31cf47695bd6c7bb065901",
+        "van001_d4_gpu.py": "85bb5e996568576358fa7b731e1a461a53f1e4c1d37a9a72621820cc29221d6c",
+        "van001_d4_mesh.py": "5d94158bea02b3a18da7b70c69cf3526448234dba4e72177ad48f190d502c42d",
+        "van001_d4_vertex_float.py": "0914c0dc72ac62e29dfad81e5bcddf58707870ba76d868d248d31cea93feb1bd",
+        "van001_d4_vertices.py": "113322d542cd40134edd19d31096754471e70e78b3e813ac992405889d03b0e7",
+        "van001_d5_diag.py": "d2e993d1ad4f278aab9726aff4ecd7f9fbff0824d3d17d03bb6c47bfde5798c4",
+        "van001_d5_mesh.py": "163ef2dcace31e7517a74f38e27bf00219843db2a5a28de6844dee3c7f0ada6c",
+        "van001_d5_tint.py": "14d553b6c287b9ad85741c0fdc63720f8b0a3c4aaad7bd25de02a3ced10f647b",
+        "van001_d5_verify.py": "6685881c9080198e1ccd8c12dc143ab27eaacabd032a899ca23e7b520c6e2b65",
+        "van001_d5c_color.py": "07f7b30316413634e85676ceea0f8b72b193243b16b304d44c3f7c0780adffbb",
+        "van001_dispatch_audit.py": "258f2c370aa66d7e70bc07cb6397556cac6e577684c2d74d6aefe09f3877f126",
+        "van001_element_mesh.py": "a82ddd95a0a8ca9ff1a282a36c969b584fbbfc24542a7db4cc2ed63a42085ebe",
+        "van001_integrated_audit.py": "7c41cafc881e1975c81e094de9ba2ad09150ee2c871c44bc2814523722b59389",
+        "van001_inventory_slot_context.py": "b384bd21425f1fbbcd5c1d18fba5efbc79e57c46292dc49fec9915fcf7e8e922",
+        "van001_math_compare.py": "272fa8f5b5fb5ef37543c40ec3e2a780cd6bdfbc2530ff44ac0a7e2b54f1566f",
+        "van001_model_domain.py": "97de63b7b557c03a27a0a7acda34644677c2740c29d1aaadf0ddc1d2d577df80",
+        "van001_official_oracle.py": "9fa12fff78ce2c2ad6e49a048817e8e92a118640047d9d656884329c71cbab94",
+        "van001_original_preflight.py": "6e364b96e14e581074cdcdb0317cee1c11d2756df589d0c6009e3ad1b961645e",
+        "van001_original_writer_probe.py": "1c25cb3b87e3b15863e23537599d2230df06956b9e946ce4cb14fb0fca200066",
+        "van001_p03_execution_policy.py": "94bb857a82cb8239381afcdac271921a2c75dd96062d364a9038a1069a91b50f",
+        "van001_p03_policy_probe.py": "95afa79e26f38315ce8ec07effb2e0480ff51963675c3b59e1d9af93b237d71b",
+        "van001_p03_resume.py": "6e40f9b9e2dd5a54d16bcb08b37c1eb7df320cf7623395f7413c2483e45894c1",
+        "van001_p04.py": "10d5f9071080c047c14e5fbb42d163b3aef462801243f2dfb60aab1687b3f483",
+        "van001_p04_dispatch.py": "b9a1f58de8dc0a62d9faacfdbd6b08f0062691350fbcbf2baf81b792ddbdd5ac",
+        "van001_p04_gate_audit.py": "4bc420f87c29fcb07686a132a931bec1c3dc952093656d72e34c2140871a0298",
+        "van001_p04_hold.py": "90cde3a306dc7ff0817def19aa117b04399e06d4f8f9467a160c01b1e06803c6",
+        "van001_p04_writer.py": "b59215020d1bfe16d36784dd73add16f25b2cdd283513a0dd984641aa4cb4362",
+        "van001_p05_alpha_audit.py": "44a892d11e1a10235b87f9c99a285c733bf13a41b5a5ae2e43d60791116be0a7",
+        "van001_p05_alpha_render.py": "004ade08d048d5f50d11c57c5454be821b96b17a389f2f909180ad5bf981241b",
+        "van001_p05_assembly_oracle.py": "9a9998010f7ca58737a1b84d5e546dde064234777ce7892d1ad04bfcffdf91c3",
+        "van001_p05_camera_audit.py": "3ef528cb9967d7e049a17f49a6165f7970cff6de3488acc217db17ea1ec6da8c",
+        "van001_p05_camera_render.py": "e07607c49b0a5ee6cc6dc63bade1cdabe00e5aaa16dab7f48f0d32834bc67935",
+        "van001_p05_center_audit.py": "ed8795aec3a556b83cf2b9537014f0d188b4e39b49bdaddd0df795c4f69632c4",
+        "van001_p05_center_render.py": "d996ef02f4298ec42b929f7aa0fd38413223c439157a890bc1e5b0746955d56f",
+        "van001_p05_clip_range_audit.py": "4351cd6f596520232d417b72c4e60f002e9046e9d082e4169fe909a006d1fcb2",
+        "van001_p05_clip_range_render.py": "2d2006ce52272284d57b04961937d14e6a32912c2e12b643bff145fe9fc159bd",
+        "van001_p05_coverage_transfer.py": "e8d6fd0c5412537366b32d93aa943499c8409c316527421f526523d4743bf255",
+        "van001_p05_cpu_box_audit.py": "fdcc0b7b8447a3c279329d09b24b876612c154d67468c6611aae9fd6e318934c",
+        "van001_p05_cpu_boxes.py": "767bc08d3f9e3318a278671e4824036d2327acc3437e0231500152731a4cc4a0",
+        "van001_p05_depth_sensitivity.py": "d22379e57de12f2442c12e8e8e59f0903805fe738e671c8e646fa8e7997044ca",
+        "van001_p05_edge_audit.py": "907032e49133a0a7af54aa1a5a89206891dc9ccaba89d46c811a92add755c75a",
+        "van001_p05_edge_render.py": "f516c171b569bd3649c24003268323c45c0c467bdf6616e853f95d3043307f96",
+        "van001_p05_env_probe.py": "94fc070b3af3b0491e5cdd70734013e89b46f10c64366f6d2b762d6a31ceeeba",
+        "van001_p05_env_verify.py": "f84e1f1433623a4e12a999bbe6d64a60547c7ad2105a11f727a8a19bf124721e",
+        "van001_p05_full_frame_color.py": "916c453cfd66fdb996311f8c8dfcd94ad923f92b107381fb0993b331eec2c2d6",
+        "van001_p05_full_ray_readback.py": "cd0c38a13b2519e88c844c5d5e42ce54c03eed89e0ef7cff68cd75068a1a96c0",
+        "van001_p05_ideal_center_readback.py": "6f7bcf57e174cf38c097a88da26a93acb5e5e088da4335b4b2fe6bf8c8bebb8b",
+        "van001_p05_pixel_oracle.py": "a8618ace6be1c9b7d4cbc862ad70f25b8aaedf4898469dde7f8d8c9f00fa9d2c",
+        "van001_p05_render_restore_probe.py": "ab747c0f56cbdab91c46a9f11e94ae8f80f21576dc0cbba9939ee449f681aadb",
+        "van001_p05_restore.py": "339edfdd95a5fcf5d602a9f39afc31c3702bf4c6215a881cab74f1f4be15f4ea",
+        "van001_p05_stage_audit.py": "6d2c76295a0d108f9bc90514759bcb335425d81c4af31e3b98cd76eba435e9ad",
+        "van001_p05_stage_render.py": "468f623e340272d26edc4ddbde120a9f930b68ad24cf73019d81f14db90fc584",
+        "van001_p05_stamp_audit.py": "46d720b405849e77de0e9d2a0235e8da82cb0f4ff03845fd8b7f4fe7d247c6e6",
+        "van001_p05_stamp_render.py": "d774a79d26a1f90c6cd1eb94c9a9b4d0344aa54a7b7529fe5605c4fb7eacb718",
+        "van001_p05_state_fixture_audit.py": "bbdf9ceedda42b8befd7b507c654516edc28678fbee9d4f8b06b3ee95e1036a3",
+        "van001_p05_state_fixture_plan.py": "ea6a7a95a18049cd4b319225d93789f665b944cb97875a929e8279ed39bbadd5",
+        "van001_p05_state_fixture_render.py": "0a1035f27eedf1550c0e206e5975ffbc8aaf131737f729362fd7d16d8bf1d872",
+        "van001_p05_sweep_audit.py": "ab7242de19c60ad904a618d1a86fb8d7968b1c9e5e94e5ccb9148e7cdb544cf6",
+        "van001_p05_sweep_render.py": "947be8bbaf2ac97a40f112413509937bf785f24aa493bf19387db537c9e042f4",
+        "van001_p05_synthetic_audit.py": "e6eee47b64f8ea5fc2e0cd4379f25c6ace5b868a3f58e7ecad1bbb3791bdf307",
+        "van001_p05_synthetic_render.py": "bbc45e5435a961caec6c76946999121f75ad297bde9bd5f8190908ec4f2d6e4a",
+        "van001_p05_triangle_coverage.py": "d2811ad77737e480c59be8a960edeaa63f8a86c273f15a22821a7a248a78acc8",
+        "van001_p05_uvdiag_audit.py": "8662010dffe0a9a9906e52ae7cd823dff7ab82118ffa018629fa08ac0bb4af13",
+        "van001_p05_uvdiag_render.py": "101fbed117922f9e0f019365abd7b5ce1f1be47dacb19f5074233fa8f3ff7150",
+        "van001_p05_variant_depth_audit.py": "25b8fb52012ba20b6abebf4d2aa4bb95965cfadd8c79598425e70ff9a729abd3",
+        "van001_p05_variant_depth_render.py": "2893e8045175ee68f43002aaba076d893be4c062b8a1639fca5b0980ccb65890",
+        "van001_plan_census.py": "6cb42eccd91daa9ff0efef2102aa4d3f7d10f3ddc2ca726bd7057b5bb3f5845e",
+        "van001_preflight.py": "8ca7e0792ea68c49469d3b66e980b29e2a02ce7c77f7a809e0244cb6bea73a77",
+        "van001_queue_writer.py": "2c1f7d6aefaea9ffedaea545407a09ecb239d14a7d6ccb5cfee6064099c1bfe6",
+        "van001_render_blender_core.py": "fda54b7bdf51a96b3e43edc19eecd29f55c0bbdaf57277a3ffa36d3d8f6303ce",
+        "van001_render_bridge_audit.py": "87da5a346b40719b3c7f4383ed4ecf19080425915ec22d383c1ca542ce5179ca",
+        "van001_render_bridge_blender.py": "f30b0d8722f4490f81438eabe2e30f9ba647cc867aaeb1ef84552d9fb64ac991",
+        "van001_render_cutout_frame.py": "f2093ef022f73605c756e9190652ff3f9f7a339db80f4145b4b8d8754aa3fe06",
+        "van001_render_domain.py": "4c6bea9604a1c3298fe2c715e81efc8086aaec76003dd36f01dfc2140bd2cfbb",
+        "van001_render_fixture.py": "95799996af95f3ec7c1c86166cf0abd7125c9a2a45ff1df7e69a04dc38201c4c",
+        "van001_render_generate.py": "cf212ae204075749c2fc5a8dd1c8625598ac79ed87e0aef34064d4ad0776c09d",
+        "van001_render_input_bridge.py": "a4c92386c7c63025a82b2c76e4fa035e86db7d1351dae382e7c729b44eef59f7",
+        "van001_render_input_bridge_test.py": "b83b5619bdd6d1f4a8bf7a17658a69165c397f98a7d52e4bc79e9be1f1a07be0",
+        "van001_render_integration_probe.py": "fbf64ad6d36a1fe25af05c693ee8b552fa95a7745b12fed6e18bd9c44663fa71",
+        "van001_render_pixel.py": "c822905da2d4eabf98d77136ac4304bdf56cdf62c3a082ada6f17402f00c2117",
+        "van001_render_readiness_evidence.py": "64027279bbbfa417017178a3f17c3863bc72c2f70d68a5a3425778fd3d4e3837",
+        "van001_render_slot_applicability.py": "8512bae08966fb977bbd99690ec340368d47831513cc520a96ec60d5c6c94f31",
+        "van001_research_render_writer.py": "c8409b54c3449286ef1a5c252a0f38a4c0496a4d821a818d23b25c655c3abb82",
+        "van001_research_writer_probe.py": "93c85ebb099e8af9479d6e689ef154a31fed85134adc810e19cb41f13752b8a4",
+        "van001_retention_audit.py": "9d6235d7af7c6eef2f0e0a66c7473dde79976f8ddf3e7b797807f02b6e04f283",
+        "van001_scope.py": "a362ed579596d1de4881c15c8e383925bc21570b2c3b48822a8c5fb89e2a083b",
+        "van001_semantic_domain.py": "55a30dfc5d824a8cec435e616cc1ca67b30112b4a85bc4d6830c2d2edcdb23d0",
+        "van001_state_combinations.py": "b183a574f864a695865b20857f33ea261d3f78bb4c60119f12eb77c5cd1ea119",
+        "van001_state_domain.py": "44ce6f6580e26cdb2003d4a15722dc41d2874f985650f8138a0baab215dd14f7",
+        "van001_state_mesh.py": "ea7daddcd4e4b5b4d14c0dc48b3c8ec795e452d19280ca7b6b045cfaff1e2a01",
+        "van001_state_mesh_pin.py": "584d2ce8aedfeeb11c45107aed44eb6bdce5ba9250d0bfa9b1f722201c4e8d93",
+        "van001_texel_probe.py": "43f574981d9c9c222149309382c25b91dfb5edba66b0e4e68ea5e6f16ee76f3b",
+        "van001_texture_domain.py": "85e4b9a7bccf8820b7031fb40d24e589e7253fe2f0c9ecd7a6f085e6ffeaef34",
+        "van001_texture_slots.py": "06b548f28462952cc7ac857f9711106a639387e05c2cca70ec1e0b126fe4ce1e",
+        "van001_texture_trace.py": "fe97cea3a5f93875b0a45e23321730cb50ba038d128ba83115c320abbeda9591",
+        "van001_texture_trace_audit.py": "05f39a31661f9a73a0b93d4ae4bcf6fd30159b5c9d52a6e36a6b1538b5acfe6e",
+        "van001_uv_dispatch.py": "334797edf2a543b5b993dfcb9e5277c277409832f34232f5d67acb0a5f739a9e",
+        "van001_workflow_paths_audit.py": "9508fc10758e18d9c4c34a6386e783e46cf60efcf081d81d695e58940f3492bf"
+      },
+      "controls": [
+        "asset_sha",
+        "geometry_coordinate",
+        "binding_uv",
+        "texture_frame",
+        "state_uvlock",
+        "environment_evidence",
+        "approval_evidence",
+        "independent_evidence",
+        "missing_png",
+        "changed_png",
+        "checkpoint_gap",
+        "rollback",
+        "production_mode"
+      ],
+      "duplicate_writes": 0,
+      "evidence_rights": {
+        "ALLOWED": 4,
+        "UNKNOWN": 20
+      },
+      "foreign_key_violations": 0,
+      "identity": {
+        "code_sha256": "98d1290ece4e339f0bfa3c45500f3f5e620b095ede3533c8fe6bb1b3d79816a0",
+        "config_sha256": "13743d9b7146899c72c68c575e92b622e10caf8775fb8080a8fa7fb6d5aa0c99",
+        "environment_sha256": "ff133d2ed648e7d116025435fc5af4f5d540cd2832a5e3b8af8c79f7d7d27e62",
+        "input_sha256": "1db9a5561c1cd4beebc11daddc8df2e74c6ef66f305c5df0934f893549df4cea",
+        "settings_sha256": "13743d9b7146899c72c68c575e92b622e10caf8775fb8080a8fa7fb6d5aa0c99"
+      },
+      "independent_job_restore": false,
+      "integrity": "ok",
+      "logical_sha256": "cf56dab9aeec6385493212f3a32ef41344f61f7b1dcadad4664d298f6a466f85",
+      "logical_tables": 51,
+      "mode": "ORIGINAL_PREFLIGHT",
+      "normalized_counts": {
+        "asset": 24,
+        "asset_hash": 48,
+        "face_binding": 61,
+        "geometry_instance": 11,
+        "model_definition": 23,
+        "model_element": 11,
+        "model_face": 61,
+        "state_application": 3,
+        "state_definition": 2,
+        "state_option": 3,
+        "task_checkpoint": 7,
+        "texture_frame": 7
+      },
+      "prior_output_matches": {
+        "06e0dd5bfd2fe6c09cb007636598591a0a073b9d4c11d40b405cd3451d3d46a1": {
+          "disposition": true,
+          "expected_rgba_sha256": true,
+          "png_sha256": true,
+          "rgba_sha256": true
+        },
+        "1b97c056c88570849bc612e4e83e2262dfeb6ed7dd03bfc43c1ceb09c98e0a9a": {
+          "disposition": true,
+          "expected_rgba_sha256": true,
+          "png_sha256": true,
+          "rgba_sha256": true
+        },
+        "544c1451d6c565ea90e2a0d6852a2a79e226e20d02ff35d4357dc0aa24d963e7": {
+          "disposition": true,
+          "expected_rgba_sha256": true,
+          "png_sha256": true,
+          "rgba_sha256": true
+        },
+        "648ee2d158fa1bc133d06993805d7b82df83a1e56c1304deeb5dd9377c4f3952": {
+          "disposition": true,
+          "expected_rgba_sha256": true,
+          "png_sha256": true,
+          "rgba_sha256": true
+        },
+        "8a15dc4568d140d885f436d5c5436b34e20eda2850881f2417afbd09843ad79c": {
+          "disposition": true,
+          "expected_rgba_sha256": true,
+          "png_sha256": true,
+          "rgba_sha256": true
+        },
+        "dcb7eff5ff3b772afbbc566edfd99f0ac73caab7d34ef9625732c23e3442f3b3": {
+          "disposition": true,
+          "expected_rgba_sha256": true,
+          "png_sha256": true,
+          "rgba_sha256": true
+        }
+      },
+      "restored_cursor": 1,
+      "results": [
+        {
+          "batch": "RENDER-0045",
+          "case_id": "dcb7eff5ff3b772afbbc566edfd99f0ac73caab7d34ef9625732c23e3442f3b3",
+          "generation_status": "GENERATED",
+          "global_ordinal": 5654,
+          "ordinal": 22,
+          "reason": "PASS_BOUNDED",
+          "status": "PARTIAL"
+        },
+        {
+          "batch": "RENDER-0045",
+          "case_id": "544c1451d6c565ea90e2a0d6852a2a79e226e20d02ff35d4357dc0aa24d963e7",
+          "generation_status": "GENERATED",
+          "global_ordinal": 5747,
+          "ordinal": 115,
+          "reason": "PASS_EXACT",
+          "status": "PASS"
+        },
+        {
+          "batch": "RENDER-0083",
+          "case_id": "1b97c056c88570849bc612e4e83e2262dfeb6ed7dd03bfc43c1ceb09c98e0a9a",
+          "generation_status": "GENERATED",
+          "global_ordinal": 10548,
+          "ordinal": 52,
+          "reason": "PASS_EXACT",
+          "status": "PASS"
+        },
+        {
+          "batch": "RENDER-0083",
+          "case_id": "8a15dc4568d140d885f436d5c5436b34e20eda2850881f2417afbd09843ad79c",
+          "generation_status": "GENERATED",
+          "global_ordinal": 10549,
+          "ordinal": 53,
+          "reason": "PASS_EXACT",
+          "status": "PASS"
+        },
+        {
+          "batch": "RENDER-0112",
+          "case_id": "648ee2d158fa1bc133d06993805d7b82df83a1e56c1304deeb5dd9377c4f3952",
+          "generation_status": "GENERATED",
+          "global_ordinal": 14210,
+          "ordinal": 2,
+          "reason": "PASS_EXACT",
+          "status": "PASS"
+        },
+        {
+          "batch": "RENDER-0113",
+          "case_id": "ca014827c7e5c72db018da5c0e18db585b10975d6d44db69444874a144edef8d",
+          "generation_status": "NOT_GENERATED",
+          "global_ordinal": 14386,
+          "ordinal": 50,
+          "reason": "TINT_UNSUPPORTED",
+          "status": "HOLD"
+        },
+        {
+          "batch": "RENDER-0117",
+          "case_id": "06e0dd5bfd2fe6c09cb007636598591a0a073b9d4c11d40b405cd3451d3d46a1",
+          "generation_status": "GENERATED",
+          "global_ordinal": 14848,
+          "ordinal": 0,
+          "reason": "PASS_EXACT",
+          "status": "PASS"
+        }
+      ],
+      "resumed_cursor": 7,
+      "transfer_authorized": false
+    }
+  },
+  "previous_run": 46646389802,
+  "retention": {
+    "authenticated_readback": 2,
+    "docker_durable": false,
+    "independent_storage_recovery": false,
+    "ledger_metadata_zip_sha256": "41904d38d28ea985a479688d512beb33622218fd25d5e40edab976b952f94ab7",
+    "locked_ledgers_restored": 11,
+    "locked_ledgers_total": 12,
+    "metadata_entries_restored": 23,
+    "new_bytes": 3542650,
+    "new_zips": 2,
+    "original_db_transfer": false,
+    "owner_only": true,
+    "total_bytes": 4292869,
+    "total_files": 6
+  }
+}

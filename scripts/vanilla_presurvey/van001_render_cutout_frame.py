@@ -16,7 +16,7 @@ def req(ok,msg):b.exact(ok,msg)
 def hold(ok,msg):b.require(ok,msg)
 def sha(raw):return m.sha(raw)
 
-def material_loader(target):
+def material_loader(target, *, static_first_frame=False):
     def load(tp,pin):
         source_pin=pin(tp);hold(source_pin is not None,"SOURCE_MISSING")
         raw=m.read(source_pin);meta=pin(tp+".mcmeta");md=None
@@ -34,12 +34,18 @@ def material_loader(target):
         a=md["animation"] if md is not None else None
         if a is not None:
             hold(set(a)<={"width","height","frametime","frames","interpolate"},"ANIMATION_FIELDS")
-            hold(a.get("interpolate",False) is False,"INTERPOLATION_UNSUPPORTED")
+            # Only the declared frame at elapsed time zero is used in this opt-in trial.
+            # The runtime sequence and interpolation defaults remain unchanged.
+            hold(a.get("interpolate",False) is False or
+                 (static_first_frame and a.get("interpolate") is True),"INTERPOLATION_UNSUPPORTED")
             hold("frames" not in a or isinstance(a["frames"],list) and bool(a["frames"]),"ANIMATION_SCHEDULE")
         try:fw,fh,seq,interp=td.schedule(a,w,h)
         except (ValueError,TypeError,KeyError,ZeroDivisionError):raise b.Hold("ANIMATION_SCHEDULE")
         hold(bool(seq),"ANIMATION_SCHEDULE")
-        index=seq[0][0];x=index%(w//fw)*fw;y=index//(w//fw)*fh
+        index=seq[0][0]
+        if interp:
+            hold(static_first_frame and index == 0, "INTERPOLATION_UNSUPPORTED")
+        x=index%(w//fw)*fw;y=index//(w//fw)*fh
         frame=im.crop((x,y,x+fw,y+fh));ref=b"".join(row[x*4:(x+fw)*4] for row in rows[y:y+fh])
         req(frame.tobytes()==ref,"frame decoder disagreement")
         alpha=td.alpha(ref);kind=td.alpha_class(alpha)
