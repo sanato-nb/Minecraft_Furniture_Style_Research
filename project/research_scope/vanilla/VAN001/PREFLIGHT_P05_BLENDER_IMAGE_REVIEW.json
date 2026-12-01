@@ -1,0 +1,197 @@
+{
+  "reviewed_head": "3881821bfb99fdbd42de5e4031cb59abafbfc2b4",
+  "validated_head": "2a19e4801f2291b18e7d5257f9c0236cb6847816",
+  "scope_blob": "f062658c88c404393befbe3cb7a796f6fb94a0f0",
+  "plan_blob": "0a6fa978c55678680e84cceeb7fc70ba18a84521",
+  "run": 46564090521,
+  "jobs": {
+    "build": 142358561306,
+    "a": 142360800313,
+    "b": 142360800406,
+    "compare": 142361135062
+  },
+  "artifacts": [
+    {
+      "id": 15447935831,
+      "name": "van001-blender-image-comparison",
+      "digest": "sha256:e614ef2fff79decddb67464ed9177323aa4539e4c002492ced2e23ff027b1ba9",
+      "size_in_bytes": 1447
+    },
+    {
+      "id": 15447692713,
+      "name": "van001-blender-image-a",
+      "digest": "sha256:75230cbe2e22014be9cb7fd0c48eaad31853eb8918ea953577dbeec8332ca306",
+      "size_in_bytes": 90017
+    },
+    {
+      "id": 15446473791,
+      "name": "van001-blender-image-b",
+      "digest": "sha256:08e4abc4ad30da63b9b5931afbf4cd27bdb0b2da172fb418004e319a508d3dec",
+      "size_in_bytes": 90015
+    }
+  ],
+  "handoff": {
+    "manifest": "sha256:09331cb77ffc7d180e418606ae0484556d05a16202cc20f55c66fc5ce6e37fe6",
+    "config": "sha256:8f441826c6dc85cc1d89810aa50909d353fd0359314b55c73fd73ad22138928d",
+    "archive_sha256": "2ed8f2b077fb4fbca6940ed613bd09d3bb5b1f96eca5c2d906aa130dd6d88024",
+    "oci_bytes": 462834176,
+    "archive_bytes": 462835712,
+    "build_seconds": 230,
+    "bases": {
+      "ubuntu_amd64": "sha256:985be7c735afdf6f18aaa122c23f87d989c30bba4e9aa24c8278912aac339a8d",
+      "external_python": "sha256:5e965ab0300c6aed2ba5f7446df50334c6895177533418954f4ab5f72cefb9a7"
+    },
+    "apt_snapshot": "20261123T000000Z"
+  },
+  "audit": {
+    "compare_job_downloaded_and_dual_decoded_frames": true,
+    "connector_downloaded_all_three_artifacts": true,
+    "truncated_archive_rejected": [
+      true,
+      true
+    ],
+    "external_shell_zip_audit": false
+  },
+  "results": {
+    "control_counts": [
+      10,
+      10
+    ],
+    "devices": [
+      {
+        "backend_type_get": "OPENGL",
+        "device_type_get": "SOFTWARE",
+        "renderer_get": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "vendor_get": "Mesa",
+        "version_get": "4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5"
+      },
+      {
+        "backend_type_get": "OPENGL",
+        "device_type_get": "SOFTWARE",
+        "renderer_get": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "vendor_get": "Mesa",
+        "version_get": "4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5"
+      }
+    ],
+    "frames": {
+      "assembly_0.png": {
+        "pixel_mismatches": 0,
+        "png": true,
+        "rgba": true
+      },
+      "assembly_1.png": {
+        "pixel_mismatches": 0,
+        "png": true,
+        "rgba": true
+      },
+      "plane_0.png": {
+        "pixel_mismatches": 0,
+        "png": true,
+        "rgba": true
+      },
+      "plane_1.png": {
+        "pixel_mismatches": 0,
+        "png": true,
+        "rgba": true
+      }
+    },
+    "hosts": [
+      {
+        "arch": "x86_64",
+        "cpu": {
+          "flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq monitor vmx ssse3 fma cx16 pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16 wbnoinvd ida arat vnmi avx512vbmi umip pku ospke waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg tme avx512_vpopcntdq rdpid bus_lock_detect cldemote movdiri movdir64b md_clear serialize amx_bf16 avx512_fp16 amx_tile amx_int8 flush_l1d arch_capabilities",
+          "model name": "Intel(R) Xeon(R) 6975P-C",
+          "vendor_id": "GenuineIntel"
+        },
+        "kernel": "7.0.0-1018-aws"
+      },
+      {
+        "arch": "x86_64",
+        "cpu": {
+          "flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq monitor vmx ssse3 fma cx16 pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16 wbnoinvd ida arat vnmi avx512vbmi umip pku ospke waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg tme avx512_vpopcntdq rdpid bus_lock_detect cldemote movdiri movdir64b md_clear serialize amx_bf16 avx512_fp16 amx_tile amx_int8 flush_l1d arch_capabilities",
+          "model name": "Intel(R) Xeon(R) 6975P-C",
+          "vendor_id": "GenuineIntel"
+        },
+        "kernel": "7.0.0-1018-aws"
+      }
+    ],
+    "images": [
+      "sha256:09331cb77ffc7d180e418606ae0484556d05a16202cc20f55c66fc5ce6e37fe6",
+      "sha256:09331cb77ffc7d180e418606ae0484556d05a16202cc20f55c66fc5ce6e37fe6"
+    ],
+    "jobs": [
+      "a",
+      "b"
+    ],
+    "legacy_ldd": [
+      {
+        "common": 337,
+        "matching": 314,
+        "total": 339
+      },
+      {
+        "common": 337,
+        "matching": 314,
+        "total": 339
+      }
+    ],
+    "libraries": [
+      339,
+      339
+    ],
+    "new_minecraft_renders": 0,
+    "package_archives": [
+      343,
+      343
+    ],
+    "packages": [
+      430,
+      430
+    ],
+    "pixels": 65536,
+    "png_equal": 4,
+    "render_ids_equal": 4,
+    "rgba_equal": 4,
+    "same_oci_manifest": true,
+    "same_render_device": true,
+    "sndfile": [
+      {
+        "observed": "3b9c4be9dab1c1fa6c0d9b9936946f07f02525f93b43fb1ee2112dd3fe70858d",
+        "packages": [
+          "libsndfile1:amd64\t1.2.2-1ubuntu5.24.04.1\tamd64"
+        ],
+        "previous": "3b9c4be9dab1c1fa6c0d9b9936946f07f02525f93b43fb1ee2112dd3fe70858d"
+      },
+      {
+        "observed": "3b9c4be9dab1c1fa6c0d9b9936946f07f02525f93b43fb1ee2112dd3fe70858d",
+        "packages": [
+          "libsndfile1:amd64\t1.2.2-1ubuntu5.24.04.1\tamd64"
+        ],
+        "previous": "3b9c4be9dab1c1fa6c0d9b9936946f07f02525f93b43fb1ee2112dd3fe70858d"
+      }
+    ],
+    "strict_legacy_pass": false,
+    "user_space_lock_difference": []
+  },
+  "p05": {
+    "A": "PASS_BOUNDED",
+    "B": "PARTIAL_PINNED_IMAGE_PASS_LEGACY_STRICT_HOLD",
+    "C": "PASS_BOUNDED",
+    "D": "PASS_BOUNDED",
+    "E": "PASS_BOUNDED",
+    "F": "PARTIAL",
+    "G": "PARTIAL_RETENTION_HOLD",
+    "H": "REVIEW_COMPLETED_WITH_BLOCKERS"
+  },
+  "preflight": {
+    "passed": 3,
+    "total": 6
+  },
+  "research_11b": "BLOCKED",
+  "strict_remaining": [
+    "historical host/Python/linked-library identity",
+    "same OCI hash across AWS and Azure for this candidate",
+    "one-factor libsndfile render impact",
+    "stable private image retention and production writer revalidation"
+  ]
+}
