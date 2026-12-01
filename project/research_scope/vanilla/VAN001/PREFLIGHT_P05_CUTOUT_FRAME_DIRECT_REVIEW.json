@@ -1,0 +1,243 @@
+{
+  "head": "05d7fafb6b9172ef00bde260c1dcd969cb5693fc",
+  "baseline": "f9469dd323438a3f10fc2bc1bcb33daefbe976b7",
+  "scope_blob": "f062658c88c404393befbe3cb7a796f6fb94a0f0",
+  "plan_blob": "0a6fa978c55678680e84cceeb7fc70ba18a84521",
+  "runs": [
+    {
+      "run": 46586420007,
+      "job": 142433318343,
+      "conclusion": "success",
+      "artifact": 15457895428
+    },
+    {
+      "run": 46586420201,
+      "job": 142433319051,
+      "conclusion": "success",
+      "artifact": 15457685371
+    },
+    {
+      "run": 46586420368,
+      "job": 142433320287,
+      "conclusion": "success",
+      "artifact": 15456474027
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15457895428,
+      "sha256": "535a2b80021a2b1f31dd0bcf3be0d37400b6c6644c604e0f7a962d26c6fef984",
+      "members": 12,
+      "crc": "PASS"
+    },
+    {
+      "id": 15457685371,
+      "sha256": "2ae0e5ae5f3168f6de069d5417721daea106c9c1c515aff353a2103796eec19d",
+      "members": 9,
+      "crc": "PASS"
+    },
+    {
+      "id": 15456474027,
+      "sha256": "474ab5e7367e8c95d2188e217d2f6713438b2c109a2682bfde34505b9d78228d",
+      "members": 2,
+      "crc": "PASS"
+    }
+  ],
+  "summary_sha256": "a5c4572b77d513a6b19c2c9ec9bdd9b9b78e7e3080ce5145431417225d9346db",
+  "input_records_sha256": "dc50dabd17f707f0063268b0a52ef87992a74961372e5432fb2ef93b3702241d",
+  "render_manifest_sha256": "839fd6eb73b8b062a49c8cc3a35ae78e6ee90c83bd387a3e5c5e11f7c87e64c2",
+  "direct_audit": {
+    "method": "Pillow/OpenCV dual decode; analytic ISO camera basis and 3D ray-plane intersection, Gram UV projection, vectorized finite screen-edge distance and ray-derived texel gradients; independent fixture texel color formulas",
+    "png_hash_match": 5,
+    "expected_rgba_hash_match": 5,
+    "texture_png_rgba_hash_match": 4,
+    "normal_pixels": 262144,
+    "normal_interior": 248338,
+    "normal_boundary": 13806,
+    "normal_rgba_mismatch": 4,
+    "normal_alpha_mismatch": 4,
+    "normal_interior_mismatch": 0,
+    "normal_alpha_interior_mismatch": 0,
+    "strict_pass": 2,
+    "bounded_pass": 4,
+    "negative_interior_mismatch": 3872,
+    "cases": [
+      {
+        "name": "animation_first",
+        "pixels": 65536,
+        "geometry_boundary": 680,
+        "texel_boundary": 2098,
+        "interior": 62758,
+        "rgba_mismatch": 2,
+        "interior_mismatch": 0,
+        "alpha_mismatch": 2,
+        "alpha_interior_mismatch": 0,
+        "depth_ties": 0,
+        "png_sha256": "0e9606e503d4dd5175eb712ad8bbe6681ead6e91b75ab6769a5161f5b41671ff",
+        "actual_rgba_sha256": "7cf20ac5a70fb21f1eca585b91123413324778f7142f78c3c0213c3b79b71cc7",
+        "expected_rgba_sha256": "7e9748a515a7f94bf97fc698437713c9427e93eed22699400425ecbcb453adc9",
+        "coordinates_xy": [
+          [
+            102,
+            127
+          ],
+          [
+            153,
+            127
+          ]
+        ],
+        "strict_status": "HOLD",
+        "boundary_status": "PASS_BOUNDED"
+      },
+      {
+        "name": "animation_wrong_frame",
+        "pixels": 65536,
+        "geometry_boundary": 680,
+        "texel_boundary": 2098,
+        "interior": 62758,
+        "rgba_mismatch": 6308,
+        "interior_mismatch": 3872,
+        "alpha_mismatch": 2,
+        "alpha_interior_mismatch": 0,
+        "depth_ties": 0,
+        "png_sha256": "b5775c3f97d4773c42d285d291adcd88bc530e560236219f516b5bb75a7c8bff",
+        "actual_rgba_sha256": "26178e4a20beec0802b40bfe6a867e1f3468536b9123f90e97ca954b3a01e89b",
+        "expected_rgba_sha256": "7e9748a515a7f94bf97fc698437713c9427e93eed22699400425ecbcb453adc9",
+        "coordinates_xy": null,
+        "strict_status": "HOLD",
+        "boundary_status": "NEGATIVE_DETECTED"
+      },
+      {
+        "name": "cutout_ne",
+        "pixels": 65536,
+        "geometry_boundary": 680,
+        "texel_boundary": 2098,
+        "interior": 62758,
+        "rgba_mismatch": 0,
+        "interior_mismatch": 0,
+        "alpha_mismatch": 0,
+        "alpha_interior_mismatch": 0,
+        "depth_ties": 0,
+        "png_sha256": "3036743a603c1e0489d7498ded76eb4f5f2df4a264f660647e505e1dd64b701e",
+        "actual_rgba_sha256": "aa8b176e4d4185ddbd742dd3178091df1db0731fa6ee0412609544d5a4de9d33",
+        "expected_rgba_sha256": "aa8b176e4d4185ddbd742dd3178091df1db0731fa6ee0412609544d5a4de9d33",
+        "coordinates_xy": [],
+        "strict_status": "PASS",
+        "boundary_status": "PASS_BOUNDED"
+      },
+      {
+        "name": "cutout_over",
+        "pixels": 65536,
+        "geometry_boundary": 1348,
+        "texel_boundary": 4124,
+        "interior": 60064,
+        "rgba_mismatch": 2,
+        "interior_mismatch": 0,
+        "alpha_mismatch": 2,
+        "alpha_interior_mismatch": 0,
+        "depth_ties": 0,
+        "png_sha256": "494b7dee0f363a2a6ddf8903d70fdb4af84f20f412b6268985f9e4f0e1837667",
+        "actual_rgba_sha256": "9900a07d020169cbc5740e300c4fc1bbfe4000cc68edaa381d0eb6cbe21f98a0",
+        "expected_rgba_sha256": "8a7259c3d6d5fcccf4c940188aa91f81e51a73b1e00f4d4cb8b98b290a4bb10c",
+        "coordinates_xy": [
+          [
+            102,
+            128
+          ],
+          [
+            153,
+            128
+          ]
+        ],
+        "strict_status": "HOLD",
+        "boundary_status": "PASS_BOUNDED"
+      },
+      {
+        "name": "cutout_sw",
+        "pixels": 65536,
+        "geometry_boundary": 680,
+        "texel_boundary": 2098,
+        "interior": 62758,
+        "rgba_mismatch": 0,
+        "interior_mismatch": 0,
+        "alpha_mismatch": 0,
+        "alpha_interior_mismatch": 0,
+        "depth_ties": 0,
+        "png_sha256": "33e8a25011824a52d46072a9739dbd219e238558b94e7a1bb4239aa64abe2221",
+        "actual_rgba_sha256": "8c2a6d4706038e15886b75162f62ad9745d8a62214cb6e8568bad01e583cb7d8",
+        "expected_rgba_sha256": "8c2a6d4706038e15886b75162f62ad9745d8a62214cb6e8568bad01e583cb7d8",
+        "coordinates_xy": [],
+        "strict_status": "PASS",
+        "boundary_status": "PASS_BOUNDED"
+      }
+    ],
+    "texture_rgba_sha256": {
+      "sheet": "628e9495f3a2cb010052e6089d300f6efd733f9228d2edf320bf7c0667117656",
+      "wrong_frame": "b9affb8ca991ae53fc4c42e122e3ecbf44cf8a74c69e4fda90593da8d3cd21a",
+      "cutout": "9bb58c6768cc8e997324527a0c0db59756482f652166e8b7416e473d29031f64",
+      "back": "6d5ac487e3db9252f3c337c8fd1f429b4bc9622a4889b72bb9b57452e95267d5"
+    },
+    "animation": {
+      "source_size": [
+        8,
+        16
+      ],
+      "frame_size": [
+        8,
+        8
+      ],
+      "first_index": 1,
+      "first_duration_ticks": 3,
+      "declared_schedule": [
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "frame_rect": [
+        0,
+        8,
+        8,
+        8
+      ],
+      "runtime_verified": false
+    },
+    "regression": {
+      "previous_input_artifact": 15453533019,
+      "previous_opaque_artifact": 15454967861,
+      "input_files_byte_identical": 2,
+      "opaque_png_byte_identical": 7,
+      "opaque_case_records_identical": true
+    }
+  },
+  "hold_controls": [
+    "partial",
+    "empty",
+    "interp",
+    "bad",
+    "meta"
+  ],
+  "legacy_hold_controls": 2,
+  "status": "PASS_BOUNDED_CUTOUT_FRAME",
+  "p05": "PARTIAL_READ_ONLY",
+  "preflight": {
+    "passed": 3,
+    "total": 6
+  },
+  "minecraft_renders": 0,
+  "production_approved": false,
+  "limitations": [
+    "Synthetic horizontal surfaces and 8x8 first declared frame only; no runtime playback, interpolation, arbitrary atlas/metadata, tint or multilayer partial-alpha sorting",
+    "Source sheet/metadata not separately archived; first-frame selection checked from declared input record, fixture formula and Actions test, not independent source file readback",
+    "HOLD controls observed in Actions; no local Blender rerender or rerun of hold controls",
+    "Generic operational writer, legacy environment approval and durable rights-approved retention remain HOLD"
+  ]
+}
