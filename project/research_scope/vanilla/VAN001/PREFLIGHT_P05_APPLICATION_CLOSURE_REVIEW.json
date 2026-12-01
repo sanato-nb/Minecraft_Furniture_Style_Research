@@ -1,0 +1,359 @@
+{
+  "review_head": "102c09a514e76b450cf84ef20ceae006f15c3fe9",
+  "scope_blob": "f062658c88c404393befbe3cb7a796f6fb94a0f0",
+  "plan_blob": "0a6fa978c55678680e84cceeb7fc70ba18a84521",
+  "ledger_audit": {
+    "zip_members": 14,
+    "crc_pass": 14,
+    "ledgers": [
+      {
+        "name": "declared_options",
+        "rows": 7592,
+        "sha256": "16009efdf0175093505ed3949a6612aa0bd80ad8598ee156175506db462fae54"
+      },
+      {
+        "name": "render_slots",
+        "rows": 15284,
+        "sha256": "058042f969dde966486a0be75d66d7c6232a038be65975f25c1e1458d9347c1c"
+      },
+      {
+        "name": "source_scope",
+        "rows": 10308,
+        "sha256": "93aad52a91d8535cc239c694823d2242c006ebbc2a1fb49e096bcbaa6285fad8"
+      },
+      {
+        "name": "syntactic_states",
+        "rows": 9193,
+        "sha256": "f7b99445f36a4a66f20fb8c1c39a4858d6458db7c835b26cbe0c66cf9822158e"
+      },
+      {
+        "name": "batch_queue",
+        "rows": 275,
+        "sha256": "fce322a49f7b6501ab3bbf31973c5774dc7e8ceff7af456196a3318cd94e0d85"
+      },
+      {
+        "name": "core_references",
+        "rows": 18211,
+        "sha256": "bfc20656f5bcc54f8814debc545ceeff26ddc34438d9514d2b78faae0aabc900"
+      },
+      {
+        "name": "declared_units",
+        "rows": 5173,
+        "sha256": "988c634e77511c4e078df0b2732250d4cfb1463470677872d6a43311cb6e1f52"
+      },
+      {
+        "name": "model_candidates",
+        "rows": 2390,
+        "sha256": "aaab6e68446fc064c88d36816eabbdeea489ff6170ebf16ffdeed98209e1095c"
+      },
+      {
+        "name": "option_candidates",
+        "rows": 7592,
+        "sha256": "108eb78fb15478fc426d0c4b88112b31bfd2e2d4b55d4c732afb6f710e2180d9"
+      },
+      {
+        "name": "render_candidates",
+        "rows": 15284,
+        "sha256": "1b8ab744fdaa5417d285355152501cf1a36373e50d83522c5aebc0da4ac48395"
+      },
+      {
+        "name": "state_applications",
+        "rows": 19440,
+        "sha256": "19287a7a67373ca42999706ab7b1370f984fa34969726385ef28df9c4255da33"
+      },
+      {
+        "name": "texture_candidates",
+        "rows": 1111,
+        "sha256": "0f5994fa1bd706b785d4110d9d3b0df3ff794b14fcf64b852943de097216cf04"
+      }
+    ],
+    "render_ids_recomputed": 15284,
+    "render_ids_unique": 15284,
+    "render_candidate_order_matches": 15284,
+    "render_batch_id_digests": 120,
+    "batch_sizes": {
+      "52": 1,
+      "128": 119
+    },
+    "groups": [
+      {
+        "group": "MODEL",
+        "slots": 4780,
+        "positive_faces": 4608,
+        "zero_faces": 172,
+        "instances": 4780,
+        "unresolved_instances": 172,
+        "faces": 46180,
+        "elements": 11378,
+        "max_faces": 60
+      },
+      {
+        "group": "STATE_OPTION",
+        "slots": 7592,
+        "positive_faces": 7414,
+        "zero_faces": 178,
+        "instances": 7592,
+        "unresolved_instances": 178,
+        "faces": 73610,
+        "elements": 16288,
+        "max_faces": 60
+      },
+      {
+        "group": "MULTIPART_ASSEMBLY",
+        "slots": 2912,
+        "positive_faces": 2912,
+        "zero_faces": 0,
+        "instances": 12125,
+        "unresolved_instances": 0,
+        "faces": 49050,
+        "elements": 15289,
+        "max_faces": 46
+      }
+    ],
+    "totals": {
+      "slots": 15284,
+      "positive_faces": 14934,
+      "zero_faces": 350,
+      "instances": 24497,
+      "unresolved_instances": 350,
+      "faces": 168840,
+      "elements": 42955
+    },
+    "texture_candidates": {
+      "static": 1057,
+      "animated": 54,
+      "static_dimensions": {
+        "16x16": 1041,
+        "32x32": 16
+      },
+      "static_8x8": 0,
+      "animated_sheet_dimensions": {
+        "16x64": 17,
+        "16x48": 9,
+        "16x512": 7,
+        "16x128": 4,
+        "16x80": 3,
+        "16x160": 3,
+        "16x320": 3,
+        "16x256": 2,
+        "16x304": 2,
+        "16x32": 1,
+        "32x512": 1,
+        "16x288": 1,
+        "32x1024": 1
+      }
+    },
+    "limitations": "Planning ledger reconciliation, not full source decoding or render eligibility census."
+  },
+  "code_audit": [
+    {
+      "path": "scripts/vanilla_presurvey/van001_render_input_bridge.py",
+      "blob": "ef7dbcf754ebf7fedb280ef8fae1b48d6d247959",
+      "lines": "107,115,123,129,132",
+      "limit": "default opaque; metadata/tint/outside UV/degenerate face rejected"
+    },
+    {
+      "path": "scripts/vanilla_presurvey/van001_render_bridge_blender.py",
+      "blob": "ddf48e6b9b5e8202777e4260effaf012fe4ed9d5",
+      "lines": "12-13,35,45,62",
+      "limit": "fixed 6/5 case counts and named negative"
+    },
+    {
+      "path": "scripts/vanilla_presurvey/van001_render_bridge_audit.py",
+      "blob": "85a5957b93e7e11e52622dbe3b51bb6ed3688a76",
+      "lines": "20,24,59",
+      "limit": "8x8 sampling and fixture input pins"
+    },
+    {
+      "path": "scripts/vanilla_presurvey/van001_render_cutout_frame.py",
+      "blob": "95127d709370d567d01c4ed69488407f41bc56f8",
+      "lines": "29-41",
+      "limit": "8x8 frames only, partial alpha/interpolation/all transparent HOLD"
+    },
+    {
+      "path": "scripts/vanilla_presurvey/van001_common_render_writer.py",
+      "blob": "a9742239233a695d71e19509121c21f86ef50368",
+      "lines": "18,54,57,61,150,173-174",
+      "limit": "fixed archive sets, 17 synthetic cases, synthetic identities"
+    },
+    {
+      "path": "scripts/vanilla_presurvey/van001_render_domain.py",
+      "blob": "b25ce83f4d8ea6bc4eb8022dd1fa6175840c8251",
+      "lines": "10,35,62-73",
+      "limit": "acacia-specific original render contract"
+    },
+    {
+      "path": "scripts/vanilla_presurvey/van001_queue_writer.py",
+      "blob": "0f0a235fba0bf65f357fb458a2c625584a150ee7",
+      "lines": "14,222,241,327,437",
+      "limit": "old original path 128 test slots, 2 generated, accuracy HOLD128"
+    }
+  ],
+  "evidence_summary": {
+    "fixed_image_cross_host": "PASS_BOUNDED",
+    "old_libraries_equal": 314,
+    "old_libraries_total": 339,
+    "synthetic_cube_unique_views": 2,
+    "opaque_bridge_normal": 6,
+    "cutout_frame_normal": 4,
+    "bridge_normal_pixels": 655360,
+    "bridge_interior_pixels": 606786,
+    "bridge_interior_errors": 0,
+    "bridge_boundary_errors": 12,
+    "bridge_strict_pass": 4,
+    "bridge_bounded_pass": 10,
+    "archived_writer": {
+      "records": 17,
+      "png": 12,
+      "pass": 4,
+      "hold": 11,
+      "negative_fail": 2,
+      "checkpoints": 17,
+      "table_count": 51,
+      "evidence": 31,
+      "replay_writes": 0
+    },
+    "historical_original_writer": {
+      "slots": 128,
+      "generated": 2,
+      "accuracy_hold": 128
+    }
+  },
+  "artifact_metadata": [
+    {
+      "id": 15290564154,
+      "run": 46215117212,
+      "sha256": "6dfdeffb90490f1a017d661574303c716f3a067730bb91d937d669e75a7725a1",
+      "expires_at": "2026-12-29T02:17:57Z",
+      "expired": false,
+      "verification": "DOWNLOADED_SHA256_CRC_AND_LEDGER_RECHECK"
+    },
+    {
+      "id": 15290849959,
+      "run": 46216204493,
+      "sha256": "fae6175034520837ca7bc4d939a0f12c6660eb48d25687267b25c29bf0a50108",
+      "expires_at": "2026-12-29T02:31:51Z",
+      "expired": false,
+      "verification": "DOWNLOADED_SHA256_CRC_AND_LEDGER_RECHECK"
+    },
+    {
+      "id": 15447935831,
+      "run": 46564090521,
+      "sha256": "e614ef2fff79decddb67464ed9177323aa4539e4c002492ced2e23ff027b1ba9",
+      "expires_at": "2026-12-31T02:56:52Z",
+      "expired": false,
+      "verification": "API_METADATA_ONLY_THIS_REVIEW"
+    },
+    {
+      "id": 15447692713,
+      "run": 46564090521,
+      "sha256": "75230cbe2e22014be9cb7fd0c48eaad31853eb8918ea953577dbeec8332ca306",
+      "expires_at": "2026-12-31T02:56:34Z",
+      "expired": false,
+      "verification": "API_METADATA_ONLY_THIS_REVIEW"
+    },
+    {
+      "id": 15446473791,
+      "run": 46564090521,
+      "sha256": "08e4abc4ad30da63b9b5931afbf4cd27bdb0b2da172fb418004e319a508d3dec",
+      "expires_at": "2026-12-31T02:56:39Z",
+      "expired": false,
+      "verification": "API_METADATA_ONLY_THIS_REVIEW"
+    },
+    {
+      "id": 15459241908,
+      "run": 46590506477,
+      "sha256": "f0f5afc0ff02ccbeea1be3717769a0ea2b453fa2131631df8e6b9d4baacd85db",
+      "expires_at": "2026-12-31T06:28:47Z",
+      "expired": false,
+      "verification": "API_METADATA_ONLY_THIS_REVIEW"
+    },
+    {
+      "id": 15458239278,
+      "run": 46590506477,
+      "sha256": "a2b9e6fcc4aca89273db0730e10bba769288c1dc68d1749a152901b4b7d50063",
+      "expires_at": "2026-12-31T06:31:01Z",
+      "expired": false,
+      "verification": "API_METADATA_ONLY_THIS_REVIEW"
+    },
+    {
+      "id": 15454967861,
+      "run": 46581255474,
+      "sha256": "223f37b88ce8948d44ee0b2c8c13039938df77879aa936a6900f7e406ea378b6",
+      "expires_at": "2026-12-31T05:15:01Z",
+      "expired": false,
+      "verification": "API_METADATA_ONLY_THIS_REVIEW"
+    },
+    {
+      "id": 15457895428,
+      "run": 46586420007,
+      "sha256": "535a2b80021a2b1f31dd0bcf3be0d37400b6c6644c604e0f7a962d26c6fef984",
+      "expires_at": "2026-12-31T05:56:12Z",
+      "expired": false,
+      "verification": "API_METADATA_ONLY_THIS_REVIEW"
+    },
+    {
+      "id": 15453533019,
+      "run": 46578552086,
+      "sha256": "348aa9384bc72ea5e376bf6122b79d8aff4de2c788b99fee6d7d551f8598675c",
+      "expires_at": "2026-12-31T04:51:43Z",
+      "expired": false,
+      "verification": "API_METADATA_ONLY_THIS_REVIEW"
+    },
+    {
+      "id": 15367201313,
+      "run": 46396402793,
+      "sha256": "629df17558cb70b210ce32f15b38da1a140fa8c422c8e9a649e8ff619a66d338",
+      "expires_at": "2026-12-30T10:06:26Z",
+      "expired": false,
+      "verification": "API_METADATA_ONLY_THIS_REVIEW"
+    }
+  ],
+  "cache_state": "CURRENT_CACHE_QUERY_UNAVAILABLE; previous successful reuse only",
+  "p05": {
+    "A": "PASS_BOUNDED",
+    "B": "PARTIAL_BASELINE_APPROVAL_PENDING",
+    "C": "PASS_BOUNDED",
+    "D": "PASS_BOUNDED",
+    "E": "PASS_BOUNDED",
+    "F": "PARTIAL_FIXTURE_SUPPORTED_PRODUCTION_ADAPTER_AND_ORACLE_HOLD",
+    "G": "PARTIAL_SYNTHETIC_WRITER_PASS_PRODUCTION_RETENTION_HOLD",
+    "H": "REVIEW_COMPLETED_WITH_BLOCKERS"
+  },
+  "preflight": {
+    "P01": "PASS",
+    "P02": "PASS_PREFLIGHT_ONLY",
+    "P03": "PARTIAL",
+    "P04": "PASS_PREFLIGHT_ONLY",
+    "P05": "PARTIAL_READ_ONLY",
+    "P06": "HOLD",
+    "passed": 3,
+    "total": 6
+  },
+  "formal_research": {
+    "batches_completed": 0,
+    "batches_total": 275,
+    "render_slots_completed": 0,
+    "render_slots_total": 15284,
+    "stage_11B": "BLOCKED"
+  },
+  "next": {
+    "technical": [
+      "T1_GENERALIZE_FRAME_AND_TEXEL_DIMENSIONS",
+      "T2_SEPARATE_GENERIC_RENDER_CORE_FROM_FIXTURE_HARNESS",
+      "T3_CONNECT_REAL_SLOT_ID_AND_INDEPENDENT_ORACLE_TO_QUEUE_WRITER",
+      "T4_EXPLICIT_UNSUPPORTED_DISPOSITIONS_AND_ELIGIBILITY_CENSUS"
+    ],
+    "approvals": [
+      "A1_ADOPT_NEW_OCI_BASELINE_OR_PROVIDE_FIXED_HOST",
+      "A2_APPROVED_PRIVATE_STORAGE_AND_RELEASE_RIGHTS",
+      "A3_REVIEWER_ACCESS_RETENTION_RECOVERY_POLICY",
+      "A4_EXPLICIT_ACTUAL_SOURCE_PREFLIGHT_AUTHORIZATION"
+    ]
+  },
+  "new_actions": 0,
+  "new_renders": 0,
+  "new_original_renders": 0,
+  "scope_change": false,
+  "production_approved": false
+}
