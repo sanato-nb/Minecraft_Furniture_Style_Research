@@ -1,0 +1,66 @@
+name: VAN-001 bounded CPU environment comparison
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/van001-technical-cpu.yml'
+      - 'scripts/vanilla_presurvey/van001_p05_cpu_box*.py'
+      - 'scripts/vanilla_presurvey/van001_cpu_image_requirements.txt'
+      - 'project/research_scope/vanilla/VAN001/PREFLIGHT_P05_IDEAL_RGBA_PINS.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  host:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - run: |
+          out="$RUNNER_TEMP/cpu"
+          mkdir "$out"
+          python -m pip install --no-deps --require-hashes -r scripts/vanilla_presurvey/van001_cpu_image_requirements.txt
+          OPENBLAS_NUM_THREADS=1 python scripts/vanilla_presurvey/van001_p05_cpu_box_audit.py project/research_scope/vanilla/VAN001/PREFLIGHT_P05_IDEAL_RGBA_PINS.json "$out/host.json"
+          uname -r > "$out/host-kernel.txt"
+          sha256sum "$(python -c 'import sys;print(sys.executable)')" > "$out/host-python.txt"
+          grep -m1 'model name' /proc/cpuinfo > "$out/host-cpu.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: van001-cpu-host
+          path: ${{ runner.temp }}/cpu
+          retention-days: 30
+  image:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - run: |
+          out="$RUNNER_TEMP/cpu"
+          mkdir "$out"
+          image="docker.io/library/python@sha256:5e965ab0300c6aed2ba5f7446df50334c6895177533418954f4ab5f72cefb9a7"
+          docker pull "$image"
+          docker image inspect --format '{{json .RepoDigests}}' "$image" > "$out/image-digests.json"
+          # Mount only synthetic reference hashes and the comparison scripts. No game assets or credentials.
+          docker run --rm --platform linux/amd64 \
+            -v "$PWD/scripts/vanilla_presurvey:/fixture:ro" \
+            -v "$PWD/project/research_scope/vanilla/VAN001/PREFLIGHT_P05_IDEAL_RGBA_PINS.json:/reference.json:ro" \
+            -v "$out:/out" -e OPENBLAS_NUM_THREADS=1 "$image" sh -ec '
+              python -m pip install --no-deps --require-hashes -r /fixture/van001_cpu_image_requirements.txt
+              python /fixture/van001_p05_cpu_box_audit.py /reference.json /out/image.json
+              uname -r > /out/image-kernel.txt
+              sha256sum "$(command -v python3.12)" > /out/image-python.txt
+              grep -m1 "model name" /proc/cpuinfo > /out/image-cpu.txt
+            '
+      - uses: actions/upload-artifact@v4
+        with:
+          name: van001-cpu-image
+          path: ${{ runner.temp }}/cpu
+          retention-days: 30
