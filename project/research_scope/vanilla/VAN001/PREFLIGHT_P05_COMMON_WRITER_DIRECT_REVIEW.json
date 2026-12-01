@@ -1,0 +1,140 @@
+{
+  "head": "d09f8acb90fc48a621521c64b70e3f98f3f74a55",
+  "run": 46590506477,
+  "jobs": [
+    {
+      "id": 142446904539,
+      "name": "producer",
+      "conclusion": "success"
+    },
+    {
+      "id": 142447708166,
+      "name": "consumer",
+      "conclusion": "success"
+    }
+  ],
+  "identity_sha256": "a1923a4ade1c758499fd58398564d91cd7313e1dda32a00449505afb7a39cb11",
+  "scope_blob": "f062658c88c404393befbe3cb7a796f6fb94a0f0",
+  "plan_blob": "0a6fa978c55678680e84cceeb7fc70ba18a84521",
+  "direct_audit": {
+    "producer": {
+      "artifact": 15459241908,
+      "outer_sha256": "f0f5afc0ff02ccbeea1be3717769a0ea2b453fa2131631df8e6b9d4baacd85db",
+      "inner_sha256": "9630c17ab289da10f092b29f9535daa5575b7bac883d19039bc766a86220ffa3",
+      "db_sha256": "63f350b3c93d4665c22eaf8c769c1d06a5293575ccc06371c6893be509ab3336",
+      "manifest_sha256": "54045cff5d2b9c4d90d834d98dedceac334c08e558c86c8bb58af63e02bebdcb",
+      "logical_sha256": "5430c580aeba7e097c4829d07cf9bda3981c63d130cff845f11e5fceec9396b6",
+      "outer_members": 2,
+      "inner_members": 20,
+      "table_hash_matches": 51,
+      "cursor": 8,
+      "checkpoints": 8,
+      "evidence": 18,
+      "evidence_bytes": 164182,
+      "rights": {
+        "ALLOWED": 10,
+        "UNKNOWN": 8
+      },
+      "verdicts": {
+        "PASS": 2,
+        "HOLD": 5,
+        "FAIL": 1
+      },
+      "integrity": "ok",
+      "foreign_key_violations": 0
+    },
+    "consumer": {
+      "artifact": 15458239278,
+      "outer_sha256": "a2b9e6fcc4aca89273db0730e10bba769288c1dc68d1749a152901b4b7d50063",
+      "inner_sha256": "2e1b4e8e9a574ce136b31ed7ad605d59fb9e49a1696873fa0b64c9fa9fa3bcf0",
+      "db_sha256": "d0c0e65de520a9f70692fc0ebb3c8e67ae95397087cde9150d66b5fbe662e49a",
+      "manifest_sha256": "0f39202742d827ddcf06ac06df3898c87c0596258c52d65556ae7f9f10bddc42",
+      "logical_sha256": "cabce81df434b48690f1c220bff99bfcc36a45a64511c6b150ebffcab6d19e53",
+      "outer_members": 2,
+      "inner_members": 33,
+      "table_hash_matches": 51,
+      "cursor": 17,
+      "checkpoints": 17,
+      "evidence": 31,
+      "evidence_bytes": 216220,
+      "rights": {
+        "ALLOWED": 19,
+        "UNKNOWN": 12
+      },
+      "verdicts": {
+        "PASS": 4,
+        "HOLD": 11,
+        "FAIL": 2
+      },
+      "generation": {
+        "GENERATED": 12,
+        "NOT_GENERATED": 5
+      },
+      "integrity": "ok",
+      "foreign_key_violations": 0
+    },
+    "preserved_records": 8,
+    "preserved_checkpoints": 8,
+    "preserved_evidence": 18,
+    "previous_png_byte_matches": 12,
+    "previous_png_artifacts": [
+      15454967861,
+      15457895428
+    ],
+    "png_dual_decoder_matches": 12,
+    "normal_bounded_pass": 10,
+    "normal_strict_pass": 4,
+    "normal_strict_hold": 6,
+    "negative_fail": 2,
+    "unsupported_hold": 5
+  },
+  "actions_controls": {
+    "reported_pass": [
+      "gap",
+      "changed_verdict",
+      "changed_png",
+      "changed_identity",
+      "rollback"
+    ],
+    "replay_writes": 0,
+    "local_rerun": false
+  },
+  "new_renders": 0,
+  "minecraft_renders": 0,
+  "retention": {
+    "status": "HOLD",
+    "transfer_authorized": false,
+    "expires_at": "2026-12-31T06:31:01Z",
+    "reasons": [
+      "EVIDENCE_RIGHTS_NOT_ALL_ALLOWED",
+      "RELEASE_PROVENANCE_NOT_ALL_ALLOWED",
+      "DESTINATION_NOT_APPROVED",
+      "PRIVATE_ACCESS_NOT_VERIFIED",
+      "DURABLE_RETENTION_NOT_VERIFIED",
+      "DESTINATION_RECOVERY_NOT_VERIFIED"
+    ]
+  },
+  "p05": {
+    "A": "PASS_BOUNDED",
+    "B": "PARTIAL_BASELINE_APPROVAL_PENDING",
+    "C": "PASS_BOUNDED",
+    "D": "PASS_BOUNDED",
+    "E": "PASS_BOUNDED",
+    "F": "PARTIAL_OPAQUE_CUTOUT_FIRST_FRAME_PASS_BOUNDED",
+    "G": "PARTIAL_COMMON_ARCHIVED_SYNTHETIC_WRITER_PASS_RETENTION_AND_PRODUCTION_HOLD",
+    "H": "REVIEW_COMPLETED_WITH_BLOCKERS"
+  },
+  "gate": "PARTIAL_READ_ONLY",
+  "preflight": {
+    "passed": 3,
+    "total": 6
+  },
+  "research_11b": "BLOCKED",
+  "limits": [
+    "No new rendering, original Minecraft assets, full production queue writer, or actual model accuracy test",
+    "Local readback verifies stored bytes, links and previous judgments; does not rerun pixel oracles or negative transaction tests",
+    "Archived input geometry and materials are embedded JSON evidence, not a full normalized geometry/texture/state database integration",
+    "No actual rights approval, durable private storage, or new environment baseline approval",
+    "No general multilayer blend, arbitrary frame sizes, tint, runtime interpolation or neighbor-state semantics approval"
+  ]
+}
