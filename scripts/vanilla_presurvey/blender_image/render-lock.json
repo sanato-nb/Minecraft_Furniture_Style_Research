@@ -1,0 +1,27 @@
+{
+  "purpose": "Synthetic-only image reproduction; legacy strict gate stays in force",
+  "base": "ubuntu@sha256:985be7c735afdf6f18aaa122c23f87d989c30bba4e9aa24c8278912aac339a8d",
+  "python_base": "python@sha256:5e965ab0300c6aed2ba5f7446df50334c6895177533418954f4ab5f72cefb9a7",
+  "snapshot": "20261123T000000Z",
+  "engine": "BLENDER_EEVEE",
+  "resolution": [
+    128,
+    128
+  ],
+  "threads": 2,
+  "environment": {
+    "LIBGL_ALWAYS_SOFTWARE": "1",
+    "GALLIUM_DRIVER": "llvmpipe",
+    "LP_NUM_THREADS": "2",
+    "OMP_NUM_THREADS": "2",
+    "LC_ALL": "C.UTF-8",
+    "TZ": "UTC"
+  },
+  "files": {
+    "van001_p05_stamp_render.py": "85a2f058238b44e8fd3b476cafd6b86cc88c539a",
+    "van001_p05_synthetic_render.py": "ed5996955a9fd71fe4c861cec08ae0927db96bad",
+    "van001_p05_stamp_audit.py": "161abbe4670896f2e40d0a8f9356227710c2272d",
+    "van001_p05_synthetic_audit.py": "6a058f0b8d57c595adfc6bb8e9ac1339af1e2a45",
+    "van001_p05_env_verify.py": "01c56589cddf7949c93c66a49b96d34aca9f5c1c"
+  }
+}
