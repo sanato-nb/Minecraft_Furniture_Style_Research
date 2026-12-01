@@ -1,0 +1,253 @@
+"""Read verified Mojang client members and run a bounded, metadata-only preflight."""
+import argparse
+from collections import Counter
+from hashlib import sha256
+import io
+import itertools
+import json
+import math
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+from zipfile import ZipFile
+
+from PIL import Image
+import png
+import van001_render_input_bridge as bridge
+import van001_model_domain as models
+import van001_state_domain as state
+from van001_render_cutout_frame import material_loader
+from van001_render_bridge_audit import expected
+
+JAR = "1473c9489ac50fda3c435049a76a70d61a10b8610db27f5ba9d8756b686cd3bd"
+SCOPE = "6dfdeffb90490f1a017d661574303c716f3a067730bb91d937d669e75a7725a1"
+# Fixed distinct cases. Unsupported inputs are retained as HOLD, never substituted.
+CASES = [
+    ("MODEL","models/block/acacia_planks.json","canonical","ISO_NE"),
+    ("MODEL","models/block/acacia_planks.json","canonical","ISO_SW"),
+    ("MODEL","models/block/torch.json","canonical","ISO_NE"),
+    ("MODEL","models/block/sea_lantern.json","canonical","ISO_NE"),
+    ("MODEL","models/block/spruce_leaves.json","canonical","ISO_NE"),
+    ("STATE_OPTION","blockstates/oak_stairs.json",[0,0],"ISO_NE"),
+    ("MULTIPART_ASSEMBLY","blockstates/oak_fence.json",
+     {"east":"true","north":"false","south":"false","west":"false"},"ISO_NE"),
+]
+
+
+def digest(raw):
+    return sha256(raw).hexdigest()
+
+
+def require(ok,reason):
+    if not ok:
+        raise ValueError(reason)
+
+
+def matches(condition,values):
+    for key,value in condition.items():
+        if key in ("OR","AND"):
+            parts=[matches(p,values) for p in value]
+            if not (any(parts) if key=="OR" else all(parts)):
+                return False
+        else:
+            neg=value.startswith("!")
+            if (values.get(key) in value.lstrip("!").split("|"))==neg:
+                return False
+    return True
+
+
+def reference(slot,read):
+    group,path,key=slot["group"],slot["path"],slot["key"]
+    def doc(p):
+        return json.loads(read(p))
+    def location(identifier,kind,suffix):
+        ns,sep,name=identifier.partition(":")
+        return "assets/"+(ns if sep else "minecraft")+"/"+kind+"/"+(name if sep else ns)+suffix
+    if group=="MODEL":
+        selected=[(path,0,0,False)]
+    else:
+        source=doc(path)
+        if group=="STATE_OPTION":
+            rules=list(source["variants"].values()) if "variants" in source else [v["apply"] for v in source["multipart"]]
+            rule=rules[key[0]]
+            choices=[rule] if isinstance(rule,dict) else rule
+            options=[choices[key[1]]]
+        else:
+            options=[]
+            indices=[]
+            for i,rule in enumerate(source["multipart"]):
+                if matches(rule.get("when",{}),key):
+                    value=rule["apply"]
+                    options.append(value if isinstance(value,dict) else value[0])
+                    indices.append(i)
+            require(indices==slot["matched_rules"],"independent multipart rules")
+        selected=[(location(v["model"],"models",".json"),v.get("x",0),v.get("y",0),v.get("uvlock",False)) for v in options]
+    faces=[]
+    textures={}
+    dimensions={}
+    for initial,x,y,lock in selected:
+        chain=[]
+        p=initial
+        while p:
+            require(all(p!=k for k,v in chain),"independent parent cycle")
+            row=doc(p);chain.append((p,row))
+            p=location(row["parent"],"models",".json") if "parent" in row else None
+        provider=next(row for p,row in chain if "elements" in row)
+        names={}
+        for _,row in reversed(chain):
+            names.update(row.get("textures",{}))
+        for e in provider["elements"]:
+            for direction,fd in sorted(e["faces"].items()):
+                name=fd["texture"];visited=set()
+                while name.startswith("#"):
+                    require(name not in visited,"independent texture cycle")
+                    visited.add(name);name=names[name[1:]]
+                p=location(name,"textures",".png")
+                if p not in textures:
+                    w,h,rows,_=png.Reader(bytes=read(p)).asRGBA8()
+                    rgba=b"".join(bytes(row) for row in rows)
+                    meta=read(p+".mcmeta",optional=True)
+                    if meta:
+                        animation=json.loads(meta)["animation"]
+                        require(not animation.get("interpolate",False),"independent interpolation")
+                        fw=animation.get("width",w if "height" in animation else min(w,h))
+                        fh=animation.get("height",h if "width" in animation else min(w,h))
+                        first=(animation.get("frames") or [0])[0]
+                        index=first["index"] if isinstance(first,dict) else first
+                        require(w%fw==h%fh==0 and 0<=index<(w//fw)*(h//fh),"independent frame bounds")
+                        row,col=divmod(index,w//fw)
+                        rgba=b"".join(rgba[(j*w+col*fw)*4:(j*w+(col+1)*fw)*4] for j in range(row*fh,(row+1)*fh))
+                        w,h=fw,fh
+                    dimensions[p]={"size":[w,h],"rgba_sha256":digest(rgba)}
+                    textures[p]=list(zip(*(rgba[i::4] for i in range(4))))
+                _,uv,positions=state.reference(e,direction,x,y,lock)
+                faces.append(dict(texture=p,uv=[[u,1-v] for u,v in uv],
+                    vertices=[[a/16-.5,.5-c/16,b/16-.5] for a,b,c in positions]))
+    points=[p for f in faces for p in f["vertices"]]
+    bounds=[(min(-.5,*v),max(.5,*v)) for v in zip(*points)]
+    center=[sum(l)/2 for l in bounds]
+    sign=1 if slot["view"]=="ISO_NE" else -1
+    n=[sign/math.sqrt(3),sign/math.sqrt(3),1/math.sqrt(3)]
+    right=[-sign/math.sqrt(2),sign/math.sqrt(2),0]
+    up=[-sign/math.sqrt(6),-sign/math.sqrt(6),2/math.sqrt(6)]
+    def extent(axis):
+        proj=[sum(a*b for a,b in zip(c,axis)) for c in itertools.product(*bounds)]
+        return max(proj)-min(proj)
+    return dict(camera=dict(center=center,direction=n,right=right,up=up,scale=1.125*max(1,extent(right),extent(up))),
+                faces=faces,materials=dimensions),textures
+
+
+def run(args):
+    require(digest(args.jar.read_bytes())==JAR and digest(args.scope.read_bytes())==SCOPE,"source archive pin")
+    with ZipFile(args.scope) as z:
+        pins={v["path"]:v for v in map(json.loads,z.open("source_scope.jsonl"))}
+        slots=list(map(json.loads,z.open("render_slots.jsonl")))
+    require(len(pins)==10308 and len(slots)==15284,"scope denominator")
+    table={bridge.digest([s[k] for k in ("group","path","key","view")]):s for s in slots}
+    require(len(table)==len(slots) and all(k==s["case_id"] for k,s in table.items()),"slot identity")
+    selected=[table[bridge.digest([g,"assets/minecraft/"+p,k,v])] for g,p,k,v in CASES]
+    with tempfile.TemporaryDirectory() as tmp,ZipFile(args.jar) as jar:
+        root=Path(tmp)
+        models.ROOT=root/"source"
+        materials=root/"materials"
+        require(len(jar.namelist())==len(set(jar.namelist())),"duplicate original members")
+        for name,pin in pins.items():
+            raw=jar.read(name)
+            require(digest(raw)==pin["sha256"] and len(raw)==pin["bytes"],"original byte drift "+name)
+            p=models.ROOT/name
+            p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(raw)
+        basic_load=material_loader(materials)
+        saved={}
+        issues={}
+        def load(tp,pin):
+            pin(tp);pin(tp+".mcmeta")
+            if tp in issues:
+                raise bridge.Hold(issues[tp])
+            if tp not in saved:
+                try:saved[tp]=basic_load(tp,pin)
+                except bridge.Hold as e:issues[tp]=str(e);raise
+            return saved[tp]
+        summaries={}
+        counter=Counter()
+        rows=[]
+        records={}
+        refs={}
+        wanted={v["case_id"] for v in selected}
+        for slot in (slots if args.all else selected):
+            try:
+                rec=bridge.prepare(slot,pins.get,material_loader=load)
+                status=rec["status"] if rec["status"]!="HOLD" else rec["reason"]
+            except (ValueError,KeyError,TypeError,AssertionError) as exc:
+                status="PREPARATION_REVIEW_"+type(exc).__name__
+                rec=None
+            counter[status]+=1
+            if args.all:
+                rows.append(dict(case_id=slot["case_id"],status=status))
+            cid=slot["case_id"]
+            if cid in wanted:
+                summaries[cid]=dict(path=slot["path"],view=slot["view"],group=slot["group"],key=slot["key"],status=status)
+                if rec and rec["status"]=="READY_BOUNDED_INPUT_ONLY":
+                    def read(p,optional=False):
+                        return jar.read(p) if p in pins else None if optional else (_ for _ in ()).throw(KeyError(p))
+                    ref,tex=reference(slot,read)
+                    require(len(rec["faces"])==len(ref["faces"]),"independent face counts")
+                    for x,y in zip(rec["faces"],ref["faces"]):
+                        require(x["texture"]==y["texture"] and all(abs(a-b)<1e-6 for key in ("vertices","uv")
+                            for u,v in zip(x[key],y[key]) for a,b in zip(u,v)),"independent geometry/UV")
+                    require(all(rec["materials"][p]["rgba_sha256"]==m["rgba_sha256"] for p,m in ref["materials"].items()),"independent texture")
+                    records[cid]=rec;refs[cid]=ref,tex
+                    summaries[cid].update(faces=len(rec["faces"]),sources={p:r["sha256"] for p,r in rec["pins"].items()})
+        renders={}
+        if args.lock:
+            from van001_render_readiness_evidence import LOCK,MANIFEST
+            import probe
+            require(digest(args.lock.read_bytes())==LOCK,"runtime lock")
+            graphics=probe.observe(json.loads(args.lock.read_bytes()),MANIFEST)
+            inp=root/"inputs.json";inp.write_bytes(models.enc(records))
+            script=Path(__file__).with_name("van001_render_blender_core.py")
+            output=root/"frames"
+            subprocess.run(["xvfb-run","-a","blender","--background","--factory-startup","--threads","2","--python-exit-code","1",
+                "--python",str(script),"--",str(inp),str(materials),str(output)],check=True,stdout=subprocess.DEVNULL)
+            manifest=json.loads((output/"render.json").read_bytes())
+            require(manifest["input_sha256"]==digest(inp.read_bytes()) and set(manifest["frames"])==set(records),"Blender input binding")
+            for cid,(ref,tex) in refs.items():
+                raw=(output/(cid+".png")).read_bytes()
+                frame=manifest["frames"][cid]
+                require(digest(raw)==frame["png_sha256"] and frame["case_id"]==cid,"render output binding")
+                camera=ref["camera"];origin=[a+4*camera["scale"]*b for a,b in zip(camera["center"],camera["direction"])]
+                for j,axis in enumerate((camera["right"],camera["up"],camera["direction"],origin)):
+                    require(max(abs(frame["camera_world"][i][j]-v) for i,v in enumerate(axis))<2e-6,"independent camera")
+                predicted,g,t,ties=expected(ref,tex,cutout=True)
+                with Image.open(io.BytesIO(raw)) as im:
+                    require(im.mode=="RGBA" and im.size==(256,256),"output format");actual=list(im.getdata())
+                diffs=[i for i,(a,b) in enumerate(zip(actual,predicted)) if a!=b]
+                interior=sum(i not in g|t for i in diffs)
+                alpha=sum(actual[i][3]!=predicted[i][3] for i in diffs)
+                renders[cid]=dict(pixels=len(actual),rgba_errors=len(diffs),interior_errors=interior,
+                    boundary_errors=len(diffs)-interior,alpha_errors=alpha,ties=len(ties),png_sha256=digest(raw),
+                    rgba_sha256=digest(bytes(v for p in actual for v in p)),
+                    expected_rgba_sha256=digest(bytes(v for p in predicted for v in p)),
+                    disposition="FAIL" if interior else "HOLD" if ties else "PASS_BOUNDED" if diffs else "PASS_EXACT")
+            runtime=dict(blender=manifest["blender"],engine=manifest["engine"],device=manifest["device"],glx=graphics,
+                manifest=MANIFEST,runtime_lock=LOCK,host=os.uname().release,
+                actions={k:os.environ.get(k) for k in ("GITHUB_RUN_ID","GITHUB_JOB","GITHUB_RUN_ATTEMPT")})
+        else:
+            runtime=None
+    args.out.mkdir(exist_ok=True,parents=True)
+    result=dict(source_sha256=JAR,source_verified_count=len(pins),slot_denominator=len(slots),processed_slots=sum(counter.values()),
+        preparation_status=dict(counter),registered_cases=summaries,source_first_cases=len(refs),renders=renders,runtime=runtime,
+        production_batches=0,media_transferred=False)
+    (args.out/"summary.json").write_bytes(models.enc(result)+b"\n")
+    if args.all:
+        (args.out/"slots.jsonl").write_bytes(b"".join(models.enc(row)+b"\n" for row in rows))
+    print(json.dumps({k:v for k,v in result.items() if k not in ("registered_cases",)}))
+
+
+if __name__=="__main__":
+    parser=argparse.ArgumentParser(description=__doc__)
+    for key in ("jar","scope","out"):
+        parser.add_argument("--"+key,type=Path,required=True)
+    parser.add_argument("--all",action="store_true")
+    parser.add_argument("--lock",type=Path)
+    run(parser.parse_args())
