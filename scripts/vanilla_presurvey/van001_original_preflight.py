@@ -19,6 +19,7 @@ import van001_model_domain as models
 import van001_state_domain as state
 from van001_render_cutout_frame import material_loader
 from van001_render_bridge_audit import expected
+from van001_original_writer_probe import queue_positions, run as run_writer
 
 JAR = "1473c9489ac50fda3c435049a76a70d61a10b8610db27f5ba9d8756b686cd3bd"
 SCOPE = "6dfdeffb90490f1a017d661574303c716f3a067730bb91d937d669e75a7725a1"
@@ -106,6 +107,8 @@ def reference(slot,read):
                 p=location(name,"textures",".png")
                 if p not in textures:
                     w,h,rows,_=png.Reader(bytes=read(p)).asRGBA8()
+                    source_size=[w,h]
+                    index=x0=y0=0
                     rgba=b"".join(bytes(row) for row in rows)
                     meta=read(p+".mcmeta",optional=True)
                     if meta:
@@ -117,9 +120,11 @@ def reference(slot,read):
                         index=first["index"] if isinstance(first,dict) else first
                         require(w%fw==h%fh==0 and 0<=index<(w//fw)*(h//fh),"independent frame bounds")
                         row,col=divmod(index,w//fw)
+                        x0,y0=col*fw,row*fh
                         rgba=b"".join(rgba[(j*w+col*fw)*4:(j*w+(col+1)*fw)*4] for j in range(row*fh,(row+1)*fh))
                         w,h=fw,fh
-                    dimensions[p]={"size":[w,h],"rgba_sha256":digest(rgba)}
+                    dimensions[p]=dict(size=[w,h],source_size=source_size,first_playback_index=index,
+                                       frame_rect=[x0,y0,w,h],rgba_sha256=digest(rgba))
                     textures[p]=list(zip(*(rgba[i::4] for i in range(4))))
                 _,uv,positions=state.reference(e,direction,x,y,lock)
                 faces.append(dict(texture=p,uv=[[u,1-v] for u,v in uv],
@@ -134,8 +139,51 @@ def reference(slot,read):
     def extent(axis):
         proj=[sum(a*b for a,b in zip(c,axis)) for c in itertools.product(*bounds)]
         return max(proj)-min(proj)
-    return dict(camera=dict(center=center,direction=n,right=right,up=up,scale=1.125*max(1,extent(right),extent(up))),
+    scale=1.125*max(1,extent(right),extent(up))
+    return dict(camera=dict(center=center,direction=n,right=right,up=up,scale=scale,
+                            distance=4*scale,near=.01,far=16*scale+1,resolution=[256,256]),
                 faces=faces,materials=dimensions),textures
+
+
+def check_geometry(record, ref):
+    require(len(record["faces"])==len(ref["faces"])>0,"independent face counts")
+    for actual, want in zip(record["faces"], ref["faces"], strict=True):
+        require(actual["texture"]==want["texture"],"independent face texture")
+        for key,width in (("vertices",3),("uv",2)):
+            require(len(actual[key])==len(want[key])==4 and
+                    all(len(a)==len(b)==width and all(abs(x-y)<1e-6 for x,y in zip(a,b,strict=True))
+                        for a,b in zip(actual[key],want[key],strict=True)),"independent geometry/UV")
+    require(set(record["materials"])==set(ref["materials"]) and
+            all(all(record["materials"][p][k]==v for k,v in want.items())
+                for p,want in ref["materials"].items()),"independent texture frame")
+    for k in ("center","direction","right","up"):
+        require(len(record["camera"][k])==len(ref["camera"][k])==3 and
+                all(abs(x-y)<1e-6 for x,y in zip(record["camera"][k],ref["camera"][k],strict=True)),
+                "independent camera input")
+    require(all(abs(record["camera"][k]-ref["camera"][k])<1e-6 for k in ("scale","distance","near","far"))
+            and record["camera"]["resolution"]==ref["camera"]["resolution"],"independent camera projection")
+
+
+def shape_controls(record, ref):
+    from copy import deepcopy
+    checked=[]
+    for name,mutate in (
+        ("face_count",lambda r:r["faces"].pop()),
+        ("vertex_count",lambda r:r["faces"][0]["vertices"].pop()),
+        ("vertex_width",lambda r:r["faces"][0]["vertices"][0].pop()),
+        ("uv_count",lambda r:r["faces"][0]["uv"].pop()),
+        ("texture_size",lambda r:next(iter(r["materials"].values()))["size"].pop()),
+        ("far_clip",lambda r:r["camera"].__setitem__("far",1)),
+    ):
+        changed=deepcopy(record)
+        mutate(changed)
+        try:
+            check_geometry(changed,ref)
+        except ValueError:
+            checked.append(name)
+        else:
+            raise ValueError("accepted malformed "+name)
+    return checked
 
 
 def run(args):
@@ -147,14 +195,22 @@ def run(args):
     table={bridge.digest([s[k] for k in ("group","path","key","view")]):s for s in slots}
     require(len(table)==len(slots) and all(k==s["case_id"] for k,s in table.items()),"slot identity")
     selected=[table[bridge.digest([g,"assets/minecraft/"+p,k,v])] for g,p,k,v in CASES]
+    queue,previous=queue_positions(args,slots,selected) if args.writer else ({},None)
+    writer=None
     with tempfile.TemporaryDirectory() as tmp,ZipFile(args.jar) as jar:
         root=Path(tmp)
         models.ROOT=root/"source"
         materials=root/"materials"
         require(len(jar.namelist())==len(set(jar.namelist())),"duplicate original members")
-        for name,pin in pins.items():
+        def read(name,optional=False):
+            if optional and name not in pins:
+                return None
             raw=jar.read(name)
+            pin=pins[name]
             require(digest(raw)==pin["sha256"] and len(raw)==pin["bytes"],"original byte drift "+name)
+            return raw
+        for name in pins:
+            raw=read(name)
             p=models.ROOT/name
             p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(raw)
         basic_load=material_loader(materials)
@@ -173,6 +229,8 @@ def run(args):
         rows=[]
         records={}
         refs={}
+        prepared={}
+        checks=[]
         wanted={v["case_id"] for v in selected}
         for slot in (slots if args.all else selected):
             try:
@@ -187,15 +245,12 @@ def run(args):
             cid=slot["case_id"]
             if cid in wanted:
                 summaries[cid]=dict(path=slot["path"],view=slot["view"],group=slot["group"],key=slot["key"],status=status)
+                prepared[cid]=rec
                 if rec and rec["status"]=="READY_BOUNDED_INPUT_ONLY":
-                    def read(p,optional=False):
-                        return jar.read(p) if p in pins else None if optional else (_ for _ in ()).throw(KeyError(p))
                     ref,tex=reference(slot,read)
-                    require(len(rec["faces"])==len(ref["faces"]),"independent face counts")
-                    for x,y in zip(rec["faces"],ref["faces"]):
-                        require(x["texture"]==y["texture"] and all(abs(a-b)<1e-6 for key in ("vertices","uv")
-                            for u,v in zip(x[key],y[key]) for a,b in zip(u,v)),"independent geometry/UV")
-                    require(all(rec["materials"][p]["rgba_sha256"]==m["rgba_sha256"] for p,m in ref["materials"].items()),"independent texture")
+                    check_geometry(rec,ref)
+                    if not checks:
+                        checks=shape_controls(rec,ref)
                     records[cid]=rec;refs[cid]=ref,tex
                     summaries[cid].update(faces=len(rec["faces"]),sources={p:r["sha256"] for p,r in rec["pins"].items()})
         renders={}
@@ -216,28 +271,42 @@ def run(args):
                 frame=manifest["frames"][cid]
                 require(digest(raw)==frame["png_sha256"] and frame["case_id"]==cid,"render output binding")
                 camera=ref["camera"];origin=[a+4*camera["scale"]*b for a,b in zip(camera["center"],camera["direction"])]
+                require(len(frame["camera_world"])==4 and all(len(row)==4 for row in frame["camera_world"]),
+                        "independent camera matrix shape")
                 for j,axis in enumerate((camera["right"],camera["up"],camera["direction"],origin)):
                     require(max(abs(frame["camera_world"][i][j]-v) for i,v in enumerate(axis))<2e-6,"independent camera")
+                require(all(abs(frame[k]-camera[k])<2e-6 for k in ("scale","near","far"))
+                        and frame["resolution"]==camera["resolution"],"independent rendered clipping")
                 predicted,g,t,ties=expected(ref,tex,cutout=True)
+                interior_pixels=len(predicted)-len(g|t)
+                require(len(predicted)==65536 and interior_pixels>0 and
+                        any(px[3] and i not in g|t for i,px in enumerate(predicted)), "no independent interior coverage")
                 with Image.open(io.BytesIO(raw)) as im:
                     require(im.mode=="RGBA" and im.size==(256,256),"output format");actual=list(im.getdata())
-                diffs=[i for i,(a,b) in enumerate(zip(actual,predicted)) if a!=b]
+                diffs=[i for i,(a,b) in enumerate(zip(actual,predicted,strict=True)) if a!=b]
                 interior=sum(i not in g|t for i in diffs)
                 alpha=sum(actual[i][3]!=predicted[i][3] for i in diffs)
-                renders[cid]=dict(pixels=len(actual),rgba_errors=len(diffs),interior_errors=interior,
+                renders[cid]=dict(pixels=len(actual),interior_pixels=interior_pixels,rgba_errors=len(diffs),interior_errors=interior,
                     boundary_errors=len(diffs)-interior,alpha_errors=alpha,ties=len(ties),png_sha256=digest(raw),
                     rgba_sha256=digest(bytes(v for p in actual for v in p)),
                     expected_rgba_sha256=digest(bytes(v for p in predicted for v in p)),
                     disposition="FAIL" if interior else "HOLD" if ties else "PASS_BOUNDED" if diffs else "PASS_EXACT")
             runtime=dict(blender=manifest["blender"],engine=manifest["engine"],device=manifest["device"],glx=graphics,
                 manifest=MANIFEST,runtime_lock=LOCK,host=os.uname().release,
-                actions={k:os.environ.get(k) for k in ("GITHUB_RUN_ID","GITHUB_JOB","GITHUB_RUN_ATTEMPT")})
+                architecture=os.uname().machine,host_cpu=next(line.split(":",1)[1].strip() for line in
+                    Path("/proc/cpuinfo").read_text().splitlines() if line.startswith("model name")),
+                config=args.config,archive_sha256=args.archive_sha256,
+                settings={k:manifest[k] for k in ("engine","threads","samples","stamp_flags","input_sha256")},
+                actions={k:os.environ.get(k) for k in ("GITHUB_RUN_ID","GITHUB_JOB","GITHUB_RUN_ATTEMPT","GITHUB_SHA")})
+            if args.writer:
+                writer=run_writer(root/"db",pins,selected,queue,previous,prepared,
+                                  manifest["frames"],renders,runtime,read,output)
         else:
             runtime=None
     args.out.mkdir(exist_ok=True,parents=True)
     result=dict(source_sha256=JAR,source_verified_count=len(pins),slot_denominator=len(slots),processed_slots=sum(counter.values()),
         preparation_status=dict(counter),registered_cases=summaries,source_first_cases=len(refs),renders=renders,runtime=runtime,
-        production_batches=0,media_transferred=False)
+        production_batches=0,media_transferred=False,writer=writer,oracle_controls=checks)
     (args.out/"summary.json").write_bytes(models.enc(result)+b"\n")
     if args.all:
         (args.out/"slots.jsonl").write_bytes(b"".join(models.enc(row)+b"\n" for row in rows))
@@ -250,4 +319,12 @@ if __name__=="__main__":
         parser.add_argument("--"+key,type=Path,required=True)
     parser.add_argument("--all",action="store_true")
     parser.add_argument("--lock",type=Path)
-    run(parser.parse_args())
+    parser.add_argument("--writer",action="store_true")
+    parser.add_argument("--plan",type=Path)
+    parser.add_argument("--previous",type=Path)
+    parser.add_argument("--config")
+    parser.add_argument("--archive-sha256")
+    args=parser.parse_args()
+    if args.writer and (args.all or not all((args.lock,args.plan,args.previous,args.config,args.archive_sha256))):
+        parser.error("--writer requires the bounded run and all OCI/plan/prior pins")
+    run(args)

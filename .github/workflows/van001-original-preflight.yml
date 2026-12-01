@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/van001-original-preflight.yml'
       - 'scripts/vanilla_presurvey/van001_original_preflight.py'
+      - 'scripts/vanilla_presurvey/van001_original_writer_probe.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -66,14 +67,22 @@ jobs:
           curl -fsSL -H "Authorization: Bearer $GH_TOKEN" \
             "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/15290564154/zip" \
             --output "$RUNNER_TEMP/input/scope.zip"
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/15290849959/zip" \
+            --output "$RUNNER_TEMP/input/plan.zip"
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/15487104043/zip" \
+            --output "$RUNNER_TEMP/input/previous.zip"
           docker run --rm --network none --platform linux/amd64 -w /repo \
             -v "$GITHUB_WORKSPACE:/repo:ro" -v "$RUNNER_TEMP/probe:/probe:ro" \
             -v "$RUNNER_TEMP/summary:/out" -v "$RUNNER_TEMP/previous:/previous:ro" \
             -v "$RUNNER_TEMP/input:/input:ro" \
-            -e GITHUB_RUN_ID -e GITHUB_JOB -e GITHUB_RUN_ATTEMPT \
+            -e GITHUB_RUN_ID -e GITHUB_JOB -e GITHUB_RUN_ATTEMPT -e GITHUB_SHA="$CHECKED_HEAD" \
             -e "PYTHONPATH=/probe:/repo/src:/repo/project/design/research_db/DBD001:/repo/scripts/vanilla_presurvey" \
             "$IMAGE_CONFIG" python scripts/vanilla_presurvey/van001_original_preflight.py \
-              --jar /input/client.jar --scope /input/scope.zip --lock /previous/runtime-lock.json --out /out
+              --jar /input/client.jar --scope /input/scope.zip --lock /previous/runtime-lock.json --out /out \
+              --writer --plan /input/plan.zip --previous /input/previous.zip \
+              --config "$IMAGE_CONFIG" --archive-sha256 "$IMAGE_ARCHIVE"
       - uses: actions/upload-artifact@v4
         with:
           name: van001-original-preflight-metadata

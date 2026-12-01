@@ -79,7 +79,7 @@ def matrix_and_bbox(e):
             m=[[m[i][j]*factors[j] for j in range(3)] for i in range(3)]
     points=[[x+o for x,o in zip(mc.mv(m,[x-o for x,o in zip(p,origin)]),origin)] for p in product(*zip(e["from"],e["to"]))]
     return dict(matrix=m,origin=origin,element_rotation=r,state_rotation=None,uvlock=None),[list(map(min,zip(*points))),list(map(max,zip(*points)))]
-def build(db,sid,aid,q,eid):
+def build(db,sid,aid,q,eid,*,analysis_identity=None):
     pins=q["model_inputs"];path=q["source"]["path"];req(pins[path]==q["source"],"root pin")
     used=set()
     def lookup(p):
@@ -93,14 +93,17 @@ def build(db,sid,aid,q,eid):
     proof=proof[0];h=sha(enc(facts))
     req(proof["actual_sha256"]==proof["expected_sha256"]==h and proof["status"]==("PASS" if pv else "HOLD"),"P04 provider digest mismatch")
     req(dict(proof["sources"])=={"1.21.11/"+n:pins[n]["git_blob"] for n,_ in nodes},"P04 chain pin mismatch")
-    a=c.one(db,"SELECT * FROM research_attempt WHERE scope_id=? AND attempt_id=?",(sid,aid))
+    if analysis_identity is None:
+        a=c.one(db,"SELECT * FROM research_attempt WHERE scope_id=? AND attempt_id=?",(sid,aid))
+        analysis_identity=(a["input_sha256"],json.loads(a["environment_json"])["identity"]["config_sha256"])
+    input_digest,config_digest=analysis_identity
     snap=snapshot_id(aid,q);out=defaultdict(list)
     def row(table,**kw):out[table].append(dict(snapshot_id=snap,**kw))
     def obj(oid,kind,p,ptr,context=""):
         row("research_object",object_id=oid,object_kind=kind,object_key=p+"#"+ptr+context,asset_release=sid,asset_path=p,json_pointer=ptr)
         s=pins[p]
         row("object_evidence",object_id=oid,evidence_id=eid,evidence_class="CALCULATED",locator_detail=c.canonical(dict(path=p,git_blob=s["git_blob"],sha256=s["sha256"],pointer=ptr,kind="PINNED_SOURCE_LOCATOR",context=context)))
-    row("analysis_snapshot",scope_id=sid,attempt_id=aid,input_sha256=a["input_sha256"],analyzer_version="model-graph-local-uv-v2",config_sha256=json.loads(a["environment_json"])["identity"]["config_sha256"])
+    row("analysis_snapshot",scope_id=sid,attempt_id=aid,input_sha256=input_digest,analyzer_version="model-graph-local-uv-v2",config_sha256=config_digest)
     mids={p:"model" if i==0 else "parent:"+str(i) for i,(p,_) in enumerate(nodes)}
     for p,j in reversed(nodes):
         mid=mids[p];obj(mid,"MODEL",p,"")

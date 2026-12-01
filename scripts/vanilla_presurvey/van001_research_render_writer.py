@@ -4,6 +4,7 @@ The caller supplies the attempt's ordered, sealed plan and the independent oracl
 evidence. No scope registration, source discovery, or production database opening.
 """
 import json
+from pathlib import Path
 
 import van001_preflight as pre
 import van001_render_domain as rd
@@ -11,6 +12,45 @@ from van001_render_input_bridge import digest
 
 C = pre.c
 req = pre.require
+ORIGINAL_SCOPE = "VAN-001-original-preflight"
+NORMALIZED = (
+    "analysis_snapshot", "research_object", "model_definition", "model_slot",
+    "model_element", "model_face", "texture_definition", "texture_frame",
+    "state_definition", "state_rule", "state_option", "state_application",
+    "reference_edge", "geometry_instance", "face_binding",
+)
+
+
+def normalized_digest(db, snap):
+    return digest({table: [dict(r) for r in db.execute(
+        f"SELECT * FROM {table} WHERE snapshot_id=? ORDER BY rowid", (snap,)
+    )] for table in NORMALIZED})
+
+
+def verify_asset_pins(db, scope, pins):
+    for path, pin in pins.items():
+        asset = C.one(db, "SELECT digest,byte_count,hash_algorithm FROM asset WHERE release_key=? AND source_path=?",
+                      (scope, path))
+        name = {"GIT_BLOB_SHA1": "git_blob", "SHA256": "sha256"}.get(asset["hash_algorithm"])
+        req(name and (asset["digest"], asset["byte_count"]) == (pin[name], pin["bytes"]), "asset pin mismatch")
+        if scope == ORIGINAL_SCOPE:
+            hashes = dict(db.execute("SELECT algorithm,digest FROM asset_hash WHERE release_key=? AND source_path=?",
+                                     (scope, path)).fetchall())
+            req(hashes == {"GIT_BLOB_SHA1": pin["git_blob"], "SHA256": pin["sha256"]}, "original asset hash mismatch")
+
+
+def original_targets(db, scope, slot, item):
+    snap = item["normalized_snapshot"]
+    req(normalized_digest(db, snap) == item["normalized_sha256"], "normalized rows changed")
+    a = C.one(db, "SELECT * FROM analysis_snapshot WHERE snapshot_id=? AND scope_id=?", (snap, scope))
+    req(a["analyzer_version"] == "original-preflight-normalized-v1", "original analysis snapshot")
+    rows = C.rows(db, "SELECT object_id, object_kind, asset_path FROM research_object WHERE snapshot_id=?", (snap,))
+    kind = {"MODEL": "MODEL", "STATE_OPTION": "APPLICATION", "MULTIPART_ASSEMBLY": "ASSEMBLY"}[slot["group"]]
+    primary = [r for r in rows if r["object_id"] == item["normalized_primary"]]
+    req(len(primary) == 1 and (primary[0]["object_kind"], primary[0]["asset_path"]) == (kind, slot["path"]),
+        "normalized primary target")
+    return {(snap, r["object_id"]) for r in rows}
+
 
 
 def normalized_targets(db, scope, prepared, snapshots):
@@ -29,11 +69,7 @@ def normalized_targets(db, scope, prepared, snapshots):
         targets.add(ref)
         return ref
 
-    for path,pin in prepared["pins"].items():
-        asset = C.one(db,"SELECT digest, byte_count, hash_algorithm FROM asset WHERE release_key=? AND source_path=?",
-                      (scope,path))
-        code = {"GIT_BLOB_SHA1":"git_blob","SHA256":"sha256"}.get(asset["hash_algorithm"])
-        req(code and pin[code]==asset["digest"] and pin["bytes"]==asset["byte_count"],"asset pin mismatch")
+    verify_asset_pins(db, scope, prepared["pins"])
     instances = {row["instance"]:row for row in prepared["objects"]}
     for row in instances.values():
         find("MODEL",row["path"],"")
@@ -98,7 +134,15 @@ def primary_target(db,scope,slot,prepared,snapshots,targets):
 
 def write(db,root,scope,attempt,plan,ordinal,raw,*,inject=False):
     """Commit one verified queue position. A byte-identical retry is a no-op."""
-    req(plan.get("synthetic_only") is True,"research activation not approved")
+    mode = plan.get("mode", "SYNTHETIC_TEST")
+    original = mode == "ORIGINAL_PREFLIGHT"
+    req(original or (mode == "SYNTHETIC_TEST" and plan.get("synthetic_only") is True),
+        "research activation not approved")
+    if original:
+        req(scope == ORIGINAL_SCOPE and plan.get("synthetic_only") is False
+            and plan.get("transfer_authorized") is False
+            and Path(db.execute("PRAGMA database_list").fetchone()[2]) == root.resolve() / "fixture.sqlite",
+            "isolated original preflight database required")
     config = plan["identity"]
     for name in ("input_sha256","settings_sha256","code_sha256","environment_sha256"):
         req(isinstance(config.get(name),str) and len(config[name])==64 and
@@ -113,7 +157,7 @@ def write(db,root,scope,attempt,plan,ordinal,raw,*,inject=False):
     before = set()
     with pre.old.write_transaction(db):
         release = C.one(db,"SELECT target_id FROM release WHERE release_key=?",(scope,))
-        req(release["target_id"]=="synthetic","isolated synthetic release required")
+        req(release["target_id"]==("VAN-001" if original else "synthetic"),"isolated release required")
         at = C.one(db,"SELECT * FROM research_attempt WHERE scope_id=? AND attempt_id=?",(scope,attempt))
         req(at["input_sha256"]==digest(plan) and at["lifecycle"]=="RUNNING","attempt plan drift")
         case = C.one(db,"SELECT * FROM render_case WHERE scope_id=? AND case_id=?",(scope,cid))
@@ -129,6 +173,14 @@ def write(db,root,scope,attempt,plan,ordinal,raw,*,inject=False):
             C.require_evidence(db,env_id,reader)
             environment=C.one(db,"SELECT * FROM evidence_item WHERE evidence_id=?",(env_id,))
             req(digest(json.loads(reader(environment)))==config["environment_sha256"],"environment evidence digest")
+        if original:
+            req("environment_evidence_id" in plan and "approval_evidence_id" in plan, "original admission evidence")
+            C.require_evidence(db, plan["approval_evidence_id"], reader)
+            approval = C.one(db, "SELECT * FROM evidence_item WHERE evidence_id=?", (plan["approval_evidence_id"],))
+            from van001_original_writer_probe import validate_admission
+            validate_admission(json.loads(reader(approval)), json.loads(reader(environment)))
+            verify_asset_pins(db, scope, item["source_pins"])
+            targets = original_targets(db, scope, slot, item)
         position = C.validate_checkpoint(db,scope,attempt,reader)
         frame = item.get("frame")
         evidence = item.get("oracle_evidence")
@@ -155,6 +207,12 @@ def write(db,root,scope,attempt,plan,ordinal,raw,*,inject=False):
         else:
             req(raw is None and evidence is None and prepared["status"]=="HOLD" and prepared["reason"],
                 "unsupported record payload")
+        if original and frame is not None:
+            req(check is not None and check["pixels"] == 65536 and
+                0 <= check["alpha_errors"] <= full and check["interior_pixels"] > 0 and
+                check["boundary_errors"] == full-internal, "original oracle metrics")
+            disposition = "FAIL" if internal else "HOLD" if check["ties"] else "PASS_BOUNDED" if full else "PASS_EXACT"
+            req(check["disposition"] == disposition, "original oracle disposition")
         if ordinal<position:
             saved=C.one(db,"SELECT * FROM task_checkpoint WHERE scope_id=? AND attempt_id=? AND next_position=?",
                         (scope,attempt,ordinal+1))
@@ -172,7 +230,9 @@ def write(db,root,scope,attempt,plan,ordinal,raw,*,inject=False):
         try:
             pngid=snap=oid=None
             review=pre.evidence(db,root,pre.enc(payload),"queue-render-review")
-            if frame is not None:
+            if original:
+                db.execute("UPDATE evidence_item SET rights_state='UNKNOWN' WHERE evidence_id=?", (review,))
+            if frame is not None and not original:
                 targets=normalized_targets(db,scope,prepared,item["snapshots"])
                 primary_target(db,scope,slot,prepared,item["snapshots"],targets)
                 snap=digest([attempt,cid,"render"])
@@ -183,16 +243,35 @@ def write(db,root,scope,attempt,plan,ordinal,raw,*,inject=False):
                 pre.put(db,"research_object",snapshot_id=snap,object_id=oid,
                         object_kind=case["planned_object_kind"],object_key=case["planned_object_key"],
                         asset_release=scope,asset_path=slot["path"],json_pointer="")
+            if frame is not None:
                 pngid=rd.png_evidence(db,root,raw)
+                if original:
+                    # The output FK uses the registered object key and kind.
+                    snap=digest([attempt,cid,"render"])
+                    oid="render-object"
+                    pre.put(db,"analysis_snapshot",snapshot_id=snap,scope_id=scope,attempt_id=attempt,
+                            input_sha256=at["input_sha256"],analyzer_version="research-render-writer",
+                            config_sha256=config["settings_sha256"])
+                    pre.put(db,"research_object",snapshot_id=snap,object_id=oid,
+                            object_kind=case["planned_object_kind"],object_key=case["planned_object_key"],
+                            asset_release=scope,asset_path=slot["path"],json_pointer="")
+                if original:
+                    pre.put(db,"object_evidence",snapshot_id=item["normalized_snapshot"],
+                            object_id=item["normalized_primary"],evidence_id=pngid,evidence_class="OBSERVED",
+                            locator_detail=C.canonical({"case_id":cid,"attempt":attempt}))
+                pre.put(db,"object_evidence",snapshot_id=snap,object_id=oid,evidence_id=pngid,
+                        evidence_class="OBSERVED",locator_detail=C.canonical({"case_id":cid,"attempt":attempt}))
+            if frame is not None or original:
                 for ts,to in sorted(targets):
                     pre.put(db,"object_evidence",snapshot_id=ts,object_id=to,evidence_id=review,
                             evidence_class="CALCULATED",locator_detail=C.canonical({"case_id":cid,"attempt":attempt}))
-                pre.put(db,"object_evidence",snapshot_id=snap,object_id=oid,evidence_id=pngid,
-                        evidence_class="OBSERVED",locator_detail=C.canonical({"case_id":cid,"attempt":attempt}))
             generation="GENERATED" if frame is not None else "NOT_GENERATED"
             status="HOLD" if check is None else "FAIL" if internal else "PARTIAL" if full else "PASS"
             reason=(prepared["reason"] if frame is None else "NO_INDEPENDENT_ORACLE" if check is None
                     else "INDEPENDENT_RGBA")
+            if original and frame is not None:
+                status = {"PASS_EXACT":"PASS", "PASS_BOUNDED":"PARTIAL", "FAIL":"FAIL", "HOLD":"HOLD"}[disposition]
+                reason = disposition
             uid=digest([attempt,cid])
             pre.put(db,"render_output",scope_id=scope,output_id=uid,case_id=cid,attempt_id=attempt,
                     snapshot_id=snap,object_id=oid,generation_status=generation,png_evidence_id=pngid,
