@@ -1,0 +1,1162 @@
+{
+  "baseline": "6d6f1c988fa4e669c1ce809814eb80e5dfcd7641",
+  "validated_head": "b5b229287e0bbc6f53f20b06e4504f735c442131",
+  "run": 46560772855,
+  "job": 142347371160,
+  "artifact": 15445158457,
+  "artifact_sha256": "174ba03a3d9b19d4bb4b6b6e83d4b47bef42717b5e28816255a07dde8d4eb8a9",
+  "independently_downloaded_zip_crc_and_local_json_byte_match": true,
+  "oracle_json_sha256": "ca30f64f3091e926f2005eee011870156863d6c3f71abf4f95eb4a5123014850",
+  "p05": {
+    "A": "PASS_BOUNDED",
+    "B": "PARTIAL_STRICT_HOLD",
+    "C": "PASS_BOUNDED",
+    "D": "PASS_BOUNDED",
+    "E": "PASS_BOUNDED",
+    "F": "PARTIAL_STRICT_5_OF_6_PLAN_INTERIOR_PASS_BOUNDED",
+    "G": "PARTIAL_SYNTHETIC_RESTORE_PASS_PRODUCTION_AND_RETENTION_HOLD",
+    "H": "REVIEW_COMPLETED_WITH_BLOCKERS"
+  },
+  "p05_status": "PARTIAL_READ_ONLY",
+  "gate": {
+    "passed": 3,
+    "total": 6
+  },
+  "research_11b": "BLOCKED",
+  "new_minecraft_renders": 0,
+  "new_blender_renders": 0,
+  "historical_writer": {
+    "artifact": 15347491158,
+    "total": 128,
+    "generated": 2,
+    "not_generated": 126,
+    "accuracy_hold": 128
+  },
+  "state_source_counts": {
+    "oak_stairs_variants": 40,
+    "oak_fence_multipart_rules": 5,
+    "cobblestone_wall_multipart_rules": 9
+  },
+  "environment": {
+    "cpu_run": 46557526679,
+    "cpu_identical_frames": 7,
+    "strict_blender_artifact": 15442231702,
+    "blender_dependencies_matching": 338,
+    "blender_dependencies_total": 339,
+    "wheels_verified": 2,
+    "negative_controls_rejected": 12,
+    "strict_blender_exit": 1
+  },
+  "restore": {
+    "synthetic_only": true,
+    "restored": {
+      "archive_sha256": "03ae402973fdf14c4dbac8e8809fb01cd2fc8e0d8c77b2b09ecdc98b14a76c0d",
+      "cursor": 2,
+      "checkpoints": 2,
+      "logical_sha256": "99ea9653d0b6df916a28761909a0d411be99ed19d7114114412132af394bda36",
+      "evidence": 7,
+      "retention": {
+        "status": "HOLD",
+        "reasons": [
+          "RELEASE_PROVENANCE_NOT_ALL_ALLOWED",
+          "DESTINATION_NOT_APPROVED",
+          "PRIVATE_ACCESS_NOT_VERIFIED",
+          "DURABLE_RETENTION_NOT_VERIFIED",
+          "DESTINATION_RECOVERY_NOT_VERIFIED"
+        ],
+        "transfer_authorized": false
+      }
+    },
+    "resumed_cursor": 3,
+    "replay_writes": 0,
+    "rows": [
+      {
+        "case_id": "procedural-tight-0",
+        "output_id": "o0",
+        "generation_status": "GENERATED",
+        "result_id": "r0",
+        "status": "HOLD",
+        "actual_json": "{\"geometry_boundary\":{\"face\":3,\"pixels\":3000,\"rgba\":3,\"silhouette\":1},\"interior\":{\"face\":0,\"pixels\":132777,\"rgba\":0,\"silhouette\":0},\"texel_boundary_only\":{\"face\":0,\"pixels\":11679,\"rgba\":0,\"silhouette\":0}}",
+        "png_sha": "1aade14f184042eaa2fc9fa9e1a2c2ec2fc252d8c34a49babd1cf95d95df2f69",
+        "png": "evidence/png-1aade14f184042eaa2fc9fa9e1a2c2ec2fc252d8c34a49babd1cf95d95df2f69.png",
+        "review": "evidence/frame-audit-9661eecba7992dfd6e5d1221b4a1a794c87e423588a397d90c58a3d9455aaf30.json"
+      },
+      {
+        "case_id": "procedural-tight-3",
+        "output_id": "o1",
+        "generation_status": "GENERATED",
+        "result_id": "r1",
+        "status": "HOLD",
+        "actual_json": "{\"geometry_boundary\":{\"face\":1,\"pixels\":3000,\"rgba\":1,\"silhouette\":0},\"interior\":{\"face\":0,\"pixels\":132780,\"rgba\":0,\"silhouette\":0},\"texel_boundary_only\":{\"face\":0,\"pixels\":11676,\"rgba\":0,\"silhouette\":0}}",
+        "png_sha": "61896ee3e9142df9e8ca0d355a7bf80654c6c4959d917146b51bd4173acaa2e9",
+        "png": "evidence/png-61896ee3e9142df9e8ca0d355a7bf80654c6c4959d917146b51bd4173acaa2e9.png",
+        "review": "evidence/frame-audit-d31367a134b89f4f1406405abfc4efe388537563da3897d2a30d070c5be05bda.json"
+      },
+      {
+        "case_id": "procedural-tight-4",
+        "output_id": "o2",
+        "generation_status": "GENERATED",
+        "result_id": "r2",
+        "status": "HOLD",
+        "actual_json": "{\"geometry_boundary\":{\"face\":2,\"pixels\":3000,\"rgba\":2,\"silhouette\":0},\"interior\":{\"face\":0,\"pixels\":132780,\"rgba\":0,\"silhouette\":0},\"texel_boundary_only\":{\"face\":0,\"pixels\":11676,\"rgba\":2,\"silhouette\":0}}",
+        "png_sha": "feefc9a6066bcd45cb1a539c5cd736c2358376e06d1e96435273ee7392e134ba",
+        "png": "evidence/png-feefc9a6066bcd45cb1a539c5cd736c2358376e06d1e96435273ee7392e134ba.png",
+        "review": "evidence/frame-audit-1a749a5e5e51b97197dd0adefdba95360d5a0f5705f9bbd8c05f95412f189850.json"
+      }
+    ],
+    "rejected_controls": [
+      "missing",
+      "altered",
+      "conflicting_resume"
+    ]
+  },
+  "ray": {
+    "independent_scalar_disagreement_pixels_verified": 14,
+    "blender_cause_classes": {
+      "silhouette": 2,
+      "face_selection": 9,
+      "clip_uv_outside": 1,
+      "nearest_texel": 2
+    },
+    "input_digests": {
+      "stage": "43c580108b071ec2f74634d9fc270cde428bdd5e04406a39458049c6b35b7f5d",
+      "blender": "274e70516907304359b72295f7353dbbc6c654867df9ecbff48bffbc1ab2e542"
+    },
+    "frames": 7,
+    "pixels_per_candidate": 1032192,
+    "historical_center_rgba_and_face_frames_verified": 7,
+    "bands": "One-pixel horizontal/vertical crossings of independent nearest face or in-face texel labels. Texel-only band is separate and its differences are retained in the geometry-only scoring.",
+    "totals": {
+      "cpu": {
+        "geometry_boundary": {
+          "pixels": 20996,
+          "rgba": 0,
+          "face": 0,
+          "silhouette": 0
+        },
+        "texel_boundary_only": {
+          "pixels": 81729,
+          "rgba": 0,
+          "face": 0,
+          "silhouette": 0
+        },
+        "interior": {
+          "pixels": 929467,
+          "rgba": 0,
+          "face": 0,
+          "silhouette": 0
+        }
+      },
+      "blender": {
+        "geometry_boundary": {
+          "pixels": 20996,
+          "rgba": 12,
+          "face": 11,
+          "silhouette": 2
+        },
+        "texel_boundary_only": {
+          "pixels": 81729,
+          "rgba": 2,
+          "face": 0,
+          "silhouette": 0
+        },
+        "interior": {
+          "pixels": 929467,
+          "rgba": 0,
+          "face": 0,
+          "silhouette": 0
+        }
+      }
+    },
+    "cases": [
+      {
+        "index": 0,
+        "offset": -0.02,
+        "checks": {
+          "cpu": {
+            "geometry_boundary": {
+              "pixels": 3000,
+              "rgba": 0,
+              "face": 0,
+              "silhouette": 0
+            },
+            "texel_boundary_only": {
+              "pixels": 11679,
+              "rgba": 0,
+              "face": 0,
+              "silhouette": 0
+            },
+            "interior": {
+              "pixels": 132777,
+              "rgba": 0,
+              "face": 0,
+              "silhouette": 0
+            }
+          },
+          "blender": {
+            "geometry_boundary": {
+              "pixels": 3000,
+              "rgba": 3,
+              "face": 3,
+              "silhouette": 1
+            },
+            "texel_boundary_only": {
+              "pixels": 11679,
+              "rgba": 0,
+              "face": 0,
+              "silhouette": 0
+            },
+            "interior": {
+              "pixels": 132777,
+              "rgba": 0,
+              "face": 0,
+              "silhouette": 0
+            }
+          }
+        },
+        "cpu_blender_rgba_differences": [
+          {
+            "xy": [
+              199,
+              102
+            ],
+            "cause_class": "silhouette",
+            "band": "geometry_boundary",
+            "oracle_face": 10,
+            "oracle_uv": [
+              0.9999910316659576,
+              0.8621188457316716
+            ],
+            "oracle_texel": [
+              7,
+              1
+            ],
+            "oracle_rgba": [
+              222,
+              48,
+              77,
+              255
+            ],
+            "cpu_face": 10,
+            "cpu_rgba": [
+              222,
+              48,
+              77,
+              255
+            ],
+            "blender_face": 0,
+            "blender_rgba": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "blender_diagnostic_uv": null,
+            "blender_diagnostic_clip_rgba": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "xy": [
+              129,
+              215
+            ],
+            "cause_class": "face_selection",
+            "band": "geometry_boundary",
+            "oracle_face": 2,
+            "oracle_uv": [
+              0.4033314455290404,
+              3.8072608783493185e-07
+            ],
+            "oracle_texel": [
+              3,
+              7
+            ],
+            "oracle_rgba": [
+              106,
+              234,
+              131,
+              255
+            ],
+            "cpu_face": 2,
+            "cpu_rgba": [
+              106,
+              234,
+              131,
+              255
+            ],
+            "blender_face": 3,
+            "blender_rgba": [
+              106,
+              17,
+              50,
+              255
+            ],
+            "blender_diagnostic_uv": [
+              0.4033316373825073,
+              0.9999995231628418
+            ],
+            "blender_diagnostic_clip_rgba": [
+              106,
+              17,
+              50,
+              255
+            ]
+          },
+          {
+            "xy": [
+              178,
+              235
+            ],
+            "cause_class": "face_selection",
+            "band": "geometry_boundary",
+            "oracle_face": 2,
+            "oracle_uv": [
+              0.7183953565379557,
+              9.940956691869325e-06
+            ],
+            "oracle_texel": [
+              5,
+              7
+            ],
+            "oracle_rgba": [
+              164,
+              234,
+              77,
+              255
+            ],
+            "cpu_face": 2,
+            "cpu_rgba": [
+              164,
+              234,
+              77,
+              255
+            ],
+            "blender_face": 3,
+            "blender_rgba": [
+              0,
+              0,
+              0,
+              255
+            ],
+            "blender_diagnostic_uv": [
+              0.718399167060852,
+              1.000023365020752
+            ],
+            "blender_diagnostic_clip_rgba": [
+              0,
+              0,
+              0,
+              255
+            ]
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "offset": -0.002,
+        "checks": {
+          "cpu": {
+            "geometry_boundary": {
+              "pixels": 3000,
+              "rgba": 0,
+              "face": 0,
+              "silhouette": 0
+            },
+            "texel_boundary_only": {
+              "pixels": 11674,
+              "rgba": 0,
+              "face": 0,
+              "silhouette": 0
+            },
+            "interior": {
+              "pixels": 132782,
+              "rgba": 0,
+              "face": 0,
+              "silhouette": 0
+            }
+          },
+          "blender": {
+            "geometry_boundary": {
+              "pixels": 3000,
+              "rgba": 4,
+              "face": 3,
+              "silhouette": 1
+            },
+            "texel_boundary_only": {
+              "pixels": 11674,
+              "rgba": 0,
+              "face": 0,
+              "silhouette": 0
+            },
+            "interior": {
+              "pixels": 132782,
+              "rgba": 0,
+              "face": 0,
+              "silhouette": 0
+            }
+          }
+        },
+        "cpu_blender_rgba_differences": [
+          {
+            "xy": [
+              194,
+              167
+            ],
+            "cause_class": "silhouette",
+            "band": "geometry_boundary",
+            "oracle_face": 14,
+            "oracle_uv": [
+              0.4386640205945133,
+              0.9999746970925918
+            ],
+            "oracle_texel": [
+              3,
+              0
+            ],
+            "oracle_rgba": [
+              106,
+              17,
+              50,
+              255
+            ],
+            "cpu_face": 14,
+            "cpu_rgba": [
+              106,
+              17,
+              50,
+              255
+            ],
+            "blender_face": 0,
+            "blender_rgba": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "blender_diagnostic_uv": null,
+            "blender_diagnostic_clip_rgba": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "xy": [
+              102,
+              204
+            ],
+            "cause_class": "face_selection",
+            "band": "geometry_boundary",
+            "oracle_face": 2,
+            "oracle_uv": [
+              0.230063442988467,
+              1.723058354807848e-05
+            ],
+            "oracle_texel": [
+              1,
+              7
+            ],
+            "oracle_rgba": [
+              48,
+              234,
+              185,
+              255
+            ],
+            "cpu_face": 2,
+            "cpu_rgba": [
+              48,
+              234,
+              185,
+              255
+            ],
+            "blender_face": 3,
+            "blender_rgba": [
+              0,
+              0,
+              0,
+              255
+            ],
+            "blender_diagnostic_uv": [
+              0.23007017374038696,
+              1.0000401735305786
+            ],
+            "blender_diagnostic_clip_rgba": [
+              0,
+              0,
+              0,
+              255
+            ]
+          },
+          {
+            "xy": [
+              262,
+              220
+            ],
+            "cause_class": "clip_uv_outside",
+            "band": "geometry_boundary",
+            "oracle_face": 2,
+            "oracle_uv": [
+              0.9999997046002735,
+              0.6676860043874339
+            ],
+            "oracle_texel": [
+              7,
+              2
+            ],
+            "oracle_rgba": [
+              222,
+              79,
+              212,
+              255
+            ],
+            "cpu_face": 2,
+            "cpu_rgba": [
+              222,
+              79,
+              212,
+              255
+            ],
+            "blender_face": 2,
+            "blender_rgba": [
+              0,
+              0,
+              0,
+              255
+            ],
+            "blender_diagnostic_uv": [
+              1.0000001192092896,
+              0.6676853895187378
+            ],
+            "blender_diagnostic_clip_rgba": [
+              0,
+              0,
+              0,
+              255
+            ]
+          },
+          {
+            "xy": [
+              151,
+              224
+            ],
+            "cause_class": "face_selection",
+            "band": "geometry_boundary",
+            "oracle_face": 2,
+            "oracle_uv": [
+              0.5451273539973832,
+              2.6790814153025097e-05
+            ],
+            "oracle_texel": [
+              4,
+              7
+            ],
+            "oracle_rgba": [
+              135,
+              234,
+              212,
+              255
+            ],
+            "cpu_face": 2,
+            "cpu_rgba": [
+              135,
+              234,
+              212,
+              255
+            ],
+            "blender_face": 3,
+            "blender_rgba": [
+              0,
+              0,
+              0,
+              255
+            ],
+            "blender_diagnostic_uv": [
+              0.5451377630233765,
+              1.0000637769699097
+            ],
+            "blender_diagnostic_clip_rgba": [
+              0,
+              0,
+              0,
+              255
+            ]
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "offset": -0.0005,
+        "checks": {
+          "cpu": {
+            "geometry_boundary": {
+              "pixels": 3000,
+              "rgba": 0,
+              "face": 0,
+              "silhouette": 0
+            },
+            "texel_boundary_only": {
+              "pixels": 11678,
+              "rgba": 0,
+              "face": 0,
+              "silhouette": 0
+            },
+            "interior": {
+              "pixels": 132778,
+              "rgba": 0,
+              "face": 0,
+              "silhouette": 0
+            }
+          },
+          "blender": {
+            "geometry_boundary": {
+              "pixels": 3000,
+              "rgba": 1,
+              "face": 1,
+              "silhouette": 0
+            },
+            "texel_boundary_only": {
+              "pixels": 11678,
+              "rgba": 0,
+              "face": 0,
+              "silhouette": 0
+            },
+            "interior": {
+              "pixels": 132778,
+              "rgba": 0,
+              "face": 0,
+              "silhouette": 0
+            }
+          }
+        },
+        "cpu_blender_rgba_differences": [
+          {
+            "xy": [
+              174,
+              170
+            ],
+            "cause_class": "face_selection",
+            "band": "geometry_boundary",
+            "oracle_face": 14,
+            "oracle_uv": [
+              0.25096832445253503,
+              0.9999778936258462
+            ],
+            "oracle_texel": [
+              2,
+              0
+            ],
+            "oracle_rgba": [
+              77,
+              17,
+              185,
+              255
+            ],
+            "cpu_face": 14,
+            "cpu_rgba": [
+              77,
+              17,
+              185,
+              255
+            ],
+            "blender_face": 10,
+            "blender_rgba": [
+              193,
+              172,
+              104,
+              255
+            ],
+            "blender_diagnostic_uv": [
+              0.7767674922943115,
+              0.2665101885795593
+            ],
+            "blender_diagnostic_clip_rgba": [
+              193,
+              172,
+              104,
+              255
+            ]
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "offset": 0,
+        "checks": {
+          "cpu": {
+            "geometry_boundary": {
+              "pixels": 3000,
+              "rgba": 0,
+              "face": 0,
+              "silhouette": 0
+            },
+            "texel_boundary_only": {
+              "pixels": 11676,
+              "rgba": 0,
+              "face": 0,
+              "silhouette": 0
+            },
+            "interior": {
+              "pixels": 132780,
+              "rgba": 0,
+              "face": 0,
+              "silhouette": 0
+            }
+          },
+          "blender": {
+            "geometry_boundary": {
+              "pixels": 3000,
+              "rgba": 1,
+              "face": 1,
+              "silhouette": 0
+            },
+            "texel_boundary_only": {
+              "pixels": 11676,
+              "rgba": 0,
+              "face": 0,
+              "silhouette": 0
+            },
+            "interior": {
+              "pixels": 132780,
+              "rgba": 0,
+              "face": 0,
+              "silhouette": 0
+            }
+          }
+        },
+        "cpu_blender_rgba_differences": [
+          {
+            "xy": [
+              154,
+              173
+            ],
+            "cause_class": "face_selection",
+            "band": "geometry_boundary",
+            "oracle_face": 14,
+            "oracle_uv": [
+              0.06324330826029669,
+              0.999998029821678
+            ],
+            "oracle_texel": [
+              0,
+              0
+            ],
+            "oracle_rgba": [
+              19,
+              17,
+              23,
+              255
+            ],
+            "cpu_face": 14,
+            "cpu_rgba": [
+              19,
+              17,
+              23,
+              255
+            ],
+            "blender_face": 10,
+            "blender_rgba": [
+              106,
+              172,
+              77,
+              255
+            ],
+            "blender_diagnostic_uv": [
+              0.47414469718933105,
+              0.3324308395385742
+            ],
+            "blender_diagnostic_clip_rgba": [
+              106,
+              172,
+              77,
+              255
+            ]
+          }
+        ]
+      },
+      {
+        "index": 4,
+        "offset": 0.0005,
+        "checks": {
+          "cpu": {
+            "geometry_boundary": {
+              "pixels": 3000,
+              "rgba": 0,
+              "face": 0,
+              "silhouette": 0
+            },
+            "texel_boundary_only": {
+              "pixels": 11676,
+              "rgba": 0,
+              "face": 0,
+              "silhouette": 0
+            },
+            "interior": {
+              "pixels": 132780,
+              "rgba": 0,
+              "face": 0,
+              "silhouette": 0
+            }
+          },
+          "blender": {
+            "geometry_boundary": {
+              "pixels": 3000,
+              "rgba": 2,
+              "face": 2,
+              "silhouette": 0
+            },
+            "texel_boundary_only": {
+              "pixels": 11676,
+              "rgba": 2,
+              "face": 0,
+              "silhouette": 0
+            },
+            "interior": {
+              "pixels": 132780,
+              "rgba": 0,
+              "face": 0,
+              "silhouette": 0
+            }
+          }
+        },
+        "cpu_blender_rgba_differences": [
+          {
+            "xy": [
+              179,
+              76
+            ],
+            "cause_class": "nearest_texel",
+            "band": "texel_boundary_only",
+            "oracle_face": 8,
+            "oracle_uv": [
+              0.2499986912454907,
+              0.9060727370860345
+            ],
+            "oracle_texel": [
+              1,
+              0
+            ],
+            "oracle_rgba": [
+              48,
+              17,
+              104,
+              255
+            ],
+            "cpu_face": 8,
+            "cpu_rgba": [
+              48,
+              17,
+              104,
+              255
+            ],
+            "blender_face": 8,
+            "blender_rgba": [
+              77,
+              17,
+              185,
+              255
+            ],
+            "blender_diagnostic_uv": [
+              0.25000107288360596,
+              0.9060724973678589
+            ],
+            "blender_diagnostic_clip_rgba": [
+              77,
+              17,
+              185,
+              255
+            ]
+          },
+          {
+            "xy": [
+              175,
+              100
+            ],
+            "cause_class": "face_selection",
+            "band": "geometry_boundary",
+            "oracle_face": 8,
+            "oracle_uv": [
+              0.9999902702664785,
+              0.624334588050435
+            ],
+            "oracle_texel": [
+              7,
+              3
+            ],
+            "oracle_rgba": [
+              222,
+              110,
+              131,
+              255
+            ],
+            "cpu_face": 8,
+            "cpu_rgba": [
+              222,
+              110,
+              131,
+              255
+            ],
+            "blender_face": 10,
+            "blender_rgba": [
+              0,
+              0,
+              0,
+              255
+            ],
+            "blender_diagnostic_uv": [
+              0.6243315935134888,
+              1.000002145767212
+            ],
+            "blender_diagnostic_clip_rgba": [
+              0,
+              0,
+              0,
+              255
+            ]
+          },
+          {
+            "xy": [
+              154,
+              173
+            ],
+            "cause_class": "face_selection",
+            "band": "geometry_boundary",
+            "oracle_face": 14,
+            "oracle_uv": [
+              0.06325796828542649,
+              0.9999895599903882
+            ],
+            "oracle_texel": [
+              0,
+              0
+            ],
+            "oracle_rgba": [
+              19,
+              17,
+              23,
+              255
+            ],
+            "cpu_face": 14,
+            "cpu_rgba": [
+              19,
+              17,
+              23,
+              255
+            ],
+            "blender_face": 10,
+            "blender_rgba": [
+              106,
+              172,
+              77,
+              255
+            ],
+            "blender_diagnostic_uv": [
+              0.47416794300079346,
+              0.33242368698120117
+            ],
+            "blender_diagnostic_clip_rgba": [
+              106,
+              172,
+              77,
+              255
+            ]
+          },
+          {
+            "xy": [
+              149,
+              197
+            ],
+            "cause_class": "nearest_texel",
+            "band": "texel_boundary_only",
+            "oracle_face": 14,
+            "oracle_uv": [
+              0.07620982198080144,
+              0.12500250880358385
+            ],
+            "oracle_texel": [
+              0,
+              6
+            ],
+            "oracle_rgba": [
+              19,
+              203,
+              185,
+              255
+            ],
+            "cpu_face": 14,
+            "cpu_rgba": [
+              19,
+              203,
+              185,
+              255
+            ],
+            "blender_face": 14,
+            "blender_rgba": [
+              19,
+              234,
+              104,
+              255
+            ],
+            "blender_diagnostic_uv": [
+              0.0762101411819458,
+              0.12499958276748657
+            ],
+            "blender_diagnostic_clip_rgba": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "index": 5,
+        "offset": 0.002,
+        "checks": {
+          "cpu": {
+            "geometry_boundary": {
+              "pixels": 3000,
+              "rgba": 0,
+              "face": 0,
+              "silhouette": 0
+            },
+            "texel_boundary_only": {
+              "pixels": 11676,
+              "rgba": 0,
+              "face": 0,
+              "silhouette": 0
+            },
+            "interior": {
+              "pixels": 132780,
+              "rgba": 0,
+              "face": 0,
+              "silhouette": 0
+            }
+          },
+          "blender": {
+            "geometry_boundary": {
+              "pixels": 3000,
+              "rgba": 1,
+              "face": 1,
+              "silhouette": 0
+            },
+            "texel_boundary_only": {
+              "pixels": 11676,
+              "rgba": 0,
+              "face": 0,
+              "silhouette": 0
+            },
+            "interior": {
+              "pixels": 132780,
+              "rgba": 0,
+              "face": 0,
+              "silhouette": 0
+            }
+          }
+        },
+        "cpu_blender_rgba_differences": [
+          {
+            "xy": [
+              154,
+              173
+            ],
+            "cause_class": "face_selection",
+            "band": "geometry_boundary",
+            "oracle_face": 14,
+            "oracle_uv": [
+              0.0633019483608173,
+              0.9999641504965385
+            ],
+            "oracle_texel": [
+              0,
+              0
+            ],
+            "oracle_rgba": [
+              19,
+              17,
+              23,
+              255
+            ],
+            "cpu_face": 14,
+            "cpu_rgba": [
+              19,
+              17,
+              23,
+              255
+            ],
+            "blender_face": 10,
+            "blender_rgba": [
+              106,
+              172,
+              77,
+              255
+            ],
+            "blender_diagnostic_uv": [
+              0.47423774003982544,
+              0.3324013948440552
+            ],
+            "blender_diagnostic_clip_rgba": [
+              106,
+              172,
+              77,
+              255
+            ]
+          }
+        ]
+      },
+      {
+        "index": 6,
+        "offset": 0.02,
+        "checks": {
+          "cpu": {
+            "geometry_boundary": {
+              "pixels": 2996,
+              "rgba": 0,
+              "face": 0,
+              "silhouette": 0
+            },
+            "texel_boundary_only": {
+              "pixels": 11670,
+              "rgba": 0,
+              "face": 0,
+              "silhouette": 0
+            },
+            "interior": {
+              "pixels": 132790,
+              "rgba": 0,
+              "face": 0,
+              "silhouette": 0
+            }
+          },
+          "blender": {
+            "geometry_boundary": {
+              "pixels": 2996,
+              "rgba": 0,
+              "face": 0,
+              "silhouette": 0
+            },
+            "texel_boundary_only": {
+              "pixels": 11670,
+              "rgba": 0,
+              "face": 0,
+              "silhouette": 0
+            },
+            "interior": {
+              "pixels": 132790,
+              "rgba": 0,
+              "face": 0,
+              "silhouette": 0
+            }
+          }
+        },
+        "cpu_blender_rgba_differences": []
+      }
+    ],
+    "scope": "Procedural assembly only."
+  }
+}
