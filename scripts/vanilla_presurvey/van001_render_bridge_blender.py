@@ -7,9 +7,10 @@ from mathutils import Matrix,Vector
 def sha(raw):return hashlib.sha256(raw).hexdigest()
 def req(ok,msg):
     if not ok:raise ValueError(msg)
-def main(inp,textures,out):
+def main(inp,textures,out,*,fixture_mode='opaque'):
     records=json.loads(inp.read_bytes());out.mkdir()
-    req(len(records)==6 and all(v["status"]=="READY_BOUNDED_INPUT_ONLY" for v in records.values()),"fixture count")
+    req(fixture_mode in ("opaque","cutout_frame"),"fixture mode")
+    req(len(records)==(6 if fixture_mode=="opaque" else 5) and all(v["status"]=="READY_BOUNDED_INPUT_ONLY" for v in records.values()),"fixture count")
     scene=bpy.context.scene
     bpy.ops.object.select_all(action="SELECT");bpy.ops.object.delete(use_global=False)
     scene.render.engine="BLENDER_EEVEE";scene.eevee.taa_render_samples=1
@@ -29,10 +30,20 @@ def main(inp,textures,out):
             mat=bpy.data.materials.new(path);mat.use_nodes=True;mat.use_backface_culling=True
             nt=mat.node_tree;nt.nodes.clear();t=nt.nodes.new("ShaderNodeTexImage");t.image=bpy.data.images.load(str(q.resolve()),check_existing=True);t.image.colorspace_settings.name="sRGB";t.interpolation="Closest";t.extension="CLIP"
             e=nt.nodes.new("ShaderNodeEmission");e.inputs["Strength"].default_value=1
-            o=nt.nodes.new("ShaderNodeOutputMaterial");nt.links.new(t.outputs["Color"],e.inputs["Color"]);nt.links.new(e.outputs["Emission"],o.inputs["Surface"]);mats[path]=mat
+            o=nt.nodes.new("ShaderNodeOutputMaterial");nt.links.new(t.outputs["Color"],e.inputs["Color"])
+            mode=m.get("alpha_class","OPAQUE")
+            req(mode=="OPAQUE" or (fixture_mode=="cutout_frame" and mode=="BINARY"),"material alpha support")
+            if mode=="BINARY":
+                mat.blend_method="CLIP";mat.alpha_threshold=.5;t.image.alpha_mode="STRAIGHT"
+                tr=nt.nodes.new("ShaderNodeBsdfTransparent");mix=nt.nodes.new("ShaderNodeMixShader")
+                nt.links.new(t.outputs["Alpha"],mix.inputs[0]);nt.links.new(tr.outputs[0],mix.inputs[1]);nt.links.new(e.outputs[0],mix.inputs[2]);nt.links.new(mix.outputs[0],o.inputs["Surface"])
+            else:nt.links.new(e.outputs["Emission"],o.inputs["Surface"])
+            mats[path]=mat
     cd=bpy.data.cameras.new("locked_ortho");cd.type="ORTHO";cam=bpy.data.objects.new("locked_ortho",cd);scene.collection.objects.link(cam);scene.camera=cam
     report={}
-    for name,source in list(sorted(records.items()))+[("variant_0_negative",records["variant_0"])]:
+    cases=list(sorted(records.items()))
+    if fixture_mode=="opaque":cases.append(("variant_0_negative",records["variant_0"]))
+    for name,source in cases:
         started=time.monotonic()
         for obj in list(scene.objects):
             if obj.type=="MESH":
@@ -48,7 +59,7 @@ def main(inp,textures,out):
         max_pos=max_uv=0.
         for i,(poly,f) in enumerate(zip(mesh.polygons,faces)):
             path=f["texture"];index=paths.index(path)
-            if name.endswith("_negative"):index=1-index
+            if fixture_mode=="opaque" and name.endswith("_negative"):index=1-index
             poly.material_index=index
             for j,k in enumerate(poly.loop_indices):
                 layer.data[k].uv=f["uv"][j]
@@ -67,6 +78,6 @@ def main(inp,textures,out):
     req(not any(getattr(scene.render,k) for k in flags),"stamp drift")
     (out/"render.json").write_text(json.dumps(dict(frames=report,engine=scene.render.engine,blender=bpy.app.version_string,threads=scene.render.threads,samples=scene.eevee.taa_render_samples,device=device,stamp_flags={k:False for k in flags},input_sha256=sha(inp.read_bytes()),minecraft_renders=0,raw_png_rewritten=False),sort_keys=True))
 if __name__=="__main__":
-    p=argparse.ArgumentParser()
+    p=argparse.ArgumentParser();p.add_argument("--fixture-mode",choices=("opaque","cutout_frame"),default="opaque")
     for name in ("input","textures","out"):p.add_argument("--"+name,type=Path,required=True)
-    a=p.parse_args(sys.argv[sys.argv.index("--")+1:]);main(a.input,a.textures,a.out)
+    a=p.parse_args(sys.argv[sys.argv.index("--")+1:]);main(a.input,a.textures,a.out,fixture_mode=a.fixture_mode)

@@ -1,0 +1,76 @@
+name: VAN-001 P05 cutout and first frame
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/van001-p05-cutout-frame.yml'
+      - 'scripts/vanilla_presurvey/van001_render_cutout_frame.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  CHECKED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+  IMAGE_CONFIG: sha256:8f441826c6dc85cc1d89810aa50909d353fd0359314b55c73fd73ad22138928d
+  IMAGE_MANIFEST: sha256:09331cb77ffc7d180e418606ae0484556d05a16202cc20f55c66fc5ce6e37fe6
+  IMAGE_ARCHIVE: 2ed8f2b077fb4fbca6940ed613bd09d3bb5b1f96eca5c2d906aa130dd6d88024
+  LOCK_SHA: fe50c306359bb3d58a3d453b7572b0c774ce4c1b46e7d31656e96ef279b07592
+jobs:
+  input:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.number == 139
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CHECKED_HEAD }}
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/vanilla_presurvey
+            project/research_scope/vanilla/VAN001
+            project/design/research_db/DBD001
+            src
+      - uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/handoff
+          key: van001-p05-blender-46564090521-1
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: van001-blender-image-a
+          run-id: 46564090521
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/previous
+      - name: Reuse exact previous image and prior runtime lock (no rebuild fallback)
+        run: |
+          cd "$RUNNER_TEMP/handoff"
+          printf '%s  image.tar\n%s  oci-manifest.json\n' "$IMAGE_ARCHIVE" "${IMAGE_MANIFEST#sha256:}" | sha256sum --check --strict
+          printf '%s  %s\n' "$LOCK_SHA" "$RUNNER_TEMP/previous/runtime-lock.json" | sha256sum --check --strict
+          docker load --input image.tar
+          test "$(docker image inspect --format '{{.Id}}' "$IMAGE_CONFIG")" = "$IMAGE_CONFIG"
+          cd "$GITHUB_WORKSPACE"
+          test ! -d 1.21.11
+          mkdir "$RUNNER_TEMP/probe"
+          cp scripts/vanilla_presurvey/blender_image/{probe.py,render-lock.json} "$RUNNER_TEMP/probe/"
+          for script in stamp_render synthetic_render stamp_audit synthetic_audit env_verify; do
+            cp "scripts/vanilla_presurvey/van001_p05_$script.py" "$RUNNER_TEMP/probe/"
+          done
+
+      - name: Locked cutout and first declared frame probe
+        run: |
+          mkdir "$RUNNER_TEMP/out"
+          docker run --rm --network none --platform linux/amd64 -w /repo \
+            -v "$GITHUB_WORKSPACE:/repo:ro" -v "$RUNNER_TEMP/probe:/probe:ro" \
+            -v "$RUNNER_TEMP/out:/out" -v "$RUNNER_TEMP/previous:/previous:ro" \
+            -e "PYTHONPATH=/probe:/repo/src:/repo/project/design/research_db/DBD001:/repo/scripts/vanilla_presurvey" \
+            "$IMAGE_CONFIG" python /repo/scripts/vanilla_presurvey/van001_render_cutout_frame.py --out /out --lock /previous/runtime-lock.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: van001-p05-cutout-frame
+          path: |
+            ${{ runner.temp }}/out/summary.json
+            ${{ runner.temp }}/out/input_records.json
+            ${{ runner.temp }}/out/frames
+            ${{ runner.temp }}/out/textures
+          retention-days: 30

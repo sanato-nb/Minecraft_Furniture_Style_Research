@@ -39,7 +39,7 @@ def camera(points,view):
     scale=1.125*max(1,extent(right),extent(up))
     return dict(view=view,center=center,direction=n,right=right,up=up,scale=scale,distance=4*scale,near=.01,far=16*scale+1,resolution=[256,256])
 def blender(v):return [(v[0]-8)/16,-(v[2]-8)/16,(v[1]-8)/16]
-def prepare(slot,lookup):
+def prepare(slot,lookup,*,material_loader=None):
     group,path,key,view=(slot[k] for k in ("group","path","key","view"))
     cid=digest([group,path,key,view])
     exact(cid==slot["case_id"],"SLOT_ID_DRIFT")
@@ -111,7 +111,10 @@ def prepare(slot,lookup):
                     raw=fd.get("texture")
                     tex=trace(nodes,raw,resource,lambda p:pin(p) is not None)
                     require(tex["resolution"]=="RESOLVED","TEXTURE_"+tex["reason"])
-                    tp=tex["target_path"];require(pin(tp+".mcmeta") is None,"ANIMATION_METADATA_UNSUPPORTED")
+                    tp=tex["target_path"]
+                    if material_loader is None:require(pin(tp+".mcmeta") is None,"ANIMATION_METADATA_UNSUPPORTED")
+                    if tp not in materials and material_loader is not None:
+                        materials[tp]=material_loader(tp,pin)
                     if tp not in materials:
                         rawpng=m.read(pin(tp))
                         with Image.open(io.BytesIO(rawpng)) as im:

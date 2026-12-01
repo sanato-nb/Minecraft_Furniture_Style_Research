@@ -29,11 +29,11 @@ def prepare(previous,root):
     req(set(textures)=={t for rec in records.values() for t in rec["materials"]},"texture set")
     return records,textures
 
-def expected(rec,textures):
+def expected(rec,textures,*,cutout=False):
     c=rec["camera"];center=c["center"];right=c["right"];up=c["up"];n=c["direction"];scale=c["scale"];k=S/scale
     # Separate analytic screen projection: fit affine coordinates from three
     # corners of each quad, not Blender rasterizer or generated mesh loop data.
-    frames=[None]*(S*S);geom=set();ties=set()
+    frames=[None]*(S*S);geom=set();ties=set();all_texels=set()
     for idx,f in enumerate(rec["faces"]):
         v=f["vertices"];normal=cross(sub(v[1],v[0]),sub(v[3],v[0]))
         if dot(normal,n)<=1e-14:continue
@@ -59,12 +59,16 @@ def expected(rec,textures):
                 ix=min(7,max(0,math.floor(U*8)));iy=min(7,max(0,math.floor((1-V)*8)))
                 tex=(gu>0 and abs(U-round(U*8)/8)<=gu) or (gv>0 and abs(V-round(V*8)/8)<=gv)
                 color=textures[f["texture"]][iy*8+ix]
+                if cutout:
+                    req(color[3] in (0,255),"nonbinary oracle")
+                    if tex:all_texels.add(i)
+                    if color[3]==0:continue
                 old=frames[i]
                 if old is None or z>old[0]+1e-10:
                     frames[i]=(z,idx,color,tex);ties.discard(i)
                 elif abs(z-old[0])<=1e-10 and color!=old[2]:ties.add(i)
     colors=[f[2] if f else (0,0,0,0) for f in frames]
-    texels={i for i,f in enumerate(frames) if f and f[3]}-geom
+    texels=(all_texels if cutout else {i for i,f in enumerate(frames) if f and f[3]})-geom
     return colors,geom,texels,ties
 
 def main(previous,out,lock):
