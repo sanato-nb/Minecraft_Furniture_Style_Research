@@ -1,7 +1,7 @@
 """Bounded synthetic adapter: actual P02 PNG functions + DBD001 checkpoint.
 Not the original acacia-specific generator or full queue writer. No game assets.
 """
-import argparse, hashlib, io, json, math, os, platform, subprocess, sys, time
+import argparse, hashlib, io, json, math, os, platform, subprocess, sys, time, shutil, sqlite3
 from contextlib import closing
 from pathlib import Path
 from zipfile import ZipFile
@@ -11,7 +11,45 @@ sys.path.insert(0,"/probe")
 import probe
 import van001_preflight as pre
 import van001_render_domain as rd
-from van001_p05_render_restore_probe import SID,TASK,AID,links,snapshot
+# Reuse the legacy probe's two pure DB helpers verbatim, without importing
+# its unrelated NumPy-dependent CPU render comparison module.
+SID, TASK, AID = "p05-probe", "synthetic-render", "attempt"
+
+def links(db, root):
+    records = pre.c.rows(db, """
+        SELECT c.case_id, o.output_id, o.generation_status, v.result_id, v.status,
+               v.actual_json, p.content_sha256 AS png_sha, p.locator AS png, e.locator AS review
+        FROM render_case c JOIN render_output o USING(scope_id,case_id)
+        JOIN validation_result v ON v.scope_id=o.scope_id AND v.render_output_id=o.output_id
+        JOIN evidence_item p ON p.evidence_id=o.png_evidence_id
+        JOIN evidence_item e ON e.evidence_id=v.evidence_id
+        ORDER BY c.unit_id
+    """)
+    for row in records:
+        raw = (root / row["png"]).read_bytes()
+        pre.require(pre.c.sha(raw) == row["png_sha"], "PNG linkage checksum")
+        pre.require(json.loads((root / row["review"]).read_bytes()) == json.loads(row["actual_json"]),
+                    "Validation evidence linkage")
+    pre.require(len(records) == pre.c.validate_checkpoint(db, SID, AID, pre.reader(root)), "Result/cursor mismatch")
+    return records
+
+
+def snapshot(root, transfer):
+    transfer.mkdir()
+    with closing(pre.old.open_db(root / "fixture.sqlite", "ro")) as db:
+        count = len(links(db, root))
+        with closing(sqlite3.connect(transfer / "fixture.sqlite")) as dest:
+            db.backup(dest)
+        manifest = pre.c.backup_manifest(db, pre.reader(root))
+    for row in manifest["evidence"]:
+        dest = transfer / row["locator"]
+        dest.parent.mkdir(exist_ok=True)
+        shutil.copyfile(root / row["locator"], dest)
+    (transfer / "manifest.json").write_bytes(pre.enc(dict(cursor=count, manifest=manifest,
+                                                          db_sha256=pre.digest(transfer / "fixture.sqlite"))))
+
+
+
 from van001_archive_restore import pack,restore
 
 IMAGE="sha256:09331cb77ffc7d180e418606ae0484556d05a16202cc20f55c66fc5ce6e37fe6"
