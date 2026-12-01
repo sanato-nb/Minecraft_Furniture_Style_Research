@@ -12,6 +12,7 @@ import van001_render_domain as rd
 from van001_archive_restore import pack,restore
 from van001_render_input_bridge import digest
 from van001_research_render_writer import write
+from van001_render_readiness_evidence import independent_plane, read_attestation, source_fixture
 
 SID,TASK,AID="synthetic-normalized","RENDER-0001","isolated"
 ZIP="535a2b80021a2b1f31dd0bcf3be0d37400b6c6644c604e0f7a962d26c6fef984"
@@ -19,12 +20,15 @@ C=pre.c
 put=pre.put
 
 
-def prepare(root,archived):
+def prepare(root,archived,observed=None):
     assert sha256(archived.read_bytes()).hexdigest()==ZIP
     with ZipFile(archived) as z:
         assert z.testzip() is None
         record=json.loads(z.read("input_records.json"))["cutout_ne"]
-        frame=json.loads(z.read("frames/render.json"))["frames"]["cutout_ne"]
+        manifest_raw=z.read("frames/render.json")
+        manifest=json.loads(manifest_raw)
+        frame=manifest["frames"]["cutout_ne"]
+        texture=z.read("textures/assets/fixture/textures/block/cutout.png")
         oracle=json.loads(z.read("summary.json"))["cases"]["cutout_ne"]
         raw=z.read("frames/cutout_ne.png")
     path=record["objects"][0]["path"]
@@ -33,15 +37,37 @@ def prepare(root,archived):
     for slot in slots:
         slot["case_id"]=digest([slot[k] for k in ("group","path","key","view")])
     assert record["case_id"]==slots[0]["case_id"] and oracle["strict_status"]=="PASS"
+    model_raw,texture_raw=source_fixture(record,texture)
+    expected=independent_plane(model_raw,texture_raw)
+    if expected!=oracle["expected_rgba_sha256"]:
+        raise ValueError("source-first oracle changed")
+    validated=rd.validate_png(raw,frame)
+    if expected!=validated["rgba_sha256"]:
+        raise ValueError("source-first PNG mismatch")
+    environment=dict(archived_render=dict(run=46586420007,job=142433318343,run_attempt=1,
+        artifact=15457895428,archive_sha256=ZIP,manifest_sha256=sha256(manifest_raw).hexdigest(),
+        blender=manifest["blender"],engine=manifest["engine"],threads=manifest["threads"],
+        samples=manifest["samples"],device=manifest["device"]),
+        replay_environment=observed)
+    if observed is not None:
+        for n,key in (("SCOPE_LOCK_V1.json","scope"),("EXECUTION_PLAN_V1.json","plan")):
+            if observed["pins"][key]!=sha256((pre.D/n).read_bytes()).hexdigest():
+                raise ValueError("scope or plan attestation mismatch")
+        for name in ("van001_research_render_writer.py","van001_research_writer_probe.py",
+                     "van001_render_readiness_evidence.py"):
+            if observed["code"][name]!=sha256(Path(__file__).with_name(name).read_bytes()).hexdigest():
+                raise ValueError("writer code attestation mismatch")
     root.mkdir()
     pre.old.initialize(root/"fixture.sqlite")
     identity={k:digest(value) for k,value in {
-        "input_sha256":record["pins"],"settings_sha256":record["camera"],
+        "input_sha256":record["pins"],"settings_sha256":dict(camera=record["camera"],materials=record["materials"],
+            render_settings={k:manifest[k] for k in ("engine","threads","samples","stamp_flags")}),
         "code_sha256":Path(__file__).with_name("van001_research_render_writer.py").read_text(),
-        "environment_sha256":"archived synthetic image with audited SHA-256"}.items()}
+        "environment_sha256":environment}.items()}
     witness=dict(identity=identity,case_id=record["case_id"],input_sha256=digest(record),
         png_sha256=oracle["png_sha256"],actual_rgba_sha256=oracle["actual_rgba_sha256"],
-        expected_rgba_sha256=oracle["expected_rgba_sha256"],mismatches=0,interior_mismatches=0)
+        expected_rgba_sha256=expected,mismatches=0,interior_mismatches=0,
+        source_sha256={p:v["sha256"] for p,v in record["pins"].items()})
     with closing(pre.old.open_db(root/"fixture.sqlite","rw")) as db:
         C.apply_proposal(db,(pre.DBD/"schema_proposal.sql").read_text())
         with pre.old.write_transaction(db):
@@ -59,7 +85,8 @@ def prepare(root,archived):
             ]
             for i,row in enumerate(items):
                 row["unit_id"]=row["requirement_id"]=f"{TASK}:{i:04d}"
-            plan=dict(synthetic_only=True,identity=identity,rows=items)
+            env_id=pre.evidence(db,root,pre.enc(environment),"observed-environment")
+            plan=dict(synthetic_only=True,identity=identity,environment_evidence_id=env_id,rows=items)
             ih=digest(plan)
             pid=pre.evidence(db,root,pre.enc(plan),"plan")
             put(db,"research_scope",scope_id=SID,run_id="synthetic-render-probe",revision=1,manifest_evidence_id=pid,
@@ -104,9 +131,9 @@ def prepare(root,archived):
     return plan,raw
 
 
-def produce(out,archive):
+def produce(out,archive,observed=None):
     root=out/"source"
-    plan,raw=prepare(root,archive)
+    plan,raw=prepare(root,archive,observed)
     with closing(pre.old.open_db(root/"fixture.sqlite","rw")) as db:
         assert write(db,root,SID,AID,plan,0,raw)
         initial=C.logical_db_digest(db)
@@ -126,8 +153,8 @@ def produce(out,archive):
     return pin
 
 
-def consume(out,archive,transfer,pin):
-    plan,raw=prepare(out/"expected",archive)
+def consume(out,archive,transfer,pin,observed=None):
+    plan,raw=prepare(out/"expected",archive,observed)
     previous=json.loads((transfer/"producer.json").read_bytes())
     assert previous["archive"]==pin and previous["plan"]==digest(plan)
     root=out/"restored"
@@ -137,12 +164,22 @@ def consume(out,archive,transfer,pin):
         initial=C.logical_db_digest(db)
         assert digest(initial)==previous["logical"]
         assert not write(db,root,SID,AID,plan,0,raw)
+        def tampered_environment_file():
+            ev=C.one(db,"SELECT * FROM evidence_item WHERE evidence_id=?",(plan["environment_evidence_id"],))
+            path=root/ev["locator"]
+            original=path.read_bytes()
+            try:
+                path.write_bytes(original+b" ")
+                write(db,root,SID,AID,plan,0,raw)
+            finally:
+                path.write_bytes(original)
         for name,fn in (
             ("changed_bytes",lambda:write(db,root,SID,AID,plan,0,raw+b"x")),
             ("missing_png",lambda:write(db,root,SID,AID,plan,0,None)),
             ("changed_input",lambda:write(db,root,SID,AID,dict(plan,identity=dict(plan["identity"],input_sha256="0"*64)),0,raw)),
             ("changed_settings",lambda:write(db,root,SID,AID,dict(plan,identity=dict(plan["identity"],settings_sha256="0"*64)),0,raw)),
             ("changed_environment",lambda:write(db,root,SID,AID,dict(plan,identity=dict(plan["identity"],environment_sha256="0"*64)),0,raw)),
+            ("tampered_environment_file",tampered_environment_file),
             ("rollback",lambda:write(db,root,SID,AID,plan,1,None,inject=True)),
         ):
             try:
@@ -160,7 +197,9 @@ def consume(out,archive,transfer,pin):
         targets=[r[0] for r in db.execute("SELECT object_id FROM object_evidence WHERE evidence_class='CALCULATED' ORDER BY object_id")]
         assert targets==["element","face","frame","model","texture"]
         result=dict(checkpoint_restored=1,checkpoint_resumed=C.validate_checkpoint(db,SID,AID,pre.reader(root)),
-                    replay_writes=0,controls=controls,normalized_targets=targets,results=pairs,logical_hash_tables=len(initial["tables"]))
+                    replay_writes=0,controls=controls,normalized_targets=targets,results=pairs,logical_hash_tables=len(initial["tables"]),
+                    environment_evidence_bound=True,live_replay_environment=observed is not None,
+                    source_first_rgba_pixels=65536,new_renders=0)
     (out/"summary.json").write_bytes(pre.enc(result)+b"\n")
     print(json.dumps(result,sort_keys=True))
 
@@ -172,13 +211,18 @@ if __name__=="__main__":
     p.add_argument("--mode",choices=("produce","consume","both"),default="both")
     p.add_argument("--transfer",type=Path)
     p.add_argument("--sha")
+    p.add_argument("--attestation",type=Path)
+    p.add_argument("--attestation-sha")
     a=p.parse_args()
+    if bool(a.attestation)!=bool(a.attestation_sha):
+        p.error("attestation and externally pinned SHA-256 must be supplied together")
+    observed=read_attestation(a.attestation,a.attestation_sha) if a.attestation else None
     a.out.mkdir()
     if a.mode=="consume":
-        consume(a.out,a.archive,a.transfer,a.sha)
+        consume(a.out,a.archive,a.transfer,a.sha,observed)
     else:
-        pin=produce(a.out,a.archive)
+        pin=produce(a.out,a.archive,observed)
         if a.mode=="both":
-            consume(a.out,a.archive,a.out,pin)
+            consume(a.out,a.archive,a.out,pin,observed)
         else:
             print(pin)

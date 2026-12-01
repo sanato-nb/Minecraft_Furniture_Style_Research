@@ -124,6 +124,11 @@ def write(db,root,scope,attempt,plan,ordinal,raw,*,inject=False):
                      (scope,item["requirement_id"]))
         req((rule["unit_id"],rule["task_id"])==(case["unit_id"],at["task_id"]),"verification requirement drift")
         reader = pre.reader(root)
+        if "environment_evidence_id" in plan:
+            env_id=plan["environment_evidence_id"]
+            C.require_evidence(db,env_id,reader)
+            environment=C.one(db,"SELECT * FROM evidence_item WHERE evidence_id=?",(env_id,))
+            req(digest(json.loads(reader(environment)))==config["environment_sha256"],"environment evidence digest")
         position = C.validate_checkpoint(db,scope,attempt,reader)
         frame = item.get("frame")
         evidence = item.get("oracle_evidence")
@@ -140,6 +145,9 @@ def write(db,root,scope,attempt,plan,ordinal,raw,*,inject=False):
                 req(check["case_id"]==cid and check["input_sha256"]==digest(prepared)
                     and check["identity"]==config and check["png_sha256"]==frame["png_sha256"]
                     and check["actual_rgba_sha256"]==metrics["rgba_sha256"],"oracle binding")
+                if "source_sha256" in check:
+                    req(check["source_sha256"]=={p:v["sha256"] for p,v in prepared["pins"].items()},
+                        "oracle source pin drift")
                 full,internal=check["mismatches"],check["interior_mismatches"]
                 req(type(full)==type(internal)==int and 0<=internal<=full<=65536,"oracle count")
                 expect=check["expected_rgba_sha256"]
