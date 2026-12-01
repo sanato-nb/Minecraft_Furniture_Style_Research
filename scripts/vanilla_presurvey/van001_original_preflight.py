@@ -36,6 +36,17 @@ CASES = [
 ]
 
 
+FIRST_FRAME_CASES = {
+    "assets/minecraft/models/block/blast_furnace_on.json": "e83fe219dc5ad19f610c2861fdf80f0e925dae6430fb64b27a5e0f1b85e950ea",
+    "assets/minecraft/models/block/magma_block.json": "d8d22d64ca1192a213d8a31fa0be0d88f20e31b151968d44135abc51e22b041e",
+}
+
+
+def first_frame_start(index, progress):
+    require(type(index) is int and index == 0 and type(progress) is int and progress == 0,
+            "independent static first frame start")
+
+
 def digest(raw):
     return sha256(raw).hexdigest()
 
@@ -58,7 +69,7 @@ def matches(condition,values):
     return True
 
 
-def reference(slot,read):
+def reference(slot,read,*,static_first_frame=False):
     group,path,key=slot["group"],slot["path"],slot["key"]
     def doc(p):
         return json.loads(read(p))
@@ -112,19 +123,31 @@ def reference(slot,read):
                     rgba=b"".join(bytes(row) for row in rows)
                     meta=read(p+".mcmeta",optional=True)
                     if meta:
-                        animation=json.loads(meta)["animation"]
-                        require(not animation.get("interpolate",False),"independent interpolation")
+                        metadata=json.loads(meta)
+                        require(set(metadata)=={"animation"} and isinstance(metadata["animation"],dict),
+                                "independent metadata scope")
+                        animation=metadata["animation"]
+                        require(set(animation)<={"width","height","frametime","frames","interpolate"},
+                                "independent animation fields")
+                        interpolate=animation.get("interpolate",False)
+                        require(type(interpolate) is bool and (not interpolate or static_first_frame),
+                                "independent interpolation")
                         fw=animation.get("width",w if "height" in animation else min(w,h))
                         fh=animation.get("height",h if "width" in animation else min(w,h))
                         first=(animation.get("frames") or [0])[0]
                         index=first["index"] if isinstance(first,dict) else first
-                        require(w%fw==h%fh==0 and 0<=index<(w//fw)*(h//fh),"independent frame bounds")
+                        if interpolate:
+                            first_frame_start(index,0)
+                        require(type(index) is int and fw>0 and fh>0 and
+                                w%fw==h%fh==0 and 0<=index<(w//fw)*(h//fh),"independent frame bounds")
                         row,col=divmod(index,w//fw)
                         x0,y0=col*fw,row*fh
                         rgba=b"".join(rgba[(j*w+col*fw)*4:(j*w+(col+1)*fw)*4] for j in range(row*fh,(row+1)*fh))
                         w,h=fw,fh
                     dimensions[p]=dict(size=[w,h],source_size=source_size,first_playback_index=index,
                                        frame_rect=[x0,y0,w,h],rgba_sha256=digest(rgba))
+                    if static_first_frame and meta and interpolate:
+                        dimensions[p].update(interpolate_declared=True, interpolation_progress=0)
                     textures[p]=list(zip(*(rgba[i::4] for i in range(4))))
                 _,uv,positions=state.reference(e,direction,x,y,lock)
                 faces.append(dict(texture=p,uv=[[u,1-v] for u,v in uv],
@@ -186,6 +209,48 @@ def shape_controls(record, ref):
     return checked
 
 
+def first_frame_controls(slot, read, record, ref):
+    from copy import deepcopy
+
+    target=next(p for p,v in ref["materials"].items() if v.get("interpolate_declared"))
+    sidecar=target+".mcmeta"
+
+    def altered_metadata(change):
+        def modified(path, optional=False):
+            raw=read(path,optional)
+            if path==sidecar:
+                meta=json.loads(raw)
+                change(meta)
+                return models.enc(meta)
+            return raw
+        return modified
+
+    def altered_record(key,value):
+        trial=deepcopy(record)
+        trial["materials"][target][key]=value
+        return trial
+
+    checks=(
+        ("index",lambda:reference(slot,altered_metadata(lambda m:m["animation"].update(frames=[1,0])),
+                                  static_first_frame=True)),
+        ("position",lambda:check_geometry(altered_record("frame_rect",[1,0,*ref["materials"][target]["size"]]),ref)),
+        ("different_frame",lambda:check_geometry(altered_record("rgba_sha256","0"*64),ref)),
+        ("progress",lambda:check_geometry(altered_record("interpolation_progress",1),ref)),
+        ("expectation",lambda:check_geometry(record,dict(ref,materials={}))),
+        ("metadata",lambda:reference(slot,altered_metadata(lambda m:m.update(texture={"unknown":True})),
+                                     static_first_frame=True)),
+    )
+    passed=[]
+    for name, check in checks:
+        try:
+            check()
+        except ValueError:
+            passed.append(name)
+        else:
+            raise ValueError("static first frame negative accepted "+name)
+    return passed
+
+
 def run(args):
     require(digest(args.jar.read_bytes())==JAR and digest(args.scope.read_bytes())==SCOPE,"source archive pin")
     with ZipFile(args.scope) as z:
@@ -195,6 +260,10 @@ def run(args):
     table={bridge.digest([s[k] for k in ("group","path","key","view")]):s for s in slots}
     require(len(table)==len(slots) and all(k==s["case_id"] for k,s in table.items()),"slot identity")
     selected=[table[bridge.digest([g,"assets/minecraft/"+p,k,v])] for g,p,k,v in CASES]
+    if args.first_frame_render:
+        selected=[table[cid] for cid in FIRST_FRAME_CASES.values()]
+        require(all((s["path"],s["group"],s["key"],s["view"])==(path,"MODEL","canonical","ISO_NE")
+                    for path,s in zip(FIRST_FRAME_CASES,selected,strict=True)),"first frame case lock")
     queue,previous=queue_positions(args,slots,selected) if args.writer else ({},None)
     writer=None
     with tempfile.TemporaryDirectory() as tmp,ZipFile(args.jar) as jar:
@@ -213,7 +282,7 @@ def run(args):
             raw=read(name)
             p=models.ROOT/name
             p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(raw)
-        basic_load=material_loader(materials,static_first_frame=args.static_first_frame_candidate)
+        basic_load=material_loader(materials,static_first_frame=args.static_first_frame_candidate or args.first_frame_render)
         saved={}
         issues={}
         def load(tp,pin):
@@ -231,6 +300,8 @@ def run(args):
         refs={}
         prepared={}
         checks=[]
+        frame_checks={}
+        frame_sources={}
         wanted={v["case_id"] for v in selected}
         for slot in (slots if args.all else selected):
             try:
@@ -247,12 +318,17 @@ def run(args):
                 summaries[cid]=dict(path=slot["path"],view=slot["view"],group=slot["group"],key=slot["key"],status=status)
                 prepared[cid]=rec
                 if rec and rec["status"]=="READY_BOUNDED_INPUT_ONLY":
-                    ref,tex=reference(slot,read)
+                    ref,tex=reference(slot,read,static_first_frame=args.first_frame_render)
                     check_geometry(rec,ref)
                     if not checks:
                         checks=shape_controls(rec,ref)
+                    if args.first_frame_render:
+                        frame_checks[cid]=first_frame_controls(slot,read,rec,ref)
+                        frame_sources[cid]={p:v for p,v in ref["materials"].items() if v.get("interpolate_declared")}
                     records[cid]=rec;refs[cid]=ref,tex
                     summaries[cid].update(faces=len(rec["faces"]),sources={p:r["sha256"] for p,r in rec["pins"].items()})
+        if args.first_frame_render:
+            require(len(refs)==2 and all(len(v)==1 for v in frame_sources.values()),"two static first-frame references")
         renders={}
         if args.lock:
             from van001_render_readiness_evidence import LOCK,MANIFEST
@@ -307,7 +383,8 @@ def run(args):
     result=dict(source_sha256=JAR,source_verified_count=len(pins),slot_denominator=len(slots),processed_slots=sum(counter.values()),
         preparation_status=dict(counter),registered_cases=summaries,source_first_cases=len(refs),renders=renders,runtime=runtime,
         production_batches=0,media_transferred=False,writer=writer,oracle_controls=checks,
-        static_first_frame_candidate=args.static_first_frame_candidate)
+        static_first_frame_candidate=args.static_first_frame_candidate,
+        first_frame_render=args.first_frame_render,first_frame_controls=frame_checks,first_frame_sources=frame_sources)
     (args.out/"summary.json").write_bytes(models.enc(result)+b"\n")
     if args.all:
         (args.out/"slots.jsonl").write_bytes(b"".join(models.enc(row)+b"\n" for row in rows))
@@ -321,6 +398,7 @@ if __name__=="__main__":
     parser.add_argument("--all",action="store_true")
     parser.add_argument("--lock",type=Path)
     parser.add_argument("--writer",action="store_true")
+    parser.add_argument("--first-frame-render",action="store_true")
     parser.add_argument("--static-first-frame-candidate",action="store_true")
     parser.add_argument("--plan",type=Path)
     parser.add_argument("--previous",type=Path)
@@ -331,4 +409,7 @@ if __name__=="__main__":
         parser.error("--writer requires the bounded run and all OCI/plan/prior pins")
     if args.static_first_frame_candidate and (not args.all or args.lock or args.writer):
         parser.error("the static first-frame candidate is read-only and requires --all")
+    if args.first_frame_render and (args.all or args.writer or args.static_first_frame_candidate or
+                                    not all((args.lock,args.config,args.archive_sha256))):
+        parser.error("--first-frame-render requires approved OCI and the two-case isolated trial")
     run(args)

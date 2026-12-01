@@ -52,7 +52,7 @@ def material_loader(target, *, static_first_frame=False):
         hold(kind in ("OPAQUE","BINARY"),"PARTIAL_ALPHA_SORTING_UNSUPPORTED")
         hold(alpha["opaque"]>0,"ALL_TRANSPARENT_UNSUPPORTED")
         dest=target/tp;dest.parent.mkdir(parents=True,exist_ok=True);frame.save(dest,format="PNG")
-        return dict(path=tp,sha256=sha(dest.read_bytes()),rgba_sha256=sha(ref),size=[fw,fh],source_sha256=sha(raw),metadata_sha256=meta["sha256"] if meta else None,source_size=[w,h],first_playback_index=index,first_duration_ticks=seq[0][1],declared_schedule=seq,frame_rect=[x,y,fw,fh],alpha_class=kind,alpha_counts=alpha,runtime_animation=False)
+        return dict(path=tp,sha256=sha(dest.read_bytes()),rgba_sha256=sha(ref),size=[fw,fh],source_sha256=sha(raw),metadata_sha256=meta["sha256"] if meta else None,source_size=[w,h],first_playback_index=index,first_duration_ticks=seq[0][1],declared_schedule=seq,interpolate_declared=interp,interpolation_progress=0,frame_rect=[x,y,fw,fh],alpha_class=kind,alpha_counts=alpha,runtime_animation=False)
     return load
 
 def fixtures(out):
