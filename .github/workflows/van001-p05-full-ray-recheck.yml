@@ -1,0 +1,44 @@
+name: VAN-001 P05 independent full ray readback
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/van001-p05-full-ray-recheck.yml'
+      - 'scripts/vanilla_presurvey/van001_p05_full_ray_readback.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  full-ray:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - run: |
+          python -m pip install --require-hashes --no-deps -r scripts/vanilla_presurvey/van001_cpu_image_requirements.txt
+          python -m pip install --no-deps 'pypng==0.20220715.0' 'Pillow==11.3.0'
+      - name: Verify pinned procedural artifact ZIPs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for id in 15393669556 15410327277; do
+            curl --fail --silent --show-error --location \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" \
+              --output "$RUNNER_TEMP/$id.zip"
+          done
+          python scripts/vanilla_presurvey/van001_p05_full_ray_readback.py \
+            "$RUNNER_TEMP/15393669556.zip" "$RUNNER_TEMP/15410327277.zip" "$RUNNER_TEMP/full-ray.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: van001-p05-independent-full-ray
+          path: ${{ runner.temp }}/full-ray.json
+          retention-days: 30
