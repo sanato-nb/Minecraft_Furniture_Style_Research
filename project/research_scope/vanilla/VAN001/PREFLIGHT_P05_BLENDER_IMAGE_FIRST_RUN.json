@@ -1,0 +1,155 @@
+{
+  "benchmark": "Original fixed stamp-control fixture, Linux amd64, Blender 4.0.2. Independent image builds run before same-image transport retry.",
+  "proof": {
+    "commit": "00b31c7d3e53c44a5c7b313c9e5e9e65ef05d73b",
+    "run": 46562995767,
+    "jobs": {
+      "a": 142354919967,
+      "b": 142354920592,
+      "compare": 142357836912
+    },
+    "archive_digests": [
+      {
+        "id": 15446791912,
+        "name": "van001-blender-image-a",
+        "digest": "sha256:8fd73c7116d7b8320a01bf652b07c3ce91fa790639a78c8a70951b65064cf028"
+      },
+      {
+        "id": 15445729914,
+        "name": "van001-blender-image-b",
+        "digest": "sha256:156f383f40b71c40b84a250efafde4f28fafae577e53b5ebb7b4f97406a7bb35"
+      }
+    ]
+  },
+  "historical_sndfile": {
+    "candidate_package": "1.2.2-1ubuntu5.24.04.1",
+    "drift_package": "1.2.2-1ubuntu5.24.04.2",
+    "candidate_job": 141723171479,
+    "drift_job": 142322834002,
+    "legacy_runtime_gate": "HOLD"
+  },
+  "first_run": {
+    "control_counts": [
+      10,
+      10
+    ],
+    "devices": [
+      {
+        "backend_type_get": "OPENGL",
+        "device_type_get": "SOFTWARE",
+        "renderer_get": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "vendor_get": "Mesa",
+        "version_get": "4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5"
+      },
+      {
+        "backend_type_get": "OPENGL",
+        "device_type_get": "SOFTWARE",
+        "renderer_get": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "vendor_get": "Mesa",
+        "version_get": "4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5"
+      }
+    ],
+    "frames": {
+      "assembly_0.png": {
+        "pixel_mismatches": 0,
+        "png": true,
+        "rgba": true
+      },
+      "assembly_1.png": {
+        "pixel_mismatches": 0,
+        "png": true,
+        "rgba": true
+      },
+      "plane_0.png": {
+        "pixel_mismatches": 0,
+        "png": true,
+        "rgba": true
+      },
+      "plane_1.png": {
+        "pixel_mismatches": 0,
+        "png": true,
+        "rgba": true
+      }
+    },
+    "hosts": [
+      {
+        "arch": "x86_64",
+        "cpu": {
+          "flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq monitor vmx ssse3 fma cx16 pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16 wbnoinvd ida arat vnmi avx512vbmi umip pku ospke waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg tme avx512_vpopcntdq rdpid bus_lock_detect cldemote movdiri movdir64b md_clear serialize amx_bf16 avx512_fp16 amx_tile amx_int8 flush_l1d arch_capabilities",
+          "model name": "Intel(R) Xeon(R) 6975P-C",
+          "vendor_id": "GenuineIntel"
+        },
+        "kernel": "7.0.0-1018-aws"
+      },
+      {
+        "arch": "x86_64",
+        "cpu": {
+          "flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl tsc_reliable nonstop_tsc cpuid extd_apicid aperfmperf tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves user_shstk clzero xsaveerptr rdpru arat npt nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold v_vmsave_vmload umip vaes vpclmulqdq rdpid fsrm",
+          "model name": "AMD EPYC 7763 64-Core Processor",
+          "vendor_id": "AuthenticAMD"
+        },
+        "kernel": "7.0.0-1020-azure"
+      }
+    ],
+    "images": [
+      "sha256:e18faaf9699f6b11fe1d67b88b4c6e5c0dd4b18c3851c8f3206d0f82de6885d4",
+      "sha256:2ec665bb654cd8eed0028b529da91cd6a49aa478988598840dde5e9292f0eba4"
+    ],
+    "jobs": [
+      "a",
+      "b"
+    ],
+    "legacy_ldd": [
+      {
+        "common": 337,
+        "matching": 314,
+        "total": 339
+      },
+      {
+        "common": 337,
+        "matching": 314,
+        "total": 339
+      }
+    ],
+    "libraries": [
+      339,
+      339
+    ],
+    "new_minecraft_renders": 0,
+    "package_archives": [
+      343,
+      343
+    ],
+    "packages": [
+      430,
+      430
+    ],
+    "pixels": 65536,
+    "png_equal": 4,
+    "render_ids_equal": 4,
+    "rgba_equal": 4,
+    "same_oci_manifest": false,
+    "same_render_device": true,
+    "sndfile": [
+      {
+        "observed": "3b9c4be9dab1c1fa6c0d9b9936946f07f02525f93b43fb1ee2112dd3fe70858d",
+        "packages": [
+          "libsndfile1:amd64\t1.2.2-1ubuntu5.24.04.1\tamd64"
+        ],
+        "previous": "3b9c4be9dab1c1fa6c0d9b9936946f07f02525f93b43fb1ee2112dd3fe70858d"
+      },
+      {
+        "observed": "3b9c4be9dab1c1fa6c0d9b9936946f07f02525f93b43fb1ee2112dd3fe70858d",
+        "packages": [
+          "libsndfile1:amd64\t1.2.2-1ubuntu5.24.04.1\tamd64"
+        ],
+        "previous": "3b9c4be9dab1c1fa6c0d9b9936946f07f02525f93b43fb1ee2112dd3fe70858d"
+      }
+    ],
+    "strict_legacy_pass": false,
+    "user_space_lock_difference": [
+      "image"
+    ]
+  },
+  "next_operation": "Use one OCI build with hash-verified Docker archive transport in GitHub Actions cache. Local checkout contains only synthetic probe code, wheels and public packages. Compare still rejects unexpected runtime fingerprint or OCI differences."
+}
