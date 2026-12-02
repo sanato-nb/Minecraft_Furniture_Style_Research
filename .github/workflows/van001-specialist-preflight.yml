@@ -1,7 +1,7 @@
 name: VAN-001 specialist renderer preflight
 on:
-  push:
-    branches: [work/tv001-offline-render-pilot-20261127]
+  pull_request:
+    branches: [main]
     paths:
       - '.github/workflows/van001-specialist-preflight.yml'
       - 'scripts/vanilla_presurvey/specialist/**'
@@ -12,11 +12,13 @@ permissions:
   actions: read
 jobs:
   compare:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.number == 139
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
           sparse-checkout: |
             scripts/vanilla_presurvey

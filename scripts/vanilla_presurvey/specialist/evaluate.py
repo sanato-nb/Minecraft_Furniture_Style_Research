@@ -257,10 +257,53 @@ def run(jar_path, scope, out, plan_path=None):
     print(json.dumps(counts,sort_keys=True))
 
 
+def applicability(jar_path, scope, out, baseline):
+    original.require(digest(jar_path.read_bytes())==original.JAR and
+                     digest(scope.read_bytes())==original.SCOPE, "applicability archive pins")
+    with ZipFile(scope) as z:
+        slots=list(map(json.loads,z.open("render_slots.jsonl")))
+    original.require(len(slots)==15284 and len({s["case_id"] for s in slots})==15284,"slot census")
+    with ZipFile(jar_path) as jar:
+        requests=[dict(id=s["case_id"], inspect=True, models=models(s,jar.read)) for s in slots]
+    with tempfile.TemporaryDirectory(prefix="van001-specialist-census-") as tmp:
+        work=Path(tmp)
+        manifest=work/"input.json"
+        manifest.write_text(json.dumps(requests))
+        subprocess.run(["node",str(ROOT/"run.mjs"),str(jar_path.resolve()),str(manifest),tmp],check=True,timeout=300)
+        runtime=json.loads((work/"execution.json").read_bytes())
+    rows=runtime.pop("rows")
+    original.require([r["id"] for r in rows]==[s["case_id"] for s in slots], "slot census order")
+    original.require(all("status" in r for r in rows),"applicability resolution failure")
+    out.mkdir(parents=True,exist_ok=True)
+    if baseline:
+        raw=baseline.read_bytes()
+        original.require(digest(raw)=="41904d38d28ea985a479688d512beb33622218fd25d5e40edab976b952f94ab7",
+                         "historical applicability transport pin")
+        with ZipFile(baseline) as z:
+            prior=list(map(json.loads,z.open("audit/candidate/slots.jsonl")))
+        original.require([r["case_id"] for r in prior]==[r["id"] for r in rows],"historical census order")
+        for before,after in zip(prior,rows,strict=True):
+            after["prior_blender"]=before["status"]
+    counts=dict(Counter(r["status"] for r in rows))
+    held_counts=dict(Counter(r["status"] for r in rows
+                            if r.get("prior_blender","READY_BOUNDED_INPUT_ONLY")!="READY_BOUNDED_INPUT_ONLY"))
+    (out/"slots.jsonl").write_text("".join(json.dumps(r,sort_keys=True)+"\n" for r in rows))
+    summary=dict(counts=counts,prior_blender_hold_counts=held_counts,total=len(rows),runtime=runtime,
+                 meaning="DECLARATION_PRECHECK_NOT_RENDER_OR_ACCURACY",media_transferred=False,
+                 production_batches=0,rendered=0)
+    (out/"summary.json").write_text(json.dumps(summary,sort_keys=True,indent=2)+"\n")
+    print(json.dumps(counts,sort_keys=True))
+
+
 if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
     for name in ("jar","scope","out"):
         cli.add_argument("--"+name,type=Path,required=True)
     cli.add_argument("--plan",type=Path)
+    cli.add_argument("--applicability",action="store_true")
+    cli.add_argument("--baseline",type=Path)
     a=cli.parse_args()
-    run(a.jar,a.scope,a.out,a.plan)
+    if a.applicability:
+        applicability(a.jar,a.scope,a.out,a.baseline)
+    else:
+        run(a.jar,a.scope,a.out,a.plan)

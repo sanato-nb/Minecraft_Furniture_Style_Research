@@ -129,8 +129,43 @@ try {
       return { id: item.id, actualCamera, models, triangles, nonNearest, firstFrames,
         materialFlags, positions: [...positions.values()], png: btoa(binary), ms: performance.now() - began };
     }
+    const inspected = new Map();
+    async function inspect(ref) {
+      const key = ref.model;
+      if (!inspected.has(key)) {
+        const model = await BMR.resolveModelData(assets, { model:key, type:"block" });
+        const elements = model?.elements ?? [];
+        const slots = model?.textures ?? {};
+        let abstract = false, missing = false;
+        for (const e of elements) {
+          for (const face of Object.values(e.faces)) {
+            let texture = face.texture;
+            const seen = new Set();
+            while (typeof texture === "string" && texture.startsWith("#")) {
+              if (seen.has(texture)) break;
+              seen.add(texture);
+              texture=slots[texture.slice(1)];
+            }
+            if (typeof texture !== "string" || texture.startsWith("#")) abstract = true;
+            else {
+              const [namespace, path] = texture.includes(":") ? texture.split(":") : ["minecraft",texture];
+              if (!await assets[0].read("assets/"+namespace+"/textures/"+path+".png")) missing = true;
+            }
+          }
+        }
+        inspected.set(key,!elements.length ? "NO_GEOMETRY" : abstract ? "ABSTRACT_MODEL"
+          : missing ? "INPUT_UNSUPPORTED" : "INPUT_SUPPORTED");
+      }
+      return inspected.get(key);
+    }
     for (const item of cases) {
-      try { rows.push(await trial(item)); }
+      try {
+        if (item.inspect) {
+          const declarations=[...new Set(await Promise.all(item.models.map(inspect)))];
+          const status=declarations.length===1 ? declarations[0] : "HOLD";
+          rows.push({id:item.id, status});
+        } else rows.push(await trial(item));
+      }
       catch (error) { rows.push({ id: item.id, error: String(error) }); }
     }
     return { gpu, rows, browserHeap: performance.memory?.usedJSHeapSize ?? null };
