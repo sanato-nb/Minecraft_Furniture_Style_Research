@@ -1,0 +1,134 @@
+name: VAN-001 approved OCI cache inventory
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/van001-approved-oci-inventory.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    if: github.repository == 'sanato-nb/Minecraft_Furniture_Style_Research' && (github.event_name == 'workflow_dispatch' || github.event.pull_request.number == 139)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      CHECKED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+      ARCHIVE_SHA: 2ed8f2b077fb4fbca6940ed613bd09d3bb5b1f96eca5c2d906aa130dd6d88024
+      MANIFEST_SHA: 09331cb77ffc7d180e418606ae0484556d05a16202cc20f55c66fc5ce6e37fe6
+      CONFIG: sha256:8f441826c6dc85cc1d89810aa50909d353fd0359314b55c73fd73ad22138928d
+      LOCK_SHA: fe50c306359bb3d58a3d453b7572b0c774ce4c1b46e7d31656e96ef279b07592
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.CHECKED_HEAD }}
+          persist-credentials: false
+          sparse-checkout: scripts/vanilla_presurvey/blender_image
+      - uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/handoff
+          key: van001-p05-blender-46564090521-1
+          fail-on-cache-miss: true
+      - name: Validate cached image and fixed runtime identity without rebuilding
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(stat -c %s "$RUNNER_TEMP/handoff/image.tar")" = 462835712
+          printf '%s  %s\n%s  %s\n%s  %s\n' \
+            "$ARCHIVE_SHA" "$RUNNER_TEMP/handoff/image.tar" \
+            "$MANIFEST_SHA" "$RUNNER_TEMP/handoff/oci-manifest.json" \
+            "$LOCK_SHA" "$GITHUB_WORKSPACE/scripts/vanilla_presurvey/blender_image/approved-runtime-lock.json" | sha256sum --check --strict
+          python - <<'PY'
+          import os,json
+          from pathlib import Path
+          p=Path(os.environ['RUNNER_TEMP'])/'handoff/oci-manifest.json'
+          assert json.loads(p.read_bytes())['config']['digest']==os.environ['CONFIG']
+          PY
+          docker load --input "$RUNNER_TEMP/handoff/image.tar"
+          test "$(docker image inspect --format '{{.Id}}' "$CONFIG")" = "$CONFIG"
+          echo 'EXACT_APPROVED_OCI_CACHE_RESTORED: 462835712 bytes'
+      - name: Inventory installed software and license-notice evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/inventory"
+          docker run --rm -i --network none --read-only --tmpfs /tmp \
+            --entrypoint /usr/local/bin/python3.12 "$CONFIG" - > "$RUNNER_TEMP/inventory/software.json" <<'PY'
+          import hashlib, importlib.metadata as md, json, os, re, subprocess, sys, sysconfig
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          def sha(raw): return hashlib.sha256(raw).hexdigest()
+          def file_info(p):
+              raw=p.read_bytes()
+              return {"path":str(p),"bytes":len(raw),"sha256":sha(raw)}
+          def license_fields(text):
+              return sorted(set(re.findall(r"(?m)^License:\s*([^\r\n]+)",text)))
+          meta=Path("/opt/p05")
+          expected={
+              "packages.tsv":"702e4080285c7c95642e61dfe1fd47a58791e4ba972dfba70eaf44789333bdd8",
+              "debs.sha256":"de5d40f8378a2b0d6207b26d39be3432f7fc87b6fc8fab375a5538be5b0df7ee",
+              "apt-policy.txt":"93d547690030d0ad2bf2d1d0fa4bd6a16d23dc014dc37c300459a09924b218b2",
+              "requirements.txt":"86fce05b9bc357ee3ab868f4503026c6bb8245e6bd179c85cf766edf87101e18",
+          }
+          assert all(sha((meta/k).read_bytes())==v for k,v in expected.items())
+          raw=(meta/"packages.tsv").read_text()
+          current=subprocess.check_output(["dpkg-query","-W","-f=${binary:Package}\\t${Version}\\t${Architecture}\\n"],text=True)
+          # Compare the inventory as a set, not the locale-specific sort order.
+          assert sorted(raw.splitlines())==sorted(current.splitlines())
+          packages=[]
+          for row in raw.splitlines():
+              name,version,arch=row.split("\t")
+              candidates=[Path("/usr/share/doc")/name/"copyright",Path("/usr/share/doc")/name.split(":")[0]/"copyright"]
+              p=next((x for x in candidates if x.is_file()),None)
+              record={"name":name,"version":version,"architecture":arch,"notice_present":p is not None}
+              if p:
+                  info=file_info(p)
+                  info["declared_license_fields"]=license_fields(p.read_text(errors="replace"))
+                  record["notice"]=info
+              packages.append(record)
+          wheels=[]
+          for p in sorted((meta/"wheels").glob("*.whl")):
+              with ZipFile(p) as z:
+                  notices=[{"path":n,"sha256":sha(z.read(n)),"bytes":len(z.read(n))}
+                           for n in z.namelist() if not n.endswith("/") and re.search(r"(?i)(?:^|/)(?:licen[sc]e|copying|notice|copyright)[^/]*$",n)]
+                  names=[n for n in z.namelist() if n.endswith(".dist-info/METADATA")]
+                  assert len(names)==1
+                  metadata=z.read(names[0]).decode(errors="replace")
+                  fields=[line for line in metadata.splitlines() if line.startswith(("License:","License-Expression:","License-File:","Classifier: License"))]
+                  wheels.append({**file_info(p),"notice_members":notices,"declared_license_metadata":fields})
+          python_dist=[]
+          for d in sorted(md.distributions(),key=lambda x:(x.metadata.get("Name") or "").lower()):
+              names=[str(f) for f in (d.files or []) if re.search(r"(?i)(?:^|/)(?:licen[sc]e|copying|notice|copyright)[^/]*$",str(f))]
+              python_dist.append({"name":d.metadata.get("Name"),"version":d.version,"license":d.metadata.get("License"),"license_expression":d.metadata.get("License-Expression"),"notice_paths":names})
+          python_license=[file_info(p) for p in [Path(sysconfig.get_path("stdlib"))/"LICENSE.txt",Path("/usr/local/LICENSE")] if p.is_file()]
+          markers=[]
+          visited=0
+          for root,dirs,files in os.walk("/",followlinks=False):
+              if root=="/":
+                  dirs[:]=[d for d in dirs if d not in {"proc","sys","dev","run","tmp"}]
+              for name in files:
+                  visited+=1
+                  p=str(Path(root)/name)
+                  low=p.lower()
+                  if name.lower().endswith((".jar",".mcmeta")) or "/assets/minecraft/" in low or "/.minecraft/" in low or "/1.21.11/" in low:
+                      markers.append(p)
+          report={"status":"INVENTORY_ONLY_NOT_RIGHTS_APPROVAL","packages":packages,"wheels":wheels,"python_distributions":python_dist,"python_runtime_license_files":python_license,"filesystem_marker_scan":{"files_visited":visited,"candidate_paths":markers,"limit":"Filename and path markers only; does not prove absence of embedded game assets."},"counts":{"packages":len(packages),"notice_present":sum(p["notice_present"] for p in packages),"notice_missing":sum(not p["notice_present"] for p in packages),"packages_with_structured_license_fields":sum(bool(p.get("notice",{}).get("declared_license_fields")) for p in packages),"downloaded_debs":len((meta/"debs.sha256").read_text().splitlines()),"wheels":len(wheels),"python_distributions":len(python_dist),"game_marker_candidates":len(markers)},"metadata_hashes":expected,"transfer_authorized":False,"archive_transferred":False}
+          print(json.dumps(report,sort_keys=True,indent=2))
+          PY
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ['RUNNER_TEMP'])/'inventory/software.json'
+          j=json.loads(p.read_bytes())
+          print('OCI_SOFTWARE_INVENTORY',json.dumps(j['counts'],sort_keys=True))
+          print('NOTICE_MISSING',json.dumps([x['name'] for x in j['packages'] if not x['notice_present']]))
+          print('GAME_MARKERS',json.dumps(j['filesystem_marker_scan']['candidate_paths']))
+          assert j['transfer_authorized'] is False and j['archive_transferred'] is False
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: van001-approved-oci-software-inventory
+          path: ${{ runner.temp }}/inventory/software.json
+          if-no-files-found: error
+          retention-days: 30
