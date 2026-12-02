@@ -129,6 +129,7 @@ try {
       return { id: item.id, actualCamera, models, triangles, nonNearest, firstFrames,
         materialFlags, positions: [...positions.values()], png: btoa(binary), ms: performance.now() - began };
     }
+    const sourcePack = cases.some(item => item.inspect) ? await BMR.zipAssets(official) : null;
     const inspected = new Map();
     async function inspect(ref) {
       const key = ref.model;
@@ -149,7 +150,7 @@ try {
             if (typeof texture !== "string" || texture.startsWith("#")) abstract = true;
             else {
               const [namespace, path] = texture.includes(":") ? texture.split(":") : ["minecraft",texture];
-              if (!await assets[0].read("assets/"+namespace+"/textures/"+path+".png")) missing = true;
+              if (!await sourcePack.read("assets/"+namespace+"/textures/"+path+".png")) missing = true;
             }
           }
         }
