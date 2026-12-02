@@ -1,0 +1,103 @@
+name: VAN-001 owner-approved exact OCI private export
+on:
+  pull_request:
+    types: [labeled]
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: van001-exact-oci-private-export
+  cancel-in-progress: false
+jobs:
+  export:
+    if: >-
+      github.repository == 'sanato-nb/Minecraft_Furniture_Style_Research' &&
+      github.event.pull_request.number == 139 &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.head.ref == 'work/tv001-offline-render-pilot-20261127' &&
+      github.event.label.name == 'van001-private-oci-export' &&
+      github.actor == 'sanato-nb' &&
+      github.triggering_actor == 'sanato-nb'
+    environment: van001-private-transfer
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      DESTINATION: sanato-nb/Minecraft_Furniture_Research_Storage
+      TAG: van001-blender-oci-2ed8f2b077fb
+      ARCHIVE_SHA: 2ed8f2b077fb4fbca6940ed613bd09d3bb5b1f96eca5c2d906aa130dd6d88024
+      MANIFEST_SHA: 09331cb77ffc7d180e418606ae0484556d05a16202cc20f55c66fc5ce6e37fe6
+      CONFIG: sha256:8f441826c6dc85cc1d89810aa50909d353fd0359314b55c73fd73ad22138928d
+      LOCK_SHA: fe50c306359bb3d58a3d453b7572b0c774ce4c1b46e7d31656e96ef279b07592
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: a366bebadcf422e60511a4d60b27806a0f335e3d
+          persist-credentials: false
+          sparse-checkout: scripts/vanilla_presurvey/blender_image
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ runner.temp }}/handoff
+          key: van001-p05-blender-46564090521-1
+          fail-on-cache-miss: true
+      - name: Validate exact archive and create private-use provenance (no secret)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/export"
+          cd "$RUNNER_TEMP/handoff"
+          test "$(stat -c %s image.tar)" = 462835712
+          printf '%s  image.tar\n%s  oci-manifest.json\n' "$ARCHIVE_SHA" "$MANIFEST_SHA" | sha256sum --check --strict
+          cp "$GITHUB_WORKSPACE/scripts/vanilla_presurvey/blender_image/approved-runtime-lock.json" "$RUNNER_TEMP/export/runtime-lock.json"
+          printf '%s  %s\n' "$LOCK_SHA" "$RUNNER_TEMP/export/runtime-lock.json" | sha256sum --check --strict
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          root=Path(os.environ["RUNNER_TEMP"])
+          assert json.loads((root/"handoff/oci-manifest.json").read_bytes())["config"]["digest"]==os.environ["CONFIG"]
+          provenance={"purpose":"Same owner's private research backup only; not public redistribution","archive_sha256":os.environ["ARCHIVE_SHA"],"archive_bytes":462835712,"manifest_sha256":os.environ["MANIFEST_SHA"],"config":os.environ["CONFIG"],"runtime_lock_sha256":os.environ["LOCK_SHA"],"source_cache":"van001-p05-blender-46564090521-1","inventory_run":46863849343,"inventory_artifact":15594494028,"inventory_json_sha256":"54397ca0d07bb3b3dc5407ec2edcd17c684c39da66eb0c68e7f830ca1f36d5d8","inventory_summary":{"packages":430,"copyright_notice_present":430,"structured_license_fields":345,"unstructured_notices":85,"wheels":2,"game_filename_path_candidates":0},"rights_limit":"Keep the exact original software archive and all embedded notices. Inventory is not redistribution clearance; no public sharing or third-party distribution. Check each license and corresponding-source requirements before any wider use. No game JAR, derived PNG or mixed DB included in this transfer.","run":os.environ["GITHUB_RUN_ID"],"attempt":os.environ["GITHUB_RUN_ATTEMPT"]}
+          (root/"export/provenance.json").write_text(json.dumps(provenance,sort_keys=True,indent=2)+"\n")
+          PY
+      - name: Owner-approved exact software backup to private Release
+        env:
+          GH_TOKEN: ${{ secrets.VAN001_STORAGE_TOKEN }}
+          OWNER_ENABLE: ${{ vars.VAN001_TRANSFER_PROBE_ENABLED }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$OWNER_ENABLE" == yes && -n "$GH_TOKEN" ]]
+          repo="$DESTINATION"
+          test "$(gh api "repos/$repo" --jq .id)" = 1480560042
+          test "$(gh api "repos/$repo" --jq .private)" = true
+          test "$(gh api "repos/$repo" --jq .owner.login)" = sanato-nb
+          test "$(gh api "repos/$repo" --jq .default_branch)" = main
+          # Refuse broader collaborator access; if the API cannot verify it, fail closed.
+          collaborators="$(gh api --paginate "repos/$repo/collaborators?affiliation=all&per_page=100" --jq '.[].login')"
+          if printf '%s\n' "$collaborators" | grep -Ev '^(sanato-nb)?$' | grep -q .; then
+            echo 'Destination has additional collaborators; abort.'
+            exit 1
+          fi
+          target="$(gh api "repos/$repo/git/ref/heads/main" --jq .object.sha)"
+          [[ "$target" =~ ^[0-9a-f]{40}$ ]]
+          existing="$(gh api --paginate "repos/$repo/releases?per_page=100" --jq '.[] | select(.tag_name=="van001-blender-oci-2ed8f2b077fb") | .id')"
+          test -z "$existing" || { echo 'Release already exists, including draft; inspect, never overwrite.'; exit 1; }
+          gh release create "$TAG" "$RUNNER_TEMP/handoff/image.tar" "$RUNNER_TEMP/handoff/oci-manifest.json" "$RUNNER_TEMP/export/runtime-lock.json" "$RUNNER_TEMP/export/provenance.json" --repo "$repo" --target "$target" --draft --prerelease --title "VAN-001 approved software runtime private backup" --notes "Private owner-only backup. No game assets or mixed checkpoint. Public redistribution not authorized. Preserve software notices; archive SHA-256: $ARCHIVE_SHA"
+          rid="$(gh api --paginate "repos/$repo/releases?per_page=100" --jq '.[] | select(.tag_name=="van001-blender-oci-2ed8f2b077fb") | .id')"
+          [[ "$rid" =~ ^[0-9]+$ ]]
+          gh api "repos/$repo/releases/$rid/assets?per_page=100" > "$RUNNER_TEMP/export/assets.json"
+          python - <<'PY'
+          import hashlib,json,os
+          from pathlib import Path
+          root=Path(os.environ["RUNNER_TEMP"])
+          files={name:root/folder/name for name,folder in [("image.tar","handoff"),("oci-manifest.json","handoff"),("runtime-lock.json","export"),("provenance.json","export")]}
+          rows=json.loads((root/"export/assets.json").read_bytes())
+          assert len(rows)==4 and set(x["name"] for x in rows)==set(files)
+          for x in rows:
+              path=files[x["name"]]
+              with path.open("rb") as f: digest=hashlib.file_digest(f,"sha256").hexdigest()
+              assert x["state"]=="uploaded" and x["size"]==path.stat().st_size and x["digest"]=="sha256:"+digest, x["name"]
+              print("RELEASE_ASSET_MATCH",x["name"],x["size"],digest)
+          PY
+          test "$(gh api "repos/$repo" --jq .private)" = true
+          gh api --method PATCH "repos/$repo/releases/$rid" -F draft=false --jq '{id,tag_name,draft,prerelease}'
+          echo 'EXACT_OCI_PRIVATE_EXPORT_PASS; independent restore remains required.'
+          echo 'No Minecraft game assets, derived images or mixed checkpoint transferred.'
