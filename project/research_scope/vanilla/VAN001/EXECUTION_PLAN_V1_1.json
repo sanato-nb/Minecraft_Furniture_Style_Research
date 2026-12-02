@@ -144,7 +144,7 @@
       "id": "11-A",
       "name": "실행 준비 관문",
       "depends": [],
-      "work": "4원장+8세부원장 재생성, 입력 11 pin, 환경/코드 pin, 별도 연구 DB writer/재개/독립 oracle 사전검증",
+      "work": "4원장+8세부원장 재생성, 입력 11 pin, 환경/코드 pin, 별도 연구 DB writer/재개/독립 oracle 사전검증; 기존 전문 렌더러 제한 허용 범위 및 기존 연구 근거 승계 검수; 운영 채택 전 필수 관문 유지",
       "exit": "실패 시 본 연구 실행 차단"
     },
     {
@@ -180,7 +180,7 @@
       "depends": [
         "11-D"
       ],
-      "work": "RENDER 120배치, 15,284 슬롯",
+      "work": "RENDER 120배치, 15,284 슬롯; 승인된 백엔드와 검증된 기능 범위만 사용, 기존 결과 우선 재사용, 미지원 HOLD",
       "exit": "생성/정확성/미지원 독립 판정; 모든 슬롯 식별자 유지"
     },
     {
@@ -235,7 +235,7 @@
     },
     {
       "id": "P05",
-      "condition": "Blender/Pillow/Python 환경 고정 및 render ID·카메라·출력·정확성 결합, 2 Job 저장 검증. 렌더러 기존 한정 구현을 그대로 전수 승인 금지",
+      "condition": "선정 백엔드별 버전·환경·코드·설정 고정, render ID·카메라·출력·독립 정확성 결합, 2 Job 저장 검증. 기존 승인 Blender/Pillow/Python OCI 유지; 전문 렌더러는 제한 사전검증 후 별도 운영 채택. 기존 한정 구현 또는 선언 준비를 전수 승인 금지",
       "status": "NOT_EXECUTED"
     },
     {
@@ -266,7 +266,7 @@
       "stop_new_units_at_minutes": 35,
       "max_batches_per_job": 4,
       "checkpoint_every_unit_or_at_most_16": "atomic committed sub-batch; resume same fixed batch with next ordinal; no new denominator",
-      "render_process": "one Blender process per job, reuse between slots; recycle only on failure/memory guard; no per-model start",
+      "render_process": "one approved backend process per job or batch, reused between slots; recycle only on failure/memory guard; no per-model start; no silent fallback; Blender historical baseline retained",
       "retry_limit": 2,
       "retry_policy": "retry only transient errors, max 2 retries per unit per invocation; deterministic mismatch recorded FAIL and correction/retest separately"
     }
@@ -278,7 +278,21 @@
     "pillow": "pin exact version before preflight",
     "paid_ai": false,
     "game": false,
-    "config_lock_required": true
+    "config_lock_required": true,
+    "specialist_candidate": {
+      "backend": "bmr-webgl",
+      "version": "3.3.0",
+      "status": "BOUNDED_PREFLIGHT_ONLY",
+      "node": "24.22.3",
+      "chromium": "147.0.7727.0",
+      "software_renderer": "SwiftShader",
+      "package_lock_sha256": "b578273877c4c6b006b07396e75739e6ebcd169f04557a68ce7e0576cd0317ba",
+      "browser_binary_sha256": "bf7d8699042e0e1768ee136c19cf666371f74a39c8b6cfb246d15b3aa18c30ce",
+      "renderer_module_sha256": "78993bc1987038e45af1b170d9bd806123a2188cdfc57fad0177906458eafb1a",
+      "three_module_sha256": "ec3ddc3897ec75288b5502057456c471c2eb7d6e7cf36140d0a5224e94a1984b",
+      "bundled_sha256": "9b023a8b21c40f2ce6daea9739c858359c90994bf48289895b6f87e2630e1ce1",
+      "blockbench": "5.2.4 visual/editor only; not production backend"
+    }
   },
   "camera": {
     "coordinates": "MC x east, y up, z south; Blender (x,-z,y) /16; unit origin offset center; NE direction (1,1,-1) and SW (-1,1,1) in MC, normalized",
@@ -357,7 +371,7 @@
     "rules": "reconcile all fixed source/option/state/slot IDs; each applicable required check PASS and N/A supported by evidence for full PASS; unresolved required HOLD/PARTIAL/FAIL not erased; separate generation and visual accuracy; unknown semantic roles not structural failure; no generalization without independent cases",
     "zero_geometry_slots": 350,
     "zero_geometry_policy": "350 slots need explicit reason/disposition, never automatic N/A",
-    "blocked": "11-A actual prerequisites pending; no production or research approval; next request may authorize isolated preflight work only"
+    "blocked": "11-A official 3/6; v1.1 candidate only. P03/P05/P06 remain blocked. Separate approval for 11-B required."
   },
   "decisions": "batch sizes, camera and tolerance are operator-selected plan parameters, not measured performance; scope unchanged; first-frame render choice, frame analysis all; 8 subledger counts candidate, no actual semantic/visual research.",
   "supersedes_candidate": {
@@ -408,7 +422,215 @@
       "INPUT_UNSUPPORTED": "HOLD",
       "SPECIAL_RENDERER_REQUIRED": "HOLD",
       "FAIL": "FAIL"
-    }
+    },
+    "admission": {
+      "status": "CANDIDATE_POLICY_NOT_RUNTIME_ENFORCEMENT",
+      "source_review_blob": "fde2e182d18d979ee0e683e5d53e042e4805d6c1",
+      "evaluation_plan_blob": "9be58c57aca3d884446ed252c88030c022726e39",
+      "reference_commit": "4a1aca81b737d5a09e38bfd94d34f75d05e2c2aa",
+      "allowed_preflight_cases": [
+        {
+          "case_id": "06e0dd5bfd2fe6c09cb007636598591a0a073b9d4c11d40b405cd3451d3d46a1",
+          "path": "assets/minecraft/models/block/torch.json",
+          "view": "ISO_NE",
+          "group": "MODEL",
+          "disposition": "VERIFIED_BOUNDED",
+          "current_accuracy": "PARTIAL",
+          "use": "RESTRICTED_PREFLIGHT_ONLY"
+        },
+        {
+          "case_id": "1b97c056c88570849bc612e4e83e2262dfeb6ed7dd03bfc43c1ceb09c98e0a9a",
+          "path": "assets/minecraft/models/block/acacia_planks.json",
+          "view": "ISO_NE",
+          "group": "MODEL",
+          "disposition": "VERIFIED_BOUNDED",
+          "current_accuracy": "PARTIAL",
+          "use": "RESTRICTED_PREFLIGHT_ONLY"
+        },
+        {
+          "case_id": "544c1451d6c565ea90e2a0d6852a2a79e226e20d02ff35d4357dc0aa24d963e7",
+          "path": "assets/minecraft/blockstates/oak_stairs.json",
+          "view": "ISO_NE",
+          "group": "STATE_OPTION",
+          "disposition": "VERIFIED_BOUNDED",
+          "current_accuracy": "PARTIAL",
+          "use": "RESTRICTED_PREFLIGHT_ONLY"
+        },
+        {
+          "case_id": "648ee2d158fa1bc133d06993805d7b82df83a1e56c1304deeb5dd9377c4f3952",
+          "path": "assets/minecraft/models/block/sea_lantern.json",
+          "view": "ISO_NE",
+          "group": "MODEL",
+          "disposition": "VERIFIED_BOUNDED",
+          "current_accuracy": "PARTIAL",
+          "use": "RESTRICTED_PREFLIGHT_ONLY"
+        },
+        {
+          "case_id": "8a15dc4568d140d885f436d5c5436b34e20eda2850881f2417afbd09843ad79c",
+          "path": "assets/minecraft/models/block/acacia_planks.json",
+          "view": "ISO_SW",
+          "group": "MODEL",
+          "disposition": "VERIFIED_BOUNDED",
+          "current_accuracy": "PARTIAL",
+          "use": "RESTRICTED_PREFLIGHT_ONLY"
+        },
+        {
+          "case_id": "d8d22d64ca1192a213d8a31fa0be0d88f20e31b151968d44135abc51e22b041e",
+          "path": "assets/minecraft/models/block/magma_block.json",
+          "view": "ISO_NE",
+          "group": "MODEL",
+          "disposition": "VERIFIED_BOUNDED",
+          "current_accuracy": "PARTIAL",
+          "use": "RESTRICTED_PREFLIGHT_ONLY"
+        },
+        {
+          "case_id": "dcb7eff5ff3b772afbbc566edfd99f0ac73caab7d34ef9625732c23e3442f3b3",
+          "path": "assets/minecraft/blockstates/oak_fence.json",
+          "view": "ISO_NE",
+          "group": "MULTIPART_ASSEMBLY",
+          "disposition": "VERIFIED_BOUNDED",
+          "current_accuracy": "PARTIAL",
+          "use": "RESTRICTED_PREFLIGHT_ONLY"
+        },
+        {
+          "case_id": "e83fe219dc5ad19f610c2861fdf80f0e925dae6430fb64b27a5e0f1b85e950ea",
+          "path": "assets/minecraft/models/block/blast_furnace_on.json",
+          "view": "ISO_NE",
+          "group": "MODEL",
+          "disposition": "VERIFIED_BOUNDED",
+          "current_accuracy": "PARTIAL",
+          "use": "RESTRICTED_PREFLIGHT_ONLY"
+        }
+      ],
+      "excluded_preflight_cases": [
+        {
+          "case_id": "52a9345d73fe8a93cd41391b39e4af480d4c32a024e78987ac3c81277f975cf3",
+          "path": "assets/minecraft/models/block/pitcher_plant_bottom.json",
+          "reason": "ZERO_AREA",
+          "observed": "FAIL",
+          "production_admission": false
+        },
+        {
+          "case_id": "451248749018c1d918da3abbe4875861adc2d15f8d2695332299bfbbf87b9152",
+          "path": "assets/minecraft/models/block/glass.json",
+          "reason": "MEAN_MIP0",
+          "observed": "HOLD",
+          "production_admission": false
+        },
+        {
+          "case_id": "1ad515be8300b11278bffd08018de70ebcfd345eef8c091bac3fdb84aa4a172e",
+          "path": "assets/minecraft/models/block/spawner.json",
+          "reason": "REVERSED_ENDPOINTS",
+          "observed": "VISUAL_ONLY",
+          "production_admission": false
+        },
+        {
+          "case_id": "e9012829d24281185522dc15e5065400bc26ad39166c795b22d97f09815a1ce9",
+          "path": "assets/minecraft/models/block/allium.json",
+          "reason": "STRICT_CUTOUT",
+          "observed": "VISUAL_ONLY",
+          "production_admission": false
+        },
+        {
+          "case_id": "e621034502b9380fc7616db95ba167e9951503856f93e57463f449027796d1f3",
+          "path": "assets/minecraft/models/block/azalea_leaves.json",
+          "reason": "DARK_CUTOUT",
+          "observed": "VISUAL_ONLY",
+          "production_admission": false
+        },
+        {
+          "case_id": "04945f63a19c7ccf696f255bcee9d63e2fd82a7da00ae9173c66983babbca4ab",
+          "path": "assets/minecraft/models/block/kelp.json",
+          "reason": "ALPHA_CUTOFF_BIAS",
+          "observed": "VISUAL_ONLY",
+          "production_admission": false
+        },
+        {
+          "case_id": "ca014827c7e5c72db018da5c0e18db585b10975d6d44db69444874a144edef8d",
+          "path": "assets/minecraft/models/block/spruce_leaves.json",
+          "reason": "TINT",
+          "observed": "VISUAL_ONLY",
+          "production_admission": false
+        },
+        {
+          "case_id": "86a3adde9c86d3ea526cb28e79bc9f33ebdc2cf23e8cd09ec50b4d9b750bbed1",
+          "path": "assets/minecraft/models/block/black_stained_glass_pane_noside.json",
+          "reason": "SINGLE_PARTIAL_ALPHA",
+          "observed": "VISUAL_ONLY",
+          "production_admission": false
+        },
+        {
+          "case_id": "283f0bc9b4e41a393aa566f20d5923c811bbb0fed5c3d71e8c8cd80f8ccb7bb9",
+          "path": "assets/minecraft/models/block/black_stained_glass.json",
+          "reason": "MULTI_PARTIAL_ALPHA",
+          "observed": "VISUAL_ONLY",
+          "production_admission": false
+        },
+        {
+          "case_id": "5e798deb721e4581de565112ade29474ae149e63797076167e6308ebbfbe3f3d",
+          "path": "assets/minecraft/models/block/cube_all.json",
+          "reason": "ABSTRACT",
+          "observed": "VISUAL_ONLY",
+          "production_admission": false
+        },
+        {
+          "case_id": "1a3eefedfc44677ade26eaa344b57dc641c3bd9727daa3fc4b54ecf5fb074851",
+          "path": "assets/minecraft/models/block/air.json",
+          "reason": "NO_GEOMETRY",
+          "observed": "NO_GEOMETRY",
+          "production_admission": false
+        },
+        {
+          "case_id": "064281d39f80a50018729f27da3af01f9f337d97867a485dd80357af1a6755d7",
+          "path": "assets/minecraft/models/block/chest.json",
+          "reason": "RUNTIME_SPECIAL",
+          "observed": "VISUAL_ONLY",
+          "production_admission": false
+        }
+      ],
+      "default": "HOLD unless separately validated; no generalization from declarations or representative trials",
+      "production_allowlist": [],
+      "production_activation": false,
+      "known_unresolved": [
+        "heavy_core bare-slot references (3)",
+        "ZERO_AREA geometry failure",
+        "atlas UV coverage",
+        "Tint context",
+        "partial-alpha composition",
+        "metadata and reversed endpoint semantics",
+        "abstract parent and no-geometry dispositions"
+      ],
+      "reference_counts": {
+        "total": 15284,
+        "blender_ready": 13138,
+        "bmr_declaration_ready": 14589,
+        "union_declaration_candidates": 14592,
+        "production_verified_by_this_policy": 0
+      },
+      "latest_ci": {
+        "head": "6cd0c57aa1291718669b42eb3fa4424631637ded",
+        "run": 46856237389,
+        "job": 143373412911,
+        "conclusion": "success",
+        "ledger_transport": "REBUILT_PINNED_MEMBERS",
+        "reported_counts": {
+          "FAIL": 1,
+          "HOLD": 1,
+          "NO_GEOMETRY": 1,
+          "VERIFIED_BOUNDED": 8,
+          "VISUAL_ONLY": 9
+        },
+        "artifact_id": 15592235816,
+        "artifact_sha256": "801331b34926b18b45b9bbf40e80249e530e672e74bd9b68462f2151d2fe102c",
+        "verification_scope": "Job steps and logs plus artifact API digest verified; ZIP bytes and per-case latest summary not independently downloaded; prior reviewed per-case evidence retained."
+      }
+    },
+    "remaining_activation_conditions": [
+      "P03 actual independent checkpoint restore and authorized durable storage",
+      "P05 admitted backend capability and runtime validation; independent actual checkpoint restore",
+      "P06 rights and approved storage/access",
+      "explicit operational plan adoption and separate 11-B approval"
+    ]
   },
   "legacy_reuse_policy": {
     "status": "CANDIDATE_PENDING_OPERATIONAL_ADOPTION",
@@ -431,11 +653,11 @@
     ],
     "stage_actions": {
       "11-A": "Cross-check historical ledgers and RQ-001 against the official source, 14 areas and SQLite. Publish preflight evidence and retain P01–P06.",
-      "11-B": "After separate authorization, register reviewed version/source identities and exact hashes idempotently in the locked scope.",
-      "11-C": "Map reviewed model, element, face, UV and texture facts; validate transformations, keys, counts, exceptions and sample comparisons.",
-      "11-D": "Map blockstate declarations and selected applications, validate unsupported references, lineage and state scope.",
+      "11-B": "After separate authorization, register reviewed version/source identities and exact hashes idempotently in the locked scope. Reuse the verified 4,768 core identities; register the full 10,308 source scope; no imported production rows yet.",
+      "11-C": "Map reviewed model, element, face, UV and texture facts; validate transformations, keys, counts, exceptions and sample comparisons. Prefer already audited declarations and convert only after claim-level equivalence and provenance checks; do not redo unchanged accepted facts.",
+      "11-D": "Map blockstate declarations and selected applications, validate unsupported references, lineage and state scope. Reuse audited 1,168 declarations, 7,592 options, 9,193 syntactic states and 19,440 applications subject to evidence admission; validate remaining transforms.",
       "11-E": "Reuse verified output only with matching renderer, source, view, case and evidence pin; fill remaining slots under the existing tests.",
-      "11-F": "Prioritize reusable component and technique claims with release/state/conditions, quantitative observations, steps, independent evidence, and counterexamples or applicability limits.",
+      "11-F": "Prioritize reusable component and technique claims with release/state/conditions, quantitative observations, steps, independent evidence, and counterexamples or applicability limits. Existing 14 technique candidates and 7 limitations/counterexamples are inputs, not automatically confirmed knowledge.",
       "11-G": "Verify the frozen ten trials of evidence retrieval on admitted records. Prefer confirmed default with current assessment, source hashes and rights. Preserve candidate visibility only in its permitted review channel.",
       "11-H": "Reconcile reused, converted, rechecked, corrected and new evidence against the fixed denominator. Preserve omissions, HOLD and provenance in closure review."
     },
