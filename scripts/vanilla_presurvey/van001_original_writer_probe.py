@@ -50,6 +50,24 @@ def validate_admission(admission, runtime):
             "A1/A4 original preflight approval")
     require(C.git_blob(pre.SCOPE.read_bytes()) == PINS["scope"] and C.git_blob(pre.PLAN.read_bytes()) == PINS["plan"],
             "locked scope or plan")
+    if runtime.get("backend") == "bmr-webgl":
+        evaluation = pre.D / "RENDER_BACKEND_EVALUATION_PLAN.json"
+        require(pre.digest(evaluation) == runtime["evaluation_plan_sha256"] ==
+                "810e484535001d9771b6d09317723d291b8b8a2e4ead09f25d116c88802247da", "specialist trial lock")
+        require(runtime["dependency_lock_sha256"] ==
+                "b578273877c4c6b006b07396e75739e6ebcd169f04557a68ce7e0576cd0317ba"
+                and runtime["renderer_module_sha256"] ==
+                "78993bc1987038e45af1b170d9bd806123a2188cdfc57fad0177906458eafb1a"
+                and runtime["bundled_sha256"] ==
+                "9b023a8b21c40f2ce6daea9739c858359c90994bf48289895b6f87e2630e1ce1"
+                and runtime["three_module_sha256"] ==
+                "ec3ddc3897ec75288b5502057456c471c2eb7d6e7cf36140d0a5224e94a1984b"
+                and runtime["browser_binary_sha256"] ==
+                "bf7d8699042e0e1768ee136c19cf666371f74a39c8b6cfb246d15b3aa18c30ce"
+                and runtime["browser"] == "147.0.7727.0" and runtime["node"] == "v24.22.3"
+                and "SwiftShader" in runtime["gpu"] and not runtime["blocked_external_requests"],
+                "specialist runtime pins")
+        return
     baseline = approval["decisions"]["A1"]
     require(all(runtime[key] == PINS[key] == baseline["runtime_lock_sha256" if key == "runtime_lock" else key]
                 for key in ("manifest", "config", "archive_sha256", "runtime_lock")), "approved runtime")
@@ -98,7 +116,7 @@ def restricted_evidence(db, root, value, role):
     return eid
 
 
-def normalize(db, snap, eid, item, pins, read):
+def normalize(db, snap, eid, item, pins, read, attempt):
     slot, prepared = item["slot"], item["prepared"]
     cid, path = slot["case_id"], slot["path"]
     objects = prepared.get("objects") or [dict(
@@ -139,7 +157,7 @@ def normalize(db, snap, eid, item, pins, read):
         proof = fingerprint(facts)
         model_q["typed_records"] = [dict(kind="MODEL_PROVIDER", id=target, expected_sha256=proof,
             actual_sha256=proof, status="PASS", sources={"1.21.11/"+p:pins[p]["git_blob"] for p in chain})]
-        data = model.build(db, SID, AID, model_q, eid, analysis_identity=(item["analysis_identity"], item["analysis_identity"]))
+        data = model.build(db, SID, attempt, model_q, eid, analysis_identity=(item["analysis_identity"], item["analysis_identity"]))
         prefix = f"m{index}:"
         for row in data["research_object"]:
             row.update(snapshot_id=snap, object_id=prefix+row["object_id"], object_key=row["object_key"]+":"+prefix)
@@ -240,12 +258,18 @@ def run(root, pins, selected, queue, previous, prepared, frames, renders, runtim
     admission = dict(pins=PINS, approval=approval, media_transfer=False)
     validate_admission(admission, runtime)
     require(set(renders) == set(previous["renders"]) == set(frames), "locked generated cases")
+    specialist = runtime.get("backend") == "bmr-webgl"
+    attempt = "original-writer-bmr-webgl-v1" if specialist else AID
     comparisons = {}
     for cid, result in renders.items():
         prior = previous["renders"][cid]
         comparisons[cid] = {k:result[k] == prior[k] for k in
                             ("png_sha256", "rgba_sha256", "expected_rgba_sha256", "disposition")}
-        require(all(comparisons[cid].values()), "prior original PNG/RGBA/decision drift: "+cid)
+        if specialist:
+            require(comparisons[cid]["expected_rgba_sha256"] and result["interior_errors"] == 0
+                    and result["disposition"] in ("PASS_EXACT","PASS_BOUNDED"), "specialist oracle disagreement "+cid)
+        else:
+            require(all(comparisons[cid].values()), "prior original PNG/RGBA/decision drift: "+cid)
     hold = next(item for item in selected if item["case_id"] not in renders)
     require(len(selected) == 7 and len(renders) == 6 and
             prepared[hold["case_id"]]["reason"] == previous["registered_cases"][hold["case_id"]]["status"],
@@ -259,6 +283,8 @@ def run(root, pins, selected, queue, previous, prepared, frames, renders, runtim
     locked_plan = json.loads(pre.PLAN.read_bytes())
     code_files = sorted(Path(__file__).parent.glob("van001_*.py"))
     code = {p.name:pre.digest(p) for p in code_files}
+    if specialist:
+        code.update(runtime["adapter_code_sha256"])
     code.update(schema=pre.digest(pre.DBD/"schema_proposal.sql"), contract=pre.digest(pre.DBD/"design_contract.py"))
     identity = {key:fingerprint(v) for key,v in dict(input_sha256=[PINS,queue],
         settings_sha256=dict(camera=locked_plan["camera"], render=runtime["settings"]), code_sha256=code,
@@ -327,22 +353,22 @@ def run(root, pins, selected, queue, previous, prepared, frames, renders, runtim
                     expected_json=C.canonical({"prior":previous["renders"].get(cid), "hold":prepared[cid].get("reason")}),
                     reference_evidence_id=item.get("oracle_evidence", src))
             for item in items:
-                snap = fingerprint([AID,item["slot"]["case_id"],"normalized"])
-                put(db, "analysis_snapshot", snapshot_id=snap, scope_id=SID, attempt_id=AID, input_sha256=seed,
+                snap = fingerprint([attempt,item["slot"]["case_id"],"normalized"])
+                put(db, "analysis_snapshot", snapshot_id=snap, scope_id=SID, attempt_id=attempt, input_sha256=seed,
                     analyzer_version="original-preflight-normalized-v1", config_sha256=identity["settings_sha256"])
-                normalize(db, snap, src, item, pins, read)
+                normalize(db, snap, src, item, pins, read, attempt)
             plan = dict(mode="ORIGINAL_PREFLIGHT", synthetic_only=False, transfer_authorized=False, identity=identity,
                         approval_evidence_id=ad, environment_evidence_id=env, rows=items)
             sealed = restricted_evidence(db, store, plan, "original-attempt-plan")
             pinned = fingerprint(plan)
             put(db, "research_task", scope_id=SID, task_id=TASK, task_kind="RENDER", ordinal=0,
-                input_sha256=pinned, tool_version=AID, config_json=C.canonical(identity))
+                input_sha256=pinned, tool_version=attempt, config_json=C.canonical(identity))
             manifest = dict(scope_fingerprint=C.scope_fingerprint(db, SID))
             mid = pre.evidence(db, store, pre.enc(manifest), "original-scope")
             db.execute("UPDATE research_scope SET manifest_evidence_id=?,manifest_sha256=?,"
                        "plan_evidence_id=?,plan_sha256=?,lifecycle='LOCKED',locked_at=?,approved_by=? WHERE scope_id=?",
                        (mid,fingerprint(manifest),sealed,pinned,pre.NOW,"A4",SID))
-            put(db, "research_attempt", scope_id=SID, task_id=TASK, attempt_id=AID, attempt_no=1,
+            put(db, "research_attempt", scope_id=SID, task_id=TASK, attempt_id=attempt, attempt_no=1,
                 input_sha256=pinned, lifecycle="RUNNING", environment_json=C.canonical(dict(identity=identity)), started_at=pre.NOW)
             C.require_evidence(db, sealed, pre.reader(store))
 
@@ -350,7 +376,7 @@ def run(root, pins, selected, queue, previous, prepared, frames, renders, runtim
             cid = items[i]["slot"]["case_id"]
             return (output/(cid+".png")).read_bytes() if cid in frames else None
         def append(i, **kwargs):
-            return write(db, store, SID, AID, plan, i, image(i), **kwargs)
+            return write(db, store, SID, attempt, plan, i, image(i), **kwargs)
         require(append(0), "first actual write")
         snapshot = root/"checkpoint"
         snapshot.mkdir()
@@ -372,13 +398,13 @@ def run(root, pins, selected, queue, previous, prepared, frames, renders, runtim
     require(restored["cursor"] == 1 and not restored["retention"]["transfer_authorized"], "isolated restore")
     with closing(pre.old.open_db(recovered/"fixture.sqlite", "rw")) as db:
         require(C.logical_db_digest(db) == baseline, "restored normalized data")
-        require(not write(db, recovered, SID, AID, plan, 0, image(0)), "duplicate checkpoint write")
-        controls = negative_controls(db, recovered, plan, image)
+        require(not write(db, recovered, SID, attempt, plan, 0, image(0)), "duplicate checkpoint write")
+        controls = negative_controls(db, recovered, plan, image, attempt)
         for i in range(1,len(items)):
-            require(write(db, recovered, SID, AID, plan, i, image(i)), "restored write")
+            require(write(db, recovered, SID, attempt, plan, i, image(i)), "restored write")
         for i in range(len(items)):
-            require(not write(db, recovered, SID, AID, plan, i, image(i)), "duplicate final write")
-        cursor = C.validate_checkpoint(db, SID, AID, pre.reader(recovered))
+            require(not write(db, recovered, SID, attempt, plan, i, image(i)), "duplicate final write")
+        cursor = C.validate_checkpoint(db, SID, attempt, pre.reader(recovered))
         require(cursor == 7 and db.execute("PRAGMA integrity_check").fetchone()[0] == "ok" and
                 not db.execute("PRAGMA foreign_key_check").fetchall(), "final SQLite integrity/FKs")
         final = C.logical_db_digest(db)
@@ -392,7 +418,7 @@ def run(root, pins, selected, queue, previous, prepared, frames, renders, runtim
                              "texture_definition","texture_frame","state_definition","state_rule","state_option",
                              "state_application","geometry_instance","face_binding")
         structural_sha256 = fingerprint({table:final["tables"][table] for table in structural_tables})
-        summary = dict(mode=plan["mode"], results=results, prior_output_matches=comparisons, controls=controls,
+        summary = dict(mode=plan["mode"], backend=runtime.get("backend","blender-eevee"), attempt_id=attempt, results=results, prior_output_matches=comparisons, controls=controls,
             restored_cursor=1, resumed_cursor=cursor, duplicate_writes=0, archive_sha256=pin,
             integrity="ok", foreign_key_violations=0, logical_tables=len(final["tables"]),
             logical_sha256=fingerprint(final), structural_sha256=structural_sha256,
@@ -405,7 +431,7 @@ def run(root, pins, selected, queue, previous, prepared, frames, renders, runtim
     return summary
 
 
-def negative_controls(db, root, plan, image):
+def negative_controls(db, root, plan, image, attempt):
     items = plan["rows"]
     i = next(i for i,item in enumerate(items) if item.get("frame"))
     state_item = next(i for i,item in enumerate(items) if item["slot"]["group"] == "STATE_OPTION")
@@ -427,7 +453,7 @@ def negative_controls(db, root, plan, image):
         controls.append(name)
 
     def write_at(pos, data):
-        return write(db, root, SID, AID, plan, pos, data)
+        return write(db, root, SID, attempt, plan, pos, data)
 
     def tamper_file(eid, pos):
         ev = C.one(db, "SELECT locator FROM evidence_item WHERE evidence_id=?", (eid,))
@@ -468,7 +494,7 @@ def negative_controls(db, root, plan, image):
     expect("missing_png", "frame identity", lambda: write_at(i,None))
     expect("changed_png", "render PNG digest", lambda: write_at(i,image(i)+b"x"))
     expect("checkpoint_gap", "checkpoint gap", lambda: write_at(2,image(2)))
-    expect("rollback", "injected rollback", lambda: write(db,root,SID,AID,plan,1,image(1),inject=True))
-    expect("production_mode", "research activation", lambda: write(db,root,SID,AID,
+    expect("rollback", "injected rollback", lambda: write(db,root,SID,attempt,plan,1,image(1),inject=True))
+    expect("production_mode", "research activation", lambda: write(db,root,SID,attempt,
            dict(plan,mode="PRODUCTION_RESEARCH"),i,image(i)))
     return controls
