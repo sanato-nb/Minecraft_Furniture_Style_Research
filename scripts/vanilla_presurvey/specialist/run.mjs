@@ -80,6 +80,7 @@ try {
       let triangles = 0;
       let nonNearest = 0;
       const positions = new Map();
+      const faceUV = [];
       const materialFlags = { translucent: 0, alphaTest: 0 };
       for (const ref of refs) {
         const model = await BMR.resolveModelData(assets, ref);
@@ -103,6 +104,7 @@ try {
           const point = mesh.geometry?.getAttribute("position");
           if (!mesh.isMesh || !point) return;
           const index = mesh.geometry.index;
+          const uv = mesh.geometry.getAttribute("uv");
           for (const part of mesh.geometry.groups) {
             const mat = Array.isArray(mesh.material) ? mesh.material[part.materialIndex] : mesh.material;
             if (!mat?.visible) continue;
@@ -111,11 +113,18 @@ try {
             materialFlags.alphaTest += Number(mat.alphaTest > 0);
             const texture = mat.map ?? mat.uniforms?.map?.value;
             nonNearest += Number(!!texture && texture.magFilter !== THREE.NearestFilter);
+            const corners = new Map();
             for (let i = part.start; i < part.start + part.count; i++) {
-              const vertex = new THREE.Vector3().fromBufferAttribute(point, index ? index.getX(i) : i)
+              const offset = index ? index.getX(i) : i;
+              const vertex = new THREE.Vector3().fromBufferAttribute(point, offset)
                 .applyMatrix4(mesh.matrixWorld).toArray();
               positions.set(vertex.map(x => x.toFixed(6)).join(","), vertex);
+              if (uv) {
+                const coords = [uv.getX(offset), uv.getY(offset)];
+                corners.set(JSON.stringify([vertex, coords]), [vertex, coords]);
+              }
             }
+            if (corners.size) faceUV.push([...corners.values()]);
           }
         });
       }
@@ -127,7 +136,7 @@ try {
       let binary = "";
       for (const byte of bytes) binary += String.fromCharCode(byte);
       return { id: item.id, actualCamera, models, triangles, nonNearest, firstFrames,
-        materialFlags, positions: [...positions.values()], png: btoa(binary), ms: performance.now() - began };
+        materialFlags, positions: [...positions.values()], faceUV, png: btoa(binary), ms: performance.now() - began };
     }
     const sourcePack = cases.some(item => item.inspect) ? await BMR.zipAssets(official) : null;
     const inspected = new Map();

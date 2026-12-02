@@ -1,0 +1,2689 @@
+{
+  "adoption": "BOUNDED_CANDIDATE_ONLY",
+  "baseline_aggregate": {
+    "alpha_errors": 47,
+    "base_uv_faces": 67,
+    "blender_exact_rgba": 0,
+    "boundary_errors": 396,
+    "bounded": 8,
+    "camera": 8,
+    "controls": 3,
+    "geometry": 8,
+    "interior_errors": 0,
+    "model_ms": [
+      5.5,
+      130.19999999995343
+    ],
+    "pixels": 524288,
+    "png_bytes": 106681,
+    "silhouette_errors": 47,
+    "strict": 0,
+    "total_render_ms": 247.70000000018626
+  },
+  "blockbench": {
+    "browser": "147.0.7727.0",
+    "browserErrorCount": 1,
+    "browserErrors": [
+      "Object"
+    ],
+    "bytes": 3275,
+    "elements": 2,
+    "media_transferred": false,
+    "projectVersion": "1.21.11",
+    "resolution": [
+      256,
+      256
+    ],
+    "scope": "AUTOMATED_VISUAL_ONLY",
+    "sha256": "0fe1a39d1c90f73c7f48ea8c1b0eed5552ea56bd9eaeef8884e8d0b5f36d8bc4",
+    "textures": 1
+  },
+  "census": {
+    "blender_vs_specialist_declarations": {
+      "DEGENERATE_FACE": {
+        "INPUT_SUPPORTED": 21
+      },
+      "ELEMENT_COORDINATES": {
+        "INPUT_SUPPORTED": 75
+      },
+      "METADATA_UNSUPPORTED": {
+        "INPUT_SUPPORTED": 214
+      },
+      "NO_PROVIDER": {
+        "NO_GEOMETRY": 350
+      },
+      "PARTIAL_ALPHA_SORTING_UNSUPPORTED": {
+        "INPUT_SUPPORTED": 720
+      },
+      "READY_BOUNDED_INPUT_ONLY": {
+        "INPUT_SUPPORTED": 13135,
+        "INPUT_UNSUPPORTED": 3
+      },
+      "TEXTURE_SLOT_UNDECLARED": {
+        "ABSTRACT_MODEL": 300
+      },
+      "TINT_UNSUPPORTED": {
+        "ABSTRACT_MODEL": 42,
+        "INPUT_SUPPORTED": 424
+      }
+    },
+    "counts": {
+      "ABSTRACT_MODEL": 342,
+      "INPUT_SUPPORTED": 14589,
+      "INPUT_UNSUPPORTED": 3,
+      "NO_GEOMETRY": 350
+    },
+    "meaning": "DECLARATION_PRECHECK_NOT_RENDER_OR_ACCURACY",
+    "media_transferred": false,
+    "prior_blender_hold_counts": {
+      "ABSTRACT_MODEL": 342,
+      "INPUT_SUPPORTED": 1454,
+      "NO_GEOMETRY": 350
+    },
+    "production_batches": 0,
+    "rendered": 0,
+    "runtime": {
+      "batch_ms": 4890.461515,
+      "blocked_external_requests": [],
+      "browser": "147.0.7727.0",
+      "browserHeap": 81400000,
+      "browser_binary_sha256": "bf7d8699042e0e1768ee136c19cf666371f74a39c8b6cfb246d15b3aa18c30ce",
+      "bundled_sha256": "9b023a8b21c40f2ce6daea9739c858359c90994bf48289895b6f87e2630e1ce1",
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "node": "v24.22.3",
+      "node_peak_rss_kib": 559284,
+      "renderer_module_sha256": "78993bc1987038e45af1b170d9bd806123a2188cdfc57fad0177906458eafb1a",
+      "startup_ms": 133.43512199999998,
+      "three_module_sha256": "ec3ddc3897ec75288b5502057456c471c2eb7d6e7cf36140d0a5224e94a1984b"
+    },
+    "total": 15284
+  },
+  "ci_metrics": {
+    "alpha_errors": 47,
+    "blender_exact_rgba": 0,
+    "boundary_errors": 396,
+    "bounded": 8,
+    "camera": 8,
+    "controls": 3,
+    "geometry": 8,
+    "interior_errors": 0,
+    "model_ms": [
+      7.399999999994179,
+      151.1999999999971
+    ],
+    "pixels": 524288,
+    "png_bytes": 106681,
+    "silhouette_errors": 47,
+    "strict": 0,
+    "total_render_ms": 356.09999999999854
+  },
+  "ci_reproduced": true,
+  "ci_result": {
+    "backend": {
+      "id": "bmr-webgl",
+      "inspected_source": "9cd9dee70c1f4ff8c079091dcb5998863f2c92ef",
+      "license": "MPL-2.0",
+      "npm_git_head": "40454d7b2acef3bb43b3cf2a50e6e3cb7c7b8f3c",
+      "version": "3.3.0"
+    },
+    "cases": {
+      "04945f63a19c7ccf696f255bcee9d63e2fd82a7da00ae9173c66983babbca4ab": {
+        "alpha_coverage": 3949,
+        "animation_groups": 1,
+        "case_id": "04945f63a19c7ccf696f255bcee9d63e2fd82a7da00ae9173c66983babbca4ab",
+        "disposition": "VISUAL_ONLY",
+        "generated": true,
+        "group": "exception",
+        "material_flags": {
+          "alphaTest": 0,
+          "translucent": 0
+        },
+        "ms": 12.80000000000291,
+        "nonnearest_groups": 0,
+        "path": "assets/minecraft/models/block/kelp.json",
+        "png_bytes": 2691,
+        "png_sha256": "c79da50fdf4508df2eb8efd3f721f7686a071809bbe52a25bd53274c766c7216",
+        "reason": "ALPHA_CUTOFF_BIAS",
+        "render_role": "ALPHA_CUTOFF_BIAS",
+        "renderer_models": [
+          {
+            "elements": 2,
+            "reference": "minecraft:block/kelp",
+            "uvlock": false,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "research_batches": 0,
+        "rgba_sha256": "c47aae722ee07df788d8c334e2d52d3e346b0f031a44c674fbd36ae57138d068",
+        "triangles": 8,
+        "view": "ISO_NE"
+      },
+      "064281d39f80a50018729f27da3af01f9f337d97867a485dd80357af1a6755d7": {
+        "alpha_coverage": 25706,
+        "animation_groups": 0,
+        "case_id": "064281d39f80a50018729f27da3af01f9f337d97867a485dd80357af1a6755d7",
+        "disposition": "VISUAL_ONLY",
+        "generated": true,
+        "group": "exception",
+        "material_flags": {
+          "alphaTest": 0,
+          "translucent": 0
+        },
+        "ms": 14.900000000001455,
+        "nonnearest_groups": 0,
+        "path": "assets/minecraft/models/block/chest.json",
+        "png_bytes": 13892,
+        "png_sha256": "0bc98039490a56079c786759f844c1f0ea1c2649c97ed34be3c4f280071902ba",
+        "reason": "RUNTIME_SPECIAL",
+        "render_role": "RUNTIME_SPECIAL",
+        "renderer_models": [
+          {
+            "elements": 0,
+            "reference": "minecraft:block/chest",
+            "uvlock": false,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "elements": 3,
+            "reference": "block-model-renderer:block/chest",
+            "uvlock": false,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "research_batches": 0,
+        "rgba_sha256": "21239e5fe55fd0d3f8e479cbc58a19b48458b69cce513ef31603101bc6de61cb",
+        "triangles": 36,
+        "view": "ISO_NE"
+      },
+      "06e0dd5bfd2fe6c09cb007636598591a0a073b9d4c11d40b405cd3451d3d46a1": {
+        "alpha_coverage": 1882,
+        "alpha_errors": 0,
+        "animation_groups": 0,
+        "blender_rgba_match": false,
+        "boundary_errors": 4,
+        "camera_match": true,
+        "case_id": "06e0dd5bfd2fe6c09cb007636598591a0a073b9d4c11d40b405cd3451d3d46a1",
+        "depth_ties": 0,
+        "disposition": "VERIFIED_BOUNDED",
+        "expected_rgba_sha256": "464510b78a8634dbc5dfd56d3a665ff38b4d3e63194ac6e928e28ac365b6e514",
+        "extra_positions": 0,
+        "generated": true,
+        "geometry_match": true,
+        "group": "baseline",
+        "independent_faces": 6,
+        "interior_coverage": 848,
+        "interior_errors": 0,
+        "interior_pixels": 64300,
+        "material_flags": {
+          "alphaTest": 0,
+          "translucent": 0
+        },
+        "missing_corners": 0,
+        "ms": 151.1999999999971,
+        "nonnearest_groups": 0,
+        "path": "assets/minecraft/models/block/torch.json",
+        "pixels": 65536,
+        "png_bytes": 3432,
+        "png_sha256": "a573cf9d6704b57d36c390760255f77a7a72798f1f3dac5f8fdf1f1db20dabd8",
+        "reason": null,
+        "renderer_models": [
+          {
+            "elements": 1,
+            "reference": "minecraft:block/torch",
+            "uvlock": false,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "research_batches": 0,
+        "rgba_errors": 4,
+        "rgba_sha256": "ec692595e32a2feea5a608bc6c6fc69bfc0b50d36aff1834939c6613e1fc487f",
+        "silhouette_errors": 0,
+        "triangles": 12,
+        "view": "ISO_NE"
+      },
+      "1a3eefedfc44677ade26eaa344b57dc641c3bd9727daa3fc4b54ecf5fb074851": {
+        "animation_groups": null,
+        "case_id": "1a3eefedfc44677ade26eaa344b57dc641c3bd9727daa3fc4b54ecf5fb074851",
+        "disposition": "NO_GEOMETRY",
+        "generated": false,
+        "group": "exception",
+        "material_flags": null,
+        "ms": 0.39999999999417923,
+        "path": "assets/minecraft/models/block/air.json",
+        "reason": "NO_GEOMETRY",
+        "renderer_models": [
+          {
+            "elements": 0,
+            "reference": "minecraft:block/air",
+            "uvlock": false,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "research_batches": 0,
+        "triangles": 0,
+        "view": "ISO_NE"
+      },
+      "1ad515be8300b11278bffd08018de70ebcfd345eef8c091bac3fdb84aa4a172e": {
+        "alpha_coverage": 29442,
+        "animation_groups": 0,
+        "case_id": "1ad515be8300b11278bffd08018de70ebcfd345eef8c091bac3fdb84aa4a172e",
+        "disposition": "VISUAL_ONLY",
+        "generated": true,
+        "group": "exception",
+        "material_flags": {
+          "alphaTest": 0,
+          "translucent": 0
+        },
+        "ms": 17.5,
+        "nonnearest_groups": 0,
+        "path": "assets/minecraft/models/block/spawner.json",
+        "png_bytes": 15117,
+        "png_sha256": "273aaad13ac2d019479023943459357f9d65db96e7e389571bd0d74dfd36c3ac",
+        "reason": "REVERSED_ENDPOINTS",
+        "render_role": "REVERSED_ENDPOINTS",
+        "renderer_models": [
+          {
+            "elements": 2,
+            "reference": "minecraft:block/spawner",
+            "uvlock": false,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "research_batches": 0,
+        "rgba_sha256": "f21036911179e5e530391c67a3d487714b0856415a289aa8c5813363dd48d69f",
+        "triangles": 24,
+        "view": "ISO_NE"
+      },
+      "1b97c056c88570849bc612e4e83e2262dfeb6ed7dd03bfc43c1ceb09c98e0a9a": {
+        "alpha_coverage": 33728,
+        "alpha_errors": 8,
+        "animation_groups": 0,
+        "blender_rgba_match": false,
+        "boundary_errors": 63,
+        "camera_match": true,
+        "case_id": "1b97c056c88570849bc612e4e83e2262dfeb6ed7dd03bfc43c1ceb09c98e0a9a",
+        "depth_ties": 0,
+        "disposition": "VERIFIED_BOUNDED",
+        "expected_rgba_sha256": "e6f7785fbadfcd1d9e7daf36332ff6a93563740faa20a584476ac5fef604c775",
+        "extra_positions": 0,
+        "generated": true,
+        "geometry_match": true,
+        "group": "baseline",
+        "independent_faces": 6,
+        "interior_coverage": 15412,
+        "interior_errors": 0,
+        "interior_pixels": 46524,
+        "material_flags": {
+          "alphaTest": 0,
+          "translucent": 0
+        },
+        "missing_corners": 0,
+        "ms": 19.400000000001455,
+        "nonnearest_groups": 0,
+        "path": "assets/minecraft/models/block/acacia_planks.json",
+        "pixels": 65536,
+        "png_bytes": 15492,
+        "png_sha256": "9f766349b77a9d1f86b139fd3d259d440f1b13711c46c3ef4bce42aac97e0776",
+        "reason": null,
+        "renderer_models": [
+          {
+            "elements": 1,
+            "reference": "minecraft:block/acacia_planks",
+            "uvlock": false,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "research_batches": 0,
+        "rgba_errors": 63,
+        "rgba_sha256": "76b201ac10f8165558c12ba87be264fa6863115dad3741021a52b59aefba3c4b",
+        "silhouette_errors": 8,
+        "triangles": 12,
+        "view": "ISO_NE"
+      },
+      "283f0bc9b4e41a393aa566f20d5923c811bbb0fed5c3d71e8c8cd80f8ccb7bb9": {
+        "alpha_coverage": 33728,
+        "animation_groups": 0,
+        "case_id": "283f0bc9b4e41a393aa566f20d5923c811bbb0fed5c3d71e8c8cd80f8ccb7bb9",
+        "disposition": "VISUAL_ONLY",
+        "generated": true,
+        "group": "exception",
+        "material_flags": {
+          "alphaTest": 0,
+          "translucent": 6
+        },
+        "ms": 10.19999999999709,
+        "nonnearest_groups": 0,
+        "path": "assets/minecraft/models/block/black_stained_glass.json",
+        "png_bytes": 6100,
+        "png_sha256": "2997ccb23543064cfe9c2819b06812c6f705e7176a91f204bdb626e2b856912b",
+        "reason": "MULTI_PARTIAL_ALPHA",
+        "render_role": "MULTI_PARTIAL_ALPHA",
+        "renderer_models": [
+          {
+            "elements": 1,
+            "reference": "minecraft:block/black_stained_glass",
+            "uvlock": false,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "research_batches": 0,
+        "rgba_sha256": "f4c0613592ce54756c29b8ec27e2f0913adb2d610b4be9779dccfd59b896fb95",
+        "triangles": 12,
+        "view": "ISO_NE"
+      },
+      "451248749018c1d918da3abbe4875861adc2d15f8d2695332299bfbbf87b9152": {
+        "alpha_coverage": 8687,
+        "alpha_errors": 19,
+        "animation_groups": 0,
+        "blender_rgba_match": null,
+        "boundary_errors": 22,
+        "camera_match": true,
+        "case_id": "451248749018c1d918da3abbe4875861adc2d15f8d2695332299bfbbf87b9152",
+        "depth_ties": 0,
+        "disposition": "HOLD",
+        "expected_rgba_sha256": "9247214442603c421a6092e3306ad5dbd682deda75858aa8a53a74eb9f9b62cb",
+        "extra_positions": 0,
+        "generated": true,
+        "geometry_match": true,
+        "group": "exception",
+        "independent_faces": 6,
+        "interior_coverage": 4002,
+        "interior_errors": 0,
+        "interior_pixels": 46524,
+        "material_flags": {
+          "alphaTest": 0,
+          "translucent": 0
+        },
+        "missing_corners": 0,
+        "ms": 12.099999999998545,
+        "nonnearest_groups": 0,
+        "path": "assets/minecraft/models/block/glass.json",
+        "pixels": 65536,
+        "png_bytes": 6851,
+        "png_sha256": "3060081c842223bcbc4c79be629d8438c1a1707b17cc18a47afb0cafc8cd45c2",
+        "reason": "MEAN_MIP0",
+        "renderer_models": [
+          {
+            "elements": 1,
+            "reference": "minecraft:block/glass",
+            "uvlock": false,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "research_batches": 0,
+        "rgba_errors": 22,
+        "rgba_sha256": "becc1d46c749b526852ad785043341578687617ae3c49fd98d18c6e15bdfe796",
+        "silhouette_errors": 19,
+        "triangles": 12,
+        "view": "ISO_NE"
+      },
+      "52a9345d73fe8a93cd41391b39e4af480d4c32a024e78987ac3c81277f975cf3": {
+        "alpha_coverage": 3832,
+        "alpha_errors": 0,
+        "animation_groups": 0,
+        "blender_rgba_match": null,
+        "boundary_errors": 0,
+        "camera_match": true,
+        "case_id": "52a9345d73fe8a93cd41391b39e4af480d4c32a024e78987ac3c81277f975cf3",
+        "depth_ties": 0,
+        "disposition": "FAIL",
+        "expected_rgba_sha256": "96babb75b0928c144b37852c6ba76c60f07ecb320bee37316aa638a84dce7239",
+        "extra_positions": 8,
+        "generated": true,
+        "geometry_match": false,
+        "group": "exception",
+        "independent_faces": 4,
+        "interior_coverage": 1906,
+        "interior_errors": 0,
+        "interior_pixels": 59110,
+        "material_flags": {
+          "alphaTest": 0,
+          "translucent": 0
+        },
+        "missing_corners": 0,
+        "ms": 7.80000000000291,
+        "nonnearest_groups": 0,
+        "path": "assets/minecraft/models/block/pitcher_plant_bottom.json",
+        "pixels": 65536,
+        "png_bytes": 2926,
+        "png_sha256": "3a398eb859a6f5f4c05af3a1c15e32a498b3e46cc24ad88dbb662a3ecb094381",
+        "reason": "ZERO_AREA",
+        "renderer_models": [
+          {
+            "elements": 2,
+            "reference": "minecraft:block/pitcher_plant_bottom",
+            "uvlock": false,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "research_batches": 0,
+        "rgba_errors": 0,
+        "rgba_sha256": "96babb75b0928c144b37852c6ba76c60f07ecb320bee37316aa638a84dce7239",
+        "silhouette_errors": 0,
+        "triangles": 24,
+        "view": "ISO_NE"
+      },
+      "544c1451d6c565ea90e2a0d6852a2a79e226e20d02ff35d4357dc0aa24d963e7": {
+        "alpha_coverage": 30928,
+        "alpha_errors": 4,
+        "animation_groups": 0,
+        "blender_rgba_match": false,
+        "boundary_errors": 51,
+        "camera_match": true,
+        "case_id": "544c1451d6c565ea90e2a0d6852a2a79e226e20d02ff35d4357dc0aa24d963e7",
+        "depth_ties": 0,
+        "disposition": "VERIFIED_BOUNDED",
+        "expected_rgba_sha256": "05e4dd97523fa550c2d83598a5909a120188f3839eb90572d512a4700df80353",
+        "extra_positions": 0,
+        "generated": true,
+        "geometry_match": true,
+        "group": "baseline",
+        "independent_faces": 15,
+        "interior_coverage": 12442,
+        "interior_errors": 0,
+        "interior_pixels": 46360,
+        "material_flags": {
+          "alphaTest": 0,
+          "translucent": 0
+        },
+        "missing_corners": 0,
+        "ms": 17.099999999998545,
+        "nonnearest_groups": 0,
+        "path": "assets/minecraft/blockstates/oak_stairs.json",
+        "pixels": 65536,
+        "png_bytes": 14320,
+        "png_sha256": "b5b6ec4fa5749d724ec1a0c3d59629b9161125273776003f8135a68ea3a6d96d",
+        "reason": null,
+        "renderer_models": [
+          {
+            "elements": 3,
+            "reference": "minecraft:block/oak_stairs_inner",
+            "uvlock": true,
+            "x": 0,
+            "y": 270
+          }
+        ],
+        "research_batches": 0,
+        "rgba_errors": 51,
+        "rgba_sha256": "8cd6e5b2ce0427f9921568173164d765976fcc48321c89ebedd7f55af630a4ec",
+        "silhouette_errors": 4,
+        "triangles": 30,
+        "view": "ISO_NE"
+      },
+      "5e798deb721e4581de565112ade29474ae149e63797076167e6308ebbfbe3f3d": {
+        "alpha_coverage": 33728,
+        "animation_groups": 0,
+        "case_id": "5e798deb721e4581de565112ade29474ae149e63797076167e6308ebbfbe3f3d",
+        "disposition": "VISUAL_ONLY",
+        "generated": true,
+        "group": "exception",
+        "material_flags": {
+          "alphaTest": 0,
+          "translucent": 0
+        },
+        "ms": 10.30000000000291,
+        "nonnearest_groups": 0,
+        "path": "assets/minecraft/models/block/cube_all.json",
+        "png_bytes": 4923,
+        "png_sha256": "ef0d199f89e1a6482ac061fd91837272e731aeaeb59312cfa2a3c169d813ee55",
+        "reason": "ABSTRACT",
+        "render_role": "ABSTRACT",
+        "renderer_models": [
+          {
+            "elements": 1,
+            "reference": "minecraft:block/cube_all",
+            "uvlock": false,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "research_batches": 0,
+        "rgba_sha256": "d14d0868b96dda027f7e345f6b729aca02429834a5d1a63b57b86b8492adfb84",
+        "triangles": 12,
+        "view": "ISO_NE"
+      },
+      "648ee2d158fa1bc133d06993805d7b82df83a1e56c1304deeb5dd9377c4f3952": {
+        "alpha_coverage": 33728,
+        "alpha_errors": 8,
+        "animation_groups": 1,
+        "blender_rgba_match": false,
+        "boundary_errors": 76,
+        "camera_match": true,
+        "case_id": "648ee2d158fa1bc133d06993805d7b82df83a1e56c1304deeb5dd9377c4f3952",
+        "depth_ties": 0,
+        "disposition": "VERIFIED_BOUNDED",
+        "expected_rgba_sha256": "e8fd985a607bf6746bf46350cf0885597513c5ab5994b4a00c6b48329e5cf325",
+        "extra_positions": 0,
+        "generated": true,
+        "geometry_match": true,
+        "group": "baseline",
+        "independent_faces": 6,
+        "interior_coverage": 15412,
+        "interior_errors": 0,
+        "interior_pixels": 46524,
+        "material_flags": {
+          "alphaTest": 0,
+          "translucent": 0
+        },
+        "missing_corners": 0,
+        "ms": 15.5,
+        "nonnearest_groups": 0,
+        "path": "assets/minecraft/models/block/sea_lantern.json",
+        "pixels": 65536,
+        "png_bytes": 20849,
+        "png_sha256": "3109b1b663005c6496e1a43f9cfb5f59d049c209e1617d3a00584ec740a48903",
+        "reason": null,
+        "renderer_models": [
+          {
+            "elements": 1,
+            "reference": "minecraft:block/sea_lantern",
+            "uvlock": false,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "research_batches": 0,
+        "rgba_errors": 76,
+        "rgba_sha256": "0eff8abe8256bcc11c9895fa0b5a6926566e9874a5ddc0640fef479ee48bb826",
+        "silhouette_errors": 8,
+        "triangles": 12,
+        "view": "ISO_NE"
+      },
+      "86a3adde9c86d3ea526cb28e79bc9f33ebdc2cf23e8cd09ec50b4d9b750bbed1": {
+        "alpha_coverage": 1366,
+        "animation_groups": 0,
+        "case_id": "86a3adde9c86d3ea526cb28e79bc9f33ebdc2cf23e8cd09ec50b4d9b750bbed1",
+        "disposition": "VISUAL_ONLY",
+        "generated": true,
+        "group": "exception",
+        "material_flags": {
+          "alphaTest": 0,
+          "translucent": 1
+        },
+        "ms": 88.09999999999854,
+        "nonnearest_groups": 0,
+        "path": "assets/minecraft/models/block/black_stained_glass_pane_noside.json",
+        "png_bytes": 2578,
+        "png_sha256": "fff8dbc9e72cea2e3285fab7ce02135c23e37bb6bdd25e9564732b7ee08c2c02",
+        "reason": "SINGLE_PARTIAL_ALPHA",
+        "render_role": "SINGLE_PARTIAL_ALPHA",
+        "renderer_models": [
+          {
+            "elements": 1,
+            "reference": "minecraft:block/black_stained_glass_pane_noside",
+            "uvlock": false,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "research_batches": 0,
+        "rgba_sha256": "d66d5907043338b90d9d2813ada226e82876b707588def200c74e89116ebbe9b",
+        "triangles": 2,
+        "view": "ISO_NE"
+      },
+      "8a15dc4568d140d885f436d5c5436b34e20eda2850881f2417afbd09843ad79c": {
+        "alpha_coverage": 33728,
+        "alpha_errors": 8,
+        "animation_groups": 0,
+        "blender_rgba_match": false,
+        "boundary_errors": 60,
+        "camera_match": true,
+        "case_id": "8a15dc4568d140d885f436d5c5436b34e20eda2850881f2417afbd09843ad79c",
+        "depth_ties": 0,
+        "disposition": "VERIFIED_BOUNDED",
+        "expected_rgba_sha256": "b7f11931ea9bbaac012579d3f29439a4d7bb44819975c87cfab1a91909e4e546",
+        "extra_positions": 0,
+        "generated": true,
+        "geometry_match": true,
+        "group": "baseline",
+        "independent_faces": 6,
+        "interior_coverage": 15412,
+        "interior_errors": 0,
+        "interior_pixels": 46524,
+        "material_flags": {
+          "alphaTest": 0,
+          "translucent": 0
+        },
+        "missing_corners": 0,
+        "ms": 16.5,
+        "nonnearest_groups": 0,
+        "path": "assets/minecraft/models/block/acacia_planks.json",
+        "pixels": 65536,
+        "png_bytes": 15472,
+        "png_sha256": "83aa4b233750084b5d7faf9d5878432fca78deceafa90378fa351615d5d30d47",
+        "reason": null,
+        "renderer_models": [
+          {
+            "elements": 1,
+            "reference": "minecraft:block/acacia_planks",
+            "uvlock": false,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "research_batches": 0,
+        "rgba_errors": 60,
+        "rgba_sha256": "a29d5ce74ec4de79de88fc6273fe813847f5b68dc1e69d40e14ffaa3cdacdd84",
+        "silhouette_errors": 8,
+        "triangles": 12,
+        "view": "ISO_SW"
+      },
+      "ca014827c7e5c72db018da5c0e18db585b10975d6d44db69444874a144edef8d": {
+        "alpha_coverage": 21108,
+        "animation_groups": 0,
+        "case_id": "ca014827c7e5c72db018da5c0e18db585b10975d6d44db69444874a144edef8d",
+        "disposition": "VISUAL_ONLY",
+        "generated": true,
+        "group": "exception",
+        "material_flags": {
+          "alphaTest": 0,
+          "translucent": 0
+        },
+        "ms": 11.19999999999709,
+        "nonnearest_groups": 0,
+        "path": "assets/minecraft/models/block/spruce_leaves.json",
+        "png_bytes": 14208,
+        "png_sha256": "265b40615d6d167ef8c2f4c27f198576a9694bb1ca39827ddfcae7fca610d55e",
+        "reason": "TINT",
+        "render_role": "CONTEXT_REQUIRED",
+        "renderer_models": [
+          {
+            "elements": 1,
+            "reference": "minecraft:block/spruce_leaves",
+            "uvlock": false,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "research_batches": 0,
+        "rgba_sha256": "dfac5a00d5a4e8c09460f4cd38a453e92411f83ad10c953b78a70cb0895c94db",
+        "triangles": 12,
+        "view": "ISO_NE"
+      },
+      "d8d22d64ca1192a213d8a31fa0be0d88f20e31b151968d44135abc51e22b041e": {
+        "alpha_coverage": 33728,
+        "alpha_errors": 8,
+        "animation_groups": 1,
+        "blender_rgba_match": false,
+        "boundary_errors": 70,
+        "camera_match": true,
+        "case_id": "d8d22d64ca1192a213d8a31fa0be0d88f20e31b151968d44135abc51e22b041e",
+        "depth_ties": 0,
+        "disposition": "VERIFIED_BOUNDED",
+        "expected_rgba_sha256": "5b4d8a1d4e4843f9ddc011e0f86799629cafc50705ed79ca6f950f4f637f8672",
+        "extra_positions": 0,
+        "generated": true,
+        "geometry_match": true,
+        "group": "baseline",
+        "independent_faces": 6,
+        "interior_coverage": 15412,
+        "interior_errors": 0,
+        "interior_pixels": 46524,
+        "material_flags": {
+          "alphaTest": 0,
+          "translucent": 0
+        },
+        "missing_corners": 0,
+        "ms": 82.20000000000437,
+        "nonnearest_groups": 0,
+        "path": "assets/minecraft/models/block/magma_block.json",
+        "pixels": 65536,
+        "png_bytes": 16299,
+        "png_sha256": "ab9812fa2429771cab813056714e679c72dd85d8fd49b72fd39858a5c89b6582",
+        "reason": null,
+        "renderer_models": [
+          {
+            "elements": 1,
+            "reference": "minecraft:block/magma_block",
+            "uvlock": false,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "research_batches": 0,
+        "rgba_errors": 70,
+        "rgba_sha256": "98d3ba218601b90d3d08b50c842265474be59500c3c33ea4b576f36682ba5a69",
+        "silhouette_errors": 8,
+        "triangles": 12,
+        "view": "ISO_NE"
+      },
+      "dcb7eff5ff3b772afbbc566edfd99f0ac73caab7d34ef9625732c23e3442f3b3": {
+        "alpha_coverage": 8363,
+        "alpha_errors": 3,
+        "animation_groups": 0,
+        "blender_rgba_match": false,
+        "boundary_errors": 14,
+        "camera_match": true,
+        "case_id": "dcb7eff5ff3b772afbbc566edfd99f0ac73caab7d34ef9625732c23e3442f3b3",
+        "depth_ties": 0,
+        "disposition": "VERIFIED_BOUNDED",
+        "expected_rgba_sha256": "c4136113f9fa9e8183cd20a7e7c976f1966d9ddade8dd01ec07723044a09fd7f",
+        "extra_positions": 0,
+        "generated": true,
+        "geometry_match": true,
+        "group": "baseline",
+        "independent_faces": 16,
+        "interior_coverage": 3390,
+        "interior_errors": 0,
+        "interior_pixels": 60115,
+        "material_flags": {
+          "alphaTest": 0,
+          "translucent": 0
+        },
+        "missing_corners": 0,
+        "ms": 7.399999999994179,
+        "nonnearest_groups": 0,
+        "path": "assets/minecraft/blockstates/oak_fence.json",
+        "pixels": 65536,
+        "png_bytes": 6142,
+        "png_sha256": "d151108965a9839d875a246c11c17e33afff200576f3d4b3ab57708529dc90ab",
+        "reason": null,
+        "renderer_models": [
+          {
+            "elements": 1,
+            "reference": "minecraft:block/oak_fence_post",
+            "uvlock": false,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "elements": 2,
+            "reference": "minecraft:block/oak_fence_side",
+            "uvlock": true,
+            "x": 0,
+            "y": 90
+          }
+        ],
+        "research_batches": 0,
+        "rgba_errors": 14,
+        "rgba_sha256": "5de2bd81b24df477b1a03460266b23733d6a9dd4319d5fd52920bd55fcc0ffa2",
+        "silhouette_errors": 3,
+        "triangles": 32,
+        "view": "ISO_NE"
+      },
+      "e621034502b9380fc7616db95ba167e9951503856f93e57463f449027796d1f3": {
+        "alpha_coverage": 25966,
+        "animation_groups": 0,
+        "case_id": "e621034502b9380fc7616db95ba167e9951503856f93e57463f449027796d1f3",
+        "disposition": "VISUAL_ONLY",
+        "generated": true,
+        "group": "exception",
+        "material_flags": {
+          "alphaTest": 0,
+          "translucent": 0
+        },
+        "ms": 10,
+        "nonnearest_groups": 0,
+        "path": "assets/minecraft/models/block/azalea_leaves.json",
+        "png_bytes": 12740,
+        "png_sha256": "10e6cd40917a7d43d50a5328e4330aa617152d1031d384e7277962916557621e",
+        "reason": "DARK_CUTOUT",
+        "render_role": "DARK_CUTOUT",
+        "renderer_models": [
+          {
+            "elements": 1,
+            "reference": "minecraft:block/azalea_leaves",
+            "uvlock": false,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "research_batches": 0,
+        "rgba_sha256": "8330c886552384817599578edc8013052ef62292445becd03b9a242a26fd7b81",
+        "triangles": 12,
+        "view": "ISO_NE"
+      },
+      "e83fe219dc5ad19f610c2861fdf80f0e925dae6430fb64b27a5e0f1b85e950ea": {
+        "alpha_coverage": 33728,
+        "alpha_errors": 8,
+        "animation_groups": 1,
+        "blender_rgba_match": false,
+        "boundary_errors": 58,
+        "camera_match": true,
+        "case_id": "e83fe219dc5ad19f610c2861fdf80f0e925dae6430fb64b27a5e0f1b85e950ea",
+        "depth_ties": 0,
+        "disposition": "VERIFIED_BOUNDED",
+        "expected_rgba_sha256": "9377c91ed64718e7fddabb7980c9d330bd8384ed14b04094b8e3d91eed9f5bf7",
+        "extra_positions": 0,
+        "generated": true,
+        "geometry_match": true,
+        "group": "baseline",
+        "independent_faces": 6,
+        "interior_coverage": 15412,
+        "interior_errors": 0,
+        "interior_pixels": 46524,
+        "material_flags": {
+          "alphaTest": 0,
+          "translucent": 0
+        },
+        "missing_corners": 0,
+        "ms": 46.80000000000291,
+        "nonnearest_groups": 0,
+        "path": "assets/minecraft/models/block/blast_furnace_on.json",
+        "pixels": 65536,
+        "png_bytes": 14675,
+        "png_sha256": "cd1ba3770112642137e40f50b3ebb3219862fe141e18fd04e9df9534e45dadcc",
+        "reason": null,
+        "renderer_models": [
+          {
+            "elements": 1,
+            "reference": "minecraft:block/blast_furnace_on",
+            "uvlock": false,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "research_batches": 0,
+        "rgba_errors": 58,
+        "rgba_sha256": "d65b94c109e5cdfe4296dcb88956f6e9fa78b2415ab1ef3aee5c176d7df14099",
+        "silhouette_errors": 8,
+        "triangles": 12,
+        "view": "ISO_NE"
+      },
+      "e9012829d24281185522dc15e5065400bc26ad39166c795b22d97f09815a1ce9": {
+        "alpha_coverage": 2992,
+        "animation_groups": 0,
+        "case_id": "e9012829d24281185522dc15e5065400bc26ad39166c795b22d97f09815a1ce9",
+        "disposition": "VISUAL_ONLY",
+        "generated": true,
+        "group": "exception",
+        "material_flags": {
+          "alphaTest": 0,
+          "translucent": 0
+        },
+        "ms": 9.599999999998545,
+        "nonnearest_groups": 0,
+        "path": "assets/minecraft/models/block/allium.json",
+        "png_bytes": 2725,
+        "png_sha256": "a93cc89a2e80c73bf608dd65eb232155f018bfc62ad99a4d421af2fa35f6fbe9",
+        "reason": "STRICT_CUTOUT",
+        "render_role": "STRICT_CUTOUT",
+        "renderer_models": [
+          {
+            "elements": 2,
+            "reference": "minecraft:block/allium",
+            "uvlock": false,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "research_batches": 0,
+        "rgba_sha256": "6b0e92f251f2f5184669dbc0bdcf6189bd8f7540aa293e4cee92b63829593363",
+        "triangles": 8,
+        "view": "ISO_NE"
+      }
+    },
+    "code_sha256": {
+      "evaluate.py": "f86ee2dd961662eb93f4f8601da3d12cfce4c3d47b31322c4a7eefac11f0d783",
+      "run.mjs": "8b34a9af744829740180db1b74018cbcb382328e6652199be0e5ffe4bd6bce5b"
+    },
+    "controls": {
+      "wrong_state_rotation": {
+        "alpha_coverage": 30885,
+        "alpha_errors": 5647,
+        "animation_groups": 0,
+        "blender_rgba_match": false,
+        "boundary_errors": 3320,
+        "camera": {
+          "far": 486.30203061437027,
+          "near": 0.16,
+          "position": [
+            67.88225099390858,
+            67.88225099390858,
+            -67.88225099390858
+          ],
+          "projection": "orthographic",
+          "scale": 29.39387691339814,
+          "up": [
+            -0.4082482904638631,
+            0.8164965809277261,
+            0.4082482904638631
+          ]
+        },
+        "camera_match": true,
+        "case_id": "544c1451d6c565ea90e2a0d6852a2a79e226e20d02ff35d4357dc0aa24d963e7",
+        "depth_ties": 0,
+        "detected": true,
+        "disposition": "FAIL",
+        "expected_rgba_sha256": "05e4dd97523fa550c2d83598a5909a120188f3839eb90572d512a4700df80353",
+        "extra_positions": 3,
+        "generated": true,
+        "geometry_match": false,
+        "group": "baseline",
+        "independent_faces": 15,
+        "interior_coverage": 12442,
+        "interior_errors": 4846,
+        "interior_pixels": 46360,
+        "material_flags": {
+          "alphaTest": 0,
+          "translucent": 0
+        },
+        "missing_corners": 11,
+        "ms": 12.099999999998545,
+        "nonnearest_groups": 0,
+        "path": "assets/minecraft/blockstates/oak_stairs.json",
+        "pixels": 65536,
+        "png_bytes": 14551,
+        "png_sha256": "aa5ce750079b635b997233d3dac3c89e997bc24b867b5db292f1dbddb0927290",
+        "reason": null,
+        "renderer_models": [
+          {
+            "elements": 3,
+            "reference": "minecraft:block/oak_stairs_inner",
+            "uvlock": true,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "research_batches": 0,
+        "rgba_errors": 8166,
+        "rgba_sha256": "f1e53f8da4519ff1f6d04f63c02c6c76676e2c3bbce202c9860d919068141176",
+        "silhouette_errors": 5647,
+        "triangles": 30,
+        "view": "ISO_NE"
+      },
+      "wrong_texture": {
+        "alpha_coverage": 33728,
+        "alpha_errors": 8,
+        "animation_groups": 1,
+        "blender_rgba_match": false,
+        "boundary_errors": 18324,
+        "camera": {
+          "far": 486.30203061437027,
+          "near": 0.16,
+          "position": [
+            67.88225099390858,
+            67.88225099390858,
+            -67.88225099390858
+          ],
+          "projection": "orthographic",
+          "scale": 29.39387691339814,
+          "up": [
+            -0.4082482904638631,
+            0.8164965809277261,
+            0.4082482904638631
+          ]
+        },
+        "camera_match": true,
+        "case_id": "1b97c056c88570849bc612e4e83e2262dfeb6ed7dd03bfc43c1ceb09c98e0a9a",
+        "depth_ties": 0,
+        "detected": true,
+        "disposition": "FAIL",
+        "expected_rgba_sha256": "e6f7785fbadfcd1d9e7daf36332ff6a93563740faa20a584476ac5fef604c775",
+        "extra_positions": 0,
+        "generated": true,
+        "geometry_match": true,
+        "group": "baseline",
+        "independent_faces": 6,
+        "interior_coverage": 15412,
+        "interior_errors": 15412,
+        "interior_pixels": 46524,
+        "material_flags": {
+          "alphaTest": 0,
+          "translucent": 0
+        },
+        "missing_corners": 0,
+        "ms": 7.80000000000291,
+        "nonnearest_groups": 0,
+        "path": "assets/minecraft/models/block/acacia_planks.json",
+        "pixels": 65536,
+        "png_bytes": 16299,
+        "png_sha256": "ab9812fa2429771cab813056714e679c72dd85d8fd49b72fd39858a5c89b6582",
+        "reason": null,
+        "renderer_models": [
+          {
+            "elements": 1,
+            "reference": "minecraft:block/acacia_planks",
+            "uvlock": false,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "research_batches": 0,
+        "rgba_errors": 33736,
+        "rgba_sha256": "98d3ba218601b90d3d08b50c842265474be59500c3c33ea4b576f36682ba5a69",
+        "silhouette_errors": 8,
+        "triangles": 12,
+        "view": "ISO_NE"
+      },
+      "wrong_uv": {
+        "alpha_coverage": 33728,
+        "alpha_errors": 8,
+        "animation_groups": 0,
+        "blender_rgba_match": false,
+        "boundary_errors": 13806,
+        "camera": {
+          "far": 486.30203061437027,
+          "near": 0.16,
+          "position": [
+            67.88225099390858,
+            67.88225099390858,
+            -67.88225099390858
+          ],
+          "projection": "orthographic",
+          "scale": 29.39387691339814,
+          "up": [
+            -0.4082482904638631,
+            0.8164965809277261,
+            0.4082482904638631
+          ]
+        },
+        "camera_match": true,
+        "case_id": "1b97c056c88570849bc612e4e83e2262dfeb6ed7dd03bfc43c1ceb09c98e0a9a",
+        "depth_ties": 0,
+        "detected": true,
+        "disposition": "FAIL",
+        "expected_rgba_sha256": "e6f7785fbadfcd1d9e7daf36332ff6a93563740faa20a584476ac5fef604c775",
+        "extra_positions": 0,
+        "generated": true,
+        "geometry_match": true,
+        "group": "baseline",
+        "independent_faces": 6,
+        "interior_coverage": 15412,
+        "interior_errors": 11616,
+        "interior_pixels": 46524,
+        "material_flags": {
+          "alphaTest": 0,
+          "translucent": 0
+        },
+        "missing_corners": 0,
+        "ms": 9.80000000000291,
+        "nonnearest_groups": 0,
+        "path": "assets/minecraft/models/block/acacia_planks.json",
+        "pixels": 65536,
+        "png_bytes": 9704,
+        "png_sha256": "58456e06dcea81da21d47ee3cce664ac2bc01aedeb7876809f3a0d36c1e5ed10",
+        "reason": null,
+        "renderer_models": [
+          {
+            "elements": 1,
+            "reference": "minecraft:block/acacia_planks",
+            "uvlock": false,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "research_batches": 0,
+        "rgba_errors": 25422,
+        "rgba_sha256": "dbe593798a6c52a21f510b1d3b79f3fbd1264755177cb271913cdb368c45ffe2",
+        "silhouette_errors": 8,
+        "triangles": 12,
+        "view": "ISO_NE"
+      }
+    },
+    "counts": {
+      "FAIL": 1,
+      "HOLD": 1,
+      "NO_GEOMETRY": 1,
+      "VERIFIED_BOUNDED": 8,
+      "VISUAL_ONLY": 9
+    },
+    "dependency_lock_sha256": "b578273877c4c6b006b07396e75739e6ebcd169f04557a68ce7e0576cd0317ba",
+    "plan_sha256": "810e484535001d9771b6d09317723d291b8b8a2e4ead09f25d116c88802247da",
+    "provenance": {
+      "jar_sha256": "1473c9489ac50fda3c435049a76a70d61a10b8610db27f5ba9d8756b686cd3bd",
+      "job": {
+        "GITHUB_JOB": "compare",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_RUN_ID": "46841153073",
+        "GITHUB_SHA": "fef2162a42fdb5aaaeae996f9839a4d29777869f"
+      },
+      "settings": {
+        "animated": false,
+        "camera": "VAN001_PLAN_V1",
+        "dimensions": [
+          256,
+          256
+        ],
+        "first_declaration_progress": 0,
+        "lighting": "off",
+        "sampling": "nearest",
+        "transparent": true,
+        "version": "1.21.11"
+      }
+    },
+    "runtime": {
+      "actions": {
+        "GITHUB_JOB": "compare",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_RUN_ID": "46841153073",
+        "GITHUB_SHA": "fef2162a42fdb5aaaeae996f9839a4d29777869f"
+      },
+      "adapter_code_sha256": {
+        "evaluate.py": "f86ee2dd961662eb93f4f8601da3d12cfce4c3d47b31322c4a7eefac11f0d783",
+        "run.mjs": "8b34a9af744829740180db1b74018cbcb382328e6652199be0e5ffe4bd6bce5b"
+      },
+      "backend": "bmr-webgl",
+      "batch_ms": 1755.1217379999998,
+      "blocked_external_requests": [],
+      "browser": "147.0.7727.0",
+      "browserHeap": 50400000,
+      "browser_binary_sha256": "bf7d8699042e0e1768ee136c19cf666371f74a39c8b6cfb246d15b3aa18c30ce",
+      "bundled_sha256": "9b023a8b21c40f2ce6daea9739c858359c90994bf48289895b6f87e2630e1ce1",
+      "dependency_lock_sha256": "b578273877c4c6b006b07396e75739e6ebcd169f04557a68ce7e0576cd0317ba",
+      "evaluation_plan_sha256": "810e484535001d9771b6d09317723d291b8b8a2e4ead09f25d116c88802247da",
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "node": "v24.22.3",
+      "node_peak_rss_kib": 385168,
+      "renderer_module_sha256": "78993bc1987038e45af1b170d9bd806123a2188cdfc57fad0177906458eafb1a",
+      "startup_ms": 1233.157209,
+      "three_module_sha256": "ec3ddc3897ec75288b5502057456c471c2eb7d6e7cf36140d0a5224e94a1984b",
+      "version": "3.3.0"
+    },
+    "writer": {
+      "archive_sha256": "0b285f7f8382e791a4434b3088db09aee386766bfd830769747eba8151d43839",
+      "attempt_id": "original-writer-bmr-webgl-v1",
+      "backend": "bmr-webgl",
+      "controls": [
+        "asset_sha",
+        "geometry_coordinate",
+        "binding_uv",
+        "texture_frame",
+        "state_uvlock",
+        "environment_evidence",
+        "approval_evidence",
+        "independent_evidence",
+        "missing_png",
+        "changed_png",
+        "checkpoint_gap",
+        "rollback",
+        "production_mode"
+      ],
+      "duplicate_writes": 0,
+      "evidence_rights": {
+        "ALLOWED": 4,
+        "UNKNOWN": 20
+      },
+      "foreign_key_violations": 0,
+      "identity": {
+        "code_sha256": "c1624db4e145b0b35e7aed9685b85728681be5655b3e10697c04d21df7e38b02",
+        "config_sha256": "5c43f0f9960d0f8bea8fed9832c94c7d4a9b817001bfef563109cf5eed2df0bd",
+        "environment_sha256": "3ab3403f4668eb8496dcd6701169a5de87aa357a387ca67f50140cf85858b9c1",
+        "input_sha256": "1db9a5561c1cd4beebc11daddc8df2e74c6ef66f305c5df0934f893549df4cea",
+        "settings_sha256": "5c43f0f9960d0f8bea8fed9832c94c7d4a9b817001bfef563109cf5eed2df0bd"
+      },
+      "independent_job_restore": false,
+      "integrity": "ok",
+      "logical_sha256": "d2102fe82f2feb496a4a94a936e13ea00fce3d175f74cc0a1747a3f0ceedbe23",
+      "logical_tables": 51,
+      "mode": "ORIGINAL_PREFLIGHT",
+      "normalized_counts": {
+        "asset": 24,
+        "asset_hash": 48,
+        "face_binding": 61,
+        "geometry_instance": 11,
+        "model_definition": 23,
+        "model_element": 11,
+        "model_face": 61,
+        "state_application": 3,
+        "state_definition": 2,
+        "state_option": 3,
+        "task_checkpoint": 7,
+        "texture_frame": 7
+      },
+      "prior_output_matches": {
+        "06e0dd5bfd2fe6c09cb007636598591a0a073b9d4c11d40b405cd3451d3d46a1": {
+          "disposition": false,
+          "expected_rgba_sha256": true,
+          "png_sha256": false,
+          "rgba_sha256": false
+        },
+        "1b97c056c88570849bc612e4e83e2262dfeb6ed7dd03bfc43c1ceb09c98e0a9a": {
+          "disposition": false,
+          "expected_rgba_sha256": true,
+          "png_sha256": false,
+          "rgba_sha256": false
+        },
+        "544c1451d6c565ea90e2a0d6852a2a79e226e20d02ff35d4357dc0aa24d963e7": {
+          "disposition": false,
+          "expected_rgba_sha256": true,
+          "png_sha256": false,
+          "rgba_sha256": false
+        },
+        "648ee2d158fa1bc133d06993805d7b82df83a1e56c1304deeb5dd9377c4f3952": {
+          "disposition": false,
+          "expected_rgba_sha256": true,
+          "png_sha256": false,
+          "rgba_sha256": false
+        },
+        "8a15dc4568d140d885f436d5c5436b34e20eda2850881f2417afbd09843ad79c": {
+          "disposition": false,
+          "expected_rgba_sha256": true,
+          "png_sha256": false,
+          "rgba_sha256": false
+        },
+        "dcb7eff5ff3b772afbbc566edfd99f0ac73caab7d34ef9625732c23e3442f3b3": {
+          "disposition": true,
+          "expected_rgba_sha256": true,
+          "png_sha256": false,
+          "rgba_sha256": false
+        }
+      },
+      "restored_cursor": 1,
+      "results": [
+        {
+          "batch": "RENDER-0045",
+          "case_id": "dcb7eff5ff3b772afbbc566edfd99f0ac73caab7d34ef9625732c23e3442f3b3",
+          "generation_status": "GENERATED",
+          "global_ordinal": 5654,
+          "ordinal": 22,
+          "reason": "PASS_BOUNDED",
+          "status": "PARTIAL"
+        },
+        {
+          "batch": "RENDER-0045",
+          "case_id": "544c1451d6c565ea90e2a0d6852a2a79e226e20d02ff35d4357dc0aa24d963e7",
+          "generation_status": "GENERATED",
+          "global_ordinal": 5747,
+          "ordinal": 115,
+          "reason": "PASS_BOUNDED",
+          "status": "PARTIAL"
+        },
+        {
+          "batch": "RENDER-0083",
+          "case_id": "1b97c056c88570849bc612e4e83e2262dfeb6ed7dd03bfc43c1ceb09c98e0a9a",
+          "generation_status": "GENERATED",
+          "global_ordinal": 10548,
+          "ordinal": 52,
+          "reason": "PASS_BOUNDED",
+          "status": "PARTIAL"
+        },
+        {
+          "batch": "RENDER-0083",
+          "case_id": "8a15dc4568d140d885f436d5c5436b34e20eda2850881f2417afbd09843ad79c",
+          "generation_status": "GENERATED",
+          "global_ordinal": 10549,
+          "ordinal": 53,
+          "reason": "PASS_BOUNDED",
+          "status": "PARTIAL"
+        },
+        {
+          "batch": "RENDER-0112",
+          "case_id": "648ee2d158fa1bc133d06993805d7b82df83a1e56c1304deeb5dd9377c4f3952",
+          "generation_status": "GENERATED",
+          "global_ordinal": 14210,
+          "ordinal": 2,
+          "reason": "PASS_BOUNDED",
+          "status": "PARTIAL"
+        },
+        {
+          "batch": "RENDER-0113",
+          "case_id": "ca014827c7e5c72db018da5c0e18db585b10975d6d44db69444874a144edef8d",
+          "generation_status": "NOT_GENERATED",
+          "global_ordinal": 14386,
+          "ordinal": 50,
+          "reason": "TINT_UNSUPPORTED",
+          "status": "HOLD"
+        },
+        {
+          "batch": "RENDER-0117",
+          "case_id": "06e0dd5bfd2fe6c09cb007636598591a0a073b9d4c11d40b405cd3451d3d46a1",
+          "generation_status": "GENERATED",
+          "global_ordinal": 14848,
+          "ordinal": 0,
+          "reason": "PASS_BOUNDED",
+          "status": "PARTIAL"
+        }
+      ],
+      "resumed_cursor": 7,
+      "structural_sha256": "cefe6dfbf2de375d23a519cafdf3721af7c17038028c7dd50947ecd39e6bfb0a",
+      "transfer_authorized": false
+    }
+  },
+  "cross_run_matches": {
+    "dispositions": [
+      20,
+      20
+    ],
+    "generated_png_sha256": [
+      19,
+      19
+    ],
+    "rgba_or_no_output": [
+      20,
+      20
+    ],
+    "runtime_component_sha256": [
+      4,
+      4
+    ],
+    "runtime_fields": [
+      "browser_binary_sha256",
+      "renderer_module_sha256",
+      "three_module_sha256",
+      "bundled_sha256"
+    ],
+    "strict_face_uv_locally_verified": [
+      67,
+      67
+    ],
+    "writer_normalized_result_rows": [
+      7,
+      7
+    ]
+  },
+  "drive": {
+    "bytes": 6700642,
+    "files": 9,
+    "new_zip_bytes": 641724,
+    "new_zip_sha256": "18dcb8dc551c9a4b70d6398023f5a9b8a90c91b93460a1a271c87f767e44129f",
+    "verified_members": 4
+  },
+  "gates": {
+    "batches": [
+      0,
+      275
+    ],
+    "candidate_preflight_completed": [
+      3,
+      6
+    ],
+    "p01": "PASS",
+    "p02": "PASS_PREFLIGHT_ONLY",
+    "p03": "PARTIAL",
+    "p04": "PASS_PREFLIGHT_ONLY",
+    "p05": "PARTIAL_READ_ONLY",
+    "p05_v1": [
+      5,
+      8
+    ],
+    "p06": "HOLD",
+    "v1_completed": [
+      3,
+      6
+    ]
+  },
+  "id": "VAN-001",
+  "legacy_reuse_review": "LEGACY_REUSE_REVIEW.json",
+  "official_case_replay": {
+    "backend": {
+      "id": "bmr-webgl",
+      "inspected_source": "9cd9dee70c1f4ff8c079091dcb5998863f2c92ef",
+      "license": "MPL-2.0",
+      "npm_git_head": "40454d7b2acef3bb43b3cf2a50e6e3cb7c7b8f3c",
+      "version": "3.3.0"
+    },
+    "cases": {
+      "04945f63a19c7ccf696f255bcee9d63e2fd82a7da00ae9173c66983babbca4ab": {
+        "alpha_coverage": 3949,
+        "animation_groups": 1,
+        "case_id": "04945f63a19c7ccf696f255bcee9d63e2fd82a7da00ae9173c66983babbca4ab",
+        "disposition": "VISUAL_ONLY",
+        "generated": true,
+        "group": "exception",
+        "material_flags": {
+          "alphaTest": 0,
+          "translucent": 0
+        },
+        "ms": 6,
+        "nonnearest_groups": 0,
+        "path": "assets/minecraft/models/block/kelp.json",
+        "png_bytes": 2691,
+        "png_sha256": "c79da50fdf4508df2eb8efd3f721f7686a071809bbe52a25bd53274c766c7216",
+        "reason": "ALPHA_CUTOFF_BIAS",
+        "render_role": "ALPHA_CUTOFF_BIAS",
+        "renderer_models": [
+          {
+            "elements": 2,
+            "reference": "minecraft:block/kelp",
+            "uvlock": false,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "research_batches": 0,
+        "rgba_sha256": "c47aae722ee07df788d8c334e2d52d3e346b0f031a44c674fbd36ae57138d068",
+        "triangles": 8,
+        "view": "ISO_NE"
+      },
+      "064281d39f80a50018729f27da3af01f9f337d97867a485dd80357af1a6755d7": {
+        "alpha_coverage": 25706,
+        "animation_groups": 0,
+        "case_id": "064281d39f80a50018729f27da3af01f9f337d97867a485dd80357af1a6755d7",
+        "disposition": "VISUAL_ONLY",
+        "generated": true,
+        "group": "exception",
+        "material_flags": {
+          "alphaTest": 0,
+          "translucent": 0
+        },
+        "ms": 11,
+        "nonnearest_groups": 0,
+        "path": "assets/minecraft/models/block/chest.json",
+        "png_bytes": 13892,
+        "png_sha256": "0bc98039490a56079c786759f844c1f0ea1c2649c97ed34be3c4f280071902ba",
+        "reason": "RUNTIME_SPECIAL",
+        "render_role": "RUNTIME_SPECIAL",
+        "renderer_models": [
+          {
+            "elements": 0,
+            "reference": "minecraft:block/chest",
+            "uvlock": false,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "elements": 3,
+            "reference": "block-model-renderer:block/chest",
+            "uvlock": false,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "research_batches": 0,
+        "rgba_sha256": "21239e5fe55fd0d3f8e479cbc58a19b48458b69cce513ef31603101bc6de61cb",
+        "triangles": 36,
+        "view": "ISO_NE"
+      },
+      "06e0dd5bfd2fe6c09cb007636598591a0a073b9d4c11d40b405cd3451d3d46a1": {
+        "alpha_coverage": 1882,
+        "alpha_errors": 0,
+        "animation_groups": 0,
+        "base_uv_extra_groups": 0,
+        "base_uv_missing_faces": 0,
+        "blender_rgba_match": false,
+        "boundary_errors": 4,
+        "camera_match": true,
+        "case_id": "06e0dd5bfd2fe6c09cb007636598591a0a073b9d4c11d40b405cd3451d3d46a1",
+        "depth_ties": 0,
+        "disposition": "VERIFIED_BOUNDED",
+        "expected_rgba_sha256": "464510b78a8634dbc5dfd56d3a665ff38b4d3e63194ac6e928e28ac365b6e514",
+        "extra_positions": 0,
+        "generated": true,
+        "geometry_match": true,
+        "group": "baseline",
+        "independent_faces": 6,
+        "interior_coverage": 848,
+        "interior_errors": 0,
+        "interior_pixels": 64300,
+        "material_flags": {
+          "alphaTest": 0,
+          "translucent": 0
+        },
+        "missing_corners": 0,
+        "ms": 130.19999999995343,
+        "nonnearest_groups": 0,
+        "path": "assets/minecraft/models/block/torch.json",
+        "pixels": 65536,
+        "png_bytes": 3432,
+        "png_sha256": "a573cf9d6704b57d36c390760255f77a7a72798f1f3dac5f8fdf1f1db20dabd8",
+        "reason": null,
+        "renderer_models": [
+          {
+            "elements": 1,
+            "reference": "minecraft:block/torch",
+            "uvlock": false,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "research_batches": 0,
+        "rgba_errors": 4,
+        "rgba_sha256": "ec692595e32a2feea5a608bc6c6fc69bfc0b50d36aff1834939c6613e1fc487f",
+        "silhouette_errors": 0,
+        "triangles": 12,
+        "view": "ISO_NE"
+      },
+      "1a3eefedfc44677ade26eaa344b57dc641c3bd9727daa3fc4b54ecf5fb074851": {
+        "animation_groups": null,
+        "case_id": "1a3eefedfc44677ade26eaa344b57dc641c3bd9727daa3fc4b54ecf5fb074851",
+        "disposition": "NO_GEOMETRY",
+        "generated": false,
+        "group": "exception",
+        "material_flags": null,
+        "ms": 0.39999999990686774,
+        "path": "assets/minecraft/models/block/air.json",
+        "reason": "NO_GEOMETRY",
+        "renderer_models": [
+          {
+            "elements": 0,
+            "reference": "minecraft:block/air",
+            "uvlock": false,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "research_batches": 0,
+        "triangles": 0,
+        "view": "ISO_NE"
+      },
+      "1ad515be8300b11278bffd08018de70ebcfd345eef8c091bac3fdb84aa4a172e": {
+        "alpha_coverage": 29442,
+        "animation_groups": 0,
+        "case_id": "1ad515be8300b11278bffd08018de70ebcfd345eef8c091bac3fdb84aa4a172e",
+        "disposition": "VISUAL_ONLY",
+        "generated": true,
+        "group": "exception",
+        "material_flags": {
+          "alphaTest": 0,
+          "translucent": 0
+        },
+        "ms": 6.900000000139698,
+        "nonnearest_groups": 0,
+        "path": "assets/minecraft/models/block/spawner.json",
+        "png_bytes": 15117,
+        "png_sha256": "273aaad13ac2d019479023943459357f9d65db96e7e389571bd0d74dfd36c3ac",
+        "reason": "REVERSED_ENDPOINTS",
+        "render_role": "REVERSED_ENDPOINTS",
+        "renderer_models": [
+          {
+            "elements": 2,
+            "reference": "minecraft:block/spawner",
+            "uvlock": false,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "research_batches": 0,
+        "rgba_sha256": "f21036911179e5e530391c67a3d487714b0856415a289aa8c5813363dd48d69f",
+        "triangles": 24,
+        "view": "ISO_NE"
+      },
+      "1b97c056c88570849bc612e4e83e2262dfeb6ed7dd03bfc43c1ceb09c98e0a9a": {
+        "alpha_coverage": 33728,
+        "alpha_errors": 8,
+        "animation_groups": 0,
+        "base_uv_extra_groups": 0,
+        "base_uv_missing_faces": 0,
+        "blender_rgba_match": false,
+        "boundary_errors": 63,
+        "camera_match": true,
+        "case_id": "1b97c056c88570849bc612e4e83e2262dfeb6ed7dd03bfc43c1ceb09c98e0a9a",
+        "depth_ties": 0,
+        "disposition": "VERIFIED_BOUNDED",
+        "expected_rgba_sha256": "e6f7785fbadfcd1d9e7daf36332ff6a93563740faa20a584476ac5fef604c775",
+        "extra_positions": 0,
+        "generated": true,
+        "geometry_match": true,
+        "group": "baseline",
+        "independent_faces": 6,
+        "interior_coverage": 15412,
+        "interior_errors": 0,
+        "interior_pixels": 46524,
+        "material_flags": {
+          "alphaTest": 0,
+          "translucent": 0
+        },
+        "missing_corners": 0,
+        "ms": 9.100000000093132,
+        "nonnearest_groups": 0,
+        "path": "assets/minecraft/models/block/acacia_planks.json",
+        "pixels": 65536,
+        "png_bytes": 15492,
+        "png_sha256": "9f766349b77a9d1f86b139fd3d259d440f1b13711c46c3ef4bce42aac97e0776",
+        "reason": null,
+        "renderer_models": [
+          {
+            "elements": 1,
+            "reference": "minecraft:block/acacia_planks",
+            "uvlock": false,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "research_batches": 0,
+        "rgba_errors": 63,
+        "rgba_sha256": "76b201ac10f8165558c12ba87be264fa6863115dad3741021a52b59aefba3c4b",
+        "silhouette_errors": 8,
+        "triangles": 12,
+        "view": "ISO_NE"
+      },
+      "283f0bc9b4e41a393aa566f20d5923c811bbb0fed5c3d71e8c8cd80f8ccb7bb9": {
+        "alpha_coverage": 33728,
+        "animation_groups": 0,
+        "case_id": "283f0bc9b4e41a393aa566f20d5923c811bbb0fed5c3d71e8c8cd80f8ccb7bb9",
+        "disposition": "VISUAL_ONLY",
+        "generated": true,
+        "group": "exception",
+        "material_flags": {
+          "alphaTest": 0,
+          "translucent": 6
+        },
+        "ms": 6.399999999906868,
+        "nonnearest_groups": 0,
+        "path": "assets/minecraft/models/block/black_stained_glass.json",
+        "png_bytes": 6100,
+        "png_sha256": "2997ccb23543064cfe9c2819b06812c6f705e7176a91f204bdb626e2b856912b",
+        "reason": "MULTI_PARTIAL_ALPHA",
+        "render_role": "MULTI_PARTIAL_ALPHA",
+        "renderer_models": [
+          {
+            "elements": 1,
+            "reference": "minecraft:block/black_stained_glass",
+            "uvlock": false,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "research_batches": 0,
+        "rgba_sha256": "f4c0613592ce54756c29b8ec27e2f0913adb2d610b4be9779dccfd59b896fb95",
+        "triangles": 12,
+        "view": "ISO_NE"
+      },
+      "451248749018c1d918da3abbe4875861adc2d15f8d2695332299bfbbf87b9152": {
+        "alpha_coverage": 8687,
+        "alpha_errors": 19,
+        "animation_groups": 0,
+        "base_uv_extra_groups": 0,
+        "base_uv_missing_faces": 0,
+        "blender_rgba_match": null,
+        "boundary_errors": 22,
+        "camera_match": true,
+        "case_id": "451248749018c1d918da3abbe4875861adc2d15f8d2695332299bfbbf87b9152",
+        "depth_ties": 0,
+        "disposition": "HOLD",
+        "expected_rgba_sha256": "9247214442603c421a6092e3306ad5dbd682deda75858aa8a53a74eb9f9b62cb",
+        "extra_positions": 0,
+        "generated": true,
+        "geometry_match": true,
+        "group": "exception",
+        "independent_faces": 6,
+        "interior_coverage": 4002,
+        "interior_errors": 0,
+        "interior_pixels": 46524,
+        "material_flags": {
+          "alphaTest": 0,
+          "translucent": 0
+        },
+        "missing_corners": 0,
+        "ms": 5.7999999998137355,
+        "nonnearest_groups": 0,
+        "path": "assets/minecraft/models/block/glass.json",
+        "pixels": 65536,
+        "png_bytes": 6851,
+        "png_sha256": "3060081c842223bcbc4c79be629d8438c1a1707b17cc18a47afb0cafc8cd45c2",
+        "reason": "MEAN_MIP0",
+        "renderer_models": [
+          {
+            "elements": 1,
+            "reference": "minecraft:block/glass",
+            "uvlock": false,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "research_batches": 0,
+        "rgba_errors": 22,
+        "rgba_sha256": "becc1d46c749b526852ad785043341578687617ae3c49fd98d18c6e15bdfe796",
+        "silhouette_errors": 19,
+        "triangles": 12,
+        "view": "ISO_NE"
+      },
+      "52a9345d73fe8a93cd41391b39e4af480d4c32a024e78987ac3c81277f975cf3": {
+        "alpha_coverage": 3832,
+        "alpha_errors": 0,
+        "animation_groups": 0,
+        "base_uv_extra_groups": 10,
+        "base_uv_missing_faces": 2,
+        "blender_rgba_match": null,
+        "boundary_errors": 0,
+        "camera_match": true,
+        "case_id": "52a9345d73fe8a93cd41391b39e4af480d4c32a024e78987ac3c81277f975cf3",
+        "depth_ties": 0,
+        "disposition": "FAIL",
+        "expected_rgba_sha256": "96babb75b0928c144b37852c6ba76c60f07ecb320bee37316aa638a84dce7239",
+        "extra_positions": 8,
+        "generated": true,
+        "geometry_match": false,
+        "group": "exception",
+        "independent_faces": 4,
+        "interior_coverage": 1906,
+        "interior_errors": 0,
+        "interior_pixels": 59110,
+        "material_flags": {
+          "alphaTest": 0,
+          "translucent": 0
+        },
+        "missing_corners": 0,
+        "ms": 13.400000000139698,
+        "nonnearest_groups": 0,
+        "path": "assets/minecraft/models/block/pitcher_plant_bottom.json",
+        "pixels": 65536,
+        "png_bytes": 2926,
+        "png_sha256": "3a398eb859a6f5f4c05af3a1c15e32a498b3e46cc24ad88dbb662a3ecb094381",
+        "reason": "ZERO_AREA",
+        "renderer_models": [
+          {
+            "elements": 2,
+            "reference": "minecraft:block/pitcher_plant_bottom",
+            "uvlock": false,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "research_batches": 0,
+        "rgba_errors": 0,
+        "rgba_sha256": "96babb75b0928c144b37852c6ba76c60f07ecb320bee37316aa638a84dce7239",
+        "silhouette_errors": 0,
+        "triangles": 24,
+        "view": "ISO_NE"
+      },
+      "544c1451d6c565ea90e2a0d6852a2a79e226e20d02ff35d4357dc0aa24d963e7": {
+        "alpha_coverage": 30928,
+        "alpha_errors": 4,
+        "animation_groups": 0,
+        "base_uv_extra_groups": 0,
+        "base_uv_missing_faces": 0,
+        "blender_rgba_match": false,
+        "boundary_errors": 51,
+        "camera_match": true,
+        "case_id": "544c1451d6c565ea90e2a0d6852a2a79e226e20d02ff35d4357dc0aa24d963e7",
+        "depth_ties": 0,
+        "disposition": "VERIFIED_BOUNDED",
+        "expected_rgba_sha256": "05e4dd97523fa550c2d83598a5909a120188f3839eb90572d512a4700df80353",
+        "extra_positions": 0,
+        "generated": true,
+        "geometry_match": true,
+        "group": "baseline",
+        "independent_faces": 15,
+        "interior_coverage": 12442,
+        "interior_errors": 0,
+        "interior_pixels": 46360,
+        "material_flags": {
+          "alphaTest": 0,
+          "translucent": 0
+        },
+        "missing_corners": 0,
+        "ms": 10.699999999953434,
+        "nonnearest_groups": 0,
+        "path": "assets/minecraft/blockstates/oak_stairs.json",
+        "pixels": 65536,
+        "png_bytes": 14320,
+        "png_sha256": "b5b6ec4fa5749d724ec1a0c3d59629b9161125273776003f8135a68ea3a6d96d",
+        "reason": null,
+        "renderer_models": [
+          {
+            "elements": 3,
+            "reference": "minecraft:block/oak_stairs_inner",
+            "uvlock": true,
+            "x": 0,
+            "y": 270
+          }
+        ],
+        "research_batches": 0,
+        "rgba_errors": 51,
+        "rgba_sha256": "8cd6e5b2ce0427f9921568173164d765976fcc48321c89ebedd7f55af630a4ec",
+        "silhouette_errors": 4,
+        "triangles": 30,
+        "view": "ISO_NE"
+      },
+      "5e798deb721e4581de565112ade29474ae149e63797076167e6308ebbfbe3f3d": {
+        "alpha_coverage": 33728,
+        "animation_groups": 0,
+        "case_id": "5e798deb721e4581de565112ade29474ae149e63797076167e6308ebbfbe3f3d",
+        "disposition": "VISUAL_ONLY",
+        "generated": true,
+        "group": "exception",
+        "material_flags": {
+          "alphaTest": 0,
+          "translucent": 0
+        },
+        "ms": 7.100000000093132,
+        "nonnearest_groups": 0,
+        "path": "assets/minecraft/models/block/cube_all.json",
+        "png_bytes": 4923,
+        "png_sha256": "ef0d199f89e1a6482ac061fd91837272e731aeaeb59312cfa2a3c169d813ee55",
+        "reason": "ABSTRACT",
+        "render_role": "ABSTRACT",
+        "renderer_models": [
+          {
+            "elements": 1,
+            "reference": "minecraft:block/cube_all",
+            "uvlock": false,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "research_batches": 0,
+        "rgba_sha256": "d14d0868b96dda027f7e345f6b729aca02429834a5d1a63b57b86b8492adfb84",
+        "triangles": 12,
+        "view": "ISO_NE"
+      },
+      "648ee2d158fa1bc133d06993805d7b82df83a1e56c1304deeb5dd9377c4f3952": {
+        "alpha_coverage": 33728,
+        "alpha_errors": 8,
+        "animation_groups": 1,
+        "base_uv_extra_groups": 0,
+        "base_uv_missing_faces": 0,
+        "blender_rgba_match": false,
+        "boundary_errors": 76,
+        "camera_match": true,
+        "case_id": "648ee2d158fa1bc133d06993805d7b82df83a1e56c1304deeb5dd9377c4f3952",
+        "depth_ties": 0,
+        "disposition": "VERIFIED_BOUNDED",
+        "expected_rgba_sha256": "e8fd985a607bf6746bf46350cf0885597513c5ab5994b4a00c6b48329e5cf325",
+        "extra_positions": 0,
+        "generated": true,
+        "geometry_match": true,
+        "group": "baseline",
+        "independent_faces": 6,
+        "interior_coverage": 15412,
+        "interior_errors": 0,
+        "interior_pixels": 46524,
+        "material_flags": {
+          "alphaTest": 0,
+          "translucent": 0
+        },
+        "missing_corners": 0,
+        "ms": 10.700000000186265,
+        "nonnearest_groups": 0,
+        "path": "assets/minecraft/models/block/sea_lantern.json",
+        "pixels": 65536,
+        "png_bytes": 20849,
+        "png_sha256": "3109b1b663005c6496e1a43f9cfb5f59d049c209e1617d3a00584ec740a48903",
+        "reason": null,
+        "renderer_models": [
+          {
+            "elements": 1,
+            "reference": "minecraft:block/sea_lantern",
+            "uvlock": false,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "research_batches": 0,
+        "rgba_errors": 76,
+        "rgba_sha256": "0eff8abe8256bcc11c9895fa0b5a6926566e9874a5ddc0640fef479ee48bb826",
+        "silhouette_errors": 8,
+        "triangles": 12,
+        "view": "ISO_NE"
+      },
+      "86a3adde9c86d3ea526cb28e79bc9f33ebdc2cf23e8cd09ec50b4d9b750bbed1": {
+        "alpha_coverage": 1366,
+        "animation_groups": 0,
+        "case_id": "86a3adde9c86d3ea526cb28e79bc9f33ebdc2cf23e8cd09ec50b4d9b750bbed1",
+        "disposition": "VISUAL_ONLY",
+        "generated": true,
+        "group": "exception",
+        "material_flags": {
+          "alphaTest": 0,
+          "translucent": 1
+        },
+        "ms": 73.19999999995343,
+        "nonnearest_groups": 0,
+        "path": "assets/minecraft/models/block/black_stained_glass_pane_noside.json",
+        "png_bytes": 2578,
+        "png_sha256": "fff8dbc9e72cea2e3285fab7ce02135c23e37bb6bdd25e9564732b7ee08c2c02",
+        "reason": "SINGLE_PARTIAL_ALPHA",
+        "render_role": "SINGLE_PARTIAL_ALPHA",
+        "renderer_models": [
+          {
+            "elements": 1,
+            "reference": "minecraft:block/black_stained_glass_pane_noside",
+            "uvlock": false,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "research_batches": 0,
+        "rgba_sha256": "d66d5907043338b90d9d2813ada226e82876b707588def200c74e89116ebbe9b",
+        "triangles": 2,
+        "view": "ISO_NE"
+      },
+      "8a15dc4568d140d885f436d5c5436b34e20eda2850881f2417afbd09843ad79c": {
+        "alpha_coverage": 33728,
+        "alpha_errors": 8,
+        "animation_groups": 0,
+        "base_uv_extra_groups": 0,
+        "base_uv_missing_faces": 0,
+        "blender_rgba_match": false,
+        "boundary_errors": 60,
+        "camera_match": true,
+        "case_id": "8a15dc4568d140d885f436d5c5436b34e20eda2850881f2417afbd09843ad79c",
+        "depth_ties": 0,
+        "disposition": "VERIFIED_BOUNDED",
+        "expected_rgba_sha256": "b7f11931ea9bbaac012579d3f29439a4d7bb44819975c87cfab1a91909e4e546",
+        "extra_positions": 0,
+        "generated": true,
+        "geometry_match": true,
+        "group": "baseline",
+        "independent_faces": 6,
+        "interior_coverage": 15412,
+        "interior_errors": 0,
+        "interior_pixels": 46524,
+        "material_flags": {
+          "alphaTest": 0,
+          "translucent": 0
+        },
+        "missing_corners": 0,
+        "ms": 5.699999999953434,
+        "nonnearest_groups": 0,
+        "path": "assets/minecraft/models/block/acacia_planks.json",
+        "pixels": 65536,
+        "png_bytes": 15472,
+        "png_sha256": "83aa4b233750084b5d7faf9d5878432fca78deceafa90378fa351615d5d30d47",
+        "reason": null,
+        "renderer_models": [
+          {
+            "elements": 1,
+            "reference": "minecraft:block/acacia_planks",
+            "uvlock": false,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "research_batches": 0,
+        "rgba_errors": 60,
+        "rgba_sha256": "a29d5ce74ec4de79de88fc6273fe813847f5b68dc1e69d40e14ffaa3cdacdd84",
+        "silhouette_errors": 8,
+        "triangles": 12,
+        "view": "ISO_SW"
+      },
+      "ca014827c7e5c72db018da5c0e18db585b10975d6d44db69444874a144edef8d": {
+        "alpha_coverage": 21108,
+        "animation_groups": 0,
+        "case_id": "ca014827c7e5c72db018da5c0e18db585b10975d6d44db69444874a144edef8d",
+        "disposition": "VISUAL_ONLY",
+        "generated": true,
+        "group": "exception",
+        "material_flags": {
+          "alphaTest": 0,
+          "translucent": 0
+        },
+        "ms": 5.5,
+        "nonnearest_groups": 0,
+        "path": "assets/minecraft/models/block/spruce_leaves.json",
+        "png_bytes": 14208,
+        "png_sha256": "265b40615d6d167ef8c2f4c27f198576a9694bb1ca39827ddfcae7fca610d55e",
+        "reason": "TINT",
+        "render_role": "CONTEXT_REQUIRED",
+        "renderer_models": [
+          {
+            "elements": 1,
+            "reference": "minecraft:block/spruce_leaves",
+            "uvlock": false,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "research_batches": 0,
+        "rgba_sha256": "dfac5a00d5a4e8c09460f4cd38a453e92411f83ad10c953b78a70cb0895c94db",
+        "triangles": 12,
+        "view": "ISO_NE"
+      },
+      "d8d22d64ca1192a213d8a31fa0be0d88f20e31b151968d44135abc51e22b041e": {
+        "alpha_coverage": 33728,
+        "alpha_errors": 8,
+        "animation_groups": 1,
+        "base_uv_extra_groups": 0,
+        "base_uv_missing_faces": 0,
+        "blender_rgba_match": false,
+        "boundary_errors": 70,
+        "camera_match": true,
+        "case_id": "d8d22d64ca1192a213d8a31fa0be0d88f20e31b151968d44135abc51e22b041e",
+        "depth_ties": 0,
+        "disposition": "VERIFIED_BOUNDED",
+        "expected_rgba_sha256": "5b4d8a1d4e4843f9ddc011e0f86799629cafc50705ed79ca6f950f4f637f8672",
+        "extra_positions": 0,
+        "generated": true,
+        "geometry_match": true,
+        "group": "baseline",
+        "independent_faces": 6,
+        "interior_coverage": 15412,
+        "interior_errors": 0,
+        "interior_pixels": 46524,
+        "material_flags": {
+          "alphaTest": 0,
+          "translucent": 0
+        },
+        "missing_corners": 0,
+        "ms": 64,
+        "nonnearest_groups": 0,
+        "path": "assets/minecraft/models/block/magma_block.json",
+        "pixels": 65536,
+        "png_bytes": 16299,
+        "png_sha256": "ab9812fa2429771cab813056714e679c72dd85d8fd49b72fd39858a5c89b6582",
+        "reason": null,
+        "renderer_models": [
+          {
+            "elements": 1,
+            "reference": "minecraft:block/magma_block",
+            "uvlock": false,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "research_batches": 0,
+        "rgba_errors": 70,
+        "rgba_sha256": "98d3ba218601b90d3d08b50c842265474be59500c3c33ea4b576f36682ba5a69",
+        "silhouette_errors": 8,
+        "triangles": 12,
+        "view": "ISO_NE"
+      },
+      "dcb7eff5ff3b772afbbc566edfd99f0ac73caab7d34ef9625732c23e3442f3b3": {
+        "alpha_coverage": 8363,
+        "alpha_errors": 3,
+        "animation_groups": 0,
+        "base_uv_extra_groups": 0,
+        "base_uv_missing_faces": 0,
+        "blender_rgba_match": false,
+        "boundary_errors": 14,
+        "camera_match": true,
+        "case_id": "dcb7eff5ff3b772afbbc566edfd99f0ac73caab7d34ef9625732c23e3442f3b3",
+        "depth_ties": 0,
+        "disposition": "VERIFIED_BOUNDED",
+        "expected_rgba_sha256": "c4136113f9fa9e8183cd20a7e7c976f1966d9ddade8dd01ec07723044a09fd7f",
+        "extra_positions": 0,
+        "generated": true,
+        "geometry_match": true,
+        "group": "baseline",
+        "independent_faces": 16,
+        "interior_coverage": 3390,
+        "interior_errors": 0,
+        "interior_pixels": 60115,
+        "material_flags": {
+          "alphaTest": 0,
+          "translucent": 0
+        },
+        "missing_corners": 0,
+        "ms": 5.5,
+        "nonnearest_groups": 0,
+        "path": "assets/minecraft/blockstates/oak_fence.json",
+        "pixels": 65536,
+        "png_bytes": 6142,
+        "png_sha256": "d151108965a9839d875a246c11c17e33afff200576f3d4b3ab57708529dc90ab",
+        "reason": null,
+        "renderer_models": [
+          {
+            "elements": 1,
+            "reference": "minecraft:block/oak_fence_post",
+            "uvlock": false,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "elements": 2,
+            "reference": "minecraft:block/oak_fence_side",
+            "uvlock": true,
+            "x": 0,
+            "y": 90
+          }
+        ],
+        "research_batches": 0,
+        "rgba_errors": 14,
+        "rgba_sha256": "5de2bd81b24df477b1a03460266b23733d6a9dd4319d5fd52920bd55fcc0ffa2",
+        "silhouette_errors": 3,
+        "triangles": 32,
+        "view": "ISO_NE"
+      },
+      "e621034502b9380fc7616db95ba167e9951503856f93e57463f449027796d1f3": {
+        "alpha_coverage": 25966,
+        "animation_groups": 0,
+        "case_id": "e621034502b9380fc7616db95ba167e9951503856f93e57463f449027796d1f3",
+        "disposition": "VISUAL_ONLY",
+        "generated": true,
+        "group": "exception",
+        "material_flags": {
+          "alphaTest": 0,
+          "translucent": 0
+        },
+        "ms": 5.400000000139698,
+        "nonnearest_groups": 0,
+        "path": "assets/minecraft/models/block/azalea_leaves.json",
+        "png_bytes": 12740,
+        "png_sha256": "10e6cd40917a7d43d50a5328e4330aa617152d1031d384e7277962916557621e",
+        "reason": "DARK_CUTOUT",
+        "render_role": "DARK_CUTOUT",
+        "renderer_models": [
+          {
+            "elements": 1,
+            "reference": "minecraft:block/azalea_leaves",
+            "uvlock": false,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "research_batches": 0,
+        "rgba_sha256": "8330c886552384817599578edc8013052ef62292445becd03b9a242a26fd7b81",
+        "triangles": 12,
+        "view": "ISO_NE"
+      },
+      "e83fe219dc5ad19f610c2861fdf80f0e925dae6430fb64b27a5e0f1b85e950ea": {
+        "alpha_coverage": 33728,
+        "alpha_errors": 8,
+        "animation_groups": 1,
+        "base_uv_extra_groups": 0,
+        "base_uv_missing_faces": 0,
+        "blender_rgba_match": false,
+        "boundary_errors": 58,
+        "camera_match": true,
+        "case_id": "e83fe219dc5ad19f610c2861fdf80f0e925dae6430fb64b27a5e0f1b85e950ea",
+        "depth_ties": 0,
+        "disposition": "VERIFIED_BOUNDED",
+        "expected_rgba_sha256": "9377c91ed64718e7fddabb7980c9d330bd8384ed14b04094b8e3d91eed9f5bf7",
+        "extra_positions": 0,
+        "generated": true,
+        "geometry_match": true,
+        "group": "baseline",
+        "independent_faces": 6,
+        "interior_coverage": 15412,
+        "interior_errors": 0,
+        "interior_pixels": 46524,
+        "material_flags": {
+          "alphaTest": 0,
+          "translucent": 0
+        },
+        "missing_corners": 0,
+        "ms": 11.800000000046566,
+        "nonnearest_groups": 0,
+        "path": "assets/minecraft/models/block/blast_furnace_on.json",
+        "pixels": 65536,
+        "png_bytes": 14675,
+        "png_sha256": "cd1ba3770112642137e40f50b3ebb3219862fe141e18fd04e9df9534e45dadcc",
+        "reason": null,
+        "renderer_models": [
+          {
+            "elements": 1,
+            "reference": "minecraft:block/blast_furnace_on",
+            "uvlock": false,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "research_batches": 0,
+        "rgba_errors": 58,
+        "rgba_sha256": "d65b94c109e5cdfe4296dcb88956f6e9fa78b2415ab1ef3aee5c176d7df14099",
+        "silhouette_errors": 8,
+        "triangles": 12,
+        "view": "ISO_NE"
+      },
+      "e9012829d24281185522dc15e5065400bc26ad39166c795b22d97f09815a1ce9": {
+        "alpha_coverage": 2992,
+        "animation_groups": 0,
+        "case_id": "e9012829d24281185522dc15e5065400bc26ad39166c795b22d97f09815a1ce9",
+        "disposition": "VISUAL_ONLY",
+        "generated": true,
+        "group": "exception",
+        "material_flags": {
+          "alphaTest": 0,
+          "translucent": 0
+        },
+        "ms": 5.399999999906868,
+        "nonnearest_groups": 0,
+        "path": "assets/minecraft/models/block/allium.json",
+        "png_bytes": 2725,
+        "png_sha256": "a93cc89a2e80c73bf608dd65eb232155f018bfc62ad99a4d421af2fa35f6fbe9",
+        "reason": "STRICT_CUTOUT",
+        "render_role": "STRICT_CUTOUT",
+        "renderer_models": [
+          {
+            "elements": 2,
+            "reference": "minecraft:block/allium",
+            "uvlock": false,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "research_batches": 0,
+        "rgba_sha256": "6b0e92f251f2f5184669dbc0bdcf6189bd8f7540aa293e4cee92b63829593363",
+        "triangles": 8,
+        "view": "ISO_NE"
+      }
+    },
+    "code_sha256": {
+      "evaluate.py": "984673e7a8c118c46d9ca3a570f6e7071bcff8f3193274d149c376fa7667174b",
+      "run.mjs": "184f7c1c5be1b405d93d28a89e5aeccf2beddb825e5b7ccd0db515753eac51ed"
+    },
+    "controls": {
+      "wrong_state_rotation": {
+        "alpha_coverage": 30885,
+        "alpha_errors": 5647,
+        "animation_groups": 0,
+        "base_uv_extra_groups": 8,
+        "base_uv_missing_faces": 8,
+        "blender_rgba_match": false,
+        "boundary_errors": 3320,
+        "camera": {
+          "far": 486.30203061437027,
+          "near": 0.16,
+          "position": [
+            67.88225099390858,
+            67.88225099390858,
+            -67.88225099390858
+          ],
+          "projection": "orthographic",
+          "scale": 29.39387691339814,
+          "up": [
+            -0.4082482904638631,
+            0.8164965809277261,
+            0.4082482904638631
+          ]
+        },
+        "camera_match": true,
+        "case_id": "544c1451d6c565ea90e2a0d6852a2a79e226e20d02ff35d4357dc0aa24d963e7",
+        "depth_ties": 0,
+        "detected": true,
+        "disposition": "FAIL",
+        "expected_rgba_sha256": "05e4dd97523fa550c2d83598a5909a120188f3839eb90572d512a4700df80353",
+        "extra_positions": 3,
+        "generated": true,
+        "geometry_match": false,
+        "group": "baseline",
+        "independent_faces": 15,
+        "interior_coverage": 12442,
+        "interior_errors": 4846,
+        "interior_pixels": 46360,
+        "material_flags": {
+          "alphaTest": 0,
+          "translucent": 0
+        },
+        "missing_corners": 11,
+        "ms": 6,
+        "nonnearest_groups": 0,
+        "path": "assets/minecraft/blockstates/oak_stairs.json",
+        "pixels": 65536,
+        "png_bytes": 14551,
+        "png_sha256": "aa5ce750079b635b997233d3dac3c89e997bc24b867b5db292f1dbddb0927290",
+        "reason": null,
+        "renderer_models": [
+          {
+            "elements": 3,
+            "reference": "minecraft:block/oak_stairs_inner",
+            "uvlock": true,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "research_batches": 0,
+        "rgba_errors": 8166,
+        "rgba_sha256": "f1e53f8da4519ff1f6d04f63c02c6c76676e2c3bbce202c9860d919068141176",
+        "silhouette_errors": 5647,
+        "triangles": 30,
+        "view": "ISO_NE"
+      },
+      "wrong_texture": {
+        "alpha_coverage": 33728,
+        "alpha_errors": 8,
+        "animation_groups": 1,
+        "base_uv_extra_groups": 0,
+        "base_uv_missing_faces": 0,
+        "blender_rgba_match": false,
+        "boundary_errors": 18324,
+        "camera": {
+          "far": 486.30203061437027,
+          "near": 0.16,
+          "position": [
+            67.88225099390858,
+            67.88225099390858,
+            -67.88225099390858
+          ],
+          "projection": "orthographic",
+          "scale": 29.39387691339814,
+          "up": [
+            -0.4082482904638631,
+            0.8164965809277261,
+            0.4082482904638631
+          ]
+        },
+        "camera_match": true,
+        "case_id": "1b97c056c88570849bc612e4e83e2262dfeb6ed7dd03bfc43c1ceb09c98e0a9a",
+        "depth_ties": 0,
+        "detected": true,
+        "disposition": "FAIL",
+        "expected_rgba_sha256": "e6f7785fbadfcd1d9e7daf36332ff6a93563740faa20a584476ac5fef604c775",
+        "extra_positions": 0,
+        "generated": true,
+        "geometry_match": true,
+        "group": "baseline",
+        "independent_faces": 6,
+        "interior_coverage": 15412,
+        "interior_errors": 15412,
+        "interior_pixels": 46524,
+        "material_flags": {
+          "alphaTest": 0,
+          "translucent": 0
+        },
+        "missing_corners": 0,
+        "ms": 5.300000000046566,
+        "nonnearest_groups": 0,
+        "path": "assets/minecraft/models/block/acacia_planks.json",
+        "pixels": 65536,
+        "png_bytes": 16299,
+        "png_sha256": "ab9812fa2429771cab813056714e679c72dd85d8fd49b72fd39858a5c89b6582",
+        "reason": null,
+        "renderer_models": [
+          {
+            "elements": 1,
+            "reference": "minecraft:block/acacia_planks",
+            "uvlock": false,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "research_batches": 0,
+        "rgba_errors": 33736,
+        "rgba_sha256": "98d3ba218601b90d3d08b50c842265474be59500c3c33ea4b576f36682ba5a69",
+        "silhouette_errors": 8,
+        "triangles": 12,
+        "view": "ISO_NE"
+      },
+      "wrong_uv": {
+        "alpha_coverage": 33728,
+        "alpha_errors": 8,
+        "animation_groups": 0,
+        "base_uv_extra_groups": 6,
+        "base_uv_missing_faces": 6,
+        "blender_rgba_match": false,
+        "boundary_errors": 13806,
+        "camera": {
+          "far": 486.30203061437027,
+          "near": 0.16,
+          "position": [
+            67.88225099390858,
+            67.88225099390858,
+            -67.88225099390858
+          ],
+          "projection": "orthographic",
+          "scale": 29.39387691339814,
+          "up": [
+            -0.4082482904638631,
+            0.8164965809277261,
+            0.4082482904638631
+          ]
+        },
+        "camera_match": true,
+        "case_id": "1b97c056c88570849bc612e4e83e2262dfeb6ed7dd03bfc43c1ceb09c98e0a9a",
+        "depth_ties": 0,
+        "detected": true,
+        "disposition": "FAIL",
+        "expected_rgba_sha256": "e6f7785fbadfcd1d9e7daf36332ff6a93563740faa20a584476ac5fef604c775",
+        "extra_positions": 0,
+        "generated": true,
+        "geometry_match": true,
+        "group": "baseline",
+        "independent_faces": 6,
+        "interior_coverage": 15412,
+        "interior_errors": 11616,
+        "interior_pixels": 46524,
+        "material_flags": {
+          "alphaTest": 0,
+          "translucent": 0
+        },
+        "missing_corners": 0,
+        "ms": 4.300000000046566,
+        "nonnearest_groups": 0,
+        "path": "assets/minecraft/models/block/acacia_planks.json",
+        "pixels": 65536,
+        "png_bytes": 9704,
+        "png_sha256": "58456e06dcea81da21d47ee3cce664ac2bc01aedeb7876809f3a0d36c1e5ed10",
+        "reason": null,
+        "renderer_models": [
+          {
+            "elements": 1,
+            "reference": "minecraft:block/acacia_planks",
+            "uvlock": false,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "research_batches": 0,
+        "rgba_errors": 25422,
+        "rgba_sha256": "dbe593798a6c52a21f510b1d3b79f3fbd1264755177cb271913cdb368c45ffe2",
+        "silhouette_errors": 8,
+        "triangles": 12,
+        "view": "ISO_NE"
+      }
+    },
+    "counts": {
+      "FAIL": 1,
+      "HOLD": 1,
+      "NO_GEOMETRY": 1,
+      "VERIFIED_BOUNDED": 8,
+      "VISUAL_ONLY": 9
+    },
+    "dependency_lock_sha256": "b578273877c4c6b006b07396e75739e6ebcd169f04557a68ce7e0576cd0317ba",
+    "plan_sha256": "810e484535001d9771b6d09317723d291b8b8a2e4ead09f25d116c88802247da",
+    "provenance": {
+      "jar_sha256": "1473c9489ac50fda3c435049a76a70d61a10b8610db27f5ba9d8756b686cd3bd",
+      "job": {
+        "GITHUB_JOB": null,
+        "GITHUB_RUN_ATTEMPT": null,
+        "GITHUB_RUN_ID": null,
+        "GITHUB_SHA": null
+      },
+      "settings": {
+        "animated": false,
+        "camera": "VAN001_PLAN_V1",
+        "dimensions": [
+          256,
+          256
+        ],
+        "first_declaration_progress": 0,
+        "lighting": "off",
+        "sampling": "nearest",
+        "transparent": true,
+        "version": "1.21.11"
+      }
+    },
+    "runtime": {
+      "actions": {
+        "GITHUB_JOB": null,
+        "GITHUB_RUN_ATTEMPT": null,
+        "GITHUB_RUN_ID": null,
+        "GITHUB_SHA": null
+      },
+      "adapter_code_sha256": {
+        "evaluate.py": "984673e7a8c118c46d9ca3a570f6e7071bcff8f3193274d149c376fa7667174b",
+        "run.mjs": "184f7c1c5be1b405d93d28a89e5aeccf2beddb825e5b7ccd0db515753eac51ed"
+      },
+      "backend": "bmr-webgl",
+      "batch_ms": 2462.5610859999997,
+      "blocked_external_requests": [],
+      "browser": "147.0.7727.0",
+      "browserHeap": 50400000,
+      "browser_binary_sha256": "bf7d8699042e0e1768ee136c19cf666371f74a39c8b6cfb246d15b3aa18c30ce",
+      "bundled_sha256": "9b023a8b21c40f2ce6daea9739c858359c90994bf48289895b6f87e2630e1ce1",
+      "dependency_lock_sha256": "b578273877c4c6b006b07396e75739e6ebcd169f04557a68ce7e0576cd0317ba",
+      "evaluation_plan_sha256": "810e484535001d9771b6d09317723d291b8b8a2e4ead09f25d116c88802247da",
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "node": "v24.22.3",
+      "node_peak_rss_kib": 351584,
+      "renderer_module_sha256": "78993bc1987038e45af1b170d9bd806123a2188cdfc57fad0177906458eafb1a",
+      "startup_ms": 112.69151999999997,
+      "three_module_sha256": "ec3ddc3897ec75288b5502057456c471c2eb7d6e7cf36140d0a5224e94a1984b",
+      "version": "3.3.0"
+    },
+    "writer": {
+      "archive_sha256": "75ad02608a8b92a84211790376c7346e933d3a0836f16894dc1ee29547645c0e",
+      "attempt_id": "original-writer-bmr-webgl-v1",
+      "backend": "bmr-webgl",
+      "controls": [
+        "asset_sha",
+        "geometry_coordinate",
+        "binding_uv",
+        "texture_frame",
+        "state_uvlock",
+        "environment_evidence",
+        "approval_evidence",
+        "independent_evidence",
+        "missing_png",
+        "changed_png",
+        "checkpoint_gap",
+        "rollback",
+        "production_mode"
+      ],
+      "duplicate_writes": 0,
+      "evidence_rights": {
+        "ALLOWED": 4,
+        "UNKNOWN": 20
+      },
+      "foreign_key_violations": 0,
+      "identity": {
+        "code_sha256": "7eb52b6cddacb976c368afaf86b2240001b687585333a62d6bcd5610bee6d751",
+        "config_sha256": "5c43f0f9960d0f8bea8fed9832c94c7d4a9b817001bfef563109cf5eed2df0bd",
+        "environment_sha256": "cc2b61cd17347ba175b4aed50cffe1bde53dc94dfc5cc3d03f80987ffc0bdd90",
+        "input_sha256": "1db9a5561c1cd4beebc11daddc8df2e74c6ef66f305c5df0934f893549df4cea",
+        "settings_sha256": "5c43f0f9960d0f8bea8fed9832c94c7d4a9b817001bfef563109cf5eed2df0bd"
+      },
+      "independent_job_restore": false,
+      "integrity": "ok",
+      "logical_sha256": "40957016932cf4fc8ca60e338a1ae68dad4fd3243e728aed05a7eed89e6f1744",
+      "logical_tables": 51,
+      "mode": "ORIGINAL_PREFLIGHT",
+      "normalized_counts": {
+        "asset": 24,
+        "asset_hash": 48,
+        "face_binding": 61,
+        "geometry_instance": 11,
+        "model_definition": 23,
+        "model_element": 11,
+        "model_face": 61,
+        "state_application": 3,
+        "state_definition": 2,
+        "state_option": 3,
+        "task_checkpoint": 7,
+        "texture_frame": 7
+      },
+      "prior_output_matches": {
+        "06e0dd5bfd2fe6c09cb007636598591a0a073b9d4c11d40b405cd3451d3d46a1": {
+          "disposition": false,
+          "expected_rgba_sha256": true,
+          "png_sha256": false,
+          "rgba_sha256": false
+        },
+        "1b97c056c88570849bc612e4e83e2262dfeb6ed7dd03bfc43c1ceb09c98e0a9a": {
+          "disposition": false,
+          "expected_rgba_sha256": true,
+          "png_sha256": false,
+          "rgba_sha256": false
+        },
+        "544c1451d6c565ea90e2a0d6852a2a79e226e20d02ff35d4357dc0aa24d963e7": {
+          "disposition": false,
+          "expected_rgba_sha256": true,
+          "png_sha256": false,
+          "rgba_sha256": false
+        },
+        "648ee2d158fa1bc133d06993805d7b82df83a1e56c1304deeb5dd9377c4f3952": {
+          "disposition": false,
+          "expected_rgba_sha256": true,
+          "png_sha256": false,
+          "rgba_sha256": false
+        },
+        "8a15dc4568d140d885f436d5c5436b34e20eda2850881f2417afbd09843ad79c": {
+          "disposition": false,
+          "expected_rgba_sha256": true,
+          "png_sha256": false,
+          "rgba_sha256": false
+        },
+        "dcb7eff5ff3b772afbbc566edfd99f0ac73caab7d34ef9625732c23e3442f3b3": {
+          "disposition": true,
+          "expected_rgba_sha256": true,
+          "png_sha256": false,
+          "rgba_sha256": false
+        }
+      },
+      "restored_cursor": 1,
+      "results": [
+        {
+          "batch": "RENDER-0045",
+          "case_id": "dcb7eff5ff3b772afbbc566edfd99f0ac73caab7d34ef9625732c23e3442f3b3",
+          "generation_status": "GENERATED",
+          "global_ordinal": 5654,
+          "ordinal": 22,
+          "reason": "PASS_BOUNDED",
+          "status": "PARTIAL"
+        },
+        {
+          "batch": "RENDER-0045",
+          "case_id": "544c1451d6c565ea90e2a0d6852a2a79e226e20d02ff35d4357dc0aa24d963e7",
+          "generation_status": "GENERATED",
+          "global_ordinal": 5747,
+          "ordinal": 115,
+          "reason": "PASS_BOUNDED",
+          "status": "PARTIAL"
+        },
+        {
+          "batch": "RENDER-0083",
+          "case_id": "1b97c056c88570849bc612e4e83e2262dfeb6ed7dd03bfc43c1ceb09c98e0a9a",
+          "generation_status": "GENERATED",
+          "global_ordinal": 10548,
+          "ordinal": 52,
+          "reason": "PASS_BOUNDED",
+          "status": "PARTIAL"
+        },
+        {
+          "batch": "RENDER-0083",
+          "case_id": "8a15dc4568d140d885f436d5c5436b34e20eda2850881f2417afbd09843ad79c",
+          "generation_status": "GENERATED",
+          "global_ordinal": 10549,
+          "ordinal": 53,
+          "reason": "PASS_BOUNDED",
+          "status": "PARTIAL"
+        },
+        {
+          "batch": "RENDER-0112",
+          "case_id": "648ee2d158fa1bc133d06993805d7b82df83a1e56c1304deeb5dd9377c4f3952",
+          "generation_status": "GENERATED",
+          "global_ordinal": 14210,
+          "ordinal": 2,
+          "reason": "PASS_BOUNDED",
+          "status": "PARTIAL"
+        },
+        {
+          "batch": "RENDER-0113",
+          "case_id": "ca014827c7e5c72db018da5c0e18db585b10975d6d44db69444874a144edef8d",
+          "generation_status": "NOT_GENERATED",
+          "global_ordinal": 14386,
+          "ordinal": 50,
+          "reason": "TINT_UNSUPPORTED",
+          "status": "HOLD"
+        },
+        {
+          "batch": "RENDER-0117",
+          "case_id": "06e0dd5bfd2fe6c09cb007636598591a0a073b9d4c11d40b405cd3451d3d46a1",
+          "generation_status": "GENERATED",
+          "global_ordinal": 14848,
+          "ordinal": 0,
+          "reason": "PASS_BOUNDED",
+          "status": "PARTIAL"
+        }
+      ],
+      "resumed_cursor": 7,
+      "structural_sha256": "cefe6dfbf2de375d23a519cafdf3721af7c17038028c7dd50947ecd39e6bfb0a",
+      "transfer_authorized": false
+    }
+  },
+  "original_plan_blob": "0a6fa978c55678680e84cceeb7fc70ba18a84521",
+  "previous_zip_to_rebuilt_exact_rgba": true,
+  "rights": {
+    "exact_independent_mixed_restore": false,
+    "existing_docker_archive_durable": false,
+    "external_private_repo_approved": false,
+    "mixed_archive_transferred": false
+  },
+  "scope_blob": "f062658c88c404393befbe3cb7a796f6fb94a0f0",
+  "v1_1_candidate": "EXECUTION_PLAN_V1_1.json",
+  "workflow": {
+    "artifact": {
+      "bytes": 15508,
+      "expires_at": "2027-01-01T08:49:18Z",
+      "id": 15586046490,
+      "members_verified": 1,
+      "name": "van001-specialist-metadata",
+      "sha256": "2e8c2ecb92c95410c433588e72b097b83f863689098aa975f487c108d51488e7",
+      "summary_sha256": "cda23fdbf02ce2366a5762e1a42be41b0b8bbedede8b1a6a2b3fe8118a4b0fe2"
+    },
+    "checked_out_adapter_code_hashes_verified": 2,
+    "conclusion": "success",
+    "earlier_yaml_startup_failures": [
+      46840382581,
+      46840820673
+    ],
+    "github_event_sha": "fef2162a42fdb5aaaeae996f9839a4d29777869f",
+    "head": "7794046b19da624ce677c0592a600a8ca5f65476",
+    "job": 143321805740,
+    "run": 46841153073,
+    "runtime_executed": true,
+    "status": "completed"
+  }
+}

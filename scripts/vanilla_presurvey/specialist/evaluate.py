@@ -61,6 +61,21 @@ def point_match(a,b,tolerance=1e-6):
     return all(abs(x-y)<=tolerance for x,y in zip(a,b,strict=True))
 
 
+def uv_faces_match(groups, faces):
+    remaining=list(groups)
+    mismatches=0
+    for face in faces:
+        corners=[(mc(vertex,16),uv) for vertex,uv in zip(face["vertices"],face["uv"],strict=True)]
+        idx=next((i for i,group in enumerate(remaining) if len(group)==4 and
+                  all(any(point_match(v,av,1.6e-5) and point_match(uv,auv) for av,auv in group)
+                      for v,uv in corners)),None)
+        if idx is None:
+            mismatches+=1
+        else:
+            remaining.pop(idx)
+    return mismatches,len(remaining)
+
+
 def compare(row, path, ref, tex, item):
     cid = item["slot"]["case_id"]
     case = dict(case_id=cid, path=item["slot"]["path"], view=item["slot"]["view"],
@@ -103,11 +118,12 @@ def compare(row, path, ref, tex, item):
     interior=sum(i not in geom|edge for i in diffs)
     interior_coverage=sum(p[3]>0 and i not in geom|edge for i,p in enumerate(predicted))
     shape_ok=not missing and not extra and row["triangles"]==2*len(ref["faces"])
+    uv_mismatch, uv_extra = uv_faces_match(row["faceUV"],ref["faces"])
     exact_rgba=digest(bytes(v for p in predicted for v in p))
     prior=item.get("blender")
     if prior:
         original.require(prior["expected_rgba_sha256"]==exact_rgba, "prior independent expectation drift")
-    status = ("FAIL" if interior or not cam_ok or not shape_ok or row["nonNearest"]
+    status = ("FAIL" if interior or not cam_ok or not shape_ok or row["nonNearest"] or uv_mismatch or uv_extra
               else "HOLD" if ties or not coverage or not interior_coverage or item["group"]!="baseline"
               else "VERIFIED_BOUNDED" if diffs else "VERIFIED_EXACT")
     return dict(case, disposition=status, pixels=len(actual), rgba_errors=len(diffs),
@@ -115,13 +131,37 @@ def compare(row, path, ref, tex, item):
                 boundary_errors=len(diffs)-interior, alpha_errors=sum(actual[i][3]!=predicted[i][3] for i in diffs),
                 silhouette_errors=sum(bool(actual[i][3])!=bool(predicted[i][3]) for i in diffs),
                 depth_ties=len(ties), camera_match=cam_ok, geometry_match=shape_ok, missing_corners=missing,
-                extra_positions=extra, independent_faces=len(ref["faces"]), expected_rgba_sha256=exact_rgba,
+                extra_positions=extra, independent_faces=len(ref["faces"]),
+                base_uv_missing_faces=uv_mismatch, base_uv_extra_groups=uv_extra, expected_rgba_sha256=exact_rgba,
                 blender_rgba_match=(case["rgba_sha256"]==prior["rgba_sha256"]) if prior else None)
 
 
-def bind_writer(work, jar_path, scope, plan_path, locked, pins, cases, runtime, settings):
+def read_scope(scope, rebuilt):
+    if rebuilt:
+        from van001_original_writer_probe import PINS
+        from van001_preflight import SCOPE, c
+        from van001_queue_writer import checked_rows
+        raw=SCOPE.read_bytes()
+        original.require(c.git_blob(raw)==PINS["scope"],"locked scope contract")
+        sizes=json.loads(raw)["census"]["summary"]
+        ledger=rebuilt/"scope"
+        slots=checked_rows(ledger/"render_slots.jsonl",sizes["render"])
+        source=checked_rows(ledger/"source_scope.jsonl",sizes["source"])
+    else:
+        original.require(digest(scope.read_bytes())==original.SCOPE,"scope transport pin")
+        with ZipFile(scope) as z:
+            slots=list(map(json.loads,z.open("render_slots.jsonl")))
+            source=list(map(json.loads,z.open("source_scope.jsonl")))
+    original.require(len(slots)==len({s["case_id"] for s in slots})==15284 and
+                     len(source)==len({s["path"] for s in source})==10308, "locked ledger populations")
+    return slots,source
+
+
+def bind_writer(work, jar_path, scope, plan_path, locked, pins, cases, runtime, settings, rebuilt):
     selected=[locked[case_digest([g,"assets/minecraft/"+p,k,v])] for g,p,k,v in original.CASES]
-    queue,previous=queue_positions(SimpleNamespace(scope=scope,plan=plan_path,previous=None),
+    queue,previous=queue_positions(SimpleNamespace(scope=scope,plan=plan_path,previous=None,
+                                   scope_dir=rebuilt/"scope" if rebuilt else None,
+                                   plan_dir=rebuilt/"plan" if rebuilt else None),
                                    list(locked.values()),selected)
     original.require(all(cases[cid]["disposition"] in ("VERIFIED_EXACT","VERIFIED_BOUNDED")
                          for cid in previous["renders"]), "writer prerequisite")
@@ -160,16 +200,14 @@ def bind_writer(work, jar_path, scope, plan_path, locked, pins, cases, runtime, 
                            dict(runtime,settings=settings),read,work)
 
 
-def run(jar_path, scope, out, plan_path=None):
+def run(jar_path, scope, out, plan_path=None, rebuilt=None):
     plan_bytes=PLAN.read_bytes()
     original.require(digest(plan_bytes)==PLAN_SHA256, "evaluation plan changed")
     plan=json.loads(plan_bytes)
     original.require(digest(jar_path.read_bytes())==plan["source_jar_sha256"], "official jar pin")
-    original.require(digest(scope.read_bytes())==plan["scope_zip_sha256"], "scope transport pin")
-    with ZipFile(scope) as z:
-        locked={r["case_id"]:r for r in map(json.loads,z.open("render_slots.jsonl"))}
-        pins={r["path"]:r for r in map(json.loads,z.open("source_scope.jsonl"))}
-    original.require(len(locked)==15284 and len(pins)==10308, "locked ledger populations")
+    slots,source=read_scope(scope,rebuilt)
+    locked={r["case_id"]:r for r in slots}
+    pins={r["path"]:r for r in source}
     entries=plan["cases"]
     original.require(len(entries)==20 and len({x["slot"]["case_id"] for x in entries})==20
                      and Counter(x["group"] for x in entries)=={"baseline":8,"exception":12}, "frozen trial count")
@@ -240,12 +278,13 @@ def run(jar_path, scope, out, plan_path=None):
                     and result["rgba_sha256"]!=base["rgba_sha256"] and result.get("interior_errors",0)>0))
             else:
                 cases[cid]=dict(result,independent_member_sha256=sources[cid])
-        if plan_path and all(r["disposition"] in ("VERIFIED_EXACT","VERIFIED_BOUNDED")
+        if (plan_path or rebuilt) and all(r["disposition"] in ("VERIFIED_EXACT","VERIFIED_BOUNDED")
                              for r in cases.values() if r["group"]=="baseline"):
             original.require(all(r["detected"] for r in controls.values()),"writer negative controls")
-            writer=bind_writer(work,jar_path,scope,plan_path,locked,pins,cases,runtime,plan["rendering"])
+            writer=bind_writer(work,jar_path,scope,plan_path,locked,pins,cases,runtime,plan["rendering"],rebuilt)
     counts=dict(Counter(r["disposition"] for r in cases.values()))
     public=dict(backend=plan["backend"],plan_sha256=PLAN_SHA256,
+                ledger_transport="REBUILT_PINNED_MEMBERS" if rebuilt else "PINNED_ZIP",
                 dependency_lock_sha256=digest((ROOT/"package-lock.json").read_bytes()),
                 code_sha256={p.name:digest(p.read_bytes()) for p in (Path(__file__),ROOT/"run.mjs")},
                 provenance=dict(jar_sha256=plan["source_jar_sha256"],settings=plan["rendering"],job={
@@ -257,12 +296,9 @@ def run(jar_path, scope, out, plan_path=None):
     print(json.dumps(counts,sort_keys=True))
 
 
-def applicability(jar_path, scope, out, baseline):
-    original.require(digest(jar_path.read_bytes())==original.JAR and
-                     digest(scope.read_bytes())==original.SCOPE, "applicability archive pins")
-    with ZipFile(scope) as z:
-        slots=list(map(json.loads,z.open("render_slots.jsonl")))
-    original.require(len(slots)==15284 and len({s["case_id"] for s in slots})==15284,"slot census")
+def applicability(jar_path, scope, out, baseline, rebuilt=None):
+    original.require(digest(jar_path.read_bytes())==original.JAR,"applicability original pin")
+    slots,_=read_scope(scope,rebuilt)
     with ZipFile(jar_path) as jar:
         requests=[dict(id=s["case_id"], inspect=True, models=models(s,jar.read)) for s in slots]
     with tempfile.TemporaryDirectory(prefix="van001-specialist-census-") as tmp:
@@ -297,13 +333,18 @@ def applicability(jar_path, scope, out, baseline):
 
 if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
-    for name in ("jar","scope","out"):
+    for name in ("jar","out"):
         cli.add_argument("--"+name,type=Path,required=True)
+    ledger=cli.add_mutually_exclusive_group(required=True)
+    ledger.add_argument("--scope",type=Path)
+    ledger.add_argument("--rebuilt",type=Path)
     cli.add_argument("--plan",type=Path)
     cli.add_argument("--applicability",action="store_true")
     cli.add_argument("--baseline",type=Path)
     a=cli.parse_args()
+    if a.rebuilt and a.plan:
+        cli.error("rebuilt ledgers already include the plan")
     if a.applicability:
-        applicability(a.jar,a.scope,a.out,a.baseline)
+        applicability(a.jar,a.scope,a.out,a.baseline,a.rebuilt)
     else:
-        run(a.jar,a.scope,a.out,a.plan)
+        run(a.jar,a.scope,a.out,a.plan,a.rebuilt)
