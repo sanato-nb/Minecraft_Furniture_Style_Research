@@ -5,11 +5,12 @@ on:
     paths:
       - '.github/workflows/van001-specialist-preflight.yml'
       - 'scripts/vanilla_presurvey/specialist/**'
+      - 'scripts/vanilla_presurvey/van001_rebuild_ledgers.py'
+      - 'scripts/vanilla_presurvey/van001_original_writer_probe.py'
       - 'project/research_scope/vanilla/VAN001/RENDER_BACKEND_EVALUATION_PLAN.json'
   workflow_dispatch:
 permissions:
   contents: read
-  actions: read
 jobs:
   compare:
     if: github.event_name == 'workflow_dispatch' || github.event.pull_request.number == 139
@@ -24,6 +25,10 @@ jobs:
             scripts/vanilla_presurvey
             project/research_scope/vanilla/VAN001
             project/design/research_db/DBD001
+            project/audits/vanilla_presurvey/VPS001
+            docs/research_governance
+            research/vanilla_models/phase_1-2-G/final
+            .github/workflows
             src
       - uses: actions/setup-node@v4
         with:
@@ -35,18 +40,15 @@ jobs:
         working-directory: scripts/vanilla_presurvey/specialist
       - run: |
           python -m pip install --only-binary=:all: --require-hashes -r scripts/vanilla_presurvey/specialist/requirements.txt
-      - name: Fetch and validate restricted source and run headless comparison
+      - name: Rebuild locked ledgers and run restricted headless comparison
         env:
-          GH_TOKEN: ${{ github.token }}
           PYTHONPATH: src:project/design/research_db/DBD001:scripts/vanilla_presurvey
         run: |
           curl --retry 2 -fsSL "https://piston-data.mojang.com/v1/objects/ba2df812c2d12e0219c489c4cd9a5e1f0760f5bd/client.jar" -o "$RUNNER_TEMP/client.jar"
-          curl --retry 2 -fsSL -H "Authorization: Bearer $GH_TOKEN" \
-            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/15290564154/zip" -o "$RUNNER_TEMP/scope.zip"
-          curl --retry 2 -fsSL -H "Authorization: Bearer $GH_TOKEN" \
-            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/15290849959/zip" -o "$RUNNER_TEMP/plan.zip"
-          env -u GH_TOKEN python scripts/vanilla_presurvey/specialist/evaluate.py \
-            --jar "$RUNNER_TEMP/client.jar" --scope "$RUNNER_TEMP/scope.zip" --plan "$RUNNER_TEMP/plan.zip" --out "$RUNNER_TEMP/specialist"
+          python scripts/vanilla_presurvey/van001_rebuild_ledgers.py \
+            --jar "$RUNNER_TEMP/client.jar" --out "$RUNNER_TEMP/rebuilt"
+          python scripts/vanilla_presurvey/specialist/evaluate.py \
+            --jar "$RUNNER_TEMP/client.jar" --rebuilt "$RUNNER_TEMP/rebuilt" --out "$RUNNER_TEMP/specialist"
       - uses: actions/upload-artifact@v4
         with:
           name: van001-specialist-metadata
