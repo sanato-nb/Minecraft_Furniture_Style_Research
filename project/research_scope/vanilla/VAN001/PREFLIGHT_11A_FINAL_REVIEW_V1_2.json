@@ -1,0 +1,312 @@
+{
+  "id": "VAN001-11A-R1-R4-FINAL-V1.2",
+  "date_kst": "2026-12-03",
+  "public_start_revision": "2e9596a8afcb9e21d70eb2e447854c3f8cd6eef1",
+  "scope": {
+    "release": "1.21.11",
+    "source": 10308,
+    "core": 4768,
+    "models": 2390,
+    "png": 1111,
+    "sidecar": 99,
+    "state": 1168,
+    "options": 7592,
+    "syntactic": 9193,
+    "applications": 19440,
+    "render": 15284,
+    "areas": 14,
+    "tables": 51,
+    "batches": 275,
+    "units": 32750
+  },
+  "historical_reuse": {
+    "core_sources": 4768,
+    "areas": 14,
+    "projection_cases": 21,
+    "projection_categories": 9,
+    "candidates": 14,
+    "counterexamples_and_limits": 7
+  },
+  "basis": {
+    "reviewed_files": [
+      "EXECUTION_PLAN_V1.json",
+      "EXECUTION_PLAN_V1_1.json",
+      "SCOPE_LOCK_V1.json",
+      "APPROVALS_V1.json",
+      "PREFLIGHT_11A_ORIGINAL_WRITER_REVIEW.json",
+      "PREFLIGHT_11A_REMAINING_RENDER_REVIEW.json",
+      "PREFLIGHT_11A_REMAINING_RENDER_REVIEW.md",
+      "RETENTION_CLASSIFICATION_V1_CANDIDATE.json",
+      "LEGACY_REUSE_REVIEW.json"
+    ],
+    "private_evidence_id": "VAN001-11A-R2-REGISTRATION-RECOVERY-V1",
+    "previous_preclosure_reused": true,
+    "previous_release_asset_digests": [
+      6,
+      6
+    ]
+  },
+  "official_v1": {
+    "P01": "PASS",
+    "P02": "PASS_PREFLIGHT_ONLY",
+    "P03": "PARTIAL",
+    "P04": "PASS_PREFLIGHT_ONLY",
+    "P05": "PARTIAL_READ_ONLY",
+    "P06": "HOLD",
+    "p05": [
+      5,
+      8
+    ],
+    "production": [
+      0,
+      275
+    ],
+    "t1": [
+      4,
+      4
+    ],
+    "t2": [
+      4,
+      5
+    ],
+    "t3": [
+      3,
+      4
+    ],
+    "t4": [
+      4,
+      4
+    ],
+    "total": [
+      3,
+      6
+    ]
+  },
+  "v1_2": {
+    "user_approved": true,
+    "approval_reference": "User section 15, 2026-12-03 KST",
+    "readiness": "COMPLETE_WITH_LIMITATIONS",
+    "limited_unaffected_stage_preparation": true,
+    "limitations": [
+      "V1의 실제 혼합 원본 체크포인트 교차 Job 바이트 복원은 미충족. R2는 검토한 실제 원본 식별 메타데이터의 별도 소규모 DB.",
+      "P05는 확인된 백엔드·기능·출력만 사용. 입력 지원률과 정확성 판정 분리, 과거 HOLD/FAIL 유지.",
+      "권리 미확정 데이터는 전송에서 제외. 현재 비공개 상태와 소유자·관리 권한을 확인했으며 현재 협업자 전체 목록은 연결 도구에서 미확인.",
+      "운영 DB에 적용할 때 자료별 권리와 검수 접근 확인. 11-B는 별도 요청 전 실행 금지."
+    ],
+    "production_11b_authorized": false,
+    "production_batches": [
+      0,
+      275
+    ],
+    "first_production_batch": "SOURCE-0001"
+  },
+  "r1": {
+    "status": "COMPLETE",
+    "existing_actions": [
+      {
+        "run": 46877632233,
+        "title": "Blender OCI 비공개 보존",
+        "effect": "1개 462,835,712바이트 Docker 아카이브, Release 구성 4개와 지문 확인",
+        "url": "https://github.com/sanato-nb/Minecraft_Furniture_Style_Research/actions/runs/46877632233",
+        "jobs": [
+          {
+            "id": 143447892997,
+            "name": "export",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "title": "Blender OCI 독립 복원",
+        "effect": "4/4 구성 지문, load 및 config 확인. 잘린 아카이브 거부",
+        "verified_private": true,
+        "successful_jobs": 1
+      },
+      {
+        "title": "합성 SQLite 교차 Job 복원",
+        "effect": "51개 테이블, 커서 3→6, 중복 0, 음성 7/7. 합성 데이터",
+        "verified_private": true,
+        "successful_jobs": 2
+      },
+      {
+        "run": 47017709029,
+        "title": "실제 원본 writer",
+        "effect": "7개 사례, PNG 6개, 두 Job 각각 내부 1→7, 메타데이터 비교. 체크포인트 자체의 Job 간 전달은 미수행",
+        "url": "https://github.com/sanato-nb/Minecraft_Furniture_Style_Research/actions/runs/47017709029",
+        "jobs": [
+          {
+            "id": 143951283232,
+            "name": "render (writer-b)",
+            "conclusion": "success"
+          },
+          {
+            "id": 143951283755,
+            "name": "render (writer-a)",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "run": 47017708718,
+        "title": "전문 렌더러 회귀",
+        "effect": "대표 8건 경계 제한 검증. 예외 FAIL/HOLD 유지",
+        "url": "https://github.com/sanato-nb/Minecraft_Furniture_Style_Research/actions/runs/47017708718",
+        "jobs": [
+          {
+            "id": 143951282146,
+            "name": "compare",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "title": "비공개 Release 경유 독립 재생성",
+        "effect": "7개 사례, 출력 6개, 참조 대조 12개 음성 통제. 새 재생성 결과이며 예전 커서 승계 없음",
+        "verified_private": true,
+        "successful_jobs": 1
+      },
+      {
+        "title": "과거 자체 연구 지식 복원",
+        "effect": "9개 유형·21건(후보 14·한계/반례 7), 자체 서술·식별자 투영 2테이블",
+        "verified_private": true,
+        "successful_jobs": 2
+      }
+    ],
+    "tests_repeated": 0
+  },
+  "r2": {
+    "status": "PASS_R2_BOUNDED_METADATA_ONLY",
+    "authorized_criteria_passed": [
+      8,
+      8
+    ],
+    "checks": [
+      [
+        "실제 공식 원본 식별값 기록",
+        "JAR SHA-256 및 두 CORE 멤버 경로·크기·Git blob·SHA-256 대조"
+      ],
+      [
+        "대표 SQLite 체크포인트",
+        "기존 51개 테이블·writer·snapshot 사용, 아카이브 체크포인트 1개"
+      ],
+      [
+        "승인된 비공개 보존",
+        "기존 비공개 저장소 Release. ZIP 37,077바이트, 사실 메타데이터만"
+      ],
+      [
+        "독립 다운로드",
+        "별도 consumer Job이 Release에서 실제 ZIP을 내려받음"
+      ],
+      [
+        "해시 및 DB 무결성",
+        "Release ZIP SHA-256, ZIP CRC, DB 물리·논리 지문 및 FK 확인"
+      ],
+      [
+        "입력·코드·설정 불일치 차단",
+        "입력·코드·설정·ZIP 지문 4/4 거부"
+      ],
+      [
+        "정상 재개",
+        "대표 사전검증 커서 1→2"
+      ],
+      [
+        "중복 0",
+        "동일 구간 재요청 무변경, 서로 다른 결과 키 2건"
+      ]
+    ],
+    "new_workflow_executions": 1,
+    "retries": 0,
+    "archived_checkpoints": 1,
+    "registration_metadata_source_rows": 2,
+    "tables": 51,
+    "cursor": [
+      1,
+      2
+    ],
+    "negative_controls": [
+      4,
+      4
+    ],
+    "duplicates": 0,
+    "production_batches": 0,
+    "zip_bytes": 37077,
+    "zip_sha256": "86dcf632cd403c2a232a9fa2a7358da949e276dce392155b8a03ceeb436c3578",
+    "logical_sha256": "6dec34e8d78ff53befa21eff490908e1b9013461b594e7d8eef663ea8ee432e5",
+    "whole_mixed_archive_restored": false,
+    "source_original_or_derived_media_exported": false
+  },
+  "r3": {
+    "status": "ADOPTED_WITH_LIMITATIONS",
+    "models": {
+      "Blender": "승인된 4.0.2 OCI와 기존 독립 oracle. 실제 검증된 기능과 재현에 한정.",
+      "Block-model-renderer": "3.3.0 후보의 제한 사용. 8개 검증 사례에서 확인된 조건과 경계 판정 유지, 백엔드 자동 대체 금지.",
+      "Blockbench": "5.2.4 시각·구조 검토. 정확성 판정은 기존 독립 oracle 사용.",
+      "unsupported": "해당 슬롯 HOLD 또는 기존 FAIL 유지. 필요 시 11-E에서 확인."
+    },
+    "retention": {
+      "exact_retention": [
+        "권리가 확인된 자체 연구 지식·제작 기법·연구 판정·반례 및 적용 제한",
+        "검토한 원본 식별 경로·크기·해시와 해당 SQLite",
+        "승인 Blender OCI 비공개 Release"
+      ],
+      "github_research_repo": "연구 코드·설정과 허용된 검증 요약",
+      "preservation": "기존 비공개 GitHub Release와 승인된 Google Drive를 그대로 사용. 저장 위치별 허용 범위와 소유자 관리 적용.",
+      "regeneration": "원본과 실행 조건을 고정하고 개별적으로 입증된 원본 파생 사례만 새 시도로 재생성. 역사 커서와 전체 혼합 아카이브 복원 상태 유지.",
+      "blocked_export": "공식 JAR, 원본 선언, 혼합 DB, 권리 미확정 PNG와 의존 근거 전송 금지. 접근 추가와 광범위 권리 판단 별도."
+    },
+    "render_input_support": {
+      "total": 15284,
+      "blender": 13138,
+      "bmr": 14589,
+      "union": 14592,
+      "production_slot_accuracy_verified": false
+    },
+    "access": "Private visibility and owner-admin verified; complete collaborator roster unavailable through connector.",
+    "reviewer_added": false
+  },
+  "r4": {
+    "status": "REVIEW_COMPLETE",
+    "decision": "COMPLETE_WITH_LIMITATIONS",
+    "additional_required_preflight_steps": [],
+    "handoff": [
+      [
+        "11-B",
+        "원본 등록 41배치. 승인 시 SOURCE-0001부터 시작. 운영 규모 원본 등록 DB 복원은 이 단계 검수로 이관."
+      ],
+      [
+        "11-C",
+        "모델·텍스처 추가 호환성, 57배치."
+      ],
+      [
+        "11-D",
+        "특수 블록상태·조립, 19배치."
+      ],
+      [
+        "11-E",
+        "Tint·반투명 레이어·퇴화 면·역방향 좌표·특수 모델·추가 기능 및 슬롯 정확성, 120배치. 실제 필요 시 고정 기준에 따라 검증."
+      ],
+      [
+        "11-F",
+        "실제 디자인 지식·제작 기법·근거 연결, 38배치. 역사 후보 14와 한계·반례 7은 검수 입력."
+      ],
+      [
+        "11-G",
+        "근거와 권리 상태를 확인하는 고정 지식 검색 10개 시험."
+      ],
+      [
+        "11-H",
+        "전체 연구 결과 독립 복원과 감사. 권리 범위 안에서만 수행."
+      ],
+      [
+        "현 연구 종료 이후",
+        "다른 모드와 신규 버전. 현 범위에 포함되지 않음."
+      ]
+    ],
+    "approval_required": [
+      "Separate instruction to execute 11-B",
+      "Any additional collaborators or external reviewers",
+      "Payload and destination authorization for rights-uncertain materials",
+      "Any scope/criteria expansion or research main merge"
+    ]
+  }
+}
