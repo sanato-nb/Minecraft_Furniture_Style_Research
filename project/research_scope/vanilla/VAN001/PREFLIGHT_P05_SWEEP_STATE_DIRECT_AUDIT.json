@@ -1,0 +1,781 @@
+{
+  "stage": "P05-F 실제 sweep/state 독립 검수",
+  "head": "399ca06deb641262662b4f7b6b55debf9aaabeca",
+  "source_head": "598742eb6df54bfcdf8821997ccbe43f5646c8ec",
+  "source_run": 46399968869,
+  "source_artifacts": [
+    {
+      "id": 15369513479,
+      "zip_sha256": "c23a1a439f2a423cf390dea8cc3adb5e89ae4dea1096c377ef1c771d8c9ecbf7",
+      "crc": "PASS",
+      "members": 40,
+      "tree_sha256": "d8073ffd1fcaf3e16425c2c3e33875aff5340b7909594feaec76825efaa97f98"
+    },
+    {
+      "id": 15369243590,
+      "zip_sha256": "1b7fe92e7847ab64184587700c7734cf3321dc62fb6c7f61224ca47065f75424",
+      "crc": "PASS",
+      "members": 16,
+      "tree_sha256": "02cda64747f6d4334732a37fb806dfa4aa2561dfde5cc1d4cd1cf69c3a0e2bcd"
+    }
+  ],
+  "reference_blob": "2aab8357f31a8c85b025bb71fd0170be1d97f70c",
+  "locks": {
+    "SCOPE_LOCK_V1.json": "f062658c88c404393befbe3cb7a796f6fb94a0f0",
+    "EXECUTION_PLAN_V1.json": "0a6fa978c55678680e84cceeb7fc70ba18a84521",
+    "PREFLIGHT_P05_UV_DIAGNOSTIC_AUDIT.json": "c0bad12f9abdccbc144c3ffe095d1e1f963460a3",
+    "PREFLIGHT_P05_ALPHA_AUDIT.json": "0ecff24bc17b28e2b55ad2461ae780f561dcb314",
+    "PREFLIGHT_P05_EDGE_INTERVENTION_AUDIT.json": "59b95c064877508b76cdf7016915297329438b80",
+    "PREFLIGHT_P03_FINAL_REVIEW.json": "c4cd33004ee1cddcc5e07a8fd0c08c90dd643bfa"
+  },
+  "logs": {
+    "state": {
+      "empty_cases": 1,
+      "explicit_weighted_ticket_cases": 6,
+      "gate": "PARTIAL_READ_ONLY",
+      "limits": "Synthetic plates, y rotations only, explicit tickets, no registry/runtime RNG/uvlock/x rotation or actual game asset approval.",
+      "minecraft_renders": 0,
+      "multipart": 8,
+      "pixel_comparisons": 49152,
+      "pixel_mismatches": 0,
+      "rows": [
+        {
+          "actual_opaque": 192,
+          "expected_opaque": 192,
+          "id": "case_00",
+          "key": [
+            "variant",
+            "north",
+            []
+          ],
+          "parts": [
+            "base0"
+          ],
+          "pixel_mismatches": 0,
+          "png_sha256": "1287ccc7d6c26c6cbf0e634af90c9f75811216dcbaaa52dd451eb4c5bfa5e937",
+          "rgba_sha256": "6b0b0fd832ed7d74c1938231e392d18b54affdfb3206c937868528ed8e64327b"
+        },
+        {
+          "actual_opaque": 192,
+          "expected_opaque": 192,
+          "id": "case_01",
+          "key": [
+            "variant",
+            "east",
+            []
+          ],
+          "parts": [
+            "base90"
+          ],
+          "pixel_mismatches": 0,
+          "png_sha256": "a9d027a17fa514263a1b41e82d85ec637691d29c300539f35c95454c7fc4aaff",
+          "rgba_sha256": "d9a8c6ec93337ded0223f4b3b73d1cb41e98ed3b5b08622e4da633a406fa0324"
+        },
+        {
+          "actual_opaque": 192,
+          "expected_opaque": 192,
+          "id": "case_02",
+          "key": [
+            "variant",
+            "south",
+            []
+          ],
+          "parts": [
+            "base180"
+          ],
+          "pixel_mismatches": 0,
+          "png_sha256": "d6d7c40063abd33ec535b6ed57c7dcf5df2fc4f170c99ae3d0579b5336a17953",
+          "rgba_sha256": "d99a586e758f2e8b11be8fe4038a6830a14030d49d0e913a03638dc159b52fe4"
+        },
+        {
+          "actual_opaque": 192,
+          "expected_opaque": 192,
+          "id": "case_03",
+          "key": [
+            "variant",
+            "west",
+            []
+          ],
+          "parts": [
+            "base270"
+          ],
+          "pixel_mismatches": 0,
+          "png_sha256": "e42163d8ce830fb2b03047a74b3a6fe79e79888b6b204e06b7e98b4cc1a517d7",
+          "rgba_sha256": "156aa34c2e5826de1ed91a63442611c40506fcde0e01232f93a63fa5af40711a"
+        },
+        {
+          "actual_opaque": 0,
+          "expected_opaque": 0,
+          "id": "case_04",
+          "key": [
+            "multipart",
+            "false",
+            "false",
+            null
+          ],
+          "parts": [],
+          "pixel_mismatches": 0,
+          "png_sha256": "2d1e85eb816471e3d321c6bdaeb5aaa05f52876538b48f3410f78f565eb7f875",
+          "rgba_sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+        },
+        {
+          "actual_opaque": 192,
+          "expected_opaque": 192,
+          "id": "case_05",
+          "key": [
+            "multipart",
+            "false",
+            "true",
+            0
+          ],
+          "parts": [
+            "left"
+          ],
+          "pixel_mismatches": 0,
+          "png_sha256": "cec321b2a60bc950ef643cadee3c309f8aaf7894b5b77f651ca039e83ee7fabf",
+          "rgba_sha256": "eb80afc0e9910a13a61d33ce7b8537baf48a6902e56fbc99dad94e619aae21a9"
+        },
+        {
+          "actual_opaque": 192,
+          "expected_opaque": 192,
+          "id": "case_06",
+          "key": [
+            "multipart",
+            "false",
+            "true",
+            1
+          ],
+          "parts": [
+            "left"
+          ],
+          "pixel_mismatches": 0,
+          "png_sha256": "cec321b2a60bc950ef643cadee3c309f8aaf7894b5b77f651ca039e83ee7fabf",
+          "rgba_sha256": "eb80afc0e9910a13a61d33ce7b8537baf48a6902e56fbc99dad94e619aae21a9"
+        },
+        {
+          "actual_opaque": 128,
+          "expected_opaque": 128,
+          "id": "case_07",
+          "key": [
+            "multipart",
+            "false",
+            "true",
+            2
+          ],
+          "parts": [
+            "right"
+          ],
+          "pixel_mismatches": 0,
+          "png_sha256": "752e40d3f910195035500c11f3d6aea6b8016710239de28561c2a2ebec515314",
+          "rgba_sha256": "b790bda2c6b52379c9b383639aac7bab9ffe61393f9ef59dc7375a87b27e9c58"
+        },
+        {
+          "actual_opaque": 192,
+          "expected_opaque": 192,
+          "id": "case_08",
+          "key": [
+            "multipart",
+            "true",
+            "false",
+            null
+          ],
+          "parts": [
+            "base0"
+          ],
+          "pixel_mismatches": 0,
+          "png_sha256": "1287ccc7d6c26c6cbf0e634af90c9f75811216dcbaaa52dd451eb4c5bfa5e937",
+          "rgba_sha256": "6b0b0fd832ed7d74c1938231e392d18b54affdfb3206c937868528ed8e64327b"
+        },
+        {
+          "actual_opaque": 304,
+          "expected_opaque": 304,
+          "id": "case_09",
+          "key": [
+            "multipart",
+            "true",
+            "true",
+            0
+          ],
+          "parts": [
+            "base0",
+            "left"
+          ],
+          "pixel_mismatches": 0,
+          "png_sha256": "5b3ea263ec5c1f82c61d05da85cefcc9b1f9556b5a93f28ce00b52cd2233fccc",
+          "rgba_sha256": "c5592401d4f3447c1719c9075ac5e8aab2f8aba991965bbace36d0a999c55ef1"
+        },
+        {
+          "actual_opaque": 304,
+          "expected_opaque": 304,
+          "id": "case_10",
+          "key": [
+            "multipart",
+            "true",
+            "true",
+            1
+          ],
+          "parts": [
+            "base0",
+            "left"
+          ],
+          "pixel_mismatches": 0,
+          "png_sha256": "5b3ea263ec5c1f82c61d05da85cefcc9b1f9556b5a93f28ce00b52cd2233fccc",
+          "rgba_sha256": "c5592401d4f3447c1719c9075ac5e8aab2f8aba991965bbace36d0a999c55ef1"
+        },
+        {
+          "actual_opaque": 320,
+          "expected_opaque": 320,
+          "id": "case_11",
+          "key": [
+            "multipart",
+            "true",
+            "true",
+            2
+          ],
+          "parts": [
+            "base0",
+            "right"
+          ],
+          "pixel_mismatches": 0,
+          "png_sha256": "911dd3e6699f17f7833254de12a3275a931c3c62e70b8b699da221036a0e05b6",
+          "rgba_sha256": "aca3fb5c4867bb2a4de701e68cd4ea9983563e0386a20e94573bf1ed86d0ae40"
+        }
+      ],
+      "status": "PASS_BOUNDED_SYNTHETIC_STATE_RENDER",
+      "synthetic_renders": 12,
+      "unique_assignments": 8,
+      "variants": 4
+    },
+    "sweep": {
+      "gate": "PARTIAL_READ_ONLY",
+      "limits": "Fixed offsets are diagnostic, not tolerance or proof of hardware rule. Exact center-ray mismatches retained. Separate UV shader; EXR decoded buffer from Blender.",
+      "minecraft_renders": 0,
+      "rows": [
+        {
+          "counts": {
+            "alpha_mismatch": 0,
+            "clip_mismatch": 1,
+            "extend_mismatch": 1,
+            "face_mismatch": 1,
+            "opaque": 2846,
+            "pixels": 16384,
+            "uv_gt002": 1
+          },
+          "files": {
+            "sweep_0_clip.png": "a7c7e839cdc831e8a7a0819d2e4fb96099a1947c51d35559c9b9d7a81dc3fd81",
+            "sweep_0_extend.png": "f36aa7075d9609a4d89e3c69be94e6ef6a6250c3ce72f57a7f950e5182d2a7a1",
+            "sweep_0_uv.bin": "32e52cdbbe7260547fb5d29fc75d2d01de96dc6bf51af8074b32a4081a3a4f52",
+            "sweep_0_uv.exr": "0c0a1f11f3d856325ca3d3b419ff21f9d69f9d2e7b304743785c1f75a43a6d1c"
+          },
+          "offset_pixels": -0.02,
+          "suspect": {
+            "alpha": 1,
+            "clip": [
+              222,
+              110,
+              131,
+              255
+            ],
+            "expected": [
+              222,
+              110,
+              131,
+              255
+            ],
+            "expected_face": [
+              "upright",
+              "top"
+            ],
+            "expected_uv": [
+              0.9990271680231528,
+              0.6237379883615832
+            ],
+            "extend": [
+              222,
+              110,
+              131,
+              255
+            ],
+            "observed_face": [
+              "upright",
+              "top"
+            ],
+            "observed_uv": [
+              0.9990298748016357,
+              0.623737096786499
+            ]
+          }
+        },
+        {
+          "counts": {
+            "alpha_mismatch": 0,
+            "clip_mismatch": 1,
+            "extend_mismatch": 0,
+            "face_mismatch": 0,
+            "opaque": 2846,
+            "pixels": 16384,
+            "uv_gt002": 0
+          },
+          "files": {
+            "sweep_1_clip.png": "7cf906205770f9467f2d7b0e977c9b1541434cd419fecf7376829e2a383c3fde",
+            "sweep_1_extend.png": "67288a1a96a8a0c4cbbb2924a937d2184ff9d7ccc602d195c3d2c5aefd6fd63d",
+            "sweep_1_uv.bin": "2ea415df2313ef591c6a12ac8a12a51408504048b4517f681d6b5d4050ef4928",
+            "sweep_1_uv.exr": "66c89b2a56b23ff9ac1a0cadea4317bff557bd391a821a0883caa5c8149ebbfb"
+          },
+          "offset_pixels": -0.002,
+          "suspect": {
+            "alpha": 1,
+            "clip": [
+              222,
+              110,
+              131,
+              255
+            ],
+            "expected": [
+              222,
+              110,
+              131,
+              255
+            ],
+            "expected_face": [
+              "upright",
+              "top"
+            ],
+            "expected_uv": [
+              0.9998728187733912,
+              0.6242618319908193
+            ],
+            "extend": [
+              222,
+              110,
+              131,
+              255
+            ],
+            "observed_face": [
+              "upright",
+              "top"
+            ],
+            "observed_uv": [
+              0.9998754262924194,
+              0.6242611408233643
+            ]
+          }
+        },
+        {
+          "counts": {
+            "alpha_mismatch": 0,
+            "clip_mismatch": 1,
+            "extend_mismatch": 1,
+            "face_mismatch": 1,
+            "opaque": 2846,
+            "pixels": 16384,
+            "uv_gt002": 1
+          },
+          "files": {
+            "sweep_2_clip.png": "ccd419168a7fc3a585c3f66fb825fcddd7ff72fae85bfd6690673b07f1bedbac",
+            "sweep_2_extend.png": "2579f4e5d90ffd4863f5d7755cde2a3c23801e539eace4bcbfd4fc455e47d9e1",
+            "sweep_2_uv.bin": "67ec58d087f53973bb26bcdbbdce941c9a12097ed488d2e10c0e82adbd5eb7cd",
+            "sweep_2_uv.exr": "28aba2607a2313716545f374cc5a10870a2d0930deeb5d58d20ba6c0e0713159"
+          },
+          "offset_pixels": -0.0005,
+          "suspect": {
+            "alpha": 1,
+            "clip": [
+              0,
+              0,
+              0,
+              255
+            ],
+            "expected": [
+              222,
+              110,
+              131,
+              255
+            ],
+            "expected_face": [
+              "upright",
+              "top"
+            ],
+            "expected_uv": [
+              0.9999432896692446,
+              0.6243054856265889
+            ],
+            "extend": [
+              135,
+              17,
+              131,
+              255
+            ],
+            "observed_face": [
+              "upright",
+              "right"
+            ],
+            "observed_uv": [
+              0.6242849826812744,
+              1.000016689300537
+            ]
+          }
+        },
+        {
+          "counts": {
+            "alpha_mismatch": 0,
+            "clip_mismatch": 1,
+            "extend_mismatch": 1,
+            "face_mismatch": 1,
+            "opaque": 2846,
+            "pixels": 16384,
+            "uv_gt002": 1
+          },
+          "files": {
+            "sweep_3_clip.png": "08429c04e2bfadbdc81bfd6abc390c7a1ee0425429d51ec8eb33ef8da6cb8a1c",
+            "sweep_3_extend.png": "7dae48413c758f06e3a0312946d6744521d32833225f940e8ba2723a55b01546",
+            "sweep_3_uv.bin": "0ab936b524c8ef74e6b7970938ad51319a31d6b1000a53a0a4a6a9914960c413",
+            "sweep_3_uv.exr": "320eb2291f9ef381f1d568d7ef4f85975752b72f12253dcefe5c4995cc24e961"
+          },
+          "offset_pixels": 0,
+          "suspect": {
+            "alpha": 1,
+            "clip": [
+              0,
+              0,
+              0,
+              255
+            ],
+            "expected": [
+              222,
+              110,
+              131,
+              255
+            ],
+            "expected_face": [
+              "upright",
+              "top"
+            ],
+            "expected_uv": [
+              0.9999667799678619,
+              0.624320036838513
+            ],
+            "extend": [
+              135,
+              17,
+              131,
+              255
+            ],
+            "observed_face": [
+              "upright",
+              "right"
+            ],
+            "observed_uv": [
+              0.6243081092834473,
+              1.0000094175338745
+            ]
+          }
+        },
+        {
+          "counts": {
+            "alpha_mismatch": 0,
+            "clip_mismatch": 1,
+            "extend_mismatch": 1,
+            "face_mismatch": 1,
+            "opaque": 2846,
+            "pixels": 16384,
+            "uv_gt002": 1
+          },
+          "files": {
+            "sweep_4_clip.png": "08429c04e2bfadbdc81bfd6abc390c7a1ee0425429d51ec8eb33ef8da6cb8a1c",
+            "sweep_4_extend.png": "7dae48413c758f06e3a0312946d6744521d32833225f940e8ba2723a55b01546",
+            "sweep_4_uv.bin": "affa5b10e8478e5828f507ac7dd5dfa263bb6dc2e573621654976d13baeeb3df",
+            "sweep_4_uv.exr": "7c4679432d844a69de28ca4691b6edf25c6e1043b656dc068ca9abdd9bc3485f"
+          },
+          "offset_pixels": 0.0005,
+          "suspect": {
+            "alpha": 1,
+            "clip": [
+              0,
+              0,
+              0,
+              255
+            ],
+            "expected": [
+              222,
+              110,
+              131,
+              255
+            ],
+            "expected_face": [
+              "upright",
+              "top"
+            ],
+            "expected_uv": [
+              0.9999902702664791,
+              0.6243345880504351
+            ],
+            "extend": [
+              135,
+              17,
+              131,
+              255
+            ],
+            "observed_face": [
+              "upright",
+              "right"
+            ],
+            "observed_uv": [
+              0.6243315935134888,
+              1.000002384185791
+            ]
+          }
+        },
+        {
+          "counts": {
+            "alpha_mismatch": 0,
+            "clip_mismatch": 0,
+            "extend_mismatch": 0,
+            "face_mismatch": 0,
+            "opaque": 2846,
+            "pixels": 16384,
+            "uv_gt002": 0
+          },
+          "files": {
+            "sweep_5_clip.png": "adda0933d110c6a1d64ea6252e85e0a85d42d20ad53185c17858649cf1926f8b",
+            "sweep_5_extend.png": "adda0933d110c6a1d64ea6252e85e0a85d42d20ad53185c17858649cf1926f8b",
+            "sweep_5_uv.bin": "4ffde752e5282c1d8ddf25cf8a009801ae556872dd3af192e0c01641a9aad5a7",
+            "sweep_5_uv.exr": "75ec4fe42a93942e0ac23758453dfe0adc755d6b95ace05611bb695b88b78a2b"
+          },
+          "offset_pixels": 0.002,
+          "suspect": {
+            "alpha": 1,
+            "clip": [
+              135,
+              17,
+              131,
+              255
+            ],
+            "expected": [
+              135,
+              17,
+              131,
+              255
+            ],
+            "expected_face": [
+              "upright",
+              "right"
+            ],
+            "expected_uv": [
+              0.6244007048607867,
+              0.9999810772119255
+            ],
+            "extend": [
+              135,
+              17,
+              131,
+              255
+            ],
+            "observed_face": [
+              "upright",
+              "right"
+            ],
+            "observed_uv": [
+              0.624401330947876,
+              0.999980092048645
+            ]
+          }
+        },
+        {
+          "counts": {
+            "alpha_mismatch": 0,
+            "clip_mismatch": 0,
+            "extend_mismatch": 0,
+            "face_mismatch": 0,
+            "opaque": 2846,
+            "pixels": 16384,
+            "uv_gt002": 0
+          },
+          "files": {
+            "sweep_6_clip.png": "38b21647362c482992ed1a035d4aaec002868e4c126b93681ce9dbe1e7cf5963",
+            "sweep_6_extend.png": "38b21647362c482992ed1a035d4aaec002868e4c126b93681ce9dbe1e7cf5963",
+            "sweep_6_uv.bin": "c44522b2a92696304074e0a8c7d0c7841a01029579dd024731b23ccf320ee980",
+            "sweep_6_uv.exr": "8c798ff5c095c407c9a90a692c60176f37eeeedbb5f2b633774ff9928e3d84c7"
+          },
+          "offset_pixels": 0.02,
+          "suspect": {
+            "alpha": 1,
+            "clip": [
+              164,
+              17,
+              212,
+              255
+            ],
+            "expected": [
+              164,
+              17,
+              212,
+              255
+            ],
+            "expected_face": [
+              "upright",
+              "right"
+            ],
+            "expected_uv": [
+              0.6252372853509498,
+              0.9997176303281291
+            ],
+            "extend": [
+              164,
+              17,
+              212,
+              255
+            ],
+            "observed_face": [
+              "upright",
+              "right"
+            ],
+            "observed_uv": [
+              0.6252381801605225,
+              0.9997167587280273
+            ]
+          }
+        }
+      ],
+      "status": "OBSERVED_SYNTHETIC_EDGE_SWEEP",
+      "synthetic_renders": 27
+    }
+  },
+  "local_direct": {
+    "method": "Pillow/OpenCV 독립 디코딩, NumPy 역회전 slab 및 독립 상태 truth table",
+    "state_pixels": 49152,
+    "state_mismatches": 0,
+    "state_cases": 12,
+    "state_overlap_left": 80,
+    "state_overlap_right": 0,
+    "expected_rgba_hashes": [
+      "5ccc22fd520184a6ae114a6f2bd7a1fdb1534d50b76a5f5296d92931b02ce64f",
+      "4455087142a8f0f2fa541106e62bfc3f9123cf450bb3ba0e66cb57fc7c08eb6b",
+      "ec47363e65855580a9793806b636d934acd83828b70f44a3819f7ddf28d36eb9",
+      "4d55a3ede1f2889adf9bd8d82d3aa755014e88f9f32c25e3ceec128104f6569a",
+      "4d55a3ede1f2889adf9bd8d82d3aa755014e88f9f32c25e3ceec128104f6569a",
+      "9cbe4685f0a779b2119d3666740c97d1f37b1a6b0e701971cbfcd9cb5d4d647a",
+      "923c42bc3d20d9df1276134870f54868174fd6a31a4d4636a9f19d3a3c08ae58"
+    ],
+    "sweep_pixels": 114688,
+    "silhouette_mismatch": 0,
+    "exr_channels": 458752,
+    "exr_mismatch": 0,
+    "clip_mismatches": 5,
+    "extend_mismatches": 4,
+    "face_mismatches": 4,
+    "edge_transition_bracket_px": [
+      -0.002,
+      -0.0005
+    ],
+    "math_transition_px": 0.0007071011033019658,
+    "additional_mismatches": [
+      {
+        "offset": -0.02,
+        "x": 59,
+        "y": 78,
+        "expected_face": "base/top",
+        "observed_face": "base/front",
+        "expected_rgba": [
+          164,
+          234,
+          77,
+          255
+        ],
+        "clip": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "extend": [
+          164,
+          17,
+          212,
+          255
+        ],
+        "expected_uv": [
+          0.7183953565379557,
+          0.000009940956692707845
+        ],
+        "observed_uv": [
+          0.7183992862701416,
+          1.0000228881835938
+        ]
+      },
+      {
+        "offset": -0.002,
+        "x": 87,
+        "y": 73,
+        "expected_face": "base/top",
+        "observed_face": "base/top",
+        "expected_rgba": [
+          222,
+          79,
+          212,
+          255
+        ],
+        "clip": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "extend": [
+          222,
+          79,
+          212,
+          255
+        ],
+        "expected_uv": [
+          0.999999704600274,
+          0.6676860043874338
+        ],
+        "observed_uv": [
+          1.0000001192092896,
+          0.6676853895187378
+        ]
+      }
+    ]
+  },
+  "latest_same_head": {
+    "run": 46400565800,
+    "state_job": 141785669153,
+    "sweep_job": 141785668802,
+    "logs_identical": true,
+    "zip_directly_inspected": false,
+    "failures": [
+      {
+        "run": 46400566023,
+        "job": 141786898703,
+        "reason": "HOLD_PNG_BYTE_DRIFT; RGBA equal, raw PNG unequal; historical stamp-uncontrolled path"
+      },
+      {
+        "run": 46400565772,
+        "job": 141785667000,
+        "reason": "edge not resolved by extension"
+      }
+    ]
+  },
+  "F": {
+    "geometry": "PASS_BOUNDED",
+    "rotation": "PASS_BOUNDED",
+    "occlusion": "PASS_BOUNDED",
+    "alpha": "PASS_BOUNDED",
+    "state": "PASS_BOUNDED_SYNTHETIC_STATE_RENDER",
+    "uv_edge": "HOLD"
+  },
+  "F_bounded_pass": 5,
+  "F_total": 6,
+  "P05": "PARTIAL_READ_ONLY",
+  "G": "SYNTHETIC_RESTORE_TEST_ADDED_PENDING_CI",
+  "P03": "PARTIAL",
+  "P06": "NOT_EXECUTED",
+  "research_11B": "BLOCKED",
+  "limits": [
+    "합성 12 PNG와 7 sweep 위치, 원본 Minecraft 신규 렌더 0",
+    "EXTEND 수정 적용 안 함, 내부 래스터 정밀도 미확정",
+    "G 임시 전송은 장기 권리·목적지 승인이 아님",
+    "원본 및 과거 보고서 보존"
+  ]
+}

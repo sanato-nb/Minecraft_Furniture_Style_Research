@@ -1,0 +1,3 @@
+# P04-B2 실제 상태 그룹 메시 및 TV001 회귀
+
+[메시 #46220981421](https://github.com/sanato-nb/Minecraft_Furniture_Style_Research/actions/runs/46220981421), [TV001 #46220981437](https://github.com/sanato-nb/Minecraft_Furniture_Style_Research/actions/runs/46220981437), 둘 다 SUCCESS, commit fbd3961145dd8b80525710ef376ea537efc3d0f9. 독립 Python 수식 288/288, 대표 29/29 상태 그룹, 216면/864루프, 최대 오차 5.960464477539063e-8, UV-lock 제거 차이 325루프. Blender 4.0.2. 원본 회전 요소가 없는 대표 1개씩이며 전수 mesh/texel 아님. TV001 25/25 silhouette, R03 15면/60루프, 음성 11면, 14 종료 회귀, 12→13→0, T4/T8 PARTIAL 유지. P04 전체 PARTIAL. 다음 hqd 공식 클래스 서명·계산 확인; class bytecode 출력은 로그만, 원본 재배포 금지. Artifact 메타데이터 조회, ZIP 별도 다운로드 없음.

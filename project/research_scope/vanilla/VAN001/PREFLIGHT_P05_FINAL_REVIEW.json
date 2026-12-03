@@ -1,0 +1,138 @@
+{
+  "stage": "P05-G 합성 전송 및 P05-H 종료 심사",
+  "tested_head": "17314bff0c5c41b46be8fd71332c391c78f9ed78",
+  "run": 46437439633,
+  "locks": {
+    "SCOPE_LOCK_V1.json": "f062658c88c404393befbe3cb7a796f6fb94a0f0",
+    "EXECUTION_PLAN_V1.json": "0a6fa978c55678680e84cceeb7fc70ba18a84521",
+    "PREFLIGHT_P05_SWEEP_STATE_DIRECT_AUDIT.json": "4dacc9ca27e46c70b24f797162368d83716aca03"
+  },
+  "jobs": [
+    {
+      "id": 141913094276,
+      "name": "producer",
+      "conclusion": "success"
+    },
+    {
+      "id": 141913269110,
+      "name": "consumer",
+      "conclusion": "success"
+    }
+  ],
+  "manifest_sha256": "5b4fae5d03ebad8684efff9ad57fdaecfb2d1939eb6cab32ca0c30f59fe19931",
+  "controls": [
+    "missing",
+    "tampered",
+    "extra",
+    "manifest",
+    "identity"
+  ],
+  "files": 56,
+  "bytes": 2465817,
+  "local_direct_archive_audit": [
+    {
+      "id": 15388015703,
+      "sha256": "5abd8fbf4c238d69c60c1b75583df297a09e2c50c311d7121b3ed93577c62c02",
+      "members": 57,
+      "crc": "PASS",
+      "source_payload_byte_equal": 56,
+      "expires_at": "2026-12-30T14:18:24Z"
+    },
+    {
+      "id": 15388515946,
+      "sha256": "2748cd43f86a43171ca50aab183de43eddd488fed99ad9e3920824fac248c5db",
+      "members": 58,
+      "crc": "PASS",
+      "source_payload_byte_equal": 56,
+      "expires_at": "2026-12-30T14:19:28Z"
+    }
+  ],
+  "local_direct_consumer_summary_sha256": "8eee5d6d084fcb9b30ba0f631fdfe4b2023258b79e6dd82e31210a13d006165e",
+  "P05_steps": {
+    "A": "PASS_BOUNDED",
+    "B": "PARTIAL_SYNTHETIC_CROSS_PLATFORM_PASS_STRICT_HOLD",
+    "C": "PASS_BOUNDED",
+    "D": "PASS_BOUNDED",
+    "E": "PASS_BOUNDED",
+    "F": "PARTIAL_5_OF_6_UV_EDGE_HOLD",
+    "G": "PARTIAL_SYNTHETIC_TRANSFER_PASS_PRODUCTION_AND_RETENTION_HOLD",
+    "H": "REVIEW_COMPLETED_WITH_BLOCKERS"
+  },
+  "review_completed": true,
+  "criteria": [
+    {
+      "id": "environment",
+      "status": "HOLD",
+      "reason": "엄격 환경 고정 미확정; 합성 stamp-control 이전 제한 통과 유지, 역사 raw PNG drift 실패 유지"
+    },
+    {
+      "id": "render_identity_camera_output",
+      "status": "PASS_BOUNDED",
+      "reason": "기존 제한 검증 보존; 실제 렌더 128 HOLD"
+    },
+    {
+      "id": "independent_accuracy",
+      "status": "PARTIAL",
+      "reason": "F 5/6 제한 통과, UV 경계 CLIP 5개 불일치·EXTEND 4개 불일치·면 선택 4개 불일치"
+    },
+    {
+      "id": "two_job_storage",
+      "status": "PARTIAL",
+      "reason": "합성 56개 2 Job 전송과 바이트 복원 통과, 운영 연구 DB/장기 승인 저장소 미검증"
+    }
+  ],
+  "dependency_metadata_recheck": {
+    "ids": [
+      15316433049,
+      15317140097,
+      15316357180,
+      15317130461,
+      15317088349,
+      15353900699,
+      15353990717,
+      15355655813,
+      15347491158
+    ],
+    "all_unexpired": true,
+    "all_digest_match": true,
+    "earliest_dependency_expiry_utc": "2026-12-29T15:14:46Z"
+  },
+  "P06_requirements": [
+    {
+      "condition": "원본 및 파생 근거 권리와 릴리스 provenance 승인",
+      "status": "HOLD_NO_APPROVAL"
+    },
+    {
+      "condition": "사용자가 승인한 비공개 연구 전용 저장 위치",
+      "status": "HOLD_NO_DESTINATION"
+    },
+    {
+      "condition": "검수 권한과 실제 접근 제한 확인",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "condition": "보존 기간·백업·실제 목적지 복원 검증",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "condition": "외부 공개·운영 전환 별도 승인",
+      "status": "NOT_GRANTED"
+    }
+  ],
+  "P01": "PASS",
+  "P02": "PASS_PREFLIGHT_ONLY",
+  "P03": "PARTIAL",
+  "P04": "PASS_PREFLIGHT_ONLY",
+  "P05": "PARTIAL_READ_ONLY",
+  "P06": "NOT_EXECUTED",
+  "research_11B": "BLOCKED",
+  "new_minecraft_renders": 0,
+  "new_synthetic_renders": 0,
+  "limits": [
+    "합성 파일 전송과 실제 연구 writer의 렌더 저장/복원은 별개",
+    "엄격 환경 및 UV 경계 수정 또는 허용 오차 완화 없음",
+    "기존 실제 Minecraft 128 HOLD, 역사 TV001 CLOSED_PARTIAL, 기존 미지원 항목 보존",
+    "P06 조건 목록은 사전검토만, 실제 권한·저장소 시험 미실행",
+    "별도 독립 검수자 승인 아님; 동일 assistant의 별도 수학 oracle 및 artifact 직접 검사"
+  ]
+}

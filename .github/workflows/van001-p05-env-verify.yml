@@ -1,0 +1,29 @@
+name: VAN-001 P05 independent environment candidate verification
+on:
+  pull_request:
+    paths:
+      - 'scripts/vanilla_presurvey/van001_p05_env_verify.py'
+      - '.github/workflows/van001-p05-env-verify.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - run: |
+          mkdir "$RUNNER_TEMP/wheels"
+          python -m pip download --only-binary=:all: --no-deps --dest "$RUNNER_TEMP/wheels" 'Pillow==11.3.0' 'pypng==0.20220715.0'
+          python scripts/vanilla_presurvey/van001_p05_env_verify.py preinstall --wheels "$RUNNER_TEMP/wheels"
+          python -m pip install --no-index --no-deps "$RUNNER_TEMP"/wheels/*.whl
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends 'blender=4.0.2+dfsg-1ubuntu8' 'blender-data=4.0.2+dfsg-1ubuntu8' xvfb xauth mesa-utils
+          P05_WHEELS="$RUNNER_TEMP/wheels" python scripts/vanilla_presurvey/van001_p05_env_verify.py verify

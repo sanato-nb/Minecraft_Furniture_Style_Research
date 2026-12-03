@@ -1,0 +1,2 @@
+# P05-F 잔여 경계 오류 단계 분리 시험 고정
+기존 합성 3직육면체, 7개 offset, 3배율(384×384), 기존 CLIP/nearest/EEVEE 1 sample 유지. 기존 초기화 6 + 7×2 PNG/UV EXR = 20 렌더, Minecraft 0. 원래 이상 수학 geometry와 실제 Blender CPU float32 world vertex, 캡처 행렬의 double 계산, 실제 camera matrix와 렌더 면 ID/UV shader readback을 비교. 114,688개 동일 중심 좌표 및 전체 오류 목록, 기존 3배율 중심 RGBA 7개 해시 재현 필수. CPU 캡처는 실제 GPU vertex/coverage가 아니며 separate shader/UV encoding 반올림 한계 명시. 신규 원본 렌더·운영 수정·출력 규격 변경·오차 완화·추가 배율 sweep 금지. 고정 시험 종료 후 결과 기록. P05 PARTIAL_READ_ONLY 유지.

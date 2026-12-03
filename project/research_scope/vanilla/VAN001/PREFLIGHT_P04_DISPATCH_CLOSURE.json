@@ -1,0 +1,366 @@
+{
+  "id": "VAN-001",
+  "stage": "11-A P04 preflight closure after individual dispatch and UV audit",
+  "status": "PASS",
+  "reviewed_head": "427fdebe7fadb1c38e4536cdb6d9f308756a526b",
+  "regression_head": "cd2bc9509d688aff565e7a854200d5df8d6276f1",
+  "locks": {
+    "SCOPE_LOCK_V1.json": "f062658c88c404393befbe3cb7a796f6fb94a0f0",
+    "EXECUTION_PLAN_V1.json": "0a6fa978c55678680e84cceeb7fc70ba18a84521",
+    "PREFLIGHT_P04_FINAL_SUPPORT_REVIEW.json": "33e4e166bbee8291656bb8887a70f5cca15861a6"
+  },
+  "runs": [
+    {
+      "id": 46277275136,
+      "name": "VAN-001 11-A P04 independent preflight",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46277275147,
+      "name": "VAN-001 P04-D3 official color helper and animation routes",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46277275108,
+      "name": "VAN-001 P04-D1 special format and animation audit",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46277274946,
+      "name": "VAN-001 P04-D4 official tick facing and winding",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46277274719,
+      "name": "VAN-001 P04 final gate audit",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46277275168,
+      "name": "VAN-001 P04-D2 official slot and colormap comparison",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46277274777,
+      "name": "VAN-001 P04-D5 residual samples and tint diagnostic",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46277275185,
+      "name": "VAN-001 P04-D2 metadata texels and official reference diagnostic",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46277275133,
+      "name": "VAN-001 P04-D5 official no-world tint providers",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46277275167,
+      "name": "VAN-001 P04-D4 official shader and tick diagnostic",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46277274790,
+      "name": "VAN-001 P04-B state mesh comparison",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46277275139,
+      "name": "VAN-001 11-A bounded preflight",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46277275001,
+      "name": "VAN-001 P04-C2 bounded render pixel fixture",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46277275015,
+      "name": "VAN-001 P04-C2 independent binding and texel retry",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46277274805,
+      "name": "VAN-001 P04-D5C isolated tint pixel product",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46277275180,
+      "name": "VAN-001 P04-C3 full model pixel fixtures",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46277274971,
+      "name": "VAN-001 P04-B official calculation oracle",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46277275251,
+      "name": "VAN-001 P04 real evidence writer preflight",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46277274725,
+      "name": "TV-001 offline render pilot (fixed 12 cases / 25 images)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46277275065,
+      "name": "VAN-001 P04-D3 heavy core corrected binding render",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46277274728,
+      "name": "VAN-001 P04-C combined mesh and static texel probes",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "audit_run": 46278662027,
+  "audit_jobs": [
+    {
+      "id": 141395630824,
+      "name": "ledger",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141395631028,
+      "name": "uv",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "audit": {
+    "joins": {
+      "channel_hold": 3279,
+      "degenerate": 160,
+      "draw_hold": 260,
+      "unsupported": 1362,
+      "uv_face": 2946,
+      "uv_hold": 639
+    },
+    "ledgers": {
+      "census_dispatch": {
+        "config_sha256": "07aed05ce27b53ad7678c4f53501097dd10f0606f097353e0815a20fec6c01cb",
+        "counts": {
+          "HOLD": 1448,
+          "PASS": 40751
+        },
+        "ledger_sha256": "2ff3df37bfe60b594b38bc74b8cc22eb1932b737d17af820da28e9ee24eba684",
+        "rows": 42199
+      },
+      "shader_draw_dispatch": {
+        "config_sha256": "ce8ada15f514174994313cb103deccf8c5032439cc31a16c08fe0f07fc0b3357",
+        "counts": {
+          "HOLD": 260,
+          "PASS": 4442
+        },
+        "ledger_sha256": "05dffba7237141e6ac9f480d46253f4c07dadd2b9deaf66fde3af0374eefe7c6",
+        "rows": 4702
+      },
+      "shader_sample_dispatch": {
+        "config_sha256": "ce8ada15f514174994313cb103deccf8c5032439cc31a16c08fe0f07fc0b3357",
+        "counts": {
+          "HOLD": 639,
+          "PASS": 2307
+        },
+        "ledger_sha256": "edb012b625ab1b4d81adcf868981fac5891fc6d06596c863b4cba0e00e43684f",
+        "rows": 2946
+      },
+      "vertex_dispatch": {
+        "config_sha256": "035641439dee88a3587401be492cb442f175486e08f5cba7649692f5a172b30c",
+        "counts": {
+          "HOLD": 160,
+          "PASS": 73450
+        },
+        "ledger_sha256": "8e3d3bb6a68920227be6fc549a53a4062d61c2d7fb2d67f84934b4725244f86c",
+        "rows": 73610
+      }
+    },
+    "limits": "Historical same-head run artifacts; verifies pins, ledger identity/digests, not reconstruction of every raw expected value. Mixed denominators not research completion. Writer regression still subset.",
+    "records": 123457,
+    "sources": 4772,
+    "status": "PASS_BOUNDED_LEDGER_AUDIT",
+    "writer_summary_sha256": "c9c225334069537d67afd258ac5d1446aecdfcb68aaed5b1e8652d76b6fc8133"
+  },
+  "uv": {
+    "config": {
+      "blender": "4.0.2",
+      "code": {
+        "scripts/vanilla_presurvey/van001_combined_mesh.py": "8311ec3ab13d1f6b66b8149e032f8b7edf03d57b1cefdbd708221b5fc25005d0",
+        "scripts/vanilla_presurvey/van001_element_mesh.py": "a82ddd95a0a8ca9ff1a282a36c969b584fbbfc24542a7db4cc2ed63a42085ebe",
+        "scripts/vanilla_presurvey/van001_math_compare.py": "272fa8f5b5fb5ef37543c40ec3e2a780cd6bdfbc2530ff44ac0a7e2b54f1566f",
+        "scripts/vanilla_presurvey/van001_state_mesh.py": "ea7daddcd4e4b5b4d14c0dc48b3c8ec795e452d19280ca7b6b045cfaff1e2a01",
+        "scripts/vanilla_presurvey/van001_uv_dispatch.py": "334797edf2a543b5b993dfcb9e5277c277409832f34232f5d67acb0a5f739a9e"
+      },
+      "plan": "0a6fa978c55678680e84cceeb7fc70ba18a84521",
+      "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+      "references": {
+        "EXECUTION_PLAN_V1.json": "0a6fa978c55678680e84cceeb7fc70ba18a84521",
+        "PREFLIGHT_P04_B1_OFFICIAL.tsv": "9b853998fab6aa25d6e625ec7ff04878124ce4f2",
+        "PREFLIGHT_P04_B3_OFFICIAL.tsv": "61d4140642b5d0a9b9dc001636646adadf25f8c0",
+        "SCOPE_LOCK_V1.json": "f062658c88c404393befbe3cb7a796f6fb94a0f0"
+      },
+      "scope": "f062658c88c404393befbe3cb7a796f6fb94a0f0",
+      "tolerance": 0.000001
+    },
+    "counts": {
+      "HOLD": 160,
+      "PASS": 73450
+    },
+    "groups": 29,
+    "ledger_sha256": "bc6995524d42e4712c3d52d2a7ad9f290da3dc7d8369853feda78f067455546b",
+    "limits": "Actual Blender ordered positions/UV, independent official fixture-based reference, winding and declared cullface direction. Not final game bake/atlas/neighbor culling or per-state assemblies. Geometry deduplicated by provider/x/y/uvlock, occurrence IDs preserved.",
+    "max_error": 6.705522537231445e-8,
+    "negative_fixtures": 3,
+    "options": 7592,
+    "rows": 73610,
+    "status": "PASS_BOUNDED_MESH_UV",
+    "unique_meshes": 928
+  },
+  "tv001": {
+    "run": 46277274725,
+    "job": 141391240333,
+    "summary": {
+      "contract": "TV-001-v1.1",
+      "t8_closure_record": true,
+      "overall_status": "PARTIAL",
+      "closed_scope": "TV-001 fixed 12 cases, 25 images",
+      "historical_pilot_run": 45986960067,
+      "latest_run_executed_by_this_workflow": true,
+      "scope_fixed": true,
+      "closure_regression_cases_passed": 14,
+      "t0_reuse_audit": "PARTIAL: existing source/DB modules identified but not fully integrated",
+      "t1_test_inputs": "PASS",
+      "t2_static_core": "PASS (fixed fixture classifications only)",
+      "t3_render_smoke": "PASS",
+      "t4_independent_reference": "PARTIAL",
+      "t5_blockbench": "OUT_OF_SCOPE (web interaction excluded; automation optional future research)",
+      "t6_github_actions": "PASS (this script reached by CI)",
+      "t7_restart_resume": "PASS (within one Actions job)",
+      "t8_closure": "CLOSED_PARTIAL",
+      "basic_pngs_verified": 25,
+      "independent_projected_geometry_images_verified": 25,
+      "face_uv_transparency_pattern": "PASS",
+      "independent_full_minecraft_visual_fidelity": false,
+      "render_batches_actual": [
+        [
+          12,
+          0,
+          13
+        ],
+        [
+          13,
+          12,
+          0
+        ],
+        [
+          0,
+          25,
+          0
+        ]
+      ],
+      "not_proven": [
+        "Minecraft-exact per-face UV/uvlock on all 25 images",
+        "GitHub Actions cross-job checkpoint restoration",
+        "Full vanilla/mod research completeness"
+      ],
+      "next_decision": "TV-001 closure is PARTIAL; record the exact UVLOCK issue and missing full independent UV oracle as bounded follow-up candidates. Do not expand TV-001 case count or claim overall PASS."
+    }
+  },
+  "local_artifacts": [
+    {
+      "id": 15316433049,
+      "sha256": "bb082f24899b60b93537ece4dd683c77a489fb2fa50e8b37ba56edf13cf3ceb0",
+      "crc": "PASS"
+    },
+    {
+      "id": 15317140097,
+      "sha256": "34dde7371834fe6fd942d7d57d7693412fd9cf8e8f23eace9b8732f79c15741a",
+      "crc": "PASS"
+    },
+    {
+      "id": 15316357180,
+      "sha256": "24ef311d49f681e5ed4e1ae6058547a20d23f0950e8ee1ec1409745e231bb8dd",
+      "crc": "PASS"
+    },
+    {
+      "id": 15317130461,
+      "sha256": "bf5940550b9deab7bf56b72fcc35fc70e35632796910864e7d19702dec12ee41",
+      "crc": "PASS"
+    },
+    {
+      "id": 15317088349,
+      "sha256": "debe0cc7a74f3d6ed00fecec8e1a607560747b1e22194aa1b5b5b204912b5348",
+      "crc": "PASS"
+    }
+  ],
+  "local_uv_crosscheck": {
+    "rows": 73610,
+    "unique": 73610,
+    "vertex_id_source_status_join": 73610,
+    "config_sha256": "cfd6df76a8c1fc0cf559c08e181a5ed576a3b99dbbc7a94162e53cd1d1787e5a",
+    "summary_sha256": "981cb4923ed16ffd0f904409827584c66e8c88d59eb7ead6c52e32a7fc362937",
+    "numeric_hash_identical": 48172,
+    "all_within_locked_tolerance": true
+  },
+  "blocker_dispositions": {
+    "P04-B01": "PASS_BOUNDED_PREFLIGHT",
+    "P04-B02": "PASS_BOUNDED_PREFLIGHT",
+    "P02-B01": "OPEN",
+    "P03-B01": "OPEN",
+    "P05-B01": "OPEN",
+    "P06-B01": "OPEN"
+  },
+  "decision": "P04 PASS means the locked independent-oracle preflight condition, not full research or rendering accuracy. Explicit unsupported HOLD is allowed by original plan; no changes to historical exact dispositions. Individual preflight routes now exercise source/state/PNG, position/direction, ordered mesh UV and declared winding/cullface, isolated shader and sampled UV, source/ID/config binding and refusal controls. Full queued writer and render acceptance are separate P02/P03/P05 obligations.",
+  "historical_holds": {
+    "channel": 3279,
+    "uv_sample": 639,
+    "unsupported_option": 178,
+    "unsupported_render_slot": 350,
+    "unsupported_texel_sample": 834,
+    "degenerate_face": 160
+  },
+  "gates": {
+    "P01": "PASS",
+    "P02": "PARTIAL",
+    "P03": "PARTIAL",
+    "P04": "PASS",
+    "P05": "NOT_EXECUTED",
+    "P06": "NOT_EXECUTED"
+  },
+  "research_11B": "BLOCKED",
+  "operational_approval": false,
+  "limits": [
+    "Same assistant evidence recheck, not independent human approval.",
+    "197067 heterogeneous records across five ledgers are not a completion denominator; some records refer to the same face.",
+    "UV/position geometry uses locked <=1e-6 tolerance; numeric digest equality is not required for tolerance-based values. Exact discrete winding/cullface checks separate.",
+    "Supported shader environment verified; wrong environment refusal exercised as fixture, not a separate physical GPU test. Historical exact half-tie/sample HOLD remains.",
+    "Per-unit preflight execution, not complete 275-batch operational engine; existing writer only 5524 rows with checkpoint 256, not <=16. Per-unit hashes are not full actual/reference values; approved durable evidence and reconstruction remain P06.",
+    "No full baked quad, runtime registry/atlas/neighbor culling/world tint/compositing or full render fidelity approval; unsupported cases remain HOLD. P05 and P06 not waived.",
+    "30-day transient artifacts; no production DB, source, lock or main change."
+  ],
+  "next": "P02-B01: implement locked queue writer with atomic <=16-unit checkpoint and actual typed per-unit evidence ingestion; test rollback/idempotency/collision. P03 budget/restore, P05 renderer, P06 durable rights/review."
+}

@@ -1,0 +1,179 @@
+{
+  "id": "VAN001-RETENTION-CLASSIFICATION-V1-CANDIDATE",
+  "date_kst": "2026-12-02",
+  "status": "CANDIDATE_REVIEW_ONLY",
+  "basis": {
+    "commit": "9912ca77c21e193fe2622265cdf6a5a2d548db3b",
+    "scope_blob": "f062658c88c404393befbe3cb7a796f6fb94a0f0",
+    "plan_v1_blob": "0a6fa978c55678680e84cceeb7fc70ba18a84521",
+    "plan_v1_1_blob": "ee6b4827ededa5cddd073f8ff423425b62af804d",
+    "approvals_blob": "5539367abffdd2529e4abc402ce889a7789e81d8",
+    "original_writer_report_blob": "de542c73a56494b99f2d78b65f7306e109f95087",
+    "schema_pins": [
+      {
+        "path": "src/mcfr/research_schema.sql",
+        "git_blob": "1ca11acb007dda3c0b73c6801f9dffa91ea818d7"
+      },
+      {
+        "path": "src/mcfr/research_schema_v2.sql",
+        "git_blob": "5a7e31c4f8343b044ceae383406eade43f7c386f"
+      },
+      {
+        "path": "src/mcfr/research_schema_v3.sql",
+        "git_blob": "325570dfa64ba015db8a6b8a4594537ed11d9ee7"
+      },
+      {
+        "path": "src/mcfr/research_schema_v4.sql",
+        "git_blob": "28fad279a5768a82839814ed42f208022fd9de3c"
+      },
+      {
+        "path": "project/design/research_db/DBD001/schema_proposal.sql",
+        "git_blob": "1bd4128277c5d4e8e7b410998b722770c0e86974"
+      }
+    ]
+  },
+  "classification": {
+    "tables_total": 51,
+    "groups": {
+      "CONTROL_METADATA": {
+        "tables": [
+          "release",
+          "research_run",
+          "research_execution",
+          "source_job",
+          "source_checkpoint",
+          "upstream_observation",
+          "asset",
+          "asset_hash",
+          "unregistered_source",
+          "research_scope",
+          "scope_source",
+          "research_task",
+          "research_attempt",
+          "task_checkpoint",
+          "analysis_snapshot",
+          "release_delta"
+        ],
+        "description": "IDs, hashes, source/version references, execution and cursor metadata. Preserve audited factual subset; inspect JSON, path, evidence pointers, raw payloads and logs individually. Whole rows not automatically authorized."
+      },
+      "REGENERABLE_SOURCE_FACTS": {
+        "tables": [
+          "research_object",
+          "model_definition",
+          "model_element",
+          "model_face",
+          "texture_definition",
+          "texture_frame",
+          "model_slot",
+          "state_definition",
+          "state_rule",
+          "state_option",
+          "state_application",
+          "geometry_instance",
+          "face_binding",
+          "reference_edge",
+          "render_case"
+        ],
+        "description": "Source declarations, normalized model/state/UV and deterministic derivations; retain source pins, code/settings, IDs and expected fingerprints where approved; raw/expressive fields and restricted derived payload remain local or regenerated from authorized pinned input. Exact historical outputs not presumed reproducible."
+      },
+      "RESEARCH_KNOWLEDGE": {
+        "tables": [
+          "ai_review",
+          "measurement",
+          "measurement_evidence",
+          "semantic_term",
+          "claim",
+          "claim_evidence",
+          "claim_relation",
+          "technique",
+          "technique_step",
+          "research_followup"
+        ],
+        "description": "Preserve independently authored interpretation, measurement methods, findings, counterexamples and limitations as high-priority knowledge after claim/evidence-level review; deterministic measurements may be regenerated; quoted/embedded third-party payload remains restricted or unknown."
+      },
+      "MIXED_EVIDENCE_AND_VERDICTS": {
+        "tables": [
+          "evidence_item",
+          "release_provenance",
+          "scope_unit",
+          "object_evidence",
+          "render_output",
+          "validation_requirement",
+          "validation_result",
+          "run_assessment",
+          "assessment_result",
+          "legacy_disposition"
+        ],
+        "description": "Evidence catalog, result and status metadata, references and rights. These rows may include raw source, PNG, expected/actual JSON or restricted dependencies; inspect per field and payload. Metadata export cannot stand in for evidence or restore a complete original DB."
+      }
+    },
+    "coverage": "Every schema table assigned exactly once; classification describes primary retention handling, not field-level rights or actual row authorization."
+  },
+  "original_preflight": {
+    "historical_evidence_counts": {
+      "ALLOWED": 4,
+      "UNKNOWN": 20
+    },
+    "release_provenance": {
+      "RESTRICTED": 1
+    },
+    "transfer_authorized": false,
+    "original_checkpoint_cross_job_restored": false,
+    "limits": "Historical reported counts; not a new inspection of original DB bytes. Existing preflight code marks original plan, witnesses, review and PNG evidence restricted/unknown as applicable. No promotion."
+  },
+  "storage_rules": [
+    "Keep original DB/checkpoint immutable. Do not delete, redact in place, relabel rights or fabricate historical evidence.",
+    "Rights and provenance evaluated at payload/field/claim and dependency level; ALLOWED catalog metadata does not authorize original or derived payload. UNKNOWN/RESTRICTED remain blocked for transfer unless separately reviewed for exact use and destination.",
+    "Prioritize unique authored research knowledge, reviewed claims, counterexamples and validation identities; save allowed metadata and evidence only. A missing proof leaves dependent claim HOLD or unavailable for reuse, not PASS.",
+    "Reconstruct source-dependent facts and media from pinned official input, exact source hashes, pinned runtime and code as needed; compare expected identities, outputs and logical table hashes. Regeneration is not historical archive byte restoration.",
+    "A reference-only catalog is not a complete SQLite checkpoint, not a resume cursor and not a substitute for required P03/P05 exact recovery. New reference-only architecture requires explicit revision/approval with dependency and resume equivalence validation.",
+    "Do not copy official JAR, raw declarations, mixed SQLite, derived PNGs, unreviewed evidence or private credentials into public artifacts; same-owner private destination alone does not grant third-party rights.",
+    "Existing approved backup locations retained. No new sharing, external reviewer, paid service or production activation."
+  ],
+  "verified_infrastructure": {
+    "private_release_transport": true,
+    "cross_repository_metadata_probe_run": 46867709877,
+    "oci_export_run": 46877632233,
+    "oci_independent_restore_run": 46881217618,
+    "synthetic_db_restore": {
+      "run": 46887296026,
+      "jobs": [
+        143481700866,
+        143481896766
+      ],
+      "archive_sha256": "b1052ebe23fe48fb24ee4760874f6bcb0893f3bb067fae3d3633d825a16a6c6c",
+      "tables": 51,
+      "cursor": [
+        3,
+        6
+      ],
+      "negative_controls": [
+        7,
+        7
+      ],
+      "duplicates": 0,
+      "game_assets": 0,
+      "scope": "synthetic fixture only"
+    }
+  },
+  "next_decision": {
+    "preferred": "Review exact seven-case original checkpoint components and applicable source/derived-use terms; if allowed for owner-only private backup, authorize narrowly scoped archive transfer and verify independent 1->7 resume. Retain original rights labels unless evidence supports changing them.",
+    "alternative": "If full mixed retention cannot be justified, propose v1.1 reference-only regeneration architecture and test independently, requiring explicit changes to current plan; do not mark old gates passed by substitution.",
+    "not_required": "No new renderer implementation or repeated synthetic recovery; current technology tests suffice for their limited scope."
+  },
+  "official": {
+    "gates_passed": 3,
+    "total": 6,
+    "P03": "PARTIAL",
+    "P05": "PARTIAL_READ_ONLY",
+    "P06": "HOLD",
+    "production_batches": 0,
+    "production_11B_authorized": false
+  },
+  "changes": {
+    "schema": false,
+    "existing_plan": false,
+    "original_data": false,
+    "production": false
+  }
+}

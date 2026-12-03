@@ -1,0 +1,230 @@
+{
+  "head": "7151df96d430f37bc10edf690530a12b0eeea432",
+  "run": 46581255474,
+  "job": 142416095973,
+  "conclusion": "success",
+  "input_run": 46578552086,
+  "artifacts": [
+    {
+      "id": 15454967861,
+      "sha256": "223f37b88ce8948d44ee0b2c8c13039938df77879aa936a6900f7e406ea378b6",
+      "members": 9,
+      "crc": "PASS"
+    },
+    {
+      "id": 15453533019,
+      "sha256": "348aa9384bc72ea5e376bf6122b79d8aff4de2c788b99fee6d7d551f8598675c",
+      "members": 2,
+      "crc": "PASS"
+    }
+  ],
+  "summary_sha256": "b2544865cb47f587d8a4d8dfc2e4c9c502bded7e6324a4ddca899ff1eca03619",
+  "render_manifest_sha256": "e7267559e05b55bef2be125a30d648c1c51821f653540fca10da2c9ef1fe0054",
+  "input_records_sha256": "51c3a850702c5dacbbd4476a398167104fe75809d1d8b181a997d67a5ad9c321",
+  "scope_blob": "f062658c88c404393befbe3cb7a796f6fb94a0f0",
+  "plan_blob": "0a6fa978c55678680e84cceeb7fc70ba18a84521",
+  "direct_audit": {
+    "method": "Pillow/OpenCV dual decoding; NumPy 3D ray-plane intersections and Gram-system UV interpolation; separate vectorized screen-space finite segment and texel gradient distance masks",
+    "png_hash_match": 7,
+    "rgba_hash_match": 7,
+    "expected_hash_match": 7,
+    "normal_pixels": 393216,
+    "normal_interior": 358448,
+    "normal_boundary": 34768,
+    "normal_mismatches": 8,
+    "normal_interior_mismatches": 0,
+    "normal_silhouette_mismatches": 2,
+    "normal_silhouette_outside_geometry": 0,
+    "strict_normal_pass": 2,
+    "bounded_normal_pass": 6,
+    "negative_interior_mismatches": 14064,
+    "cases": [
+      {
+        "name": "model_ne",
+        "pixels": 65536,
+        "geometry_boundary": 2617,
+        "texel_boundary": 5689,
+        "interior": 57230,
+        "rgba_mismatch": 2,
+        "silhouette_mismatch": 1,
+        "interior_mismatch": 0,
+        "silhouette_outside_geometry": 0,
+        "opaque": 22572,
+        "png_sha256": "cb286353823fbc2501563aca379745a33375be117c0d9da915995824b1f1e530",
+        "actual_rgba_sha256": "b7a90d19c193034fccebf0bb13bcc1986b039e540fa38fad6aa9ca33fcbe7cde",
+        "expected_rgba_sha256": "42b0b4d5cc09c1028863189836fc729f1f7c1cf6bba8b8fd4ddc6927a30e23eb",
+        "expected_hash_matches_actions": true,
+        "coordinates": [
+          [
+            74,
+            175
+          ],
+          [
+            35,
+            188
+          ]
+        ],
+        "strict_status": "HOLD",
+        "boundary_status": "PASS_BOUNDED"
+      },
+      {
+        "name": "model_sw",
+        "pixels": 65536,
+        "geometry_boundary": 2622,
+        "texel_boundary": 5144,
+        "interior": 57770,
+        "rgba_mismatch": 3,
+        "silhouette_mismatch": 0,
+        "interior_mismatch": 0,
+        "silhouette_outside_geometry": 0,
+        "opaque": 20829,
+        "png_sha256": "a02e2b177bfa86808def187ad717f8ea72d693260a1745c472118cab8711e08f",
+        "actual_rgba_sha256": "3b67ed6e402aa38d350553fb2d9ec04d741ab66f38884c6ed85959df9eafd682",
+        "expected_rgba_sha256": "b0fb6f3e847c8e5c7e36e21e71efe8fddf2b6f3a631865c1cbc28ff1dc677bf7",
+        "expected_hash_matches_actions": true,
+        "coordinates": [
+          [
+            95,
+            102
+          ],
+          [
+            160,
+            125
+          ],
+          [
+            87,
+            182
+          ]
+        ],
+        "strict_status": "HOLD",
+        "boundary_status": "PASS_BOUNDED"
+      },
+      {
+        "name": "multipart",
+        "pixels": 65536,
+        "geometry_boundary": 3083,
+        "texel_boundary": 5865,
+        "interior": 56588,
+        "rgba_mismatch": 2,
+        "silhouette_mismatch": 1,
+        "interior_mismatch": 0,
+        "silhouette_outside_geometry": 0,
+        "opaque": 23665,
+        "png_sha256": "18b84c75af4d6e4f35fa5dcf7a888d66988960dc57b69790966eee4dc10b883f",
+        "actual_rgba_sha256": "3384dc9cb204aeeabed695aa0febcecb95543760199c13d80a6cdce4bd003110",
+        "expected_rgba_sha256": "5ed68f16c7889f51495f56921bf3bc6dc2b0e70dcf0b46a339d2a817600313a0",
+        "expected_hash_matches_actions": true,
+        "coordinates": [
+          [
+            74,
+            175
+          ],
+          [
+            35,
+            188
+          ]
+        ],
+        "strict_status": "HOLD",
+        "boundary_status": "PASS_BOUNDED"
+      },
+      {
+        "name": "multipart_alt",
+        "pixels": 65536,
+        "geometry_boundary": 500,
+        "texel_boundary": 472,
+        "interior": 64564,
+        "rgba_mismatch": 0,
+        "silhouette_mismatch": 0,
+        "interior_mismatch": 0,
+        "silhouette_outside_geometry": 0,
+        "opaque": 2055,
+        "png_sha256": "89828d65f99d146372948452da7f385a24425e3d6ce6189b4ed8307deb7bd839",
+        "actual_rgba_sha256": "e764a6da0aaa0973153ace0ff4ddcd6151e0abe9be11d9a781d317423054dfec",
+        "expected_rgba_sha256": "e764a6da0aaa0973153ace0ff4ddcd6151e0abe9be11d9a781d317423054dfec",
+        "expected_hash_matches_actions": true,
+        "coordinates": [],
+        "strict_status": "PASS",
+        "boundary_status": "PASS_BOUNDED"
+      },
+      {
+        "name": "variant_0",
+        "pixels": 65536,
+        "geometry_boundary": 2604,
+        "texel_boundary": 5196,
+        "interior": 57736,
+        "rgba_mismatch": 1,
+        "silhouette_mismatch": 0,
+        "interior_mismatch": 0,
+        "silhouette_outside_geometry": 0,
+        "opaque": 21274,
+        "png_sha256": "176729a991e3e2d51c0fd2a18882469af0733ec71b090ba93b01430f96adac34",
+        "actual_rgba_sha256": "4759fc3c3faaabf2a25c6bc8134dc21ddf8cbdf703cbd61ca6cdf88088b483cb",
+        "expected_rgba_sha256": "810eff8dba795a4ceaf5abef62f8238ec1b33d9777ecb92ca199a0af126b455f",
+        "expected_hash_matches_actions": true,
+        "coordinates": [
+          [
+            168,
+            182
+          ]
+        ],
+        "strict_status": "HOLD",
+        "boundary_status": "PASS_BOUNDED"
+      },
+      {
+        "name": "variant_1",
+        "pixels": 65536,
+        "geometry_boundary": 504,
+        "texel_boundary": 472,
+        "interior": 64560,
+        "rgba_mismatch": 0,
+        "silhouette_mismatch": 0,
+        "interior_mismatch": 0,
+        "silhouette_outside_geometry": 0,
+        "opaque": 2079,
+        "png_sha256": "ec5e2f5d40ee78fd8d07debc8b87dd2d8832b329e59929106c066494c11a157f",
+        "actual_rgba_sha256": "1356c33092085dd0ce3de0f24c5232e8271fa286ca635195b7e9e251a23bc2b3",
+        "expected_rgba_sha256": "1356c33092085dd0ce3de0f24c5232e8271fa286ca635195b7e9e251a23bc2b3",
+        "expected_hash_matches_actions": true,
+        "coordinates": [],
+        "strict_status": "PASS",
+        "boundary_status": "PASS_BOUNDED"
+      },
+      {
+        "name": "variant_0_negative",
+        "pixels": 65536,
+        "geometry_boundary": 2604,
+        "texel_boundary": 5196,
+        "interior": 57736,
+        "rgba_mismatch": 21274,
+        "silhouette_mismatch": 0,
+        "interior_mismatch": 14064,
+        "silhouette_outside_geometry": 0,
+        "opaque": 21274,
+        "png_sha256": "129729d1c7198d741dd943b1fc3e5104491dd7ed57cdf8cc74b69ff2a58a8a4f",
+        "actual_rgba_sha256": "d8bd5391538b39b7f154fa7893d9ce42493f3fd3cabf2a1aad4e214bd46d619b",
+        "expected_rgba_sha256": "810eff8dba795a4ceaf5abef62f8238ec1b33d9777ecb92ca199a0af126b455f",
+        "expected_hash_matches_actions": true,
+        "coordinates": null,
+        "strict_status": "HOLD",
+        "boundary_status": "NEGATIVE_DETECTED"
+      }
+    ]
+  },
+  "status": "PASS_BOUNDED_OPAQUE_BRIDGE",
+  "gate": "PARTIAL_READ_ONLY",
+  "p05_b": "PARTIAL_BASELINE_APPROVAL_PENDING",
+  "p05_f": "PARTIAL_OPAQUE_BRIDGE_PASS_BOUNDED",
+  "p05_g": "PARTIAL_GENERIC_WRITER_AND_RETENTION_HOLD",
+  "preflight": {
+    "passed": 3,
+    "total": 6
+  },
+  "minecraft_renders": 0,
+  "production_approved": false,
+  "limitations": [
+    "Local audit uses already validated bridge records and synthetic formula colors, not independently parsed original Minecraft JSON or game behavior",
+    "Local verification did not rerender Blender; single Actions job for these seven frames",
+    "Projected edges of occluded faces conservatively included in mask",
+    "No binary/partial alpha, animation, tint, generic writer or actual source rendering; no scope, plan, environment approval or durable storage change"
+  ]
+}

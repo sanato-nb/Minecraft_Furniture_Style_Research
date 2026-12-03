@@ -1,0 +1,558 @@
+{
+  "status": "HOLD_UV_EDGE",
+  "P05_F": "PARTIAL_5_OF_6_UV_EDGE_HOLD",
+  "P05": "PARTIAL_READ_ONLY",
+  "research_11B": "BLOCKED",
+  "source_commit": "d6bae40b685e4df432631d373cc92a5b53858859",
+  "source_actions_run": 46454524243,
+  "source_artifact": 15395842035,
+  "source_zip_sha256": "15be968fd73ebf70e17848f2f2496155a24efacfed0ba29e60187f7b9b6dacf4",
+  "zip_members": 54,
+  "candidate_member_hashes_checked": 42,
+  "centers_per_method": 229376,
+  "method_totals": {
+    "continuous_02": 4,
+    "continuous_13": 4,
+    "nearest_1_over_256": 0
+  },
+  "continuous_diagonal_differences": 0,
+  "remaining_face_observations": 4,
+  "quantized_max_abs_uv_delta_on_remaining": 5.171594514852274e-07,
+  "new_renders": 0,
+  "limitations": [
+    "Projection uses captured CPU world vertices and camera matrices, not GPU clip-space capture.",
+    "The 1/256-pixel grid uses nearest-even rounding as a sensitivity model, not a measured GPU rule.",
+    "Coverage grid rounding does not change the interpolation plane for UV or depth.",
+    "Observed face and UV come from the separate diagnostic shader buffer. PNG remains the color evidence."
+  ],
+  "rows": [
+    {
+      "mode": "analytic_euler",
+      "index": 0,
+      "offset": -0.02,
+      "face_mismatches": {
+        "continuous_02": 1,
+        "continuous_13": 1,
+        "nearest_1_over_256": 0
+      },
+      "continuous_diagonal_differences": 0,
+      "target": {
+        "xy": [
+          59,
+          78
+        ],
+        "observed_face": [
+          "base",
+          "front"
+        ],
+        "observed_uv": [
+          0.718398928642273,
+          1.000024437904358
+        ],
+        "rgba": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "predictions": {
+          "continuous_02": {
+            "face": [
+              "base",
+              "top"
+            ],
+            "uv_from_original_plane": [
+              0.7183952322769105,
+              9.863841189172717e-06
+            ],
+            "max_abs_uv_delta": null,
+            "winner_margin_px": 0.0006744403332649614,
+            "observed_face_margin_px": -0.0006744403332622543
+          },
+          "continuous_13": {
+            "face": [
+              "base",
+              "top"
+            ],
+            "uv_from_original_plane": [
+              0.7183952322769106,
+              9.863841189061695e-06
+            ],
+            "max_abs_uv_delta": null,
+            "winner_margin_px": 0.0006744403332649614,
+            "observed_face_margin_px": -0.0006744403332622543
+          },
+          "nearest_1_over_256": {
+            "face": [
+              "base",
+              "front"
+            ],
+            "uv_from_original_plane": [
+              0.7183990564995808,
+              1.0000242018928502
+            ],
+            "max_abs_uv_delta": 2.3601150767049717e-07,
+            "winner_margin_px": 0.0015758384096087959,
+            "observed_face_margin_px": 0.0015758384096087959
+          }
+        }
+      }
+    },
+    {
+      "mode": "analytic_euler",
+      "index": 1,
+      "offset": -0.002,
+      "face_mismatches": {
+        "continuous_02": 0,
+        "continuous_13": 0,
+        "nearest_1_over_256": 0
+      },
+      "continuous_diagonal_differences": 0,
+      "target": {
+        "xy": [
+          87,
+          73
+        ],
+        "observed_face": [
+          "base",
+          "top"
+        ],
+        "observed_uv": [
+          0.9999998807907104,
+          0.6676859855651855
+        ],
+        "rgba": [
+          222,
+          79,
+          212,
+          255
+        ],
+        "predictions": {
+          "continuous_02": {
+            "face": [
+              "base",
+              "top"
+            ],
+            "uv_from_original_plane": [
+              0.9999996275644943,
+              0.6676859758496214
+            ],
+            "max_abs_uv_delta": 2.5322621610701646e-07,
+            "winner_margin_px": 5.494898423451634e-05,
+            "observed_face_margin_px": 5.494898423451634e-05
+          },
+          "continuous_13": {
+            "face": [
+              "base",
+              "top"
+            ],
+            "uv_from_original_plane": [
+              0.9999996275644942,
+              0.6676859758496214
+            ],
+            "max_abs_uv_delta": 2.5322621621803876e-07,
+            "winner_margin_px": 5.494898423451634e-05,
+            "observed_face_margin_px": 5.494898423451634e-05
+          },
+          "nearest_1_over_256": {
+            "face": [
+              "base",
+              "top"
+            ],
+            "uv_from_original_plane": [
+              0.9999996275644943,
+              0.6676859758496214
+            ],
+            "max_abs_uv_delta": 2.5322621610701646e-07,
+            "winner_margin_px": 0.0004402396519520767,
+            "observed_face_margin_px": 0.0004402396519520767
+          }
+        }
+      }
+    },
+    {
+      "mode": "analytic_euler",
+      "index": 2,
+      "offset": -0.0005,
+      "face_mismatches": {
+        "continuous_02": 0,
+        "continuous_13": 0,
+        "nearest_1_over_256": 0
+      },
+      "continuous_diagonal_differences": 0,
+      "target": null
+    },
+    {
+      "mode": "analytic_euler",
+      "index": 3,
+      "offset": 0,
+      "face_mismatches": {
+        "continuous_02": 0,
+        "continuous_13": 0,
+        "nearest_1_over_256": 0
+      },
+      "continuous_diagonal_differences": 0,
+      "target": null
+    },
+    {
+      "mode": "analytic_euler",
+      "index": 4,
+      "offset": 0.0005,
+      "face_mismatches": {
+        "continuous_02": 1,
+        "continuous_13": 1,
+        "nearest_1_over_256": 0
+      },
+      "continuous_diagonal_differences": 0,
+      "target": {
+        "xy": [
+          58,
+          33
+        ],
+        "observed_face": [
+          "upright",
+          "right"
+        ],
+        "observed_uv": [
+          0.6243308782577515,
+          1.0000029802322388
+        ],
+        "rgba": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "predictions": {
+          "continuous_02": {
+            "face": [
+              "upright",
+              "top"
+            ],
+            "uv_from_original_plane": [
+              0.9999903771890405,
+              0.6243345875385213
+            ],
+            "max_abs_uv_delta": null,
+            "winner_margin_px": 0.00025794438833564014,
+            "observed_face_margin_px": -0.00025794438833564014
+          },
+          "continuous_13": {
+            "face": [
+              "upright",
+              "top"
+            ],
+            "uv_from_original_plane": [
+              0.9999903771884922,
+              0.6243345875384613
+            ],
+            "max_abs_uv_delta": null,
+            "winner_margin_px": 0.00025794438833564014,
+            "observed_face_margin_px": -0.00025794438833564014
+          },
+          "nearest_1_over_256": {
+            "face": [
+              "upright",
+              "right"
+            ],
+            "uv_from_original_plane": [
+              0.6243310288492888,
+              1.0000029978095484
+            ],
+            "max_abs_uv_delta": 1.505915373511968e-07,
+            "winner_margin_px": 0.0002647084417844773,
+            "observed_face_margin_px": 0.0002647084417844773
+          }
+        }
+      }
+    },
+    {
+      "mode": "analytic_euler",
+      "index": 5,
+      "offset": 0.002,
+      "face_mismatches": {
+        "continuous_02": 0,
+        "continuous_13": 0,
+        "nearest_1_over_256": 0
+      },
+      "continuous_diagonal_differences": 0,
+      "target": null
+    },
+    {
+      "mode": "analytic_euler",
+      "index": 6,
+      "offset": 0.02,
+      "face_mismatches": {
+        "continuous_02": 0,
+        "continuous_13": 0,
+        "nearest_1_over_256": 0
+      },
+      "continuous_diagonal_differences": 0,
+      "target": null
+    },
+    {
+      "mode": "analytic_quaternion",
+      "index": 0,
+      "offset": -0.02,
+      "face_mismatches": {
+        "continuous_02": 1,
+        "continuous_13": 1,
+        "nearest_1_over_256": 0
+      },
+      "continuous_diagonal_differences": 0,
+      "target": {
+        "xy": [
+          59,
+          78
+        ],
+        "observed_face": [
+          "base",
+          "front"
+        ],
+        "observed_uv": [
+          0.718398928642273,
+          1.0000234842300415
+        ],
+        "rgba": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "predictions": {
+          "continuous_02": {
+            "face": [
+              "base",
+              "top"
+            ],
+            "uv_from_original_plane": [
+              0.7183954215014159,
+              9.360570055072515e-06
+            ],
+            "max_abs_uv_delta": null,
+            "winner_margin_px": 0.0006400291870484481,
+            "observed_face_margin_px": -0.0006400291870484481
+          },
+          "continuous_13": {
+            "face": [
+              "base",
+              "top"
+            ],
+            "uv_from_original_plane": [
+              0.718395421501416,
+              9.360570055183537e-06
+            ],
+            "max_abs_uv_delta": null,
+            "winner_margin_px": 0.0006400291870484481,
+            "observed_face_margin_px": -0.0006400291870484481
+          },
+          "nearest_1_over_256": {
+            "face": [
+              "base",
+              "front"
+            ],
+            "uv_from_original_plane": [
+              0.7183990506052839,
+              1.00002296707059
+            ],
+            "max_abs_uv_delta": 5.171594514852274e-07,
+            "winner_margin_px": 0.0015758384096087959,
+            "observed_face_margin_px": 0.0015758384096087959
+          }
+        }
+      }
+    },
+    {
+      "mode": "analytic_quaternion",
+      "index": 1,
+      "offset": -0.002,
+      "face_mismatches": {
+        "continuous_02": 0,
+        "continuous_13": 0,
+        "nearest_1_over_256": 0
+      },
+      "continuous_diagonal_differences": 0,
+      "target": {
+        "xy": [
+          87,
+          73
+        ],
+        "observed_face": [
+          "base",
+          "top"
+        ],
+        "observed_uv": [
+          1.0000001192092896,
+          0.6676853895187378
+        ],
+        "rgba": [
+          222,
+          79,
+          212,
+          255
+        ],
+        "predictions": {
+          "continuous_02": {
+            "face": [
+              "base",
+              "top"
+            ],
+            "uv_from_original_plane": [
+              0.9999998245817506,
+              0.6676854577210787
+            ],
+            "max_abs_uv_delta": 2.946275389215103e-07,
+            "winner_margin_px": 2.5881138825742563e-05,
+            "observed_face_margin_px": 2.5881138825742563e-05
+          },
+          "continuous_13": {
+            "face": [
+              "base",
+              "top"
+            ],
+            "uv_from_original_plane": [
+              0.9999998245817504,
+              0.6676854577210787
+            ],
+            "max_abs_uv_delta": 2.946275391435549e-07,
+            "winner_margin_px": 2.5881138825742563e-05,
+            "observed_face_margin_px": 2.5881138825742563e-05
+          },
+          "nearest_1_over_256": {
+            "face": [
+              "base",
+              "top"
+            ],
+            "uv_from_original_plane": [
+              0.9999998245817506,
+              0.6676854577210787
+            ],
+            "max_abs_uv_delta": 2.946275389215103e-07,
+            "winner_margin_px": 0.0004402396519520767,
+            "observed_face_margin_px": 0.0004402396519520767
+          }
+        }
+      }
+    },
+    {
+      "mode": "analytic_quaternion",
+      "index": 2,
+      "offset": -0.0005,
+      "face_mismatches": {
+        "continuous_02": 0,
+        "continuous_13": 0,
+        "nearest_1_over_256": 0
+      },
+      "continuous_diagonal_differences": 0,
+      "target": null
+    },
+    {
+      "mode": "analytic_quaternion",
+      "index": 3,
+      "offset": 0,
+      "face_mismatches": {
+        "continuous_02": 0,
+        "continuous_13": 0,
+        "nearest_1_over_256": 0
+      },
+      "continuous_diagonal_differences": 0,
+      "target": null
+    },
+    {
+      "mode": "analytic_quaternion",
+      "index": 4,
+      "offset": 0.0005,
+      "face_mismatches": {
+        "continuous_02": 1,
+        "continuous_13": 1,
+        "nearest_1_over_256": 0
+      },
+      "continuous_diagonal_differences": 0,
+      "target": {
+        "xy": [
+          58,
+          33
+        ],
+        "observed_face": [
+          "upright",
+          "right"
+        ],
+        "observed_uv": [
+          0.624330997467041,
+          1.0000026226043701
+        ],
+        "rgba": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "predictions": {
+          "continuous_02": {
+            "face": [
+              "upright",
+              "top"
+            ],
+            "uv_from_original_plane": [
+              0.9999915948198005,
+              0.6243342512624505
+            ],
+            "max_abs_uv_delta": null,
+            "winner_margin_px": 0.00022530517870515256,
+            "observed_face_margin_px": -0.00022530517870515256
+          },
+          "continuous_13": {
+            "face": [
+              "upright",
+              "top"
+            ],
+            "uv_from_original_plane": [
+              0.9999915948193215,
+              0.624334251262398
+            ],
+            "max_abs_uv_delta": null,
+            "winner_margin_px": 0.00022530517870515256,
+            "observed_face_margin_px": -0.00022530517870515256
+          },
+          "nearest_1_over_256": {
+            "face": [
+              "upright",
+              "right"
+            ],
+            "uv_from_original_plane": [
+              0.624331142874994,
+              1.0000026184793864
+            ],
+            "max_abs_uv_delta": 1.4540795301165588e-07,
+            "winner_margin_px": 0.0002647084417844773,
+            "observed_face_margin_px": 0.0002647084417844773
+          }
+        }
+      }
+    },
+    {
+      "mode": "analytic_quaternion",
+      "index": 5,
+      "offset": 0.002,
+      "face_mismatches": {
+        "continuous_02": 0,
+        "continuous_13": 0,
+        "nearest_1_over_256": 0
+      },
+      "continuous_diagonal_differences": 0,
+      "target": null
+    },
+    {
+      "mode": "analytic_quaternion",
+      "index": 6,
+      "offset": 0.02,
+      "face_mismatches": {
+        "continuous_02": 0,
+        "continuous_13": 0,
+        "nearest_1_over_256": 0
+      },
+      "continuous_diagonal_differences": 0,
+      "target": null
+    }
+  ]
+}

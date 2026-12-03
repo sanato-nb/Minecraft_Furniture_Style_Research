@@ -1,0 +1,91 @@
+{
+  "id": "VAN-001",
+  "stage": "11-A P04-D5C",
+  "status": "PASS_BOUNDED_TINT_COLOR_PRODUCT",
+  "tested_commit": "d12bb55584e1f2d0dd202c366dc8576e690e3deb",
+  "run": 46258620579,
+  "job": 141332918215,
+  "conclusion": "success",
+  "artifact": {
+    "id": 15308767322,
+    "digest": "sha256:34678d7e516a28a8a601bb6854633160fd7bfc4298158197ab8fbaffaa2fcc36",
+    "expires_at": "2026-12-29T11:44:41Z"
+  },
+  "result": {
+    "draws": {
+      "NO_REGISTERED_PROVIDER_STATIC": 108,
+      "OFFICIAL_NO_WORLD_FALLBACK": 1395,
+      "STATE_REQUIRED_HOLD": 1056
+    },
+    "gl_version": "4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5",
+    "identity_negative_differences": {
+      "NO_REGISTERED_PROVIDER_STATIC": 0,
+      "OFFICIAL_NO_WORLD_FALLBACK": 1080,
+      "STATE_REQUIRED_HOLD": 216
+    },
+    "limits": "Isolated RGBA8 texture*vertexColor product, nearest, no lighting/fog/alpha-cutout/blending/atlas; official no-world values pinned from D5. State colors transcribed, not direct provider calls. Identity candidate for static unregistered groups not live lookup. Only no-world fallback sample promoted to bounded pass; other provider semantics HOLD.",
+    "output_sha256": "b6106fa71d7d0c2bafde4757f4ea0f5dd8851450288b6694538452bfa2c24a65",
+    "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+    "sample_counts": {
+      "NO_REGISTERED_PROVIDER_STATIC": 108,
+      "OFFICIAL_NO_WORLD_FALLBACK": 1395,
+      "STATE_REQUIRED_HOLD": 246
+    },
+    "status": "PASS_BOUNDED_TINT_COLOR_PRODUCT",
+    "terrain_sha256": "1d34a3b87bde0a730af9ba2a13fef0f216f53c02a305e8f465933635d376882b",
+    "texture_frames": 38
+  },
+  "ledger": [
+    {
+      "path": "project/research_scope/vanilla/VAN001/PREFLIGHT_P04_D5C_TINT_01.jsonl",
+      "sha": "30ef3f36a957dbd7c2c76b24175de6b8a75099f3",
+      "rows": 500
+    },
+    {
+      "path": "project/research_scope/vanilla/VAN001/PREFLIGHT_P04_D5C_TINT_02.jsonl",
+      "sha": "7847a4411f342ae76c017824717ab44e5ba52009",
+      "rows": 500
+    },
+    {
+      "path": "project/research_scope/vanilla/VAN001/PREFLIGHT_P04_D5C_TINT_03.jsonl",
+      "sha": "78da62c37940e4b01d4a2f88ffdc052190c83394",
+      "rows": 500
+    },
+    {
+      "path": "project/research_scope/vanilla/VAN001/PREFLIGHT_P04_D5C_TINT_04.jsonl",
+      "sha": "34d0cb0ef35baf37af4c7c66c2a9dc173d6ac978",
+      "rows": 249
+    }
+  ],
+  "derived": {
+    "denominator": 220830,
+    "previous_pass": 218601,
+    "added_bounded_pass": 1395,
+    "total_bounded_pass": 219996,
+    "remaining_hold": 834,
+    "holds": {
+      "state_provider": 246,
+      "unregistered_provider_semantics": 108,
+      "degenerate": 480
+    },
+    "provider_options_hold": 178
+  },
+  "limits": [
+    "Actual isolated GL nearest RGBA8 multiplication, not official full terrain shader; unit lighting, no fog, no blending/cutout/atlas",
+    "1395 bounded passes valid only explicit no-world default condition; actual biome/world tint not validated",
+    "246 state-dependent source sample occurrences tested in 1056 draws, formula transcribed from bytecode; no direct state provider invocation",
+    "108 no-registration identity candidate tested, actual live fallback semantics not confirmed",
+    "Negative comparison omits tint (compares raw texel); not separate negative render",
+    "480 degenerate and 178 missing-provider options retain explicit HOLD",
+    "Log and artifact metadata checked, ZIP not independently inspected; no raw assets or PNG redistributed"
+  ],
+  "gates": {
+    "P01": "PASS",
+    "P02": "PARTIAL",
+    "P03": "PARTIAL",
+    "P04": "PARTIAL",
+    "P05": "NOT_EXECUTED",
+    "P06": "NOT_EXECUTED"
+  },
+  "next": "P04 independent gate review: check locked conditions, explicit unsupported disposition, TV001 regression; determine if bounded preflight accepted without promoting runtime holds."
+}

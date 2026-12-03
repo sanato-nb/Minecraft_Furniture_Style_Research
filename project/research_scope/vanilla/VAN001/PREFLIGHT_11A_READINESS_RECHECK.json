@@ -1,0 +1,156 @@
+{
+  "commit": "2a70d0e934e67acc29870dd750bdf1d7ad381269",
+  "run": 46618375992,
+  "jobs": {
+    "attest": 142541314950,
+    "restore": 142541794514
+  },
+  "p05_direct": {
+    "attestation_bytes_sha256": "507039396a05d0df8d5702a47a446aa961825d9a616eb03791639cec52624e8d",
+    "host_kernel": "7.0.0-1018-aws",
+    "host_cpu": "Intel(R) Xeon(R) 6975P-C",
+    "image": {
+      "archive_sha256": "2ed8f2b077fb4fbca6940ed613bd09d3bb5b1f96eca5c2d906aa130dd6d88024",
+      "config": "sha256:8f441826c6dc85cc1d89810aa50909d353fd0359314b55c73fd73ad22138928d",
+      "manifest": "sha256:09331cb77ffc7d180e418606ae0484556d05a16202cc20f55c66fc5ce6e37fe6",
+      "runtime_lock_sha256": "fe50c306359bb3d58a3d453b7572b0c774ce4c1b46e7d31656e96ef279b07592"
+    },
+    "libraries": 339,
+    "code_hashes": 118,
+    "scope_plan_pins": {
+      "plan": "52166b1bcd742894e857a09a6ef4efe1c761ef78147dff4f61d471ec64511cb5",
+      "scope": "db9aab5339e4f1e326270a832e739edbad9ea707a6ba19aab5a64375e19a118d"
+    },
+    "gpu": {
+      "OpenGL ES profile version string": "OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.5",
+      "OpenGL core profile shading language version string": "4.50",
+      "OpenGL core profile version string": "4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5",
+      "OpenGL renderer string": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "OpenGL vendor string": "Mesa",
+      "OpenGL version string": "4.5 (Compatibility Profile) Mesa 25.2.8-0ubuntu0.24.04.5"
+    },
+    "source_pins_verified": 2,
+    "archive_png_byte_identical": true,
+    "first_output_preserved": true,
+    "checkpoints": [
+      1,
+      2
+    ],
+    "final_evidence": 7,
+    "checkpoint_restored": 1,
+    "checkpoint_resumed": 2,
+    "controls": [
+      "changed_bytes",
+      "missing_png",
+      "changed_input",
+      "changed_settings",
+      "changed_environment",
+      "tampered_environment_file",
+      "rollback"
+    ],
+    "environment_evidence_bound": true,
+    "live_replay_environment": true,
+    "logical_hash_tables": 51,
+    "new_renders": 0,
+    "normalized_targets": [
+      "element",
+      "face",
+      "frame",
+      "model",
+      "texture"
+    ],
+    "replay_writes": 0,
+    "results": [
+      [
+        "GENERATED",
+        "PASS"
+      ],
+      [
+        "NOT_GENERATED",
+        "HOLD"
+      ]
+    ],
+    "source_first_rgba_pixels": 65536
+  },
+  "p03_direct": {
+    "15353900699": {
+      "checkpoints": 1,
+      "results": {
+        "PASS": 16
+      },
+      "tables": 51,
+      "evidence": 6,
+      "rights": {
+        "UNKNOWN": 6
+      },
+      "provenance": 0,
+      "archive_sha": "1aaf3229c42ffbc7753ae932ded58121039c1240f60ac48e290335425cf39f6f"
+    },
+    "15353990717": {
+      "checkpoints": 4,
+      "results": {
+        "HOLD": 1,
+        "PASS": 63
+      },
+      "tables": 51,
+      "evidence": 9,
+      "rights": {
+        "UNKNOWN": 9
+      },
+      "provenance": 0,
+      "archive_sha": "e20f8971172e3dfb2d320b608c3d7feafdc6f25c8f4a888487ff1b190d313ee8"
+    },
+    "15355655813": {
+      "checkpoints": 4,
+      "results": {
+        "HOLD": 1,
+        "PASS": 63
+      },
+      "tables": 51,
+      "evidence": 9,
+      "rights": {
+        "UNKNOWN": 9
+      },
+      "provenance": 0,
+      "archive_sha": "879f4ed6ee2f1103a3961923ee7c22171292330deb7a4ab5189cfc08fb41124c"
+    },
+    "15347491158": {
+      "checkpoints": 8,
+      "results": {
+        "HOLD": 128
+      },
+      "tables": 51,
+      "evidence": 15,
+      "rights": {
+        "UNKNOWN": 15
+      },
+      "provenance": 0,
+      "archive_sha": "20db335d3bc69f5b5bd06762d2f17ddb31ef5d7a96fd9255afd37735809421c4"
+    }
+  },
+  "scope_git_blob": "f062658c88c404393befbe3cb7a796f6fb94a0f0",
+  "plan_git_blob": "0a6fa978c55678680e84cceeb7fc70ba18a84521",
+  "gates": {
+    "P01": "PASS",
+    "P02": "PASS_PREFLIGHT_ONLY",
+    "P03": "PARTIAL",
+    "P04": "PASS_PREFLIGHT_ONLY",
+    "P05": "PARTIAL_READ_ONLY",
+    "P06": "HOLD"
+  },
+  "passed": [
+    3,
+    6
+  ],
+  "production_batches": [
+    0,
+    275
+  ],
+  "actual_raw_renders": [
+    0,
+    15284
+  ],
+  "next_research": "SOURCE-0001",
+  "long_term_location": null,
+  "approved_production": false
+}

@@ -1,0 +1,53 @@
+name: VAN-001 11-A bounded preflight
+on:
+  pull_request:
+    paths:
+      - 'scripts/vanilla_presurvey/van001_preflight.py'
+      - '.github/workflows/van001-preflight.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  producer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify locked planning census and create synthetic checkpoint
+        env:
+          PYTHONPATH: src:project/design/research_db/DBD001
+        run: |
+          python scripts/vanilla_presurvey/van001_preflight.py p01 --root "$RUNNER_TEMP/plan"
+          python scripts/vanilla_presurvey/van001_preflight.py producer --root "$RUNNER_TEMP/fixture" --transfer "$RUNNER_TEMP/transfer"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: van001-preflight-synthetic-transfer
+          path: ${{ runner.temp }}/transfer/
+          retention-days: 30
+  consumer:
+    needs: producer
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: van001-preflight-synthetic-transfer
+          path: ${{ runner.temp }}/transfer
+      - name: Restore in distinct job and reject invalid resume
+        env:
+          PYTHONPATH: src:project/design/research_db/DBD001
+        run: python scripts/vanilla_presurvey/van001_preflight.py consumer --root "$RUNNER_TEMP/restored" --transfer "$RUNNER_TEMP/transfer"

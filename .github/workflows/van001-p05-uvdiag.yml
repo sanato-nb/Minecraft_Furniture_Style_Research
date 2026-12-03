@@ -1,0 +1,38 @@
+name: VAN-001 P05 synthetic float UV face diagnostic
+on:
+  pull_request:
+    paths:
+      - 'scripts/vanilla_presurvey/van001_p05_uvdiag_*.py'
+      - '.github/workflows/van001-p05-uvdiag.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  uvdiag:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - run: |
+          mkdir "$RUNNER_TEMP/wheels"
+          python -m pip download --only-binary=:all: --no-deps --dest "$RUNNER_TEMP/wheels" 'Pillow==11.3.0' 'pypng==0.20220715.0'
+          python scripts/vanilla_presurvey/van001_p05_synthetic_audit.py preinstall "$RUNNER_TEMP/wheels"
+          python -m pip install --no-index --no-deps "$RUNNER_TEMP"/wheels/*.whl
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends 'blender=4.0.2+dfsg-1ubuntu8' 'blender-data=4.0.2+dfsg-1ubuntu8' xvfb xauth mesa-utils
+          P05_WHEELS="$RUNNER_TEMP/wheels" python scripts/vanilla_presurvey/van001_p05_synthetic_audit.py env "$RUNNER_TEMP/environment.json"
+          xvfb-run -a blender --background --factory-startup --threads 2 --python-exit-code 1 --python scripts/vanilla_presurvey/van001_p05_uvdiag_render.py -- --out "$RUNNER_TEMP/uvdiag"
+          cp "$RUNNER_TEMP/environment.json" "$RUNNER_TEMP/uvdiag/"
+          python scripts/vanilla_presurvey/van001_p05_uvdiag_audit.py "$RUNNER_TEMP/uvdiag"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: van001-p05-uvdiag
+          path: ${{ runner.temp }}/uvdiag/
+          retention-days: 30

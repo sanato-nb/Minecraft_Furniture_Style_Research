@@ -1,0 +1,67 @@
+{
+  "id": "VAN-001",
+  "stage": "11-A P04-D4B",
+  "status": "PASS_BOUNDED_TICK_FACING_WINDING",
+  "tested_commit": "6f441e302a4b64554230f60e68656cedc0212a6a",
+  "run": 46256199174,
+  "job": 141325243476,
+  "conclusion": "success",
+  "artifacts": [
+    {
+      "id": 15307922654,
+      "name": "van001-d4-functions-metadata",
+      "size": 649,
+      "digest": "sha256:433a24d13c284a45a2bc049efad9389f1b0016de7b1f56829d2fa60cbaa00db4",
+      "expires_at": "2026-12-29T11:14:40Z"
+    }
+  ],
+  "result": {
+    "counts": {
+      "degenerate_null_occurrences": 160,
+      "direction_tie_occurrences": 3436,
+      "unambiguous_facing_occurrences": 70014,
+      "winding_occurrences": 68577,
+      "winding_reordered_occurrences": 26171
+    },
+    "cycle_wrap_checks": 23,
+    "face_occurrences": 73610,
+    "limits": "Actual official tick invoked with CPU-only state and null GPU resources, progress expression transcribed from bytecode, not RenderPass execution. Official facing and winding invoked on independently calculated vertices; ties not forced to a unique direction; winding only nonrotated nondegenerate faces with marker payload, not complete baked quad or culling.",
+    "official_output_sha256": "c45245f2e3bb16296cb6841469354a570a356833bdcf6620ad9df1f0c5104125",
+    "status": "PASS_BOUNDED_TICK_FACING_WINDING",
+    "tick_checks": 7657,
+    "tick_textures": 23,
+    "unique_geometry_faces": 10832,
+    "verified_libraries": 55
+  },
+  "derived": {
+    "tick_interval_checks": 7634,
+    "face_dispositions": {
+      "unambiguous": 70014,
+      "near_tie": 3436,
+      "degenerate_null": 160
+    },
+    "winding_not_applicable_or_not_tested": 5033,
+    "texel_pass": 218425,
+    "texel_hold": 2405,
+    "texel_denominator": 220830
+  },
+  "gates": {
+    "P01": "PASS",
+    "P02": "PARTIAL",
+    "P03": "PARTIAL",
+    "P04": "PARTIAL",
+    "P05": "NOT_EXECUTED",
+    "P06": "NOT_EXECUTED"
+  },
+  "limitations": [
+    "Official tick invoked with null GPU objects, metadata-derived inputs; progress expression transcribed from official render bytecode, compared to independent integer quantization for all tested ticks, not actual RenderPass invocation",
+    "Facing inputs are computed candidate vertices, not original game's complete baked quad; near-tied 3436 faces not uniquely certified",
+    "Degenerate 160 face occurrences return null; original 480 texel samples remain HOLD, not automatically N/A",
+    "Winding direct function on 68577 nonrotated nondegenerate face occurrences with synthetic payload markers; 26171 reordered; not atlas UV payload or complete game bake",
+    "Neighbor culling and block-specific tint not verified, 178 missing-provider options remain HOLD",
+    "D4A 2946 shader samples passed in isolated mip0/zero-padding fixture, no runtime atlas/driver equivalence",
+    "No source/official binaries redistributed, artifact metadata and logs checked, ZIP not directly downloaded",
+    "Original assets, scope, plan, operational DB unchanged; draft PR unmerged"
+  ],
+  "next": "P04-D5 bounded block-specific tint providers and degenerate/no-center dispositions; explicit special-model/runtime atlas/culling gaps, no game startup or scope expansion. Then remaining P02/P03/P05/P06."
+}

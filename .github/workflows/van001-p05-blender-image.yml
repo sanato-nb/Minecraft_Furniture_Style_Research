@@ -1,0 +1,206 @@
+name: VAN-001 P05 Blender image reproduction
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/van001-p05-blender-image.yml'
+      - 'scripts/vanilla_presurvey/blender_image/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: van001-p05-blender-image-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+env:
+  CHECKED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+  PROBE_DIR: scripts/vanilla_presurvey/blender_image
+jobs:
+  build:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.number == 139
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    outputs:
+      archive: ${{ steps.build.outputs.archive }}
+      manifest: ${{ steps.build.outputs.manifest }}
+      config: ${{ steps.build.outputs.config }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CHECKED_HEAD }}
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/vanilla_presurvey
+            project/research_scope/vanilla/VAN001
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - uses: docker/setup-buildx-action@v3
+      - name: Build one isolated candidate and verify OCI content address
+        id: build
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/build/wheels" "$RUNNER_TEMP/probe" "$RUNNER_TEMP/evidence" "$RUNNER_TEMP/handoff"
+          cp "$PROBE_DIR"/{Dockerfile,requirements.txt} "$RUNNER_TEMP/build/"
+          cp "$PROBE_DIR"/{probe.py,render-lock.json} "$RUNNER_TEMP/probe/"
+          for script in stamp_render synthetic_render stamp_audit synthetic_audit env_verify; do
+            cp "scripts/vanilla_presurvey/van001_p05_$script.py" "$RUNNER_TEMP/probe/"
+          done
+          cp project/research_scope/vanilla/VAN001/PREFLIGHT_P05_ENV_CANDIDATE.json "$RUNNER_TEMP/probe/legacy.json"
+          python -m pip download --only-binary=:all: --no-deps --require-hashes \
+            -r "$PROBE_DIR/requirements.txt" -d "$RUNNER_TEMP/build/wheels"
+          start=$SECONDS
+          docker buildx build --platform linux/amd64 --provenance=false --sbom=false \
+            --progress plain --tag van001/blender:probe \
+            --output "type=oci,dest=$RUNNER_TEMP/candidate.oci.tar,rewrite-timestamp=true" \
+            --output "type=docker,dest=$RUNNER_TEMP/candidate.docker.tar,rewrite-timestamp=true" \
+            "$RUNNER_TEMP/build"
+          echo "$((SECONDS-start))" > "$RUNNER_TEMP/evidence/build-seconds.txt"
+          stat -c %s "$RUNNER_TEMP/candidate.oci.tar" > "$RUNNER_TEMP/evidence/oci-size.txt"
+          docker load --input "$RUNNER_TEMP/candidate.docker.tar"
+          docker image inspect --format '{{.Id}}' van001/blender:probe > "$RUNNER_TEMP/config-id"
+          python - "$RUNNER_TEMP" <<'PY'
+          from hashlib import sha256
+          import json
+          from pathlib import Path
+          import sys
+          import tarfile
+
+          root = Path(sys.argv[1])
+          with tarfile.open(root / "candidate.oci.tar") as archive:
+              descriptors = json.load(archive.extractfile("index.json"))["manifests"]
+              assert len(descriptors) == 1, descriptors
+              identifier = descriptors[0]["digest"]
+              leaf = archive.extractfile("blobs/" + identifier.replace(":", "/")).read()
+              assert identifier == "sha256:" + sha256(leaf).hexdigest()
+              manifest = json.loads(leaf)
+              config = (root / "config-id").read_text().strip()
+              assert manifest["config"]["digest"] == config, (manifest["config"]["digest"], config)
+              (root / "evidence" / "oci-manifest.json").write_bytes(leaf)
+              (root / "evidence" / "image-id.txt").write_text(identifier + "\n")
+          PY
+          mv "$RUNNER_TEMP/candidate.docker.tar" "$RUNNER_TEMP/handoff/image.tar"
+          cp "$RUNNER_TEMP/evidence"/{oci-manifest.json,build-seconds.txt,oci-size.txt} "$RUNNER_TEMP/handoff/"
+          {
+            echo "archive=$(sha256sum "$RUNNER_TEMP/handoff/image.tar" | cut -d' ' -f1)"
+            echo "manifest=$(cat "$RUNNER_TEMP/evidence/image-id.txt")"
+            echo "config=$(cat "$RUNNER_TEMP/config-id")"
+          } | tee -a "$GITHUB_OUTPUT"
+          echo "Build seconds: $(cat "$RUNNER_TEMP/handoff/build-seconds.txt"); OCI bytes: $(cat "$RUNNER_TEMP/handoff/oci-size.txt"); transfer bytes: $(stat -c %s "$RUNNER_TEMP/handoff/image.tar")"
+      - uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/handoff
+          key: van001-p05-blender-${{ github.run_id }}-${{ github.run_attempt }}
+  image:
+    needs: build
+    name: image-${{ matrix.replica }}
+    strategy:
+      fail-fast: false
+      matrix:
+        replica: [a, b]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CHECKED_HEAD }}
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/vanilla_presurvey
+            project/research_scope/vanilla/VAN001
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/handoff
+          key: van001-p05-blender-${{ github.run_id }}-${{ github.run_attempt }}
+          fail-on-cache-miss: true
+      - name: Verify exact OCI and Docker archive before loading
+        env:
+          ARCHIVE: ${{ needs.build.outputs.archive }}
+          MANIFEST: ${{ needs.build.outputs.manifest }}
+          CONFIG: ${{ needs.build.outputs.config }}
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/probe" "$RUNNER_TEMP/evidence"
+          cp "$PROBE_DIR"/{probe.py,render-lock.json} "$RUNNER_TEMP/probe/"
+          for script in stamp_render synthetic_render stamp_audit synthetic_audit env_verify; do
+            cp "scripts/vanilla_presurvey/van001_p05_$script.py" "$RUNNER_TEMP/probe/"
+          done
+          cp project/research_scope/vanilla/VAN001/PREFLIGHT_P05_ENV_CANDIDATE.json "$RUNNER_TEMP/probe/legacy.json"
+          cp "$RUNNER_TEMP/handoff"/{oci-manifest.json,build-seconds.txt,oci-size.txt} "$RUNNER_TEMP/evidence/"
+          (
+            cd "$RUNNER_TEMP/handoff"
+            printf '%s  image.tar\n%s  oci-manifest.json\n' "$ARCHIVE" "${MANIFEST#sha256:}" |
+              sha256sum --check --strict
+          )
+          python - "$RUNNER_TEMP/handoff/oci-manifest.json" "$CONFIG" <<'PY'
+          import json
+          from pathlib import Path
+          import sys
+          assert json.loads(Path(sys.argv[1]).read_bytes())["config"]["digest"] == sys.argv[2]
+          PY
+          if head -c 4096 "$RUNNER_TEMP/handoff/image.tar" | \
+            sha256sum --check --status <(printf '%s  -\n' "$ARCHIVE"); then
+            echo "Truncated Docker archive was accepted"
+            exit 1
+          fi
+          echo rejected > "$RUNNER_TEMP/evidence/truncated-archive-control.txt"
+          docker load --input "$RUNNER_TEMP/handoff/image.tar"
+          actual="$(docker image inspect --format '{{.Id}}' van001/blender:probe)"
+          test "$actual" = "$CONFIG"
+          printf '%s\n' "$actual" > "$RUNNER_TEMP/config-id"
+          printf '%s\n' "$MANIFEST" > "$RUNNER_TEMP/evidence/image-id.txt"
+          printf '%s\n' "$ARCHIVE" > "$RUNNER_TEMP/evidence/docker-archive-sha256.txt"
+      - name: Verify runtime lock and run the unchanged synthetic Blender fixture
+        env:
+          P05_JOB: ${{ matrix.replica }}
+        shell: bash
+        run: |
+          uname -r > "$RUNNER_TEMP/evidence/host-kernel.txt"
+          actual="$(cat "$RUNNER_TEMP/config-id")"
+          manifest="$(cat "$RUNNER_TEMP/evidence/image-id.txt")"
+          docker_args=(--rm --network none --platform linux/amd64
+            -v "$RUNNER_TEMP/probe:/probe:ro" -v "$RUNNER_TEMP/evidence:/out"
+            -e ImageOS -e ImageVersion -e GITHUB_RUN_ID -e P05_JOB -e "P05_HEAD=$CHECKED_HEAD")
+          docker run "${docker_args[@]}" "$actual" python /probe/probe.py capture "$manifest" /out/runtime-lock.json
+          lock_hash="$(sha256sum "$RUNNER_TEMP/evidence/runtime-lock.json" | cut -d' ' -f1)"
+          start=$SECONDS
+          docker run "${docker_args[@]}" "$actual" python /probe/probe.py render /out/runtime-lock.json "$manifest" "$lock_hash" /out
+          echo "$((SECONDS-start))" > "$RUNNER_TEMP/evidence/runtime-seconds.txt"
+          test "$(cat "$RUNNER_TEMP/evidence/host-kernel.txt")" = "$(python -c 'import json,sys;print(json.load(open(sys.argv[1]))["host"]["kernel"])' "$RUNNER_TEMP/evidence/preflight.json")"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: van001-blender-image-${{ matrix.replica }}
+          path: ${{ runner.temp }}/evidence/
+          retention-days: 30
+  compare:
+    needs: image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CHECKED_HEAD }}
+          persist-credentials: false
+          sparse-checkout: scripts/vanilla_presurvey
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - run: python -m pip install --require-hashes --no-deps -r "$PROBE_DIR/requirements.txt"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: van001-blender-image-?
+          path: ${{ runner.temp }}/runs
+      - name: Compare raw bytes, independently decoded pixels and fingerprints
+        run: |
+          root="$RUNNER_TEMP/runs"
+          PYTHONPATH=scripts/vanilla_presurvey python "$PROBE_DIR/probe.py" compare \
+            "$root/van001-blender-image-a" "$root/van001-blender-image-b" "$root/comparison.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: van001-blender-image-comparison
+          path: ${{ runner.temp }}/runs/comparison.json
+          retention-days: 30

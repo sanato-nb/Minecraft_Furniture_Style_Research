@@ -1,0 +1,117 @@
+name: VAN-001 P03 independent Job checkpoint restore
+on:
+  pull_request:
+    paths:
+      - 'scripts/vanilla_presurvey/van001_p03_resume.py'
+      - '.github/workflows/van001-p03-resume.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  producer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    outputs:
+      manifest_sha256: ${{ steps.produce.outputs.manifest_sha256 }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - run: python -m pip install 'Pillow==11.3.0' 'pypng==0.20220715.0'
+      - uses: actions/download-artifact@v4
+        with:
+          name: van001-p04-metadata
+          run-id: 46277275136
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/inputs/census
+      - uses: actions/download-artifact@v4
+        with:
+          name: van001-d4-functions-metadata
+          run-id: 46277274946
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/inputs/vertex
+      - uses: actions/download-artifact@v4
+        with:
+          name: van001-d4-shader-metadata
+          run-id: 46277275167
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/inputs/shader
+      - uses: actions/download-artifact@v4
+        with:
+          name: van001-p04-real-writer-summary
+          run-id: 46277275251
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/inputs/writer
+      - uses: actions/download-artifact@v4
+        with:
+          name: van001-uv-dispatch
+          run-id: 46278662027
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/inputs/uv
+      - id: produce
+        run: PYTHONPATH=src:project/design/research_db/DBD001 python scripts/vanilla_presurvey/van001_p03_resume.py produce --out "$RUNNER_TEMP/p03" --inputs "$RUNNER_TEMP/inputs"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: van001-p03-producer
+          path: ${{ runner.temp }}/p03/transfer/
+          retention-days: 30
+  consumer:
+    needs: producer
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - run: python -m pip install 'Pillow==11.3.0' 'pypng==0.20220715.0'
+      - uses: actions/download-artifact@v4
+        with:
+          name: van001-p04-metadata
+          run-id: 46277275136
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/inputs/census
+      - uses: actions/download-artifact@v4
+        with:
+          name: van001-d4-functions-metadata
+          run-id: 46277274946
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/inputs/vertex
+      - uses: actions/download-artifact@v4
+        with:
+          name: van001-d4-shader-metadata
+          run-id: 46277275167
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/inputs/shader
+      - uses: actions/download-artifact@v4
+        with:
+          name: van001-p04-real-writer-summary
+          run-id: 46277275251
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/inputs/writer
+      - uses: actions/download-artifact@v4
+        with:
+          name: van001-uv-dispatch
+          run-id: 46278662027
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/inputs/uv
+      - uses: actions/download-artifact@v4
+        with:
+          name: van001-p03-producer
+          path: ${{ runner.temp }}/transfer
+      - run: PYTHONPATH=src:project/design/research_db/DBD001 python scripts/vanilla_presurvey/van001_p03_resume.py consume --out "$RUNNER_TEMP/p03" --inputs "$RUNNER_TEMP/inputs" --transfer "$RUNNER_TEMP/transfer" --manifest-sha "${{ needs.producer.outputs.manifest_sha256 }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: van001-p03-consumer
+          path: ${{ runner.temp }}/p03/verified/
+          retention-days: 30

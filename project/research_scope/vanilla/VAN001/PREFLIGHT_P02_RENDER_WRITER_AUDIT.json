@@ -1,0 +1,478 @@
+{
+  "stage": "11-A P02 고정 렌더 슬롯 및 PNG 결과 writer 제한 검수",
+  "gate": "PARTIAL",
+  "tested_head": "d1afab7870998e40490c14d6daa3f2729d6863cc",
+  "run": 46353544407,
+  "job": 141632296491,
+  "locks": [
+    {
+      "name": "SCOPE_LOCK_V1.json",
+      "sha": "f062658c88c404393befbe3cb7a796f6fb94a0f0"
+    },
+    {
+      "name": "EXECUTION_PLAN_V1.json",
+      "sha": "0a6fa978c55678680e84cceeb7fc70ba18a84521"
+    }
+  ],
+  "summary": {
+    "approval": "PREFLIGHT_ONLY",
+    "checkpoints": 8,
+    "combination_domain": {},
+    "combination_domain_limit": "syntactic state cases and all eligible declared options; no registered state or runtime weighted selection; no geometry duplication",
+    "controls": {
+      "cap": 1,
+      "collision": 1,
+      "dependency_barrier": 1,
+      "gap": 1,
+      "idempotent": 1,
+      "operation_barrier": 1,
+      "partial_replay_rejected": 1,
+      "probe_isolation": 1,
+      "render_case_tamper_rejected": 1,
+      "render_output_tamper_rejected": 1,
+      "render_png_tamper_rejected": 1,
+      "rollback": 1
+    },
+    "core_sources": 4768,
+    "db_sha256": "c05502bb5d79efb7e51cc6eee938d683bc7e815bdee5f53c74cbbd9518095fbd",
+    "foreign_key_violations": 0,
+    "identity": {
+      "approval": "PREFLIGHT_ONLY",
+      "closure": "a5c4cbb1d41402cb79e417df167d546c1207950d",
+      "code": {
+        ".github/workflows/van001-p02-queue-writer.yml": "4122c637613c5421e75b873826df65088ae3511d3b4ae3f2ff7a5350571a0933",
+        ".github/workflows/van001-p02-render-writer.yml": "122f6896f832d247de198b13e4d8f270072d831346857ad2dd454748feefb2fc",
+        "project/design/research_db/DBD001/design_contract.py": "696311fb38ff8f64d286d910930473841b45c8afc0d9df01848c0489b380e4b4",
+        "project/design/research_db/DBD001/schema_proposal.sql": "69dcad13a9bff7b7ba3020820bd321fd4397d268bef5399c6b2b5198151905ef",
+        "project/research_scope/vanilla/VAN001/PREFLIGHT_P04_B1_OFFICIAL.tsv": "19e03f220055bf9f912b94666becc9109434baf4a232862b8d6822e5441da8ee",
+        "project/research_scope/vanilla/VAN001/PREFLIGHT_P04_B3_OFFICIAL.tsv": "f9fc859f48cc6e84c57ca7ddd074ec00fe1cdf3e9342e2adec20b0ff5a530815",
+        "project/research_scope/vanilla/VAN001/PREFLIGHT_P04_D1_ANIMATION.jsonl": "e4595ab89e198d38018888f1de6e2a8b889204b2fb7a14c9e51b165b9b988aca",
+        "scripts/vanilla_presurvey/van001_dispatch_audit.py": "258f2c370aa66d7e70bc07cb6397556cac6e577684c2d74d6aefe09f3877f126",
+        "scripts/vanilla_presurvey/van001_math_compare.py": "272fa8f5b5fb5ef37543c40ec3e2a780cd6bdfbc2530ff44ac0a7e2b54f1566f",
+        "scripts/vanilla_presurvey/van001_model_domain.py": "fb932e047b7399f40cae381eff56158a68ea28e86eba95f08ed13f003a9b6e3b",
+        "scripts/vanilla_presurvey/van001_p04_writer.py": "b59215020d1bfe16d36784dd73add16f25b2cdd283513a0dd984641aa4cb4362",
+        "scripts/vanilla_presurvey/van001_preflight.py": "8ca7e0792ea68c49469d3b66e980b29e2a02ce7c77f7a809e0244cb6bea73a77",
+        "scripts/vanilla_presurvey/van001_queue_writer.py": "dbabe5e7077b0cae1ccf54e7fd5153ad3734351d4e2972eee5afd2bd1b57c38b",
+        "scripts/vanilla_presurvey/van001_render_domain.py": "4c6bea9604a1c3298fe2c715e81efc8086aaec76003dd36f01dfc2140bd2cfbb",
+        "scripts/vanilla_presurvey/van001_render_generate.py": "cf212ae204075749c2fc5a8dd1c8625598ac79ed87e0aef34064d4ad0776c09d",
+        "scripts/vanilla_presurvey/van001_state_combinations.py": "b183a574f864a695865b20857f33ea261d3f78bb4c60119f12eb77c5cd1ea119",
+        "scripts/vanilla_presurvey/van001_state_domain.py": "44ce6f6580e26cdb2003d4a15722dc41d2874f985650f8138a0baab215dd14f7",
+        "scripts/vanilla_presurvey/van001_state_mesh_pin.py": "584d2ce8aedfeeb11c45107aed44eb6bdce5ba9250d0bfa9b1f722201c4e8d93",
+        "scripts/vanilla_presurvey/van001_texture_domain.py": "85e4b9a7bccf8820b7031fb40d24e589e7253fe2f0c9ecd7a6f085e6ffeaef34",
+        "scripts/vanilla_presurvey/van001_texture_slots.py": "06b548f28462952cc7ac857f9711106a639387e05c2cca70ec1e0b126fe4ce1e",
+        "scripts/vanilla_presurvey/van001_texture_trace.py": "fe97cea3a5f93875b0a45e23321730cb50ba038d128ba83115c320abbeda9591",
+        "scripts/vanilla_presurvey/van001_texture_trace_audit.py": "05f39a31661f9a73a0b93d4ae4bcf6fd30159b5c9d52a6e36a6b1538b5acfe6e",
+        "src/mcfr/research_db.py": "d26c8e7f71651bfb7cc21bbfc487cd6813471de5472a595de2748479ce85c527",
+        "src/mcfr/research_schema.sql": "48c6ba64dc670b2a016cda9826d639ed2f910171eb0b56e03ad31be92be46dd3",
+        "src/mcfr/research_schema_v2.sql": "905a39271f934d9dcf5bbf8c126612e943119f5068281fa25b2abf5f1f50e5d1",
+        "src/mcfr/research_schema_v3.sql": "91a9f4551d6cfbbfcaff74c8045960528709c124e94ea06b818c15028390c056",
+        "src/mcfr/research_schema_v4.sql": "a914f48c1f16852c4861a705f7e1e56232858f3781344034255e966ca58ee792"
+      },
+      "config_sha256": "c9b84c4d201220d5b27e615cbc1877c4c2f9d5e1deeed079cc7995cc54ad65e0",
+      "max_batches": 4,
+      "max_checkpoint": 16,
+      "pillow": "11.3.0",
+      "plan": "0a6fa978c55678680e84cceeb7fc70ba18a84521",
+      "probe_batches": [
+        "RENDER-0083"
+      ],
+      "pypng": "0.20220715.0",
+      "python": "3.12.16",
+      "queue_sha256": "fce322a49f7b6501ab3bbf31973c5774dc7e8ceff7af456196a3318cd94e0d85",
+      "render_manifest_sha256": "47a8326267dea7a3509aec7633268d777f79b0a54a7a3f4c11041dd1f3c8b513",
+      "scope": "f062658c88c404393befbe3cb7a796f6fb94a0f0",
+      "sqlite": "3.45.1",
+      "stop_minutes": 35,
+      "typed_ledger_hashes": {
+        "census_dispatch": "2ff3df37bfe60b594b38bc74b8cc22eb1932b737d17af820da28e9ee24eba684",
+        "shader_draw_dispatch": "05dffba7237141e6ac9f480d46253f4c07dadd2b9deaf66fde3af0374eefe7c6",
+        "shader_sample_dispatch": "edb012b625ab1b4d81adcf868981fac5891fc6d06596c863b4cba0e00e43684f",
+        "uv_dispatch": "bc6995524d42e4712c3d52d2a7ad9f290da3dc7d8369853feda78f067455546b",
+        "vertex_dispatch": "8e3d3bb6a68920227be6fc549a53a4062d61c2d7fb2d67f84934b4725244f86c"
+      }
+    },
+    "integrity": "ok",
+    "lane_counts": {
+      "MODEL": 2390,
+      "RENDER": 15284,
+      "SEMANTIC": 2390,
+      "SOURCE": 10308,
+      "STATE": 1168,
+      "TEXTURE": 1210
+    },
+    "limits": "Fixed probe profile in isolated DB, not execution of ordered research queue; all typed records mapped, only selected units stored. Model-local graph tables populated only for selected MODEL probe. No production approvals, remaining domain writes or cross-job restore. P02/P03 remain PARTIAL.",
+    "logical_db_sha256": "b9535f76454a75a486e17dda4dffcc3f81ffd475128844db74d5cf2f41c5e8c6",
+    "manifest_sha256": "1a5fd399e11db3d9e282f04ff6215bb9f3e95e1d828181013f8babaff86c6f28",
+    "max_checkpoint": 16,
+    "model_domain_limit": "model-local graph, texture definitions and face UV candidates only; P04 provider digest checked; no independent new state rotation/uvlock, frame, atlas, tint or render approval; no raw original bytes copied; no design knowledge approval",
+    "model_graph_domain": {},
+    "probe_batches": {
+      "RENDER-0083": {
+        "checkpoints": 8,
+        "last_position": 128,
+        "statuses": {
+          "HOLD": 128
+        },
+        "typed_records": 9,
+        "typed_statuses": {
+          "HOLD": 9
+        },
+        "units": 128
+      }
+    },
+    "profile": "render",
+    "registered_batches": 275,
+    "registered_sources": 10308,
+    "registered_units": 32750,
+    "render_domain": {
+      "accuracy_hold": 128,
+      "generated": 2,
+      "not_generated": 126,
+      "slots": 128,
+      "zero_geometry": 9
+    },
+    "render_domain_limit": "only two fixed opaque cube outputs; all 128 accuracy HOLD; other slots NOT_GENERATED; no P05 approval",
+    "rights": "UNKNOWN",
+    "schema": {
+      "area_map": 14,
+      "assets": 10028,
+      "tables": 51,
+      "unregistered": 280,
+      "v4_compatible": true
+    },
+    "state_domain_limit": "declared option snapshots only, original P04 row identities and new fixture comparison; no selected runtime or syntactic assembly, no final UV PASS",
+    "state_option_domain": {},
+    "status": "PASS_BOUNDED_P02_QUEUE_WRITER",
+    "texture_domain": {},
+    "texture_domain_limit": "PNG/frame bytes and declared schedule only; sidecar units retain original typed verdict; no runtime animation/atlas/render approval",
+    "typed_kinds": {
+      "MESH_UV_CULLFACE": 73610,
+      "MODEL_PROVIDER": 2390,
+      "PNG_DECODE": 1111,
+      "PNG_FRAME_CENSUS": 1111,
+      "POSITION_DIRECTION": 73610,
+      "SHADER_DRAW": 4702,
+      "SHADER_UV_SAMPLE": 2946,
+      "STATE_APPLICATION": 19440,
+      "STATE_OPTION": 7592,
+      "STATE_SYNTAX": 9193,
+      "UNSUPPORTED_OPTION": 178,
+      "UNSUPPORTED_RENDER_SLOT": 350,
+      "UNSUPPORTED_TEXEL_SAMPLE": 834
+    },
+    "typed_population": 197067,
+    "typed_records_written": 9,
+    "untested_units": 32622,
+    "written_units": 128
+  },
+  "generated": {
+    "1b97c056c88570849bc612e4e83e2262dfeb6ed7dd03bfc43c1ceb09c98e0a9a": {
+      "bytes": 14496,
+      "camera": {
+        "center_blender": [
+          0,
+          0,
+          0
+        ],
+        "direction_mc": [
+          1,
+          1,
+          -1
+        ],
+        "distance": 7.348469617685433,
+        "far": 30.393878936767578,
+        "near": 0.009999999776482582,
+        "scale": 1.8371174335479736
+      },
+      "case_id": "1b97c056c88570849bc612e4e83e2262dfeb6ed7dd03bfc43c1ceb09c98e0a9a",
+      "environment": {
+        "blender": "4.0.2",
+        "build_hash": "Unknown",
+        "engine": "BLENDER_EEVEE",
+        "taa_samples": 1
+      },
+      "group": "MODEL",
+      "key": "canonical",
+      "path": "assets/minecraft/models/block/acacia_planks.json",
+      "png_sha256": "bfc394c05eab781ad1dea79855bde22724e46084a3fa70aba162dc2f501cf913",
+      "provider": "assets/minecraft/models/block/cube.json",
+      "resolution": [
+        256,
+        256
+      ],
+      "settings": {
+        "dither": 0,
+        "emission": 1,
+        "exposure": 0,
+        "gamma": 1,
+        "nearest": true,
+        "srgb": "Standard",
+        "transparent": true
+      },
+      "source_pins": {
+        "assets/minecraft/models/block/acacia_planks.json": {
+          "bytes": 106,
+          "git_blob": "5efe51c0b228a4d8e577867519a2a03bf26c06dc",
+          "path": "assets/minecraft/models/block/acacia_planks.json",
+          "sha256": "d373b2600164fa2c557ab568b799dc6fb35dfec9bd6343f801ca52fc18f2d12d"
+        },
+        "assets/minecraft/models/block/block.json": {
+          "bytes": 1136,
+          "git_blob": "f9c72559950abcb186b8e3959e135c0f2d542bdf",
+          "path": "assets/minecraft/models/block/block.json",
+          "sha256": "212df16c5aa3e6aef3f4d3e080532d28a86cf9b2071618e4ca587ee9ef3c6d09"
+        },
+        "assets/minecraft/models/block/cube.json": {
+          "bytes": 584,
+          "git_blob": "1b9780b479aee527f79bde950656b82f1524128b",
+          "path": "assets/minecraft/models/block/cube.json",
+          "sha256": "3e4aacd02e816aeba38f83076596e18ded4cf49c01e17c62d1fce79850ffb84e"
+        },
+        "assets/minecraft/models/block/cube_all.json": {
+          "bytes": 227,
+          "git_blob": "fa2f9e776173224b2b523b8b537c695b921267f6",
+          "path": "assets/minecraft/models/block/cube_all.json",
+          "sha256": "be3205d629ffb9e03834c3d1d083f8a2c62e9f9ae80820755129408634e9144a"
+        },
+        "assets/minecraft/textures/block/acacia_planks.png": {
+          "bytes": 202,
+          "git_blob": "ea52eaec8955a98bb8bf867b4b77cd7e02e85efb",
+          "path": "assets/minecraft/textures/block/acacia_planks.png",
+          "sha256": "3f84918024e190f2767e03631d8c35b31fa5cd9235d7b114738224297dca6797"
+        }
+      },
+      "view": "ISO_NE"
+    },
+    "8a15dc4568d140d885f436d5c5436b34e20eda2850881f2417afbd09843ad79c": {
+      "bytes": 14460,
+      "camera": {
+        "center_blender": [
+          0,
+          0,
+          0
+        ],
+        "direction_mc": [
+          -1,
+          1,
+          1
+        ],
+        "distance": 7.348468839013615,
+        "far": 30.393877029418945,
+        "near": 0.009999999776482582,
+        "scale": 1.837117314338684
+      },
+      "case_id": "8a15dc4568d140d885f436d5c5436b34e20eda2850881f2417afbd09843ad79c",
+      "environment": {
+        "blender": "4.0.2",
+        "build_hash": "Unknown",
+        "engine": "BLENDER_EEVEE",
+        "taa_samples": 1
+      },
+      "group": "MODEL",
+      "key": "canonical",
+      "path": "assets/minecraft/models/block/acacia_planks.json",
+      "png_sha256": "6e21b44287f5b286be4a40c4ee9d01d2e2cf92e4d8082bb1ffe3d846531b85ed",
+      "provider": "assets/minecraft/models/block/cube.json",
+      "resolution": [
+        256,
+        256
+      ],
+      "settings": {
+        "dither": 0,
+        "emission": 1,
+        "exposure": 0,
+        "gamma": 1,
+        "nearest": true,
+        "srgb": "Standard",
+        "transparent": true
+      },
+      "source_pins": {
+        "assets/minecraft/models/block/acacia_planks.json": {
+          "bytes": 106,
+          "git_blob": "5efe51c0b228a4d8e577867519a2a03bf26c06dc",
+          "path": "assets/minecraft/models/block/acacia_planks.json",
+          "sha256": "d373b2600164fa2c557ab568b799dc6fb35dfec9bd6343f801ca52fc18f2d12d"
+        },
+        "assets/minecraft/models/block/block.json": {
+          "bytes": 1136,
+          "git_blob": "f9c72559950abcb186b8e3959e135c0f2d542bdf",
+          "path": "assets/minecraft/models/block/block.json",
+          "sha256": "212df16c5aa3e6aef3f4d3e080532d28a86cf9b2071618e4ca587ee9ef3c6d09"
+        },
+        "assets/minecraft/models/block/cube.json": {
+          "bytes": 584,
+          "git_blob": "1b9780b479aee527f79bde950656b82f1524128b",
+          "path": "assets/minecraft/models/block/cube.json",
+          "sha256": "3e4aacd02e816aeba38f83076596e18ded4cf49c01e17c62d1fce79850ffb84e"
+        },
+        "assets/minecraft/models/block/cube_all.json": {
+          "bytes": 227,
+          "git_blob": "fa2f9e776173224b2b523b8b537c695b921267f6",
+          "path": "assets/minecraft/models/block/cube_all.json",
+          "sha256": "be3205d629ffb9e03834c3d1d083f8a2c62e9f9ae80820755129408634e9144a"
+        },
+        "assets/minecraft/textures/block/acacia_planks.png": {
+          "bytes": 202,
+          "git_blob": "ea52eaec8955a98bb8bf867b4b77cd7e02e85efb",
+          "path": "assets/minecraft/textures/block/acacia_planks.png",
+          "sha256": "3f84918024e190f2767e03631d8c35b31fa5cd9235d7b114738224297dca6797"
+        }
+      },
+      "view": "ISO_SW"
+    }
+  },
+  "regression": {
+    "run": 46353544280,
+    "jobs": [
+      {
+        "id": 141632296398,
+        "name": "writer (state, van001-p02-queue-writer-state)",
+        "conclusion": "success"
+      },
+      {
+        "id": 141632296609,
+        "name": "writer (combinations, van001-p02-queue-writer-combinations)",
+        "conclusion": "success"
+      },
+      {
+        "id": 141632296622,
+        "name": "writer (geometry, van001-p02-queue-writer-geometry)",
+        "conclusion": "success"
+      },
+      {
+        "id": 141632296634,
+        "name": "writer (baseline, van001-p02-queue-writer)",
+        "conclusion": "success"
+      },
+      {
+        "id": 141632296647,
+        "name": "writer (texture, van001-p02-queue-writer-texture)",
+        "conclusion": "success"
+      }
+    ],
+    "direct_artifact_readback": false
+  },
+  "local_direct_audit": {
+    "artifact": 15347491158,
+    "zip_sha256": "20db335d3bc69f5b5bd06762d2f17ddb31ef5d7a96fd9255afd37735809421c4",
+    "db_sha256": "c05502bb5d79efb7e51cc6eee938d683bc7e815bdee5f53c74cbbd9518095fbd",
+    "manifest_sha256": "1a5fd399e11db3d9e282f04ff6215bb9f3e95e1d828181013f8babaff86c6f28",
+    "logical_db_sha256": "b9535f76454a75a486e17dda4dffcc3f81ffd475128844db74d5cf2f41c5e8c6",
+    "tables": 51,
+    "evidence": 15,
+    "counts": {
+      "NOT_GENERATED": 126,
+      "GENERATED": 2
+    },
+    "reasons": {
+      "OUTSIDE_BOUNDED_GENERATION_FIXTURE": 117,
+      "EXISTING_UNSUPPORTED_RENDER_SLOT_HOLD": 9,
+      "GENERATED_FILE_ONLY_ACCURACY_HOLD": 2
+    },
+    "images": [
+      {
+        "view": "ISO_NE",
+        "case_id": "1b97c056c88570849bc612e4e83e2262dfeb6ed7dd03bfc43c1ceb09c98e0a9a",
+        "png_sha256": "bfc394c05eab781ad1dea79855bde22724e46084a3fa70aba162dc2f501cf913",
+        "rgba_sha256": "e6f7785fbadfcd1d9e7daf36332ff6a93563740faa20a584476ac5fef604c775",
+        "transparent": 31800,
+        "opaque": 33736,
+        "partial": 0,
+        "bbox": [
+          29,
+          15,
+          227,
+          241
+        ],
+        "camera": {
+          "center_blender": [
+            0,
+            0,
+            0
+          ],
+          "direction_mc": [
+            1,
+            1,
+            -1
+          ],
+          "distance": 7.348469617685433,
+          "far": 30.393878936767578,
+          "near": 0.009999999776482582,
+          "scale": 1.8371174335479736
+        },
+        "environment": {
+          "blender": "4.0.2",
+          "build_hash": "Unknown",
+          "engine": "BLENDER_EEVEE",
+          "taa_samples": 1
+        }
+      },
+      {
+        "view": "ISO_SW",
+        "case_id": "8a15dc4568d140d885f436d5c5436b34e20eda2850881f2417afbd09843ad79c",
+        "png_sha256": "6e21b44287f5b286be4a40c4ee9d01d2e2cf92e4d8082bb1ffe3d846531b85ed",
+        "rgba_sha256": "b7f11931ea9bbaac012579d3f29439a4d7bb44819975c87cfab1a91909e4e546",
+        "transparent": 31800,
+        "opaque": 33736,
+        "partial": 0,
+        "bbox": [
+          29,
+          15,
+          227,
+          241
+        ],
+        "camera": {
+          "center_blender": [
+            0,
+            0,
+            0
+          ],
+          "direction_mc": [
+            -1,
+            1,
+            1
+          ],
+          "distance": 7.348468839013615,
+          "far": 30.393877029418945,
+          "near": 0.009999999776482582,
+          "scale": 1.837117314338684
+        },
+        "environment": {
+          "blender": "4.0.2",
+          "build_hash": "Unknown",
+          "engine": "BLENDER_EEVEE",
+          "taa_samples": 1
+        }
+      }
+    ],
+    "checkpoints": 8,
+    "crc": "PASS",
+    "integrity": "ok",
+    "foreign_key_violations": 0,
+    "locked_candidate_identities": 128,
+    "rights": "UNKNOWN"
+  },
+  "distinct_probe_scope": {
+    "batches": 10,
+    "units": 896,
+    "previous_batches": 9,
+    "previous_units": 768,
+    "new_batch": "RENDER-0083",
+    "new_units": 128
+  },
+  "limits": [
+    "128개 고정 슬롯의 생성 결과 writer 한정. PNG 실제 생성 2개, 미생성 126개(시험 범위 외 117/기존 면 없음 9). 128개 정확성 HOLD, FAIL 0. 실제 15,284 슬롯 전체 생성 아님.",
+    "acacia_planks MODEL 두 시점만 실행. Blender 4.0.2/EEVEE/1 sample, build_hash Unknown, apt 설치 버전/장치까지 완전 pin되지 않음. P05 미승인.",
+    "원본 모델 상속 및 PNG pin, 고정 카메라 수식·해상도·RGBA 이중 디코딩 및 투명/불투명 픽셀 확인. 독립 silhouette/texel/가림/atlas/tint 및 모든 원본 형상 렌더 정확성 시험 아님. SQL readback은 저장된 원장과 출력 파일 대조.",
+    "DB schema 51개 그대로. render_case의 analysis_task_id는 격리 render attempt로 묶인 시험용이며 실제 선행 분석 task 연결은 후속. render_case 128개만 scope 잠금 전 등록. log_evidence_id는 checkpoint payload, Blender 전체 로그 파일 아님.",
+    "세 변조(잠금 case, immutable output, PNG bytes) 거부 및 rollback/replay/cap/gap/collision 통과. 로컬 ZIP 직접 검수, 나머지 5개 Job은 성공 상태만 확인.",
+    "권리 UNKNOWN, 30일 임시 아티팩트; 원본/운영 DB/main/잠금 원장 변경 없음. P02 의미 writer와 실제 통합 운영, P03/P05/P06 남음."
+  ],
+  "P01": "PASS",
+  "P02": "PARTIAL",
+  "P03": "PARTIAL",
+  "P04": "PASS_PREFLIGHT_ONLY",
+  "P05": "NOT_EXECUTED",
+  "P06": "NOT_EXECUTED",
+  "research_11B": "BLOCKED"
+}

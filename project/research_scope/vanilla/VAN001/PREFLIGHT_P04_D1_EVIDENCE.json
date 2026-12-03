@@ -1,0 +1,762 @@
+{
+  "id": "VAN-001",
+  "stage": "11-A P04-D1",
+  "status": "PASS_BOUNDED_DISPOSITION_AND_FRAME_AUDIT",
+  "tested_commit": "37c1bf93d1f3a87b132856a745411269d1dcd152",
+  "run": 46250692523,
+  "job": 141308019337,
+  "conclusion": "success",
+  "artifacts": [
+    {
+      "id": 15305294594,
+      "name": "van001-d1-metadata",
+      "size": 17866,
+      "digest": "sha256:326c0c26cec7470d3e622e6366124eee7d30246b5d89cf76c302d2cfe91cdb00",
+      "expires_at": "2026-12-29T10:07:15Z"
+    }
+  ],
+  "summary": {
+    "alpha_face_occurrences": {
+      "BINARY": 17542,
+      "OPAQUE": 55169,
+      "PARTIAL": 893
+    },
+    "animation": {
+      "cycle_ticks": 8548,
+      "explicit_frame_files": 5,
+      "files": 54,
+      "frame_pixels": 188928,
+      "interpolate_files": 23,
+      "nondefault_duration_entries": 0,
+      "playback_entries": 630,
+      "source_frames": 594
+    },
+    "atlas": {
+      "declared_sprites": 1120,
+      "face_bindings": {
+        "STATIC_ATLAS_DECLARATION_MATCH": 73604
+      },
+      "missing_sprite_resolved": 0,
+      "source_blob": "541ce56ad0b09f258963dd2bf3e3cb6e786d2d79"
+    },
+    "core_png_alpha": {
+      "BINARY": 399,
+      "OPAQUE": 652,
+      "PARTIAL": 60
+    },
+    "environment": {
+      "pillow": "11.3.0",
+      "pypng": "0.20220715.0"
+    },
+    "face_hold_counts": {
+      "DEGENERATE": 160,
+      "METADATA": 1929,
+      "MISSING_OR_ATLAS": 6,
+      "STATIC_ELIGIBLE": 70932,
+      "TINT": 583
+    },
+    "faces": 73610,
+    "known_provider_options": 7414,
+    "ledgers": {
+      "animation": {
+        "rows": 54,
+        "sha256": "e4595ab89e198d38018888f1de6e2a8b889204b2fb7a14c9e51b165b9b988aca"
+      },
+      "degenerate_groups": {
+        "rows": 7,
+        "sha256": "b529e210198dd31ebc34fbc02c6624a7c6d7428be221f54cb0c2ef318b223be9"
+      },
+      "metadata_groups": {
+        "rows": 82,
+        "sha256": "f5b85ed83ba060cd48f277bbb93856597174695b7fa840d7d8134ae6e45ef30f"
+      },
+      "missing_texture": {
+        "rows": 6,
+        "sha256": "1fc5496fcc749352061e45a8f05d9cce57795669e550c3ffc57585151e321ab6"
+      },
+      "model_holds": {
+        "rows": 86,
+        "sha256": "9890a31d485b3cc967168d313f4a1a4b72a3eb858ba61431ed6a4c2b8b0a2d6c"
+      },
+      "provider_holds": {
+        "rows": 178,
+        "sha256": "03e3d2999c608f2f1f2e16bf340a85d67b94a9123c74effe9df29ac1ad138d6c"
+      },
+      "tint_groups": {
+        "rows": 41,
+        "sha256": "eb9c75d5d076581417c5610da4ac23a50f73e74060a58a36757d26bcf3dc01b0"
+      }
+    },
+    "limits": "Static source classification, two decoder/frame slices, metadata-derived schedule only. No game runtime provider/tint/atlas packing, timing interpolation or partial-alpha render approval.",
+    "metadata": {
+      "interpolate_occurrences": 982,
+      "kind_occurrences": {
+        "ANIMATION": 1591,
+        "STATIC_WITH_METADATA": 338
+      },
+      "paths": 82
+    },
+    "missing_texture": [
+      {
+        "atlas_candidate": null,
+        "element": 0,
+        "face": "down",
+        "model": "minecraft:block/heavy_core",
+        "option": 0,
+        "provider": "1.21.11/assets/minecraft/models/block/heavy_core.json",
+        "reference": "all",
+        "rule": 0,
+        "state": "1.21.11/assets/minecraft/blockstates/heavy_core.json",
+        "status": "MISSING_OR_ATLAS",
+        "target": "all",
+        "trace": []
+      },
+      {
+        "atlas_candidate": null,
+        "element": 0,
+        "face": "east",
+        "model": "minecraft:block/heavy_core",
+        "option": 0,
+        "provider": "1.21.11/assets/minecraft/models/block/heavy_core.json",
+        "reference": "all",
+        "rule": 0,
+        "state": "1.21.11/assets/minecraft/blockstates/heavy_core.json",
+        "status": "MISSING_OR_ATLAS",
+        "target": "all",
+        "trace": []
+      },
+      {
+        "atlas_candidate": null,
+        "element": 0,
+        "face": "north",
+        "model": "minecraft:block/heavy_core",
+        "option": 0,
+        "provider": "1.21.11/assets/minecraft/models/block/heavy_core.json",
+        "reference": "all",
+        "rule": 0,
+        "state": "1.21.11/assets/minecraft/blockstates/heavy_core.json",
+        "status": "MISSING_OR_ATLAS",
+        "target": "all",
+        "trace": []
+      },
+      {
+        "atlas_candidate": null,
+        "element": 0,
+        "face": "south",
+        "model": "minecraft:block/heavy_core",
+        "option": 0,
+        "provider": "1.21.11/assets/minecraft/models/block/heavy_core.json",
+        "reference": "all",
+        "rule": 0,
+        "state": "1.21.11/assets/minecraft/blockstates/heavy_core.json",
+        "status": "MISSING_OR_ATLAS",
+        "target": "all",
+        "trace": []
+      },
+      {
+        "atlas_candidate": null,
+        "element": 0,
+        "face": "up",
+        "model": "minecraft:block/heavy_core",
+        "option": 0,
+        "provider": "1.21.11/assets/minecraft/models/block/heavy_core.json",
+        "reference": "all",
+        "rule": 0,
+        "state": "1.21.11/assets/minecraft/blockstates/heavy_core.json",
+        "status": "MISSING_OR_ATLAS",
+        "target": "all",
+        "trace": []
+      },
+      {
+        "atlas_candidate": null,
+        "element": 0,
+        "face": "west",
+        "model": "minecraft:block/heavy_core",
+        "option": 0,
+        "provider": "1.21.11/assets/minecraft/models/block/heavy_core.json",
+        "reference": "all",
+        "rule": 0,
+        "state": "1.21.11/assets/minecraft/blockstates/heavy_core.json",
+        "status": "MISSING_OR_ATLAS",
+        "target": "all",
+        "trace": []
+      }
+    ],
+    "model_only_hold_reasons": {
+      "ROOT_WITHOUT_ELEMENTS": 86
+    },
+    "options": 7592,
+    "provider_groups": [
+      {
+        "options": 2,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/acacia_hanging_sign.json"
+      },
+      {
+        "options": 2,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/acacia_sign.json"
+      },
+      {
+        "options": 3,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/air.json"
+      },
+      {
+        "options": 2,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/bamboo_hanging_sign.json"
+      },
+      {
+        "options": 2,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/bamboo_sign.json"
+      },
+      {
+        "options": 32,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/banner.json"
+      },
+      {
+        "options": 1,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/barrier.json"
+      },
+      {
+        "options": 16,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/bed.json"
+      },
+      {
+        "options": 2,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/birch_hanging_sign.json"
+      },
+      {
+        "options": 2,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/birch_sign.json"
+      },
+      {
+        "options": 1,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/black_shulker_box.json"
+      },
+      {
+        "options": 1,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/blue_shulker_box.json"
+      },
+      {
+        "options": 1,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/brown_shulker_box.json"
+      },
+      {
+        "options": 2,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/cherry_hanging_sign.json"
+      },
+      {
+        "options": 2,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/cherry_sign.json"
+      },
+      {
+        "options": 1,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/chest.json"
+      },
+      {
+        "options": 1,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/conduit.json"
+      },
+      {
+        "options": 2,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/copper_chest.json"
+      },
+      {
+        "options": 2,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/copper_golem_statue.json"
+      },
+      {
+        "options": 2,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/crimson_hanging_sign.json"
+      },
+      {
+        "options": 2,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/crimson_sign.json"
+      },
+      {
+        "options": 1,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/cyan_shulker_box.json"
+      },
+      {
+        "options": 2,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/dark_oak_hanging_sign.json"
+      },
+      {
+        "options": 2,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/dark_oak_sign.json"
+      },
+      {
+        "options": 1,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/decorated_pot.json"
+      },
+      {
+        "options": 1,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/end_gateway.json"
+      },
+      {
+        "options": 1,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/end_portal.json"
+      },
+      {
+        "options": 1,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/ender_chest.json"
+      },
+      {
+        "options": 2,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/exposed_copper_chest.json"
+      },
+      {
+        "options": 2,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/exposed_copper_golem_statue.json"
+      },
+      {
+        "options": 1,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/gray_shulker_box.json"
+      },
+      {
+        "options": 1,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/green_shulker_box.json"
+      },
+      {
+        "options": 2,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/jungle_hanging_sign.json"
+      },
+      {
+        "options": 2,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/jungle_sign.json"
+      },
+      {
+        "options": 1,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/lava.json"
+      },
+      {
+        "options": 1,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/light_00.json"
+      },
+      {
+        "options": 1,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/light_01.json"
+      },
+      {
+        "options": 1,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/light_02.json"
+      },
+      {
+        "options": 1,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/light_03.json"
+      },
+      {
+        "options": 1,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/light_04.json"
+      },
+      {
+        "options": 1,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/light_05.json"
+      },
+      {
+        "options": 1,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/light_06.json"
+      },
+      {
+        "options": 1,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/light_07.json"
+      },
+      {
+        "options": 1,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/light_08.json"
+      },
+      {
+        "options": 1,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/light_09.json"
+      },
+      {
+        "options": 1,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/light_10.json"
+      },
+      {
+        "options": 1,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/light_11.json"
+      },
+      {
+        "options": 1,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/light_12.json"
+      },
+      {
+        "options": 1,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/light_13.json"
+      },
+      {
+        "options": 1,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/light_14.json"
+      },
+      {
+        "options": 1,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/light_15.json"
+      },
+      {
+        "options": 1,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/light_blue_shulker_box.json"
+      },
+      {
+        "options": 1,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/light_gray_shulker_box.json"
+      },
+      {
+        "options": 1,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/lime_shulker_box.json"
+      },
+      {
+        "options": 1,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/magenta_shulker_box.json"
+      },
+      {
+        "options": 2,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/mangrove_hanging_sign.json"
+      },
+      {
+        "options": 2,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/mangrove_sign.json"
+      },
+      {
+        "options": 1,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/moving_piston.json"
+      },
+      {
+        "options": 2,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/oak_hanging_sign.json"
+      },
+      {
+        "options": 2,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/oak_sign.json"
+      },
+      {
+        "options": 1,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/orange_shulker_box.json"
+      },
+      {
+        "options": 2,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/oxidized_copper_chest.json"
+      },
+      {
+        "options": 2,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/oxidized_copper_golem_statue.json"
+      },
+      {
+        "options": 2,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/pale_oak_hanging_sign.json"
+      },
+      {
+        "options": 2,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/pale_oak_sign.json"
+      },
+      {
+        "options": 1,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/pink_shulker_box.json"
+      },
+      {
+        "options": 1,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/pitcher_crop_top_stage_0.json"
+      },
+      {
+        "options": 1,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/pitcher_crop_top_stage_1.json"
+      },
+      {
+        "options": 1,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/pitcher_crop_top_stage_2.json"
+      },
+      {
+        "options": 1,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/purple_shulker_box.json"
+      },
+      {
+        "options": 1,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/red_shulker_box.json"
+      },
+      {
+        "options": 1,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/shulker_box.json"
+      },
+      {
+        "options": 14,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/skull.json"
+      },
+      {
+        "options": 2,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/spruce_hanging_sign.json"
+      },
+      {
+        "options": 2,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/spruce_sign.json"
+      },
+      {
+        "options": 1,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/structure_void.json"
+      },
+      {
+        "options": 1,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/trapped_chest.json"
+      },
+      {
+        "options": 2,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/warped_hanging_sign.json"
+      },
+      {
+        "options": 2,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/warped_sign.json"
+      },
+      {
+        "options": 2,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/water.json"
+      },
+      {
+        "options": 2,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/weathered_copper_chest.json"
+      },
+      {
+        "options": 2,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/weathered_copper_golem_statue.json"
+      },
+      {
+        "options": 1,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/white_shulker_box.json"
+      },
+      {
+        "options": 1,
+        "reason": "ROOT_WITHOUT_ELEMENTS",
+        "terminal": "1.21.11/assets/minecraft/models/block/yellow_shulker_box.json"
+      }
+    ],
+    "provider_hold_models": 86,
+    "provider_hold_options": 178,
+    "provider_model_names": {
+      "minecraft:block/acacia_hanging_sign": 2,
+      "minecraft:block/acacia_sign": 2,
+      "minecraft:block/air": 3,
+      "minecraft:block/bamboo_hanging_sign": 2,
+      "minecraft:block/bamboo_sign": 2,
+      "minecraft:block/banner": 32,
+      "minecraft:block/barrier": 1,
+      "minecraft:block/bed": 16,
+      "minecraft:block/birch_hanging_sign": 2,
+      "minecraft:block/birch_sign": 2,
+      "minecraft:block/black_shulker_box": 1,
+      "minecraft:block/blue_shulker_box": 1,
+      "minecraft:block/brown_shulker_box": 1,
+      "minecraft:block/cherry_hanging_sign": 2,
+      "minecraft:block/cherry_sign": 2,
+      "minecraft:block/chest": 1,
+      "minecraft:block/conduit": 1,
+      "minecraft:block/copper_chest": 2,
+      "minecraft:block/copper_golem_statue": 2,
+      "minecraft:block/crimson_hanging_sign": 2,
+      "minecraft:block/crimson_sign": 2,
+      "minecraft:block/cyan_shulker_box": 1,
+      "minecraft:block/dark_oak_hanging_sign": 2,
+      "minecraft:block/dark_oak_sign": 2,
+      "minecraft:block/decorated_pot": 1,
+      "minecraft:block/end_gateway": 1,
+      "minecraft:block/end_portal": 1,
+      "minecraft:block/ender_chest": 1,
+      "minecraft:block/exposed_copper_chest": 2,
+      "minecraft:block/exposed_copper_golem_statue": 2,
+      "minecraft:block/gray_shulker_box": 1,
+      "minecraft:block/green_shulker_box": 1,
+      "minecraft:block/jungle_hanging_sign": 2,
+      "minecraft:block/jungle_sign": 2,
+      "minecraft:block/lava": 1,
+      "minecraft:block/light_00": 1,
+      "minecraft:block/light_01": 1,
+      "minecraft:block/light_02": 1,
+      "minecraft:block/light_03": 1,
+      "minecraft:block/light_04": 1,
+      "minecraft:block/light_05": 1,
+      "minecraft:block/light_06": 1,
+      "minecraft:block/light_07": 1,
+      "minecraft:block/light_08": 1,
+      "minecraft:block/light_09": 1,
+      "minecraft:block/light_10": 1,
+      "minecraft:block/light_11": 1,
+      "minecraft:block/light_12": 1,
+      "minecraft:block/light_13": 1,
+      "minecraft:block/light_14": 1,
+      "minecraft:block/light_15": 1,
+      "minecraft:block/light_blue_shulker_box": 1,
+      "minecraft:block/light_gray_shulker_box": 1,
+      "minecraft:block/lime_shulker_box": 1,
+      "minecraft:block/magenta_shulker_box": 1,
+      "minecraft:block/mangrove_hanging_sign": 2,
+      "minecraft:block/mangrove_sign": 2,
+      "minecraft:block/moving_piston": 1,
+      "minecraft:block/oak_hanging_sign": 2,
+      "minecraft:block/oak_sign": 2,
+      "minecraft:block/orange_shulker_box": 1,
+      "minecraft:block/oxidized_copper_chest": 2,
+      "minecraft:block/oxidized_copper_golem_statue": 2,
+      "minecraft:block/pale_oak_hanging_sign": 2,
+      "minecraft:block/pale_oak_sign": 2,
+      "minecraft:block/pink_shulker_box": 1,
+      "minecraft:block/pitcher_crop_top_stage_0": 1,
+      "minecraft:block/pitcher_crop_top_stage_1": 1,
+      "minecraft:block/pitcher_crop_top_stage_2": 1,
+      "minecraft:block/purple_shulker_box": 1,
+      "minecraft:block/red_shulker_box": 1,
+      "minecraft:block/shulker_box": 1,
+      "minecraft:block/skull": 14,
+      "minecraft:block/spruce_hanging_sign": 2,
+      "minecraft:block/spruce_sign": 2,
+      "minecraft:block/structure_void": 1,
+      "minecraft:block/trapped_chest": 1,
+      "minecraft:block/warped_hanging_sign": 2,
+      "minecraft:block/warped_sign": 2,
+      "minecraft:block/water": 2,
+      "minecraft:block/weathered_copper_chest": 2,
+      "minecraft:block/weathered_copper_golem_statue": 2,
+      "minecraft:block/white_shulker_box": 1,
+      "minecraft:block/yellow_shulker_box": 1
+    },
+    "status": "PASS_BOUNDED_DISPOSITION_AND_FRAME_AUDIT",
+    "tint": {
+      "groups": 41,
+      "indices": {
+        "0": 327,
+        "1": 256
+      },
+      "state_files": 33
+    }
+  },
+  "derived": {
+    "provider_distinct_model_names": 84,
+    "metadata_faces": {
+      "STATIC_WITH_METADATA": 338,
+      "ANIMATION_INTERPOLATE": 982,
+      "ANIMATION": 609
+    },
+    "metadata_probes": {
+      "static_with_metadata": 1014,
+      "animation_no_interpolate": 1827,
+      "animation_interpolate": 2946
+    },
+    "animated_alpha": {
+      "OPAQUE": 28,
+      "BINARY": 22,
+      "PARTIAL": 4
+    }
+  },
+  "source_example": {
+    "heavy_core": {
+      "path": "1.21.11/assets/minecraft/models/block/heavy_core.json",
+      "git_blob": "d1f5161eb81f86cd901e1bfee8e07ca3924cb2bf",
+      "face_reference": "all",
+      "declared_texture_slot": "all",
+      "declared_slot_value": "block/heavy_core",
+      "disposition": "HOLD_OFFICIAL_REFERENCE_SEMANTICS"
+    },
+    "chest_item_context": {
+      "path": "1.21.11/assets/minecraft/items/chest.json",
+      "git_blob": "5e4ef78c02fd56a80034b4f406b5e02cce419946",
+      "observed": "special item model type; not proof of block renderer"
+    }
+  },
+  "gates": {
+    "P01": "PASS",
+    "P02": "PARTIAL",
+    "P03": "PARTIAL",
+    "P04": "PARTIAL",
+    "P05": "NOT_EXECUTED",
+    "P06": "NOT_EXECUTED"
+  },
+  "limitations": [
+    "Every no-provider option reason traced; no runtime invisibility or actual special render proof, all 178 still HOLD",
+    "Heavy core literal all not found in direct path or declarative blocks atlas; same-named slot not silently substituted; actual official parser semantics not established",
+    "Atlas static directory/single sprite mapping, not texture packing or game atlas/runtime verification",
+    "Animation frame crop exact decoder comparison and schedule expansion vs endpoint search share parsed metadata; not official timing/interpolation; no rendering of all frames",
+    "Tint indices and alpha classes are classification only; no runtime tint or partial alpha compositing verified",
+    "160 degenerate face occurrences independently reproduced; no-center 176 previous sample HOLD unchanged",
+    "Previous 8210 sampled HOLD not promoted by this audit",
+    "Artifact metadata plus log records checked; ZIP not directly downloaded; degenerate group ledger in artifact only; recorded ledger digests from run, not recalculated by reviewer",
+    "No change to original scope, execution plan, historical assets or DB"
+  ],
+  "next": "P04-D2: resolve metadata static/non-interpolated snapshot support with actual sample checks; official heavy_core parser, runtime special/tint/atlas disposition; final direction/culling bounded evidence."
+}

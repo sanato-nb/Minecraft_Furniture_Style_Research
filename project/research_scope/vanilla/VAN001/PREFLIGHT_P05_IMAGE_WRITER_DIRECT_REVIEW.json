@@ -1,0 +1,132 @@
+{
+  "baseline": "e3d13a6c3edccb40980976abf07e85ebc9a04f15",
+  "validated_head": "b88232a17843d834c7a7281dcf55d3b09ded1ab6",
+  "scope_blob": "f062658c88c404393befbe3cb7a796f6fb94a0f0",
+  "plan_blob": "0a6fa978c55678680e84cceeb7fc70ba18a84521",
+  "first_run": {
+    "run": 46568769652,
+    "job": 142374325620,
+    "status": "FAIL_IMPORT_NUMPY",
+    "renders": 0,
+    "artifacts": 0
+  },
+  "retry": {
+    "run": 46569641501,
+    "jobs": [
+      142377269577,
+      142378025879
+    ],
+    "conclusions": [
+      "success",
+      "success"
+    ],
+    "image": "sha256:09331cb77ffc7d180e418606ae0484556d05a16202cc20f55c66fc5ce6e37fe6",
+    "producer_host": {
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "kernel": "7.0.0-1020-azure"
+    },
+    "consumer_host": {
+      "cpu": "Intel(R) Xeon(R) 6975P-C",
+      "kernel": "7.0.0-1018-aws"
+    },
+    "same_identity": "be82bd738508afe79dfb74e364d4fed06de667842a482aab85f8123d4fda4757",
+    "synthetic_renders": 4,
+    "minecraft_renders": 0,
+    "reported_controls": [
+      "conflicting_replay",
+      "missing",
+      "altered"
+    ],
+    "reported_replay_writes": 0
+  },
+  "direct_audit": {
+    "archives": {
+      "15449413616": {
+        "outer_sha256": "261c7de571e76866c26c5a51404a75ab897367d6869ea97a3feecdbece68d2f1",
+        "inner_sha256": "466f7113de19be3bfba72bc25d4552bdde90100468dc1cfe713d745264855b6e",
+        "outer_members": 2,
+        "inner_members": 6,
+        "tables": 51,
+        "table_hashes_matching": 51,
+        "cursor": 1,
+        "checkpoints": 1,
+        "evidence": 4,
+        "links": 1,
+        "logical_sha256": "23779e6c6911974b7192bb63daf2d184366ed9a8f5e58edeac1cdec4ca195e79",
+        "db_sha256": "30803e24e5c33ee6f8978da87609059ee0f93abbdf26a76e42c71888d883e163",
+        "rights": {
+          "ALLOWED": 3,
+          "UNKNOWN": 1
+        },
+        "integrity": "ok",
+        "foreign_key_violations": 0
+      },
+      "15449413886": {
+        "outer_sha256": "8833bba66e83111cbbf053eb49e359ce37ba41fbfe65acfe15d0e1d12dfd30ea",
+        "inner_sha256": "e3a85598d7f862e215408ad10ce4332fd0095f0922d566093425b9ca4c54c19b",
+        "outer_members": 6,
+        "inner_members": 8,
+        "tables": 51,
+        "table_hashes_matching": 51,
+        "cursor": 2,
+        "checkpoints": 2,
+        "evidence": 6,
+        "links": 2,
+        "logical_sha256": "b9aaabaa4bbce4bce7a382533ca53b925582b7e167c958184cf889e16cb19b2b",
+        "db_sha256": "4544e90d221553e79f5564e8e8872b45bdc5a2ac565421a19ee4f29dee1fa6b8",
+        "rights": {
+          "ALLOWED": 4,
+          "UNKNOWN": 2
+        },
+        "integrity": "ok",
+        "foreign_key_violations": 0
+      }
+    },
+    "first_link_unchanged": true,
+    "same_records": true,
+    "oracle": "Independent six-plane intersection and geometric UV edge projection; Pillow and OpenCV decoding; not rerender",
+    "frames": [
+      {
+        "view": "ISO_NE",
+        "pixels": 65536,
+        "opaque": 33736,
+        "rgba_differences": 0,
+        "silhouette_differences": 0,
+        "expected_rgba_sha256": "709d017f13715716922a5e46fc00a0b58afd6fe3c38b36b4a4f78eb5bcdd095b",
+        "actual_rgba_sha256": "709d017f13715716922a5e46fc00a0b58afd6fe3c38b36b4a4f78eb5bcdd095b"
+      },
+      {
+        "view": "ISO_SW",
+        "pixels": 65536,
+        "opaque": 33736,
+        "rgba_differences": 0,
+        "silhouette_differences": 0,
+        "expected_rgba_sha256": "023c51d6fb9ab8b95087f8c56a758c15a33fc2b68bfadd638e555b8b1e9150de",
+        "actual_rgba_sha256": "023c51d6fb9ab8b95087f8c56a758c15a33fc2b68bfadd638e555b8b1e9150de"
+      }
+    ]
+  },
+  "p05": {
+    "A": "PASS_BOUNDED",
+    "B": "PARTIAL_SAME_OCI_HETEROGENEOUS_HOST_PASS_LEGACY_HOLD",
+    "C": "PASS_BOUNDED",
+    "D": "PASS_BOUNDED",
+    "E": "PASS_BOUNDED",
+    "F": "PARTIAL_LOCKED_CAMERA_SYNTHETIC_CUBE_PASS",
+    "G": "PARTIAL_CROSS_JOB_SYNTHETIC_ADAPTER_PASS_RETENTION_HOLD",
+    "H": "REVIEW_COMPLETED_WITH_BLOCKERS"
+  },
+  "gate": "PARTIAL_READ_ONLY",
+  "preflight": {
+    "passed": 3,
+    "total": 6
+  },
+  "research_11b": "BLOCKED",
+  "limitations": [
+    "No actual source asset, acacia-specific generator, or full queue writer execution",
+    "No legacy host identity, new baseline adoption or durable image/evidence retention approval",
+    "No independent recreation of the OCI image; exact archive cache reused",
+    "Negative controls and replay no-op observed in successful Actions logs, not separately executed locally",
+    "Independent local audit checked final actual PNGs and linked producer first PNG, producer second PNG not separately archived"
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "stage": "11-A P03-G 복구 위치·장기 보존 정책 제한 검수",
+  "gate": "PARTIAL",
+  "P03_G": "HOLD_RIGHTS_AND_DESTINATION",
+  "base_head": "76075e66c4bcaab4cd9d5cf1b7ce52d025cac4b3",
+  "locks": {
+    "scope": "f062658c88c404393befbe3cb7a796f6fb94a0f0",
+    "plan": "0a6fa978c55678680e84cceeb7fc70ba18a84521",
+    "restore_audit": "c2ceb00381f4f99e5ce6a82f6f6e0809a522f752",
+    "policy_audit": "6b61122e63dc448cd7e1770f7455b5625fb9b8f8"
+  },
+  "audit_script": {
+    "path": "scripts/vanilla_presurvey/van001_retention_audit.py",
+    "git_blob": "128b9db7e6089fd2551430341c609e4677304a38",
+    "execution": "LOCAL_PYTHON",
+    "synthetic_controls": 17,
+    "passed": 17
+  },
+  "storage": {
+    "github_visibility": "public",
+    "artifact_retention": "30 days, transport only",
+    "drive_search": {
+      "queries": [
+        "Minecraft_Furniture_Style_Research",
+        "VAN001",
+        "마인크래프트 연구"
+      ],
+      "matching_files_or_folders": 0,
+      "meaning": "검색 결과 없음; 다른 이름의 저장소 존재 배제 불가"
+    },
+    "approved_destination": null,
+    "approved_rights": null,
+    "external_transfer_performed": false
+  },
+  "actual_archive_audits": [
+    {
+      "artifact": 15353900699,
+      "run": 46368481624,
+      "role": "producer",
+      "zip_sha256": "1aaf3229c42ffbc7753ae932ded58121039c1240f60ac48e290335425cf39f6f",
+      "manifest_sha256": "14af003f5e7fcf13f2a2b729c17d2e01b31d2a1c97145be7ae7a1f91b7e1526d",
+      "db_sha256": "d810dc62fb36c99e4e02c84f899f421fd3acce62bcc1f4a810e05507305648b4",
+      "logical_sha256": "2d145a28d6c49573a82f9fc018cbbd2c4264e1a7d13b97c6f0f5b9222c3e50ad",
+      "tables": 51,
+      "evidence": 6,
+      "evidence_bytes": 3061405,
+      "rights": {
+        "UNKNOWN": 6
+      },
+      "provenance_rows": 0,
+      "checkpoints": 1,
+      "cursor": 16,
+      "verdicts": {
+        "PASS": 16
+      },
+      "integrity": "ok",
+      "foreign_key_violations": 0,
+      "expires_at": "2026-12-30T06:45:53Z",
+      "expired": false,
+      "retention": {
+        "status": "HOLD",
+        "reasons": [
+          "EVIDENCE_RIGHTS_NOT_ALL_ALLOWED",
+          "RELEASE_PROVENANCE_NOT_ALL_ALLOWED",
+          "DESTINATION_NOT_APPROVED",
+          "PRIVATE_ACCESS_NOT_VERIFIED",
+          "DURABLE_RETENTION_NOT_VERIFIED",
+          "DESTINATION_RECOVERY_NOT_VERIFIED"
+        ],
+        "transfer_authorized": false
+      }
+    },
+    {
+      "artifact": 15353990717,
+      "run": 46368481624,
+      "role": "consumer",
+      "zip_sha256": "e20f8971172e3dfb2d320b608c3d7feafdc6f25c8f4a888487ff1b190d313ee8",
+      "manifest_sha256": "da10259a7e8a7ed400d3d5e1f6346bcbbdee6a4f56ad92f6061526d987d8d620",
+      "db_sha256": "5abb9be980151d2472dd99acb467cde087f4edd6e0a1fd0a8ac6297edb323a78",
+      "logical_sha256": "fa91cebe00ea0669a455e64622059429b9962943881db05f4d30b05967df4e40",
+      "tables": 51,
+      "evidence": 9,
+      "evidence_bytes": 3169983,
+      "rights": {
+        "UNKNOWN": 9
+      },
+      "provenance_rows": 0,
+      "checkpoints": 4,
+      "cursor": 64,
+      "verdicts": {
+        "PASS": 63,
+        "HOLD": 1
+      },
+      "integrity": "ok",
+      "foreign_key_violations": 0,
+      "expires_at": "2026-12-30T06:47:03Z",
+      "expired": false,
+      "retention": {
+        "status": "HOLD",
+        "reasons": [
+          "EVIDENCE_RIGHTS_NOT_ALL_ALLOWED",
+          "RELEASE_PROVENANCE_NOT_ALL_ALLOWED",
+          "DESTINATION_NOT_APPROVED",
+          "PRIVATE_ACCESS_NOT_VERIFIED",
+          "DURABLE_RETENTION_NOT_VERIFIED",
+          "DESTINATION_RECOVERY_NOT_VERIFIED"
+        ],
+        "transfer_authorized": false
+      }
+    },
+    {
+      "artifact": 15355655813,
+      "run": 46373083002,
+      "role": "policy",
+      "zip_sha256": "879f4ed6ee2f1103a3961923ee7c22171292330deb7a4ab5189cfc08fb41124c",
+      "manifest_sha256": "92613664910a339fc9d6fdf5109395a19b092c80e959de90d98086f51046023c",
+      "db_sha256": "53166be9d102f47278234f886fca9dc947ea436e71e6f90e2154ee7b5067d67f",
+      "logical_sha256": "8e6ec12809aec952f61c2fdccb92f160d951e3673eb46a6357752f64852e5f24",
+      "tables": 51,
+      "evidence": 9,
+      "evidence_bytes": 3170360,
+      "rights": {
+        "UNKNOWN": 9
+      },
+      "provenance_rows": 0,
+      "checkpoints": 4,
+      "cursor": 64,
+      "verdicts": {
+        "PASS": 63,
+        "HOLD": 1
+      },
+      "integrity": "ok",
+      "foreign_key_violations": 0,
+      "expires_at": "2026-12-30T07:23:12Z",
+      "expired": false,
+      "retention": {
+        "status": "HOLD",
+        "reasons": [
+          "EVIDENCE_RIGHTS_NOT_ALL_ALLOWED",
+          "RELEASE_PROVENANCE_NOT_ALL_ALLOWED",
+          "DESTINATION_NOT_APPROVED",
+          "PRIVATE_ACCESS_NOT_VERIFIED",
+          "DURABLE_RETENTION_NOT_VERIFIED",
+          "DESTINATION_RECOVERY_NOT_VERIFIED"
+        ],
+        "transfer_authorized": false
+      }
+    },
+    {
+      "artifact": 15347491158,
+      "run": 46353544407,
+      "role": "render",
+      "zip_sha256": "20db335d3bc69f5b5bd06762d2f17ddb31ef5d7a96fd9255afd37735809421c4",
+      "manifest_sha256": "1a5fd399e11db3d9e282f04ff6215bb9f3e95e1d828181013f8babaff86c6f28",
+      "db_sha256": "c05502bb5d79efb7e51cc6eee938d683bc7e815bdee5f53c74cbbd9518095fbd",
+      "logical_sha256": "b9535f76454a75a486e17dda4dffcc3f81ffd475128844db74d5cf2f41c5e8c6",
+      "tables": 51,
+      "evidence": 15,
+      "evidence_bytes": 3194931,
+      "rights": {
+        "UNKNOWN": 15
+      },
+      "provenance_rows": 0,
+      "checkpoints": 8,
+      "cursor": 128,
+      "verdicts": {
+        "HOLD": 128
+      },
+      "integrity": "ok",
+      "foreign_key_violations": 0,
+      "expires_at": "2026-12-30T04:31:57Z",
+      "expired": false,
+      "retention": {
+        "status": "HOLD",
+        "reasons": [
+          "EVIDENCE_RIGHTS_NOT_ALL_ALLOWED",
+          "RELEASE_PROVENANCE_NOT_ALL_ALLOWED",
+          "DESTINATION_NOT_APPROVED",
+          "PRIVATE_ACCESS_NOT_VERIFIED",
+          "DURABLE_RETENTION_NOT_VERIFIED",
+          "DESTINATION_RECOVERY_NOT_VERIFIED"
+        ],
+        "transfer_authorized": false
+      }
+    }
+  ],
+  "dependency_expiry": [
+    {
+      "run": 46277275136,
+      "id": 15316433049,
+      "name": "van001-p04-metadata",
+      "expires_at": "2026-12-29T15:14:46Z",
+      "digest": "sha256:bb082f24899b60b93537ece4dd683c77a489fb2fa50e8b37ba56edf13cf3ceb0",
+      "expired": false,
+      "inspection": "API_METADATA_ONLY"
+    },
+    {
+      "run": 46277274946,
+      "id": 15317140097,
+      "name": "van001-d4-functions-metadata",
+      "expires_at": "2026-12-29T15:14:59Z",
+      "digest": "sha256:34dde7371834fe6fd942d7d57d7693412fd9cf8e8f23eace9b8732f79c15741a",
+      "expired": false,
+      "inspection": "API_METADATA_ONLY"
+    },
+    {
+      "run": 46277275167,
+      "id": 15316357180,
+      "name": "van001-d4-shader-metadata",
+      "expires_at": "2026-12-29T15:15:38Z",
+      "digest": "sha256:24ef311d49f681e5ed4e1ae6058547a20d23f0950e8ee1ec1409745e231bb8dd",
+      "expired": false,
+      "inspection": "API_METADATA_ONLY"
+    },
+    {
+      "run": 46277275251,
+      "id": 15317130461,
+      "name": "van001-p04-real-writer-summary",
+      "expires_at": "2026-12-29T15:16:31Z",
+      "digest": "sha256:bf5940550b9deab7bf56b72fcc35fc70e35632796910864e7d19702dec12ee41",
+      "expired": false,
+      "inspection": "API_METADATA_ONLY"
+    },
+    {
+      "run": 46278662027,
+      "id": 15317088349,
+      "name": "van001-uv-dispatch",
+      "expires_at": "2026-12-29T15:30:31Z",
+      "digest": "sha256:debe0cc7a74f3d6ed00fecec8e1a607560747b1e22194aa1b5b5b204912b5348",
+      "expired": false,
+      "inspection": "API_METADATA_ONLY"
+    }
+  ],
+  "earliest_dependency_expiry_utc": "2026-12-29T15:14:46Z",
+  "totals": {
+    "archives": 4,
+    "logical_table_checks": 204,
+    "evidence_occurrences": 39,
+    "unknown_rights_occurrences": 39,
+    "release_provenance_rows": 0,
+    "checkpoints": 17,
+    "result_occurrences": 272
+  },
+  "status": {
+    "A": "PASS_BOUNDED",
+    "B": "PASS_BOUNDED",
+    "C": "PASS_BOUNDED",
+    "D": "PASS_BOUNDED",
+    "E": "PASS_BOUNDED",
+    "F": "PASS_BOUNDED",
+    "G": "HOLD_RIGHTS_AND_DESTINATION",
+    "H": "NOT_EXECUTED"
+  },
+  "limits": [
+    "4개 기존 ZIP 로컬 임시 복구; 승인된 장기 목적지 복구 및 재개 실행 아님.",
+    "독립 읽기 전용 검수기, 실제 업로드 또는 운영 runner 연결 없음. 가상 승인 충족 시에도 별도 심사 후보만 반환.",
+    "P04 선행 입력 5개는 API metadata만 확인.",
+    "근거 39는 중복 포함. 권리 UNKNOWN 39, release_provenance 0은 승인 근거 미확인이지 법적 금지 확정 아님.",
+    "공개 GitHub에는 코드·검수 수치와 해시만 신규 반영. 원본/ZIP/DB/이미지 신규 게시 및 외부 이전 없음.",
+    "P03-G 장기 목적지 및 권리 승인, 그 위치 실제 복구 검증 남음."
+  ],
+  "P01": "PASS",
+  "P02": "PASS_PREFLIGHT_ONLY",
+  "P03": "PARTIAL",
+  "P04": "PASS_PREFLIGHT_ONLY",
+  "P05": "NOT_EXECUTED",
+  "P06": "NOT_EXECUTED",
+  "research_11B": "BLOCKED"
+}

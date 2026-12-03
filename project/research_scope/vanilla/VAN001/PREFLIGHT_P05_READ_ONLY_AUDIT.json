@@ -1,0 +1,127 @@
+{
+  "stage": "11-A P05 읽기 전용 기초 검수",
+  "gate": "PARTIAL_READ_ONLY",
+  "new_render_count": 0,
+  "source_commit": "b2960c684f8e48ef3b413d408853cfd8a96d7746",
+  "source_provider_pins": [
+    {
+      "path": "assets/minecraft/models/block/acacia_planks.json",
+      "git_blob": "5efe51c0b228a4d8e577867519a2a03bf26c06dc"
+    },
+    {
+      "path": "assets/minecraft/models/block/cube_all.json",
+      "git_blob": "fa2f9e776173224b2b523b8b537c695b921267f6"
+    },
+    {
+      "path": "assets/minecraft/models/block/cube.json",
+      "git_blob": "1b9780b479aee527f79bde950656b82f1524128b",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": 6,
+      "rotation": null
+    }
+  ],
+  "artifact": 15347491158,
+  "run": 46353544407,
+  "job": 141632296491,
+  "environment": {
+    "workflow_blob": "21c73ae1b6ee7f65355054bc3805b13375a867c8",
+    "generator_blob": "f152a219fe536c40d1bd0c5d0f8c123b3f2202cd",
+    "domain_blob": "b25ce83f4d8ea6bc4eb8022dd1fa6175840c8251",
+    "runner_label": "ubuntu-24.04",
+    "python_config": "3.12.16",
+    "pillow_installed": "11.3.0",
+    "pypng_installed": "0.20220715.0",
+    "blender_observed": "4.0.2",
+    "apt_package_observed": "4.0.2+dfsg-1ubuntu8",
+    "build_hash": "Unknown",
+    "engine": "BLENDER_EEVEE",
+    "taa_samples": 1,
+    "fully_pinned": false,
+    "missing": [
+      "Blender executable/package SHA256",
+      "exact runner image and graphics stack identity",
+      "graphics device/driver",
+      "embedded Blender Python identity",
+      "package wheel hashes"
+    ]
+  },
+  "oracle": {
+    "method": "Independent orthographic ray-AABB intersection on centered unit cube; no Blender or existing candidate_face imported. MC (dx,dy,dz) to normalized Blender (dx,-dz,dy); right=normalize(cross(world Z,v)); up=cross(v,right); scale=max(1.125,1.125*max(projected horizontal/vertical corner spans)); sample each pixel center; p=right*((x+.5-128)*scale/256)+up*((128-y-.5)*scale/256); intersect ray p+t*v with [-.5,.5]^3 by max lower t <= min upper t; compare binary alpha. Source chain and extent directly read from pinned GitHub originals, PNG from prior DB evidence.",
+    "images": [
+      {
+        "view": "ISO_NE",
+        "case_id": "1b97c056c88570849bc612e4e83e2262dfeb6ed7dd03bfc43c1ceb09c98e0a9a",
+        "direction": [
+          1,
+          1,
+          -1
+        ],
+        "png_sha256": "bfc394c05eab781ad1dea79855bde22724e46084a3fa70aba162dc2f501cf913",
+        "rgba_sha256": "e6f7785fbadfcd1d9e7daf36332ff6a93563740faa20a584476ac5fef604c775",
+        "scale": 1.8371173070873839,
+        "pixels": 65536,
+        "expected_opaque": 33736,
+        "actual_opaque": 33736,
+        "transparent": 31800,
+        "mismatch": 0,
+        "false_positive": 0,
+        "false_negative": 0,
+        "expected_mask_sha256": "16b3d652be2fdcd3d5cc64ad481c1944d5df9dbb50224b5cdc1d7239efe40bce",
+        "actual_mask_sha256": "16b3d652be2fdcd3d5cc64ad481c1944d5df9dbb50224b5cdc1d7239efe40bce",
+        "status": "PASS_CUBE_SILHOUETTE_ONLY",
+        "existing_validation_result": "HOLD"
+      },
+      {
+        "view": "ISO_SW",
+        "case_id": "8a15dc4568d140d885f436d5c5436b34e20eda2850881f2417afbd09843ad79c",
+        "direction": [
+          -1,
+          1,
+          1
+        ],
+        "png_sha256": "6e21b44287f5b286be4a40c4ee9d01d2e2cf92e4d8082bb1ffe3d846531b85ed",
+        "rgba_sha256": "b7f11931ea9bbaac012579d3f29439a4d7bb44819975c87cfab1a91909e4e546",
+        "scale": 1.8371173070873839,
+        "pixels": 65536,
+        "expected_opaque": 33736,
+        "actual_opaque": 33736,
+        "transparent": 31800,
+        "mismatch": 0,
+        "false_positive": 0,
+        "false_negative": 0,
+        "expected_mask_sha256": "16b3d652be2fdcd3d5cc64ad481c1944d5df9dbb50224b5cdc1d7239efe40bce",
+        "actual_mask_sha256": "16b3d652be2fdcd3d5cc64ad481c1944d5df9dbb50224b5cdc1d7239efe40bce",
+        "status": "PASS_CUBE_SILHOUETTE_ONLY",
+        "existing_validation_result": "HOLD"
+      }
+    ],
+    "total_pixels": 131072,
+    "mismatches": 0
+  },
+  "status": {
+    "environment": "PARTIAL",
+    "case_identity": "PASS_BOUNDED",
+    "silhouette": "PASS_BOUNDED",
+    "texture_color": "NOT_EXECUTED",
+    "other_geometry_and_transparency": "NOT_EXECUTED",
+    "two_job_render_storage": "NOT_EXECUTED",
+    "rights_destination": "HOLD"
+  },
+  "limits": [
+    "Only two viewpoints of same opaque axis-aligned cube; equal silhouettes expected, cannot distinguish texture orientation or wrong symmetric view.",
+    "No source texture pixel oracle, face/UV visibility, shading/tint, animated/transparent/noncube/state/multipart cases or new render.",
+    "Old validation_result HOLD 128 unchanged; no independent final P05 PASS.",
+    "No new raw/derived output, no rights promotion, no external transfer. P03-G blocker remains."
+  ],
+  "P05": "PARTIAL_READ_ONLY",
+  "research_11B": "BLOCKED"
+}

@@ -1,0 +1,39 @@
+name: VAN-001 P04-C2 independent binding and texel retry
+on:
+  pull_request:
+    paths:
+      - 'scripts/vanilla_presurvey/van001_c2_mesh.py'
+      - 'scripts/vanilla_presurvey/van001_c2_probe.py'
+      - '.github/workflows/van001-c2.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  c2:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - run: python -m pip install 'Pillow==11.3.0' 'pypng==0.20220715.0'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends blender
+      - name: Actual mesh UV and independent binding
+        run: blender --background --factory-startup --threads 2 --python-exit-code 1 --python scripts/vanilla_presurvey/van001_c2_mesh.py -- --out "$RUNNER_TEMP/c2"
+      - name: Independent decoder and retry verification
+        run: python scripts/vanilla_presurvey/van001_c2_probe.py --out "$RUNNER_TEMP/c2"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: van001-c2-metadata
+          path: |
+            ${{ runner.temp }}/c2/mesh.json
+            ${{ runner.temp }}/c2/texel.json
+          retention-days: 30

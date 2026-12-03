@@ -1,0 +1,544 @@
+{
+  "stage": "11-A P05-F CLIP/EXTEND 단일 변수 시험 및 기존 oracle 회귀 완료",
+  "gate": "PARTIAL_READ_ONLY",
+  "verdict": "HOLD_EXTENSION_INTERVENTION",
+  "tested_head": "2dc6c9b2a530b5fb2918b232060db2b051e8b5bc",
+  "locks": {
+    "SCOPE_LOCK_V1.json": "f062658c88c404393befbe3cb7a796f6fb94a0f0",
+    "EXECUTION_PLAN_V1.json": "0a6fa978c55678680e84cceeb7fc70ba18a84521",
+    "PREFLIGHT_P05_STAMP_REPRO_AUDIT.json": "90f0509bfe7c159adc1e65be73f4421476b8ab2e",
+    "PREFLIGHT_P03_FINAL_REVIEW.json": "c4cd33004ee1cddcc5e07a8fd0c08c90dd643bfa",
+    "PREFLIGHT_P05_ASSEMBLY_ORACLE_AUDIT.json": "8f0108124a21ea198169bf0053b3b0f72c5e5ea9"
+  },
+  "prior_oracle": {
+    "run": 46388569339,
+    "job": 141744995026,
+    "conclusion": "success",
+    "result": {
+      "color": "HOLD",
+      "gate": "PARTIAL_READ_ONLY",
+      "geometry": "PASS_BOUNDED",
+      "images": [
+        {
+          "file": "assembly_0.png",
+          "job": "render_a",
+          "png_sha256": "08429c04e2bfadbdc81bfd6abc390c7a1ee0425429d51ec8eb33ef8da6cb8a1c",
+          "rgba_sha256": "1f2d171f233279385eb285188cb4c9cecfefbede23d72187cc8951eaf50ff5da"
+        },
+        {
+          "file": "assembly_1.png",
+          "job": "render_a",
+          "png_sha256": "08429c04e2bfadbdc81bfd6abc390c7a1ee0425429d51ec8eb33ef8da6cb8a1c",
+          "rgba_sha256": "1f2d171f233279385eb285188cb4c9cecfefbede23d72187cc8951eaf50ff5da"
+        },
+        {
+          "file": "assembly_0.png",
+          "job": "render_b",
+          "png_sha256": "08429c04e2bfadbdc81bfd6abc390c7a1ee0425429d51ec8eb33ef8da6cb8a1c",
+          "rgba_sha256": "1f2d171f233279385eb285188cb4c9cecfefbede23d72187cc8951eaf50ff5da"
+        },
+        {
+          "file": "assembly_1.png",
+          "job": "render_b",
+          "png_sha256": "08429c04e2bfadbdc81bfd6abc390c7a1ee0425429d51ec8eb33ef8da6cb8a1c",
+          "rgba_sha256": "1f2d171f233279385eb285188cb4c9cecfefbede23d72187cc8951eaf50ff5da"
+        },
+        {
+          "file": "assembly_0.png",
+          "job": "render_c",
+          "png_sha256": "08429c04e2bfadbdc81bfd6abc390c7a1ee0425429d51ec8eb33ef8da6cb8a1c",
+          "rgba_sha256": "1f2d171f233279385eb285188cb4c9cecfefbede23d72187cc8951eaf50ff5da"
+        },
+        {
+          "file": "assembly_1.png",
+          "job": "render_c",
+          "png_sha256": "08429c04e2bfadbdc81bfd6abc390c7a1ee0425429d51ec8eb33ef8da6cb8a1c",
+          "rgba_sha256": "1f2d171f233279385eb285188cb4c9cecfefbede23d72187cc8951eaf50ff5da"
+        },
+        {
+          "file": "assembly_0.png",
+          "job": "render_d",
+          "png_sha256": "08429c04e2bfadbdc81bfd6abc390c7a1ee0425429d51ec8eb33ef8da6cb8a1c",
+          "rgba_sha256": "1f2d171f233279385eb285188cb4c9cecfefbede23d72187cc8951eaf50ff5da"
+        },
+        {
+          "file": "assembly_1.png",
+          "job": "render_d",
+          "png_sha256": "08429c04e2bfadbdc81bfd6abc390c7a1ee0425429d51ec8eb33ef8da6cb8a1c",
+          "rgba_sha256": "1f2d171f233279385eb285188cb4c9cecfefbede23d72187cc8951eaf50ff5da"
+        }
+      ],
+      "limits": "Same 8 pinned images are byte-identical; ray expectation computed once, verified against identical content. Near-boundary threshold post-hoc diagnostic, no mismatch waiver. RGB agreement does not identify hidden faces.",
+      "new_renders": 0,
+      "occlusion": "PASS_BOUNDED_RGB",
+      "oracle": {
+        "census": {
+          "alpha_mismatches": 0,
+          "hits_0": 13538,
+          "hits_1": 1801,
+          "hits_2": 909,
+          "hits_3": 136,
+          "near_texel_boundary": 9,
+          "occluded_pixels": 1045,
+          "occluded_rgb_exact": 1045,
+          "opaque": 2846,
+          "pixels": 16384,
+          "rgb_exact": 2845,
+          "stable_pixels": 2837,
+          "stable_rgb_exact": 2837
+        },
+        "expected_rgba_sha256": "4d55a3ede1f2889adf9bd8d82d3aa755014e88f9f32c25e3ceec128104f6569a",
+        "faces": {
+          "angled/front": {
+            "pixels": 400,
+            "rgb_exact": 400
+          },
+          "angled/right": {
+            "pixels": 84,
+            "rgb_exact": 84
+          },
+          "angled/top": {
+            "pixels": 314,
+            "rgb_exact": 314
+          },
+          "base/front": {
+            "pixels": 519,
+            "rgb_exact": 519
+          },
+          "base/right": {
+            "pixels": 202,
+            "rgb_exact": 202
+          },
+          "base/top": {
+            "pixels": 334,
+            "rgb_exact": 334
+          },
+          "upright/front": {
+            "pixels": 222,
+            "rgb_exact": 222
+          },
+          "upright/right": {
+            "pixels": 541,
+            "rgb_exact": 541
+          },
+          "upright/top": {
+            "pixels": 230,
+            "rgb_exact": 229
+          }
+        },
+        "mismatches": [
+          {
+            "actual": [
+              0,
+              0,
+              0,
+              255
+            ],
+            "expected": [
+              222,
+              110,
+              131,
+              255
+            ],
+            "face": "top",
+            "hits": 1,
+            "object": "upright",
+            "texel_boundary_distance": 0.0002657602571050077,
+            "uv": [
+              0.9999667799678619,
+              0.624320036838513
+            ],
+            "x": 58,
+            "y": 33
+          }
+        ],
+        "negative_mismatch_counts": {
+          "farthest": 1028,
+          "flip_u": 2846,
+          "ignore_rotation": 2696,
+          "swap_uv": 2486
+        }
+      },
+      "status": "HOLD_ONE_RGB_EDGE_PIXEL",
+      "unique_fixture_count": 1
+    }
+  },
+  "edge": {
+    "run": 46395759677,
+    "job": 141769258118,
+    "conclusion": "failure",
+    "result": {
+      "baseline_png_exact": 4,
+      "cases": {
+        "CLIP": {
+          "assembly_0.png": {
+            "opaque": 2846,
+            "partial": 0,
+            "png_sha256": "08429c04e2bfadbdc81bfd6abc390c7a1ee0425429d51ec8eb33ef8da6cb8a1c",
+            "rgba_sha256": "1f2d171f233279385eb285188cb4c9cecfefbede23d72187cc8951eaf50ff5da",
+            "transparent": 13538
+          },
+          "assembly_1.png": {
+            "opaque": 2846,
+            "partial": 0,
+            "png_sha256": "08429c04e2bfadbdc81bfd6abc390c7a1ee0425429d51ec8eb33ef8da6cb8a1c",
+            "rgba_sha256": "1f2d171f233279385eb285188cb4c9cecfefbede23d72187cc8951eaf50ff5da",
+            "transparent": 13538
+          },
+          "plane_0.png": {
+            "flipped_mismatch": 4096,
+            "opaque": 4096,
+            "oracle_mismatch": 0,
+            "partial": 0,
+            "png_sha256": "0851cabca6855599ebd97fec78a959f90a4e03c96030d12afcab46b5474f151f",
+            "rgba_sha256": "4573ecb757a7c090101406b2a211f73ff9df0b62a3594aeae03ab916ae85081f",
+            "transparent": 12288
+          },
+          "plane_1.png": {
+            "flipped_mismatch": 4096,
+            "opaque": 4096,
+            "oracle_mismatch": 0,
+            "partial": 0,
+            "png_sha256": "0851cabca6855599ebd97fec78a959f90a4e03c96030d12afcab46b5474f151f",
+            "rgba_sha256": "4573ecb757a7c090101406b2a211f73ff9df0b62a3594aeae03ab916ae85081f",
+            "transparent": 12288
+          }
+        },
+        "EXTEND": {
+          "assembly_0.png": {
+            "opaque": 2846,
+            "partial": 0,
+            "png_sha256": "7dae48413c758f06e3a0312946d6744521d32833225f940e8ba2723a55b01546",
+            "rgba_sha256": "9cecd1b75070d29b3ab5d7332c7d1c8142fca04f0a4b7ed1acdbe01ae53fee8a",
+            "transparent": 13538
+          },
+          "assembly_1.png": {
+            "opaque": 2846,
+            "partial": 0,
+            "png_sha256": "7dae48413c758f06e3a0312946d6744521d32833225f940e8ba2723a55b01546",
+            "rgba_sha256": "9cecd1b75070d29b3ab5d7332c7d1c8142fca04f0a4b7ed1acdbe01ae53fee8a",
+            "transparent": 13538
+          },
+          "plane_0.png": {
+            "flipped_mismatch": 4096,
+            "opaque": 4096,
+            "oracle_mismatch": 0,
+            "partial": 0,
+            "png_sha256": "0851cabca6855599ebd97fec78a959f90a4e03c96030d12afcab46b5474f151f",
+            "rgba_sha256": "4573ecb757a7c090101406b2a211f73ff9df0b62a3594aeae03ab916ae85081f",
+            "transparent": 12288
+          },
+          "plane_1.png": {
+            "flipped_mismatch": 4096,
+            "opaque": 4096,
+            "oracle_mismatch": 0,
+            "partial": 0,
+            "png_sha256": "0851cabca6855599ebd97fec78a959f90a4e03c96030d12afcab46b5474f151f",
+            "rgba_sha256": "4573ecb757a7c090101406b2a211f73ff9df0b62a3594aeae03ab916ae85081f",
+            "transparent": 12288
+          }
+        }
+      },
+      "changes": [
+        {
+          "clip": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "extend": [
+            135,
+            17,
+            131,
+            255
+          ],
+          "x": 58,
+          "y": 33
+        }
+      ],
+      "device": {
+        "backend_type_get": "OPENGL",
+        "device_type_get": "SOFTWARE",
+        "renderer_get": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "vendor_get": "Mesa",
+        "version_get": "4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5"
+      },
+      "gate": "PARTIAL_READ_ONLY",
+      "limits": "Only texture extension differs in same procedural fixture; exact interpolation/CLIP implementation cause not proven. EXTEND not approved for Minecraft renderer.",
+      "minecraft_renders": 0,
+      "plane_png_exact": 2,
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "raw_rewritten": false,
+      "reports": {
+        "CLIP": {
+          "census": {
+            "alpha_mismatches": 0,
+            "hits_0": 13538,
+            "hits_1": 1801,
+            "hits_2": 909,
+            "hits_3": 136,
+            "near_texel_boundary": 9,
+            "occluded_pixels": 1045,
+            "occluded_rgb_exact": 1045,
+            "opaque": 2846,
+            "pixels": 16384,
+            "rgb_exact": 2845,
+            "stable_pixels": 2837,
+            "stable_rgb_exact": 2837
+          },
+          "expected_rgba_sha256": "4d55a3ede1f2889adf9bd8d82d3aa755014e88f9f32c25e3ceec128104f6569a",
+          "faces": {
+            "angled/front": {
+              "pixels": 400,
+              "rgb_exact": 400
+            },
+            "angled/right": {
+              "pixels": 84,
+              "rgb_exact": 84
+            },
+            "angled/top": {
+              "pixels": 314,
+              "rgb_exact": 314
+            },
+            "base/front": {
+              "pixels": 519,
+              "rgb_exact": 519
+            },
+            "base/right": {
+              "pixels": 202,
+              "rgb_exact": 202
+            },
+            "base/top": {
+              "pixels": 334,
+              "rgb_exact": 334
+            },
+            "upright/front": {
+              "pixels": 222,
+              "rgb_exact": 222
+            },
+            "upright/right": {
+              "pixels": 541,
+              "rgb_exact": 541
+            },
+            "upright/top": {
+              "pixels": 230,
+              "rgb_exact": 229
+            }
+          },
+          "mismatches": [
+            {
+              "actual": [
+                0,
+                0,
+                0,
+                255
+              ],
+              "expected": [
+                222,
+                110,
+                131,
+                255
+              ],
+              "face": "top",
+              "hits": 1,
+              "object": "upright",
+              "texel_boundary_distance": 0.0002657602571050077,
+              "uv": [
+                0.9999667799678619,
+                0.624320036838513
+              ],
+              "x": 58,
+              "y": 33
+            }
+          ],
+          "negative_mismatch_counts": {
+            "farthest": 1028,
+            "flip_u": 2846,
+            "ignore_rotation": 2696,
+            "swap_uv": 2486
+          }
+        },
+        "EXTEND": {
+          "census": {
+            "alpha_mismatches": 0,
+            "hits_0": 13538,
+            "hits_1": 1801,
+            "hits_2": 909,
+            "hits_3": 136,
+            "near_texel_boundary": 9,
+            "occluded_pixels": 1045,
+            "occluded_rgb_exact": 1045,
+            "opaque": 2846,
+            "pixels": 16384,
+            "rgb_exact": 2845,
+            "stable_pixels": 2837,
+            "stable_rgb_exact": 2837
+          },
+          "expected_rgba_sha256": "4d55a3ede1f2889adf9bd8d82d3aa755014e88f9f32c25e3ceec128104f6569a",
+          "faces": {
+            "angled/front": {
+              "pixels": 400,
+              "rgb_exact": 400
+            },
+            "angled/right": {
+              "pixels": 84,
+              "rgb_exact": 84
+            },
+            "angled/top": {
+              "pixels": 314,
+              "rgb_exact": 314
+            },
+            "base/front": {
+              "pixels": 519,
+              "rgb_exact": 519
+            },
+            "base/right": {
+              "pixels": 202,
+              "rgb_exact": 202
+            },
+            "base/top": {
+              "pixels": 334,
+              "rgb_exact": 334
+            },
+            "upright/front": {
+              "pixels": 222,
+              "rgb_exact": 222
+            },
+            "upright/right": {
+              "pixels": 541,
+              "rgb_exact": 541
+            },
+            "upright/top": {
+              "pixels": 230,
+              "rgb_exact": 229
+            }
+          },
+          "mismatches": [
+            {
+              "actual": [
+                135,
+                17,
+                131,
+                255
+              ],
+              "expected": [
+                222,
+                110,
+                131,
+                255
+              ],
+              "face": "top",
+              "hits": 1,
+              "object": "upright",
+              "texel_boundary_distance": 0.0002657602571050077,
+              "uv": [
+                0.9999667799678619,
+                0.624320036838513
+              ],
+              "x": 58,
+              "y": 33
+            }
+          ],
+          "negative_mismatch_counts": {
+            "farthest": 1028,
+            "flip_u": 2846,
+            "ignore_rotation": 2696,
+            "swap_uv": 2485
+          }
+        }
+      },
+      "status": "HOLD_EXTENSION_INTERVENTION",
+      "synthetic_renders": 8
+    },
+    "code": {
+      "renderer": "c325804812c6be2346cc2e0eba3ebe53f2cc587a",
+      "audit": "f609332e57198c9129c37fe87b2a7ba3457aed49",
+      "workflow": "5d4f2d7a4530fa34abfe9dfa71c48511eee082bb"
+    }
+  },
+  "local_direct_readback": {
+    "artifact": 15367840761,
+    "zip_sha256": "fdf09771bc7e2f774e833047a942db2a708914e226a3d8fa35e6f9ad6d3a364f",
+    "crc": "PASS",
+    "members": 15,
+    "png_hash_matches": 8,
+    "rgba_hash_matches": 8,
+    "assembly_pairs": 2,
+    "assembly_pair_changes": [
+      1,
+      1
+    ],
+    "plane_pairs": 2,
+    "plane_pair_changes": [
+      0,
+      0
+    ],
+    "expected_source_texel": [
+      7,
+      3
+    ],
+    "extend_source_texel": [
+      4,
+      0
+    ],
+    "extend_color_unique_in_texture": true,
+    "coordinate_system": "zero-based upper-left texel",
+    "actual_clip": [
+      0,
+      0,
+      0,
+      255
+    ],
+    "actual_extend": [
+      135,
+      17,
+      131,
+      255
+    ],
+    "expected": [
+      222,
+      110,
+      131,
+      255
+    ]
+  },
+  "alpha_test": {
+    "commit": "c519eb57fa603b9036ec215db7f557fecb957584",
+    "run": 46396402793,
+    "jobs_at_review": [
+      {
+        "id": 141771402811,
+        "name": "alpha",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "code": {
+      "renderer": "e930bad4047487b57e77b2bd2b63fe5d4f1bdc3f",
+      "audit": "4858df2181d9240313abbfffc49585c7ede28791",
+      "workflow": "a6d03ff5f1e83282550b06ca8e94be4ba5a193a2"
+    },
+    "planned_cases": [
+      "blend",
+      "binary",
+      "over_opaque"
+    ],
+    "planned_renders": 6,
+    "acceptance": "alpha exact; visible RGB max absolute channel error <=1 (predeclared 8-bit quantization); repeat raw PNG and RGBA exact; alpha=0 RGB diagnostic only"
+  },
+  "decision": "EXTEND removes black but still incorrect source texel; no correction approval. Exact cause unverified. Keep prior CLIP and strict HOLD. Next diagnostic UV emission/readback at suspect sample and raster coverage/triangle interpolation.",
+  "limits": [
+    "합성 1개 형상/카메라. 출력 8개는 반복/대조 표본.",
+    "CLIP과 EXTEND 변경이 한 픽셀에 영향을 준 것은 실제 관측. 잘못된 texel을 가져온 내부 원인은 아직 증명하지 못함.",
+    "알파 시험은 등록 및 코드 구현, 기록 시 실제 Job 상태에 따라 결과 미확정. 신규 게임 원본 렌더 0.",
+    "현재 합성 렌더만 사용. 기존 128 HOLD, 권리/장기 복구 위치, 엄격 환경 HOLD 유지. main/운영 DB 불변."
+  ],
+  "P01": "PASS",
+  "P02": "PASS_PREFLIGHT_ONLY",
+  "P03": "PARTIAL",
+  "P04": "PASS_PREFLIGHT_ONLY",
+  "P05": "PARTIAL_READ_ONLY",
+  "P06": "NOT_EXECUTED",
+  "research_11B": "BLOCKED"
+}

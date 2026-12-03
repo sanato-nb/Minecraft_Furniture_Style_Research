@@ -1,0 +1,31 @@
+name: VAN-001 execution plan census
+on:
+  pull_request:
+    paths:
+      - 'scripts/vanilla_presurvey/van001_plan_census.py'
+      - '.github/workflows/van001-plan-census.yml'
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reconcile scope and enumerate planning subunits
+        env:
+          PYTHONPATH: src
+        run: python scripts/vanilla_presurvey/van001_plan_census.py --out "$RUNNER_TEMP/van001-plan"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: van001-plan-census
+          path: ${{ runner.temp }}/van001-plan/*.json*
+          retention-days: 30

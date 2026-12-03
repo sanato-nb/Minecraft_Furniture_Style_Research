@@ -1,0 +1,717 @@
+{
+  "gate_contract_commit": "e196e155b3a3eeecb2f96cda2df615ef5af1f387",
+  "gate_contract_blob": "ae1ffee3c1f5442789712c5d25ceb1c55e0c8f83",
+  "criteria": [
+    {
+      "id": "G01",
+      "status": "MET",
+      "detail": "19/19 pinned Git blobs, 14/14 area map, 16 fixed IDs"
+    },
+    {
+      "id": "G02",
+      "status": "MET",
+      "detail": "16/16 bounded design evidence rows accepted; original 7 PASS/9 PARTIAL unchanged; no FAIL/HOLD"
+    },
+    {
+      "id": "G03",
+      "status": "MET",
+      "detail": "four prior run logs match permanent evidence; H-B01/02 bounded H-B03 and D-R01~03 regression, 10/10 probes"
+    },
+    {
+      "id": "G04",
+      "status": "MET",
+      "detail": "historical baseline compare only 45 added paths, 8/8 executable/area/workflow blobs equal tested commit; independent audit and compatibility confirmed"
+    },
+    {
+      "id": "G05",
+      "status": "MET",
+      "detail": "9/9 future gate groups retained NOT_VERIFIED; no operational or research approval"
+    }
+  ],
+  "original_gate": {
+    "version": "1.0",
+    "quality": "PARTIAL",
+    "closure": "CLOSED_PARTIAL",
+    "counts": {
+      "FAIL": 0,
+      "HOLD": 0,
+      "PARTIAL": 9,
+      "PASS": 7
+    },
+    "approval": "WITHHELD"
+  },
+  "design_gate": {
+    "version": "1.1",
+    "decision": "DESIGN_APPROVED_BOUNDED",
+    "accepted_design_evidence": 16,
+    "required_design_evidence": 16,
+    "known_scope_blockers": "NONE_REMAINING_IN_REVIEWED_FIXTURE_BOUNDARY",
+    "not_full_validation": true
+  },
+  "operation_gate": "NOT_APPROVED",
+  "research_gate": "NOT_APPROVED",
+  "next_stage_authorization": "VANILLA_SOURCE_PRESURVEY_ONLY",
+  "production_migration": "NOT_PERFORMED",
+  "pins": [
+    {
+      "path": "docs/research_governance/PROJECT_AGREEMENTS_2026-11-27_FULL.md",
+      "expected": "a290568e80060aaa44e769abe3808ad53f649fc7",
+      "actual": "a290568e80060aaa44e769abe3808ad53f649fc7",
+      "match": true
+    },
+    {
+      "path": "docs/research_governance/RESEARCH_CONTRACT_V0_6_RECONSTRUCTED.md",
+      "expected": "f50f148dde45bcf18d3bd4908233abf52e29ede5",
+      "actual": "f50f148dde45bcf18d3bd4908233abf52e29ede5",
+      "match": true
+    },
+    {
+      "path": "docs/research_governance/DATA_SPEC_V0_2_RECONSTRUCTED.md",
+      "expected": "73d8f6a9b905c953a8d6d6928e58c3f9dbc7bbfe",
+      "actual": "73d8f6a9b905c953a8d6d6928e58c3f9dbc7bbfe",
+      "match": true
+    },
+    {
+      "path": "project/audits/research_quality/RQ001/DB_DESIGN_HANDOFF.md",
+      "expected": "929f769797c1484efc4ea1e29a54f6a9df082f72",
+      "actual": "929f769797c1484efc4ea1e29a54f6a9df082f72",
+      "match": true
+    },
+    {
+      "path": "project/audits/research_quality/RQ001/RQ001_FINAL_REPORT.md",
+      "expected": "e84270afe220b1bba7f1e015e7cf6755dcfe2d77",
+      "actual": "e84270afe220b1bba7f1e015e7cf6755dcfe2d77",
+      "match": true
+    },
+    {
+      "path": "project/audits/research_quality/RQ001/G_areas.json",
+      "expected": "7c9c1105ae52cabbed496b895651af9d999d2dba",
+      "actual": "7c9c1105ae52cabbed496b895651af9d999d2dba",
+      "match": true
+    },
+    {
+      "path": "src/mcfr/research_schema.sql",
+      "expected": "1ca11acb007dda3c0b73c6801f9dffa91ea818d7",
+      "actual": "1ca11acb007dda3c0b73c6801f9dffa91ea818d7",
+      "match": true
+    },
+    {
+      "path": "src/mcfr/research_schema_v2.sql",
+      "expected": "5a7e31c4f8343b044ceae383406eade43f7c386f",
+      "actual": "5a7e31c4f8343b044ceae383406eade43f7c386f",
+      "match": true
+    },
+    {
+      "path": "src/mcfr/research_schema_v3.sql",
+      "expected": "325570dfa64ba015db8a6b8a4594537ed11d9ee7",
+      "actual": "325570dfa64ba015db8a6b8a4594537ed11d9ee7",
+      "match": true
+    },
+    {
+      "path": "src/mcfr/research_schema_v4.sql",
+      "expected": "28fad279a5768a82839814ed42f208022fd9de3c",
+      "actual": "28fad279a5768a82839814ed42f208022fd9de3c",
+      "match": true
+    },
+    {
+      "path": "src/mcfr/research_db.py",
+      "expected": "abb538572540bcd93928f05615e879d6446a9e97",
+      "actual": "abb538572540bcd93928f05615e879d6446a9e97",
+      "match": true
+    },
+    {
+      "path": "src/mcfr/research_engine.py",
+      "expected": "39f4a8466fae3753da3172cf6f6a371b2bc0300f",
+      "actual": "39f4a8466fae3753da3172cf6f6a371b2bc0300f",
+      "match": true
+    },
+    {
+      "path": "src/mcfr/source_jobs.py",
+      "expected": "d42589520e6637700233ac3b6d770130a1ee6ae3",
+      "actual": "d42589520e6637700233ac3b6d770130a1ee6ae3",
+      "match": true
+    },
+    {
+      "path": "src/mcfr/ai_review.py",
+      "expected": "4f5f55c4f7a075b1f833aa495e1f752819880bda",
+      "actual": "4f5f55c4f7a075b1f833aa495e1f752819880bda",
+      "match": true
+    },
+    {
+      "path": "src/mcfr/cross_research.py",
+      "expected": "fc05b37a6939471dd1d6de23a3850939f352d6b4",
+      "actual": "fc05b37a6939471dd1d6de23a3850939f352d6b4",
+      "match": true
+    },
+    {
+      "path": "project/RESEARCH_WORKFLOW.md",
+      "expected": "e96d0e2cb4bed0d4b6809f2eb5d3ab1d3c178070",
+      "actual": "e96d0e2cb4bed0d4b6809f2eb5d3ab1d3c178070",
+      "match": true
+    },
+    {
+      "path": "project/audits/research_quality/RQ001/E_FINAL_EVIDENCE.json",
+      "expected": "19a6d42dac2d27784126f267ba00191db8ec80e2",
+      "actual": "19a6d42dac2d27784126f267ba00191db8ec80e2",
+      "match": true
+    },
+    {
+      "path": "project/audits/research_quality/RQ001/HI_FINAL_EVIDENCE.json",
+      "expected": "8c37973579d937d933a15dad5ca7bbeb2c6079bb",
+      "actual": "8c37973579d937d933a15dad5ca7bbeb2c6079bb",
+      "match": true
+    },
+    {
+      "path": "project/audits/tv001/TV001_CORRECTION_FINAL_EVIDENCE_2026-11-28.json",
+      "expected": "91518ca5492bd452b387d8dfe26ceb1ad18756cd",
+      "actual": "91518ca5492bd452b387d8dfe26ceb1ad18756cd",
+      "match": true
+    }
+  ],
+  "tested_commit": "7b9ecdd08622dfec21d28c932c07857322ab7223",
+  "code_blob_checks": [
+    {
+      "path": "project/design/research_db/DBD001/scope_lock.json",
+      "current_blob": "882b65e0704679a1d84f7287df8af1a77093679c",
+      "tested_blob": "882b65e0704679a1d84f7287df8af1a77093679c",
+      "match": true
+    },
+    {
+      "path": "project/design/research_db/DBD001/schema_proposal.sql",
+      "current_blob": "1bd4128277c5d4e8e7b410998b722770c0e86974",
+      "tested_blob": "1bd4128277c5d4e8e7b410998b722770c0e86974",
+      "match": true
+    },
+    {
+      "path": "project/design/research_db/DBD001/design_contract.py",
+      "current_blob": "87a914f614bea29cc9511ffe4a5ed3fce2b5f7b4",
+      "tested_blob": "87a914f614bea29cc9511ffe4a5ed3fce2b5f7b4",
+      "match": true
+    },
+    {
+      "path": "project/design/research_db/DBD001/design_tests.py",
+      "current_blob": "840c64ba3ffdabd87cb99320fb986406ecdcae88",
+      "tested_blob": "840c64ba3ffdabd87cb99320fb986406ecdcae88",
+      "match": true
+    },
+    {
+      "path": "project/design/research_db/DBD001/fixture_oracle.py",
+      "current_blob": "2a04f7a267761c617a7148300298c7a693ab5239",
+      "tested_blob": "2a04f7a267761c617a7148300298c7a693ab5239",
+      "match": true
+    },
+    {
+      "path": "project/design/research_db/DBD001/final_review_check.py",
+      "current_blob": "58d683230d8d233faee0555d48b080e5a7a4c510",
+      "tested_blob": "58d683230d8d233faee0555d48b080e5a7a4c510",
+      "match": true
+    },
+    {
+      "path": "project/design/research_db/DBD001/area_map.json",
+      "current_blob": "ddab04547ec52c2738beff822b8723e03912a09d",
+      "tested_blob": "ddab04547ec52c2738beff822b8723e03912a09d",
+      "match": true
+    },
+    {
+      "path": ".github/workflows/dbd001-design-validation.yml",
+      "current_blob": "c8c5e18947354aea8740b58948ea6bd1be9a7c5b",
+      "tested_blob": "c8c5e18947354aea8740b58948ea6bd1be9a7c5b",
+      "match": true
+    }
+  ],
+  "baseline": {
+    "base": "22e0033f39931aa8cf3699e5affd3139da700d8d",
+    "compared_head": "e196e155b3a3eeecb2f96cda2df615ef5af1f387",
+    "added": 45,
+    "modified_or_deleted": 0,
+    "method": "GitHub compare, 45 returned paths, below 300 cap; not new recursive tree enumeration"
+  },
+  "audits": [
+    {
+      "run": 46165694545,
+      "job": 141042605558,
+      "commit": "35c30331cf2759c09ff04037762fe689e327d8d2",
+      "conclusion": "success",
+      "tests": 16,
+      "probe_count": 0,
+      "matched": true
+    },
+    {
+      "run": 46165780620,
+      "job": 141042864071,
+      "commit": "46ceacc8f43127a91b9aeca12b70a43756775a4a",
+      "conclusion": "success",
+      "tests": 16,
+      "probe_count": 0,
+      "matched": true
+    },
+    {
+      "run": 46209650730,
+      "job": 141180249999,
+      "commit": "c50dd778f9e60dd4a8e19c48e548c46699f08366",
+      "conclusion": "failure",
+      "tests": 16,
+      "probe_count": 9,
+      "matched": true
+    },
+    {
+      "run": 46209735212,
+      "job": 141180518997,
+      "commit": "7b9ecdd08622dfec21d28c932c07857322ab7223",
+      "conclusion": "success",
+      "tests": 16,
+      "probe_count": 10,
+      "matched": true
+    }
+  ],
+  "reviewRows": [
+    {
+      "id": "T01",
+      "original_verdict": "PASS",
+      "design_evidence": "ACCEPTED_BOUNDED",
+      "criterion": "기존 8개 테이블·DDL·등록 기능과 기존 행 보존",
+      "actual_detail": {
+        "existing_tables": 8,
+        "unchanged_rows": {
+          "ai_review": 0,
+          "asset": 25387,
+          "release": 4,
+          "research_execution": 0,
+          "research_run": 0,
+          "source_checkpoint": 0,
+          "source_job": 0,
+          "upstream_observation": 0
+        }
+      },
+      "original_limit": null,
+      "probes": [],
+      "future_gate_ids": []
+    },
+    {
+      "id": "T02",
+      "original_verdict": "PASS",
+      "design_evidence": "ACCEPTED_BOUNDED",
+      "criterion": "고정 25,387 카탈로그 임시 재현 및 중복 등록 0",
+      "actual_detail": {
+        "initial": {
+          "assets_added": 25387,
+          "assets_added_by_release": {
+            "another-furniture-4.0.3-git": 2994,
+            "handcrafted-4.0.3-git": 13626,
+            "macaws-furniture-3.4.2-fabric": 3999,
+            "minecraft-java-1.21.11-git": 4768
+          }
+        },
+        "repeat": {
+          "assets_added": 0,
+          "assets_added_by_release": {
+            "another-furniture-4.0.3-git": 0,
+            "handcrafted-4.0.3-git": 0,
+            "macaws-furniture-3.4.2-fabric": 0,
+            "minecraft-java-1.21.11-git": 0
+          }
+        }
+      },
+      "original_limit": null,
+      "probes": [],
+      "future_gate_ids": []
+    },
+    {
+      "id": "T03",
+      "original_verdict": "PASS",
+      "design_evidence": "ACCEPTED_BOUNDED",
+      "criterion": "버전/원본 식별과 해시 충돌·교차 경로 차단",
+      "actual_detail": "version distinct; conflicting existing key/digest and cross-catalog path blocked by guard",
+      "original_limit": null,
+      "probes": [],
+      "future_gate_ids": []
+    },
+    {
+      "id": "T04",
+      "original_verdict": "PARTIAL",
+      "design_evidence": "ACCEPTED_BOUNDED",
+      "criterion": "범위 잠금·실행 입력·체크포인트 순서·불변·동일 트랜잭션의 커밋/롤백/재열기",
+      "actual_detail": "locked scope, checkpoint and D-R01 input identity controls",
+      "original_limit": "local transaction fixture; cross-job restart and full execution writer not implemented",
+      "probes": [
+        "D-R01",
+        "D-R01-atomic"
+      ],
+      "future_gate_ids": [
+        "O01"
+      ]
+    },
+    {
+      "id": "T05",
+      "original_verdict": "PASS",
+      "design_evidence": "ACCEPTED_BOUNDED",
+      "criterion": "합성 원본 SHA·상속·요소·면·좌표 원본/계산 분리",
+      "actual_detail": "actual synthetic source SHA, parent, pointer, elements/faces, coordinate mutation checked",
+      "original_limit": null,
+      "probes": [],
+      "future_gate_ids": []
+    },
+    {
+      "id": "T06",
+      "original_verdict": "PARTIAL",
+      "design_evidence": "ACCEPTED_BOUNDED",
+      "criterion": "합성 PNG 프레임 해시·순서 있는 UV·반전·미해결 기록",
+      "actual_detail": "asymmetric PNG, exact ordered fixture UV corners, mirrored UV rejection and frame hash verified",
+      "original_limit": "asymmetric fixture UV ordering and sampling verified; Minecraft UV-lock and other transforms remain unverified",
+      "probes": [],
+      "future_gate_ids": [
+        "R01"
+      ]
+    },
+    {
+      "id": "T07",
+      "original_verdict": "PARTIAL",
+      "design_evidence": "ACCEPTED_BOUNDED",
+      "criterion": "제한 상태 조건·옵션·참조 누락/순환·적용 행",
+      "actual_detail": "scoped namespace, alias cycle/missing, nested OR, weighted options, missing model and application coverage verified",
+      "original_limit": "bounded multipart and variant predicate fixtures; full variant selection and complete game resolver not verified",
+      "probes": [],
+      "future_gate_ids": [
+        "R02"
+      ]
+    },
+    {
+      "id": "T08",
+      "original_verdict": "PARTIAL",
+      "design_evidence": "ACCEPTED_BOUNDED",
+      "criterion": "계획과 출력 결합·PNG 디코딩/크기·입력 신원·생성/정확성 별도 판정",
+      "actual_detail": "PNG decode and size, render provenance and D-R02 assessment boundary",
+      "original_limit": "render/result provenance fixture verified; report assertion is not independent visual accuracy",
+      "probes": [
+        "D-R02-not-png",
+        "D-R02-wrong-size",
+        "D-R02-truncated",
+        "D-R02-snapshot"
+      ],
+      "future_gate_ids": [
+        "R03"
+      ]
+    },
+    {
+      "id": "T09",
+      "original_verdict": "PASS",
+      "design_evidence": "ACCEPTED_BOUNDED",
+      "criterion": "UNKNOWN과 객관 구조 독립 및 잘못된 확정 차단",
+      "actual_detail": "UNKNOWN independent of geometry; invalid confirmation rejected",
+      "original_limit": null,
+      "probes": [],
+      "future_gate_ids": []
+    },
+    {
+      "id": "T10",
+      "original_verdict": "PARTIAL",
+      "design_evidence": "ACCEPTED_BOUNDED",
+      "criterion": "합성 원본 기반 치수·비율·단위 및 잘못된 수치 차단",
+      "actual_detail": "two independent synthetic model dimensions and comparable-unit difference; consistent but incorrect ratio rejected",
+      "original_limit": "source-derived dimensional comparison verified; broader style metrics not independently verified",
+      "probes": [],
+      "future_gate_ids": [
+        "R04"
+      ]
+    },
+    {
+      "id": "T11",
+      "original_verdict": "PARTIAL",
+      "design_evidence": "ACCEPTED_BOUNDED",
+      "criterion": "합성 사례 2개·승인 manifest·조건·반례·변경 방지 및 공개 근거 연결",
+      "actual_detail": "two distinct scoped source model bodies, approval manifest, unrelated support, counterexample, cycle and changed step controls",
+      "original_limit": "two distinct scoped source fixtures and approval manifest verified; actual independent research evidence and production approval transitions not validated",
+      "probes": [
+        "D-R03-absent",
+        "D-R03-missing-proof"
+      ],
+      "future_gate_ids": [
+        "O02",
+        "R05"
+      ]
+    },
+    {
+      "id": "T12",
+      "original_verdict": "PASS",
+      "design_evidence": "ACCEPTED_BOUNDED",
+      "criterion": "4상태·분모·최신 실행 선택·교차 task/오래된 PASS 차단",
+      "actual_detail": "four verdicts, denominator, latest locked task attempt including zero-result retry, cross-task rejection and stale PASS rejection",
+      "original_limit": null,
+      "probes": [
+        "D-R01"
+      ],
+      "future_gate_ids": []
+    },
+    {
+      "id": "T13",
+      "original_verdict": "PARTIAL",
+      "design_evidence": "ACCEPTED_BOUNDED",
+      "criterion": "검색 근거 필터·후보 구분·내부 조회/공개 메타데이터 분리·권리와 자유문 차단",
+      "actual_detail": "revision/unit/source/approval, missing group, unfinished attempt, counterexample and evidence corruption controls",
+      "original_limit": "fixture allowlist, scoped source hash and rights filtering verified; production identity/permission enforcement not integrated",
+      "probes": [
+        "D-R01",
+        "D-R02-not-png",
+        "D-R02-wrong-size",
+        "D-R02-truncated",
+        "D-R03-absent",
+        "D-R03-fields",
+        "D-R03-unknown",
+        "D-R03-missing-proof"
+      ],
+      "future_gate_ids": [
+        "O02"
+      ]
+    },
+    {
+      "id": "T14",
+      "original_verdict": "PARTIAL",
+      "design_evidence": "ACCEPTED_BOUNDED",
+      "criterion": "합성 CSV 결함 격리·원본/파생/승인 연결 및 중복 경로 보존",
+      "actual_detail": "two synthetic malformed CSV fixtures quarantined; exact source blob and corrected derivative/approval binding checked; duplicate paths preserved",
+      "original_limit": "synthetic transformation approval verified; actual historical CSV correction and production import runner not performed",
+      "probes": [],
+      "future_gate_ids": [
+        "O03"
+      ]
+    },
+    {
+      "id": "T15",
+      "original_verdict": "PASS",
+      "design_evidence": "ACCEPTED_BOUNDED",
+      "criterion": "임시 복제 DDL 적용·재적용 거절·실패 원자 롤백",
+      "actual_detail": "reapplication rejected atomically; partial DDL rolled back; source unchanged",
+      "original_limit": null,
+      "probes": [],
+      "future_gate_ids": []
+    },
+    {
+      "id": "T16",
+      "original_verdict": "PARTIAL",
+      "design_evidence": "ACCEPTED_BOUNDED",
+      "criterion": "로컬 복원 논리 행 해시·FK·실물 해시·누락/변조/만료 검출",
+      "actual_detail": "local restore manifest including all table row digests, FK, checkpoint, modified row and missing/tampered/expired evidence rejection verified",
+      "original_limit": "local manifest and simulated expiry verified; real external archive retention and cross-job restore not exercised",
+      "probes": [],
+      "future_gate_ids": [
+        "O04"
+      ]
+    }
+  ],
+  "probes": {
+    "D-R01": true,
+    "D-R01-atomic": true,
+    "D-R02-not-png": true,
+    "D-R02-wrong-size": true,
+    "D-R02-truncated": true,
+    "D-R02-snapshot": true,
+    "D-R03-absent": true,
+    "D-R03-fields": true,
+    "D-R03-unknown": true,
+    "D-R03-missing-proof": true
+  },
+  "future_gates": [
+    {
+      "id": "O01",
+      "gate": "OPERATION",
+      "tests": [
+        "T04"
+      ],
+      "requirement": "실제 운영 writer 및 cross-job 재개",
+      "acceptance": "두 별도 Job에서 고정 입력·코드·설정·결과 체크포인트 복원, 중복 0 및 중단/롤백 검증",
+      "blocking_before": "실행 재개 기능 운영 승인 전",
+      "state": "NOT_VERIFIED",
+      "separate_scope_and_plan_required": true
+    },
+    {
+      "id": "O02",
+      "gate": "OPERATION",
+      "tests": [
+        "T11",
+        "T13"
+      ],
+      "requirement": "실제 인증·권한·검수 승인·공개 정책",
+      "acceptance": "실제 호출자/역할별 허용·거절, 권리 실물 및 승인 이력, 민감정보 검사와 유효한 재사용 검색",
+      "blocking_before": "운영 검색/외부 공개/기법 확정 전",
+      "state": "NOT_VERIFIED",
+      "separate_scope_and_plan_required": true
+    },
+    {
+      "id": "O03",
+      "gate": "OPERATION",
+      "tests": [
+        "T14"
+      ],
+      "requirement": "실제 역사 CSV 정규화 및 이관",
+      "acceptance": "두 결함 원본 불변·파생 SHA·변환 및 승인 추적, 대상 전수 행 검수, 복제 이관·rollback",
+      "blocking_before": "역사 자료 운영 이관 전",
+      "state": "NOT_VERIFIED",
+      "separate_scope_and_plan_required": true
+    },
+    {
+      "id": "O04",
+      "gate": "OPERATION",
+      "tests": [
+        "T16"
+      ],
+      "requirement": "외부 장기 보존 및 cross-job 복원",
+      "acceptance": "적법한 보존 위치 실제 복구, 만료/누락 처리, manifest와 원본·코드·설정 및 전체 DB 무결성 검증",
+      "blocking_before": "운영 저장소 승인 전",
+      "state": "NOT_VERIFIED",
+      "separate_scope_and_plan_required": true
+    },
+    {
+      "id": "R01",
+      "gate": "RESEARCH",
+      "tests": [
+        "T06"
+      ],
+      "requirement": "실제 UV/회전/프레임 정확성",
+      "acceptance": "잠긴 원본의 모든 필수 UV 변환을 독립 기준과 대조, 미지원 명시",
+      "blocking_before": "해당 연구의 UV 승인 전",
+      "state": "NOT_VERIFIED",
+      "separate_scope_and_plan_required": true
+    },
+    {
+      "id": "R02",
+      "gate": "RESEARCH",
+      "tests": [
+        "T07"
+      ],
+      "requirement": "실제 상태 선택·가중 옵션·참조 해석",
+      "acceptance": "대상 버전의 잠긴 상태 분모 및 기대값 독립 비교",
+      "blocking_before": "해당 연구의 상태 승인 전",
+      "state": "NOT_VERIFIED",
+      "separate_scope_and_plan_required": true
+    },
+    {
+      "id": "R03",
+      "gate": "RESEARCH",
+      "tests": [
+        "T08"
+      ],
+      "requirement": "실제 렌더 형상·UV·상태 시각 정확성",
+      "acceptance": "생성 수와 독립 정확성 통과 수 분리, 고정 이미지/면 기준 비교",
+      "blocking_before": "해당 렌더 결과 승인 전",
+      "state": "NOT_VERIFIED",
+      "separate_scope_and_plan_required": true
+    },
+    {
+      "id": "R04",
+      "gate": "RESEARCH",
+      "tests": [
+        "T10"
+      ],
+      "requirement": "실제 스타일·형태·대칭·복잡도 측정",
+      "acceptance": "고정 측정 방법/단위·대상·원본과 독립 기준 비교, 추론 구분",
+      "blocking_before": "해당 스타일 지식 승인 전",
+      "state": "NOT_VERIFIED",
+      "separate_scope_and_plan_required": true
+    },
+    {
+      "id": "R05",
+      "gate": "RESEARCH",
+      "tests": [
+        "T11"
+      ],
+      "requirement": "실제 독립 사례·기법 일반화",
+      "acceptance": "복수 독립 원본과 적용 조건·반례·신뢰도·검수 근거, 단일 사례 일반화 금지",
+      "blocking_before": "해당 기법 재사용 승인 전",
+      "state": "NOT_VERIFIED",
+      "separate_scope_and_plan_required": true
+    }
+  ],
+  "independent_summary": {
+    "closure": "CLOSED_PARTIAL",
+    "current_counts": {
+      "FAIL": 0,
+      "HOLD": 0,
+      "PARTIAL": 9,
+      "PASS": 7
+    },
+    "current_result_sha256": "6abfbf523c731030c16dc95cf7612b5d3dbbee3dc12f70585ada3bf0daf185cb",
+    "design_counts": {
+      "index": 11,
+      "table": 43,
+      "trigger": 39,
+      "view": 2
+    },
+    "design_quality": "PARTIAL",
+    "execution_status": "PASS",
+    "fixed_tests": 16,
+    "gate": "7-H",
+    "historical_ddl_sha256": "b33e357fedaf6b06d07693b94ce2a5a0e8bedac7ba8ebe1e949e3e67ee664802",
+    "historical_paths": 9,
+    "historical_rows": 366868,
+    "historical_tables": 134,
+    "historical_unique": 8,
+    "limits": "Physical historical DDL and row-count comparison; no semantic import or full game validation. Closure still requires reviewer disposition.",
+    "mapped_areas": 14,
+    "past_records": [
+      {
+        "commit": "2176903c4f4b30fa28cd3f11b70c12b388b9cb6a",
+        "counts": {
+          "FAIL": 0,
+          "HOLD": 0,
+          "PARTIAL": 11,
+          "PASS": 5
+        },
+        "run": 46155488364
+      },
+      {
+        "commit": "2b3881d7ac80e18549c0d12964b68b23eea1ad6f",
+        "counts": {
+          "FAIL": 0,
+          "HOLD": 0,
+          "PARTIAL": 10,
+          "PASS": 6
+        },
+        "run": 46157302810
+      },
+      {
+        "commit": "08d1afd3e489047fc4773af7b48f08d9b3e9068e",
+        "counts": {
+          "FAIL": 0,
+          "HOLD": 0,
+          "PARTIAL": 9,
+          "PASS": 7
+        },
+        "run": 46157953724
+      },
+      {
+        "commit": "ae0fc8cbb4242c96eb0b4ecedbe890891b978216",
+        "counts": {
+          "FAIL": 0,
+          "HOLD": 0,
+          "PARTIAL": 9,
+          "PASS": 7
+        },
+        "run": 46158304393
+      },
+      {
+        "commit": "25a93bb670bf31f3c87dca5419622e7a66ab1478",
+        "counts": {
+          "FAIL": 0,
+          "HOLD": 0,
+          "PARTIAL": 9,
+          "PASS": 7
+        },
+        "run": 46159077686
+      },
+      {
+        "commit": "04c7111e1f6b8a4834b06af38402b686d000dc3b",
+        "counts": {
+          "FAIL": 0,
+          "HOLD": 0,
+          "PARTIAL": 9,
+          "PASS": 7
+        },
+        "run": 46159601524
+      }
+    ],
+    "production_migration": "NOT_PERFORMED",
+    "scope_inputs": 19,
+    "semantic_validation": "NOT_PERFORMED"
+  },
+  "limitations": "기존 실제 Actions 4회 로그와 Git blob 대조를 현재 심사에서 수행; 신규 Actions 실행·ZIP 내부 검사 없음. 합성 시험 전용 설계 승인으로 실제 구현·전체 UV/상태/시각·보안·권리 및 역사 이관 미입증. 알려진 결함 범위의 심사이며 모든 잠재 결함 부재 보장 아님."
+}

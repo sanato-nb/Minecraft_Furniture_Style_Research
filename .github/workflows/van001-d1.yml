@@ -1,0 +1,31 @@
+name: VAN-001 P04-D1 special format and animation audit
+on:
+  pull_request:
+    paths:
+      - 'scripts/vanilla_presurvey/van001_d1.py'
+      - '.github/workflows/van001-d1.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - run: python -m pip install 'Pillow==11.3.0' 'pypng==0.20220715.0'
+      - name: Verify original hold denominators, paths and animation data
+        run: python scripts/vanilla_presurvey/van001_d1.py --out "$RUNNER_TEMP/van001-d1"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: van001-d1-metadata
+          path: ${{ runner.temp }}/van001-d1
+          retention-days: 30

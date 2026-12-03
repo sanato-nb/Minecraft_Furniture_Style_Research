@@ -1,0 +1,1034 @@
+{
+  "stage": "11-A P05-F 카메라 교정 후보 실물 감사",
+  "tested_head": "d6bae40b685e4df432631d373cc92a5b53858859",
+  "run": 46454524243,
+  "job": 141973730833,
+  "workflow_conclusion": "success",
+  "locks": {
+    "SCOPE_LOCK_V1.json": "f062658c88c404393befbe3cb7a796f6fb94a0f0",
+    "EXECUTION_PLAN_V1.json": "0a6fa978c55678680e84cceeb7fc70ba18a84521",
+    "PREFLIGHT_P05_STAGE_DIRECT_AUDIT.json": "237d73ec8d474f66317d1af124c1d151666e36e0",
+    "PREFLIGHT_P05_CAMERA_TEST_LOCK.md": "0bcb112a2f18d5aecd85ae7dad3a5bed93bab1d7"
+  },
+  "ci": {
+    "controls": [
+      "reversed_direction_rejected_by_orientation_check"
+    ],
+    "exact_modes": [],
+    "gate": "PARTIAL_READ_ONLY",
+    "limits": "Two camera parameterizations of same ideal basis. CPU capture and separate diagnostic shader not GPU vertex capture. No production change or UV tolerance waiver.",
+    "minecraft_renders": 0,
+    "rows": [
+      {
+        "camera_world": [
+          [
+            0.7071067690849304,
+            -0.40824830532073975,
+            0.5773502588272095,
+            2.886474847793579
+          ],
+          [
+            0.7071067690849304,
+            0.40824827551841736,
+            -0.5773502588272095,
+            -2.8870275020599365
+          ],
+          [
+            0,
+            0.8164965510368347,
+            0.5773502588272095,
+            2.886751174926758
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "center_rgba_sha256": "1fe1816535d2217c97f4c794a1b89d6676cf0f63777a83dcf28c88be9bf87635",
+        "counts": {
+          "alpha_mismatch": 0,
+          "cpu_color_diff": 0,
+          "cpu_face_diff": 0,
+          "observed_face_diff": 1,
+          "observed_uv_outside": 1,
+          "pixels": 16384,
+          "rgba_mismatch": 1
+        },
+        "details": [
+          {
+            "actual": [
+              0,
+              0,
+              0,
+              255
+            ],
+            "cpu": {
+              "face": [
+                "base",
+                "top"
+              ],
+              "rgba": [
+                164,
+                234,
+                77,
+                255
+              ],
+              "uv": [
+                0.7183952348173644,
+                0.000009853952281839323
+              ]
+            },
+            "ideal": {
+              "face": [
+                "base",
+                "top"
+              ],
+              "rgba": [
+                164,
+                234,
+                77,
+                255
+              ],
+              "uv": [
+                0.7183953565379558,
+                0.000009940956691983353
+              ]
+            },
+            "observed_face": [
+              "base",
+              "front"
+            ],
+            "observed_uv": [
+              0.718398928642273,
+              1.000024437904358
+            ],
+            "x": 59,
+            "y": 78
+          }
+        ],
+        "expected_sha256": "5ccc22fd520184a6ae114a6f2bd7a1fdb1534d50b76a5f5296d92931b02ce64f",
+        "files": {
+          "camera_analytic_euler_0_clip.png": "1dd9a32e25aa3759f1a4e5647198e8d6fecaeff5491fb3f378e1db7ff12b2593",
+          "camera_analytic_euler_0_uv.bin": "f64b8aa0d26db4cec33c124c20d13e9984b645b0666e9da561bfd4021eccdfb7",
+          "camera_analytic_euler_0_uv.exr": "6ac663015a25ac9d262c8fe66ba2dabfe6ec3f0700b544a71daa2f543e41db16"
+        },
+        "index": 0,
+        "mode": "analytic_euler",
+        "offset": -0.02
+      },
+      {
+        "camera_world": [
+          [
+            0.7071067690849304,
+            -0.40824830532073975,
+            0.5773502588272095,
+            2.886723518371582
+          ],
+          [
+            0.7071067690849304,
+            0.40824827551841736,
+            -0.5773502588272095,
+            -2.8867788314819336
+          ],
+          [
+            0,
+            0.8164965510368347,
+            0.5773502588272095,
+            2.886751174926758
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "center_rgba_sha256": "4455087142a8f0f2fa541106e62bfc3f9123cf450bb3ba0e66cb57fc7c08eb6b",
+        "counts": {
+          "alpha_mismatch": 0,
+          "cpu_color_diff": 0,
+          "cpu_face_diff": 0,
+          "observed_face_diff": 0,
+          "observed_uv_outside": 0,
+          "pixels": 16384,
+          "rgba_mismatch": 0
+        },
+        "details": [],
+        "expected_sha256": "4455087142a8f0f2fa541106e62bfc3f9123cf450bb3ba0e66cb57fc7c08eb6b",
+        "files": {
+          "camera_analytic_euler_1_clip.png": "1ef8b7559940242f286e5c07a0765f43b9b8ae9b1d36f8ea036b3dbadab9f805",
+          "camera_analytic_euler_1_uv.bin": "c5d14cedfcc7638580dc309fb74ecd25777ea0ceeb0f05c1bdb44efd544c5e90",
+          "camera_analytic_euler_1_uv.exr": "de830c713cb6635cac64be79922b20037655d7d4439d2f8b57264c72d3cc5d11"
+        },
+        "index": 1,
+        "mode": "analytic_euler",
+        "offset": -0.002
+      },
+      {
+        "camera_world": [
+          [
+            0.7071067690849304,
+            -0.40824830532073975,
+            0.5773502588272095,
+            2.886744260787964
+          ],
+          [
+            0.7071067690849304,
+            0.40824827551841736,
+            -0.5773502588272095,
+            -2.8867580890655518
+          ],
+          [
+            0,
+            0.8164965510368347,
+            0.5773502588272095,
+            2.886751174926758
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "center_rgba_sha256": "ec47363e65855580a9793806b636d934acd83828b70f44a3819f7ddf28d36eb9",
+        "counts": {
+          "alpha_mismatch": 0,
+          "cpu_color_diff": 0,
+          "cpu_face_diff": 0,
+          "observed_face_diff": 0,
+          "observed_uv_outside": 0,
+          "pixels": 16384,
+          "rgba_mismatch": 0
+        },
+        "details": [],
+        "expected_sha256": "ec47363e65855580a9793806b636d934acd83828b70f44a3819f7ddf28d36eb9",
+        "files": {
+          "camera_analytic_euler_2_clip.png": "43f89ce324c8f8a05b4426299c50f2e9451d6d130dfd214185efa864063d4c0d",
+          "camera_analytic_euler_2_uv.bin": "b47eba53483ec5610bd8e6351af31b37126c989d60087afb3903ba94dc58fef2",
+          "camera_analytic_euler_2_uv.exr": "71ae11d25df6f200cd31cd71a303ac31040a6c7539dc773505568bbc53c4dbd1"
+        },
+        "index": 2,
+        "mode": "analytic_euler",
+        "offset": -0.0005
+      },
+      {
+        "camera_world": [
+          [
+            0.7071067690849304,
+            -0.40824830532073975,
+            0.5773502588272095,
+            2.886751174926758
+          ],
+          [
+            0.7071067690849304,
+            0.40824827551841736,
+            -0.5773502588272095,
+            -2.886751174926758
+          ],
+          [
+            0,
+            0.8164965510368347,
+            0.5773502588272095,
+            2.886751174926758
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "center_rgba_sha256": "4d55a3ede1f2889adf9bd8d82d3aa755014e88f9f32c25e3ceec128104f6569a",
+        "counts": {
+          "alpha_mismatch": 0,
+          "cpu_color_diff": 0,
+          "cpu_face_diff": 0,
+          "observed_face_diff": 0,
+          "observed_uv_outside": 0,
+          "pixels": 16384,
+          "rgba_mismatch": 0
+        },
+        "details": [],
+        "expected_sha256": "4d55a3ede1f2889adf9bd8d82d3aa755014e88f9f32c25e3ceec128104f6569a",
+        "files": {
+          "camera_analytic_euler_3_clip.png": "d9d106a668a82af58bf7a4b195aaf30b7822a87df68d893975c3be2015e4ca7e",
+          "camera_analytic_euler_3_uv.bin": "d3fb920ca7f7414d46f1ee5621d2e129c4263545ceff94ea46dd89f1b7fbaa01",
+          "camera_analytic_euler_3_uv.exr": "6e8c1d2310d69817673a1234f76da78d4b2208e93c657cf284b98938a5f0baf2"
+        },
+        "index": 3,
+        "mode": "analytic_euler",
+        "offset": 0
+      },
+      {
+        "camera_world": [
+          [
+            0.7071067690849304,
+            -0.40824830532073975,
+            0.5773502588272095,
+            2.8867580890655518
+          ],
+          [
+            0.7071067690849304,
+            0.40824827551841736,
+            -0.5773502588272095,
+            -2.886744260787964
+          ],
+          [
+            0,
+            0.8164965510368347,
+            0.5773502588272095,
+            2.886751174926758
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "center_rgba_sha256": "1f2d171f233279385eb285188cb4c9cecfefbede23d72187cc8951eaf50ff5da",
+        "counts": {
+          "alpha_mismatch": 0,
+          "cpu_color_diff": 0,
+          "cpu_face_diff": 0,
+          "observed_face_diff": 1,
+          "observed_uv_outside": 1,
+          "pixels": 16384,
+          "rgba_mismatch": 1
+        },
+        "details": [
+          {
+            "actual": [
+              0,
+              0,
+              0,
+              255
+            ],
+            "cpu": {
+              "face": [
+                "upright",
+                "top"
+              ],
+              "rgba": [
+                222,
+                110,
+                131,
+                255
+              ],
+              "uv": [
+                0.9999903271724937,
+                0.6243345989546872
+              ]
+            },
+            "ideal": {
+              "face": [
+                "upright",
+                "top"
+              ],
+              "rgba": [
+                222,
+                110,
+                131,
+                255
+              ],
+              "uv": [
+                0.9999902702664791,
+                0.6243345880504351
+              ]
+            },
+            "observed_face": [
+              "upright",
+              "right"
+            ],
+            "observed_uv": [
+              0.6243308782577515,
+              1.0000029802322388
+            ],
+            "x": 58,
+            "y": 33
+          }
+        ],
+        "expected_sha256": "4d55a3ede1f2889adf9bd8d82d3aa755014e88f9f32c25e3ceec128104f6569a",
+        "files": {
+          "camera_analytic_euler_4_clip.png": "9671975d868c79c3b364ad4c2bebf4e21793f672a3578a1871f6036fc30c1b9d",
+          "camera_analytic_euler_4_uv.bin": "2ae1b3ee00d53f22482eff6be85fec8a9a36a51dc19bb1c391baa69c9b77cce6",
+          "camera_analytic_euler_4_uv.exr": "81fd397c1af146ba9b8a708b24487f117b139e379456f4c6ef9d6bd1848724e1"
+        },
+        "index": 4,
+        "mode": "analytic_euler",
+        "offset": 0.0005
+      },
+      {
+        "camera_world": [
+          [
+            0.7071067690849304,
+            -0.40824830532073975,
+            0.5773502588272095,
+            2.8867788314819336
+          ],
+          [
+            0.7071067690849304,
+            0.40824827551841736,
+            -0.5773502588272095,
+            -2.886723518371582
+          ],
+          [
+            0,
+            0.8164965510368347,
+            0.5773502588272095,
+            2.886751174926758
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "center_rgba_sha256": "9cbe4685f0a779b2119d3666740c97d1f37b1a6b0e701971cbfcd9cb5d4d647a",
+        "counts": {
+          "alpha_mismatch": 0,
+          "cpu_color_diff": 0,
+          "cpu_face_diff": 0,
+          "observed_face_diff": 0,
+          "observed_uv_outside": 0,
+          "pixels": 16384,
+          "rgba_mismatch": 0
+        },
+        "details": [],
+        "expected_sha256": "9cbe4685f0a779b2119d3666740c97d1f37b1a6b0e701971cbfcd9cb5d4d647a",
+        "files": {
+          "camera_analytic_euler_5_clip.png": "fa71915bf6d2627ad80cf79704a2a05932b986179f6fc5144df7b576dea8308d",
+          "camera_analytic_euler_5_uv.bin": "a320942d2c4a30be521066dceb5c857bbbda5e6ed0d4c0b1a795b32d8cb82523",
+          "camera_analytic_euler_5_uv.exr": "0f4fe88835530744eb3211464163558508680648f119546ed7057ef121d33041"
+        },
+        "index": 5,
+        "mode": "analytic_euler",
+        "offset": 0.002
+      },
+      {
+        "camera_world": [
+          [
+            0.7071067690849304,
+            -0.40824830532073975,
+            0.5773502588272095,
+            2.8870275020599365
+          ],
+          [
+            0.7071067690849304,
+            0.40824827551841736,
+            -0.5773502588272095,
+            -2.886474847793579
+          ],
+          [
+            0,
+            0.8164965510368347,
+            0.5773502588272095,
+            2.886751174926758
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "center_rgba_sha256": "923c42bc3d20d9df1276134870f54868174fd6a31a4d4636a9f19d3a3c08ae58",
+        "counts": {
+          "alpha_mismatch": 0,
+          "cpu_color_diff": 0,
+          "cpu_face_diff": 0,
+          "observed_face_diff": 0,
+          "observed_uv_outside": 0,
+          "pixels": 16384,
+          "rgba_mismatch": 0
+        },
+        "details": [],
+        "expected_sha256": "923c42bc3d20d9df1276134870f54868174fd6a31a4d4636a9f19d3a3c08ae58",
+        "files": {
+          "camera_analytic_euler_6_clip.png": "c53dbd8a600557a1ddeb9b3cf4932d9a9a15f152536e46cc281d0400fb8ab1da",
+          "camera_analytic_euler_6_uv.bin": "61362d3ee5d6b7767610df6aa85651f42cdca96adb59386fb0f67fbb44704aef",
+          "camera_analytic_euler_6_uv.exr": "c6d6c764d505282b68a709fac6e31b25e057d94defafdd2cdde600e6c4163ed5"
+        },
+        "index": 6,
+        "mode": "analytic_euler",
+        "offset": 0.02
+      },
+      {
+        "camera_world": [
+          [
+            0.7071067690849304,
+            -0.40824830532073975,
+            0.5773502588272095,
+            2.886474847793579
+          ],
+          [
+            0.7071067690849304,
+            0.40824830532073975,
+            -0.5773502588272095,
+            -2.8870275020599365
+          ],
+          [
+            -5.487848397933703e-9,
+            0.8164965510368347,
+            0.5773503184318542,
+            2.886751174926758
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "center_rgba_sha256": "1fe1816535d2217c97f4c794a1b89d6676cf0f63777a83dcf28c88be9bf87635",
+        "counts": {
+          "alpha_mismatch": 0,
+          "cpu_color_diff": 0,
+          "cpu_face_diff": 0,
+          "observed_face_diff": 1,
+          "observed_uv_outside": 1,
+          "pixels": 16384,
+          "rgba_mismatch": 1
+        },
+        "details": [
+          {
+            "actual": [
+              0,
+              0,
+              0,
+              255
+            ],
+            "cpu": {
+              "face": [
+                "base",
+                "top"
+              ],
+              "rgba": [
+                164,
+                234,
+                77,
+                255
+              ],
+              "uv": [
+                0.7183954240418701,
+                0.000009350681146875735
+              ]
+            },
+            "ideal": {
+              "face": [
+                "base",
+                "top"
+              ],
+              "rgba": [
+                164,
+                234,
+                77,
+                255
+              ],
+              "uv": [
+                0.7183953565379558,
+                0.000009940956691983353
+              ]
+            },
+            "observed_face": [
+              "base",
+              "front"
+            ],
+            "observed_uv": [
+              0.718398928642273,
+              1.0000234842300415
+            ],
+            "x": 59,
+            "y": 78
+          }
+        ],
+        "expected_sha256": "5ccc22fd520184a6ae114a6f2bd7a1fdb1534d50b76a5f5296d92931b02ce64f",
+        "files": {
+          "camera_analytic_quaternion_0_clip.png": "1aade14f184042eaa2fc9fa9e1a2c2ec2fc252d8c34a49babd1cf95d95df2f69",
+          "camera_analytic_quaternion_0_uv.bin": "45c038e9a48b0f0bacf1d8996f5337facbf33f2c4431a64c55f29ece07b506b7",
+          "camera_analytic_quaternion_0_uv.exr": "9468591f14030e9b22569039e71fefa4113f2e5c18045d7aae2c8e19ae5ca762"
+        },
+        "index": 0,
+        "mode": "analytic_quaternion",
+        "offset": -0.02
+      },
+      {
+        "camera_world": [
+          [
+            0.7071067690849304,
+            -0.40824830532073975,
+            0.5773502588272095,
+            2.886723518371582
+          ],
+          [
+            0.7071067690849304,
+            0.40824830532073975,
+            -0.5773502588272095,
+            -2.8867788314819336
+          ],
+          [
+            -5.487848397933703e-9,
+            0.8164965510368347,
+            0.5773503184318542,
+            2.886751174926758
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "center_rgba_sha256": "4455087142a8f0f2fa541106e62bfc3f9123cf450bb3ba0e66cb57fc7c08eb6b",
+        "counts": {
+          "alpha_mismatch": 0,
+          "cpu_color_diff": 0,
+          "cpu_face_diff": 0,
+          "observed_face_diff": 0,
+          "observed_uv_outside": 1,
+          "pixels": 16384,
+          "rgba_mismatch": 0
+        },
+        "details": [
+          {
+            "actual": [
+              222,
+              79,
+              212,
+              255
+            ],
+            "cpu": {
+              "face": [
+                "base",
+                "top"
+              ],
+              "rgba": [
+                222,
+                79,
+                212,
+                255
+              ],
+              "uv": [
+                0.9999998313149878,
+                0.667685457776872
+              ]
+            },
+            "ideal": {
+              "face": [
+                "base",
+                "top"
+              ],
+              "rgba": [
+                222,
+                79,
+                212,
+                255
+              ],
+              "uv": [
+                0.9999997046002733,
+                0.6676860043874341
+              ]
+            },
+            "observed_face": [
+              "base",
+              "top"
+            ],
+            "observed_uv": [
+              1.0000001192092896,
+              0.6676853895187378
+            ],
+            "x": 87,
+            "y": 73
+          }
+        ],
+        "expected_sha256": "4455087142a8f0f2fa541106e62bfc3f9123cf450bb3ba0e66cb57fc7c08eb6b",
+        "files": {
+          "camera_analytic_quaternion_1_clip.png": "1ef8b7559940242f286e5c07a0765f43b9b8ae9b1d36f8ea036b3dbadab9f805",
+          "camera_analytic_quaternion_1_uv.bin": "31c88f6bad524442b5fd50cc48da5cb5892a0278390741397e7b90800ce26364",
+          "camera_analytic_quaternion_1_uv.exr": "1842c5a0ce8651767bb53e211a20f7c66dcdc742557109264f2f01edd1d27dbf"
+        },
+        "index": 1,
+        "mode": "analytic_quaternion",
+        "offset": -0.002
+      },
+      {
+        "camera_world": [
+          [
+            0.7071067690849304,
+            -0.40824830532073975,
+            0.5773502588272095,
+            2.886744260787964
+          ],
+          [
+            0.7071067690849304,
+            0.40824830532073975,
+            -0.5773502588272095,
+            -2.8867580890655518
+          ],
+          [
+            -5.487848397933703e-9,
+            0.8164965510368347,
+            0.5773503184318542,
+            2.886751174926758
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "center_rgba_sha256": "ec47363e65855580a9793806b636d934acd83828b70f44a3819f7ddf28d36eb9",
+        "counts": {
+          "alpha_mismatch": 0,
+          "cpu_color_diff": 0,
+          "cpu_face_diff": 0,
+          "observed_face_diff": 0,
+          "observed_uv_outside": 0,
+          "pixels": 16384,
+          "rgba_mismatch": 0
+        },
+        "details": [],
+        "expected_sha256": "ec47363e65855580a9793806b636d934acd83828b70f44a3819f7ddf28d36eb9",
+        "files": {
+          "camera_analytic_quaternion_2_clip.png": "43f89ce324c8f8a05b4426299c50f2e9451d6d130dfd214185efa864063d4c0d",
+          "camera_analytic_quaternion_2_uv.bin": "8b3e00d5baf417b4d2df62e36258ae98cfc53b58b252cc71fd3aa0d0673d4747",
+          "camera_analytic_quaternion_2_uv.exr": "6ef282b234f60946a6f03363a1d00d57918bb446e425ba5ab25b00f22c4b0cd6"
+        },
+        "index": 2,
+        "mode": "analytic_quaternion",
+        "offset": -0.0005
+      },
+      {
+        "camera_world": [
+          [
+            0.7071067690849304,
+            -0.40824830532073975,
+            0.5773502588272095,
+            2.886751174926758
+          ],
+          [
+            0.7071067690849304,
+            0.40824830532073975,
+            -0.5773502588272095,
+            -2.886751174926758
+          ],
+          [
+            -5.487848397933703e-9,
+            0.8164965510368347,
+            0.5773503184318542,
+            2.886751174926758
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "center_rgba_sha256": "4d55a3ede1f2889adf9bd8d82d3aa755014e88f9f32c25e3ceec128104f6569a",
+        "counts": {
+          "alpha_mismatch": 0,
+          "cpu_color_diff": 0,
+          "cpu_face_diff": 0,
+          "observed_face_diff": 0,
+          "observed_uv_outside": 0,
+          "pixels": 16384,
+          "rgba_mismatch": 0
+        },
+        "details": [],
+        "expected_sha256": "4d55a3ede1f2889adf9bd8d82d3aa755014e88f9f32c25e3ceec128104f6569a",
+        "files": {
+          "camera_analytic_quaternion_3_clip.png": "d9d106a668a82af58bf7a4b195aaf30b7822a87df68d893975c3be2015e4ca7e",
+          "camera_analytic_quaternion_3_uv.bin": "cdb579d61d8d4a0c05ec05bb4fa5455b8d17fe6bb9946d925861934949bcfea5",
+          "camera_analytic_quaternion_3_uv.exr": "b461e7d5d55654d9343105b7188896c4e44ad24b53e105076dc27f6c10aa2504"
+        },
+        "index": 3,
+        "mode": "analytic_quaternion",
+        "offset": 0
+      },
+      {
+        "camera_world": [
+          [
+            0.7071067690849304,
+            -0.40824830532073975,
+            0.5773502588272095,
+            2.8867580890655518
+          ],
+          [
+            0.7071067690849304,
+            0.40824830532073975,
+            -0.5773502588272095,
+            -2.886744260787964
+          ],
+          [
+            -5.487848397933703e-9,
+            0.8164965510368347,
+            0.5773503184318542,
+            2.886751174926758
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "center_rgba_sha256": "1f2d171f233279385eb285188cb4c9cecfefbede23d72187cc8951eaf50ff5da",
+        "counts": {
+          "alpha_mismatch": 0,
+          "cpu_color_diff": 0,
+          "cpu_face_diff": 0,
+          "observed_face_diff": 1,
+          "observed_uv_outside": 1,
+          "pixels": 16384,
+          "rgba_mismatch": 1
+        },
+        "details": [
+          {
+            "actual": [
+              0,
+              0,
+              0,
+              255
+            ],
+            "cpu": {
+              "face": [
+                "upright",
+                "top"
+              ],
+              "rgba": [
+                222,
+                110,
+                131,
+                255
+              ],
+              "uv": [
+                0.9999915448032541,
+                0.6243342626786176
+              ]
+            },
+            "ideal": {
+              "face": [
+                "upright",
+                "top"
+              ],
+              "rgba": [
+                222,
+                110,
+                131,
+                255
+              ],
+              "uv": [
+                0.9999902702664791,
+                0.6243345880504351
+              ]
+            },
+            "observed_face": [
+              "upright",
+              "right"
+            ],
+            "observed_uv": [
+              0.624330997467041,
+              1.0000026226043701
+            ],
+            "x": 58,
+            "y": 33
+          }
+        ],
+        "expected_sha256": "4d55a3ede1f2889adf9bd8d82d3aa755014e88f9f32c25e3ceec128104f6569a",
+        "files": {
+          "camera_analytic_quaternion_4_clip.png": "ec2873b99a1452e59b0f48a06adbae64a9cd5b5f2daf7ad834505db4676a7697",
+          "camera_analytic_quaternion_4_uv.bin": "267c6eabcbb1859c10f0cd508b84f1b74479d24700e8f4770bc1a04b55cb2a02",
+          "camera_analytic_quaternion_4_uv.exr": "f9c93b70151347d5b1673d13341466f92638b45268370535d42d32b639388fc3"
+        },
+        "index": 4,
+        "mode": "analytic_quaternion",
+        "offset": 0.0005
+      },
+      {
+        "camera_world": [
+          [
+            0.7071067690849304,
+            -0.40824830532073975,
+            0.5773502588272095,
+            2.8867788314819336
+          ],
+          [
+            0.7071067690849304,
+            0.40824830532073975,
+            -0.5773502588272095,
+            -2.886723518371582
+          ],
+          [
+            -5.487848397933703e-9,
+            0.8164965510368347,
+            0.5773503184318542,
+            2.886751174926758
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "center_rgba_sha256": "9cbe4685f0a779b2119d3666740c97d1f37b1a6b0e701971cbfcd9cb5d4d647a",
+        "counts": {
+          "alpha_mismatch": 0,
+          "cpu_color_diff": 0,
+          "cpu_face_diff": 0,
+          "observed_face_diff": 0,
+          "observed_uv_outside": 0,
+          "pixels": 16384,
+          "rgba_mismatch": 0
+        },
+        "details": [],
+        "expected_sha256": "9cbe4685f0a779b2119d3666740c97d1f37b1a6b0e701971cbfcd9cb5d4d647a",
+        "files": {
+          "camera_analytic_quaternion_5_clip.png": "fa71915bf6d2627ad80cf79704a2a05932b986179f6fc5144df7b576dea8308d",
+          "camera_analytic_quaternion_5_uv.bin": "f8c650b7210b3a8595b510f7255576229cbb80db2e10207d3d5a1df9e55d4325",
+          "camera_analytic_quaternion_5_uv.exr": "120baa6b2dadaf815407fa2e4be19f7419577cdb5a930dc1683526ecb20f2117"
+        },
+        "index": 5,
+        "mode": "analytic_quaternion",
+        "offset": 0.002
+      },
+      {
+        "camera_world": [
+          [
+            0.7071067690849304,
+            -0.40824830532073975,
+            0.5773502588272095,
+            2.8870275020599365
+          ],
+          [
+            0.7071067690849304,
+            0.40824830532073975,
+            -0.5773502588272095,
+            -2.886474847793579
+          ],
+          [
+            -5.487848397933703e-9,
+            0.8164965510368347,
+            0.5773503184318542,
+            2.886751174926758
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "center_rgba_sha256": "923c42bc3d20d9df1276134870f54868174fd6a31a4d4636a9f19d3a3c08ae58",
+        "counts": {
+          "alpha_mismatch": 0,
+          "cpu_color_diff": 0,
+          "cpu_face_diff": 0,
+          "observed_face_diff": 0,
+          "observed_uv_outside": 0,
+          "pixels": 16384,
+          "rgba_mismatch": 0
+        },
+        "details": [],
+        "expected_sha256": "923c42bc3d20d9df1276134870f54868174fd6a31a4d4636a9f19d3a3c08ae58",
+        "files": {
+          "camera_analytic_quaternion_6_clip.png": "c53dbd8a600557a1ddeb9b3cf4932d9a9a15f152536e46cc281d0400fb8ab1da",
+          "camera_analytic_quaternion_6_uv.bin": "ab8682b7b4913ecc1dc4abb1fc87e59dce33c4f74a3f908b2b065261a3fd8115",
+          "camera_analytic_quaternion_6_uv.exr": "01cdae6b9b3c006acfd341088c95c83303b2f158da12f0cfab589d8f59c83355"
+        },
+        "index": 6,
+        "mode": "analytic_quaternion",
+        "offset": 0.02
+      }
+    ],
+    "status": "HOLD_CAMERA_INTERVENTION",
+    "synthetic_renders": 34,
+    "totals": {
+      "analytic_euler": {
+        "alpha_mismatch": 0,
+        "cpu_color_diff": 0,
+        "cpu_face_diff": 0,
+        "observed_face_diff": 2,
+        "observed_uv_outside": 2,
+        "pixels": 114688,
+        "rgba_mismatch": 2
+      },
+      "analytic_quaternion": {
+        "alpha_mismatch": 0,
+        "cpu_color_diff": 0,
+        "cpu_face_diff": 0,
+        "observed_face_diff": 2,
+        "observed_uv_outside": 3,
+        "pixels": 114688,
+        "rgba_mismatch": 2
+      }
+    }
+  },
+  "baseline": {
+    "artifact": 15393669556,
+    "pixels": 114688,
+    "rgba_mismatch": 3,
+    "cpu_face_diff": 1,
+    "observed_face_diff": 2,
+    "observed_uv_outside": 3
+  },
+  "local_direct": {
+    "artifact": 15395842035,
+    "zip_sha256": "15be968fd73ebf70e17848f2f2496155a24efacfed0ba29e60187f7b9b6dacf4",
+    "crc": "PASS",
+    "members": 54,
+    "summary_sha256": "2b35a804018ae3005ca1640b9267d57b6d535b0e9eb71c0813d6b1adb4b1e8bc",
+    "camera_json_sha256": "593641bfb90e7c181c9eacf9f2709b8a672f702fc3e74fe52fac8d6e688ae709",
+    "geometry_exact": true,
+    "locations_exact": 14,
+    "projections_exact": 14,
+    "expected_hashes_exact": 14,
+    "baseline_files_byte_equal": 8,
+    "stage_file_hashes_exact": 42,
+    "exr_float_channels_equal": 8257536,
+    "independent_center_pixels": 229376,
+    "all_14_census_match": true,
+    "method": "Pillow/OpenCV PNG 및 EXR 독립 디코딩, NumPy 화면 평면 투영 barycentric depth, 고정 baseline ZIP과 geometry/UV/위치/projection/8개 초기 산출물 실제 바이트 대조",
+    "scripts": {
+      "direct": "e975f7b78ff9cec72d548d739e794d4bcc32364b8170edb695297ea3967d9eb3",
+      "provenance": "e88c733ce9f0e144ad70a3aa17e57fdff24034cee2ed828e15ae6ca6612c41ae",
+      "cpu_sensitivity": "7143394aac97debe47492539f839139160e4db4c6879f180554e54c1cb204194"
+    },
+    "local_result_sha256": "47252e4e7d27667ede6067cccf17edb75a06734947f0ecaeaa0fa042ed9d0fe2",
+    "cpu_recheck_sha256": "fdf82a324a25ea649a95438426d3e4a0773bc37103541565c83bfe2c58977f98",
+    "script_storage": "local session files, not committed"
+  },
+  "actual_basis_max_abs_error": {
+    "baseline": 1.340661662241338e-7,
+    "analytic_euler": 2.9890891428685507e-8,
+    "analytic_quaternion": 4.9242228405965704e-8
+  },
+  "actual_right_z": {
+    "baseline": 1.1763476237547366e-7,
+    "analytic_euler": 0,
+    "analytic_quaternion": -5.487848397933703e-9
+  },
+  "decision": "두 후보 모두 CPU 오류 1→0, 실제 색상 오류 3→2. (87,73) Euler는 면/색/관측 UV 정상, quaternion은 면/색 일치하나 별도 UV shader U=1.0000001192092896 잔존. (59,78),(58,33) 모두 면 선택 및 검정 RGBA 오류 유지. 전체 교정 승인 불가. 고정 후보 시험 종료. 다음 권장: 남은 두 면 선택 오류에 대해 동일 geometry의 명시적 triangle coverage 비교 또는 환경·권리 관문 조사, 추가 camera 튜닝 금지.",
+  "P01": "PASS",
+  "P02": "PASS_PREFLIGHT_ONLY",
+  "P03": "PARTIAL",
+  "P04": "PASS_PREFLIGHT_ONLY",
+  "P05_F": "PARTIAL_5_OF_6_UV_EDGE_HOLD",
+  "P05": "PARTIAL_READ_ONLY",
+  "P06": "NOT_EXECUTED",
+  "research_11B": "BLOCKED",
+  "limits": [
+    "고정 합성 모델 하나, 7개 위치, 두 카메라 파라미터화만 해당",
+    "기존 3배 진단 출력 중심 좌표만 평가, 전체 고해상도 정확성 미입증",
+    "CPU 캡처 및 별도 셰이더는 GPU 내부 연산의 직접 관측 아님",
+    "오류 없음 기준 완화 없음; 실제 렌더러, 고정 256×256, main 및 운영 DB 불변",
+    "신규 Minecraft 0, 기존 128 HOLD 유지, 독립 검수자 승인 아님",
+    "최초 식별자 충돌 커밋 결과 제외; 보정된 커밋만 채택"
+  ]
+}

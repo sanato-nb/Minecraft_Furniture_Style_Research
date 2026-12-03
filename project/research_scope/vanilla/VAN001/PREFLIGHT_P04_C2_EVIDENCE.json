@@ -1,0 +1,86 @@
+{
+  "id": "VAN-001",
+  "stage": "11-A P04-C2",
+  "status": "PARTIAL",
+  "tested_commit": "ef0c34b1e076ea449e0c7f32eeb8170aa3d4bf84",
+  "run": 46229378895,
+  "job": 141241558119,
+  "conclusion": "success",
+  "artifacts": [
+    {
+      "id": 15297013986,
+      "name": "van001-c2-metadata",
+      "size": 831,
+      "digest": "sha256:3ae9597b0eceafead5786148b62715adaa95204c990c87f15556c1e7e5c8332a",
+      "expires_at": "2026-12-29T05:30:42Z"
+    }
+  ],
+  "mesh": {
+    "binding_occurrences": {
+      "DIRECT": 73604,
+      "PATH_MISSING_OR_ATLAS": 6
+    },
+    "blender": "4.0.2",
+    "faces": 73610,
+    "options": 7592,
+    "probes": {
+      "HOLD_DEGENERATE": 480,
+      "HOLD_METADATA_OR_ANIMATION": 5787,
+      "HOLD_NO_INTERIOR_CENTER": 176,
+      "HOLD_PATH_MISSING_OR_ATLAS": 18,
+      "HOLD_TINT": 1749,
+      "ORIGINAL_BOUNDARY": 64969,
+      "ORIGINAL_INTERIOR": 147827,
+      "RETRY_CENTER": 64793
+    },
+    "sample_sha256": "06f53e0be8271e839c11287c89c7dfe5564ea1f15ffdf99a8bd374dc93b917b3",
+    "status": "BOUNDED_C2_MESH",
+    "synthetic": {
+      "cases": 4896,
+      "element_groups": 17,
+      "lock_groups": 12,
+      "loops": 19584,
+      "max_error": 1.1920928955078125e-7,
+      "missing_lock_different_loops": 13600
+    },
+    "unique_bindings": 19943
+  },
+  "texel": {
+    "counts": {
+      "ORIGINAL_INTERIOR": 147827,
+      "RETRY_CENTER": 64793
+    },
+    "sample_result_sha256": "bb12b64a4ee595c078d21e5cde9cf827450f9ee7e5de03edc3f5e4852eaa8708",
+    "status": "PASS_BOUNDED_RETRY",
+    "textures": 953
+  },
+  "derived": {
+    "sample_denominator": 220830,
+    "pass": 212620,
+    "hold": 8210,
+    "replaced_boundary": 64793,
+    "original_boundary": 64969
+  },
+  "limits": [
+    "replacement center can be shared by several original boundary samples; counts are occurrence not unique texels; original boundary behavior remains unresolved",
+    "synthetic tests combine official component matrices, not game-baked face ordering",
+    "same original bytes, independently parsed leaf-first binding vs merged table, six unresolved occurrences remain",
+    "178 provider HOLD options from C1 outside face denominator",
+    "texture tint/animation/atlas/degenerate and no center HOLD",
+    "actual render separate pending fixture; no full render pixel validation",
+    "artifact metadata only, no ZIP direct inspection"
+  ],
+  "gates": {
+    "P01": "PASS",
+    "P02": "PARTIAL",
+    "P03": "PARTIAL",
+    "P04": "PARTIAL",
+    "P05": "NOT_EXECUTED",
+    "P06": "NOT_EXECUTED"
+  },
+  "render_fixture": {
+    "commit": "3fc7170d1bfa0b1c7b1e862025a1852aaeb2432f",
+    "run": 46229515378,
+    "status_at_review": "IN_PROGRESS"
+  }
+}

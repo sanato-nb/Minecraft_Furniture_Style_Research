@@ -1,0 +1,37 @@
+name: VAN-001 P05 clip-range experiment
+on:
+  pull_request:
+    paths:
+      - 'scripts/vanilla_presurvey/van001_p05_clip_range_*.py'
+      - '.github/workflows/van001-p05-clip-range.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  clip-range:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - name: Install renderer and comparison tools
+        run: |
+          python -m pip install 'Pillow==11.3.0' 'numpy==2.2.6'
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends 'blender=4.0.2+dfsg-1ubuntu8' 'blender-data=4.0.2+dfsg-1ubuntu8' xvfb xauth mesa-utils
+      - name: Render and compare wide, tight and repeated wide clip ranges
+        run: |
+          out="$RUNNER_TEMP/clip-range"
+          xvfb-run -a blender --background --factory-startup --threads 2 --python-exit-code 1 --python scripts/vanilla_presurvey/van001_p05_clip_range_render.py -- --out "$out"
+          python scripts/vanilla_presurvey/van001_p05_clip_range_audit.py "$out" "$out/audit.json"
+          sha256sum "$(command -v blender)" > "$out/blender-sha256.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: van001-p05-clip-range
+          path: ${{ runner.temp }}/clip-range/
+          retention-days: 30

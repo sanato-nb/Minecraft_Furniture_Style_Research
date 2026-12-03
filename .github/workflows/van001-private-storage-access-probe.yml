@@ -1,0 +1,62 @@
+name: VAN-001 owner-approved private storage access probe
+on:
+  pull_request:
+    types: [labeled]
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: van001-private-storage-probe
+  cancel-in-progress: false
+jobs:
+  access:
+    if: >-
+      github.repository == 'sanato-nb/Minecraft_Furniture_Style_Research' &&
+      github.event.pull_request.number == 139 &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.head.ref == 'work/tv001-offline-render-pilot-20261127' &&
+      github.event.label.name == 'van001-private-storage-probe' &&
+      github.actor == 'sanato-nb' &&
+      github.triggering_actor == 'sanato-nb'
+    environment: van001-private-transfer
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Prepare static non-sensitive probe; no checkout or cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])/"access-probe.json"
+          p.write_text(json.dumps({"purpose":"VAN-001 cross-repository metadata transport only","source":"sanato-nb/Minecraft_Furniture_Style_Research","destination":"sanato-nb/Minecraft_Furniture_Research_Storage","run":os.environ["GITHUB_RUN_ID"],"attempt":os.environ["GITHUB_RUN_ATTEMPT"],"oci_transferred":False,"mixed_checkpoint_transferred":False},sort_keys=True)+"\n")
+          PY
+      - name: Check private destination, upload only probe, and read back exact bytes
+        env:
+          GH_TOKEN: ${{ secrets.VAN001_STORAGE_TOKEN }}
+          OWNER_ENABLE: ${{ vars.VAN001_TRANSFER_PROBE_ENABLED }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$OWNER_ENABLE" != "yes" || -z "$GH_TOKEN" ]]; then
+            echo "::error::Owner must configure the protected environment, enable the metadata probe and supply the narrowly scoped destination credential."
+            exit 1
+          fi
+          repo=sanato-nb/Minecraft_Furniture_Research_Storage
+          test "$(gh api "repos/$repo" --jq .id)" = 1480560042
+          test "$(gh api "repos/$repo" --jq .private)" = true
+          test "$(gh api "repos/$repo" --jq .owner.login)" = sanato-nb
+          test "$(gh api "repos/$repo" --jq .default_branch)" = main
+          target="$(gh api "repos/$repo/git/ref/heads/main" --jq .object.sha)"
+          [[ "$target" =~ ^[0-9a-f]{40}$ ]]
+          tag="van001-cross-repo-probe-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          digest="$(sha256sum "$RUNNER_TEMP/access-probe.json" | cut -d' ' -f1)"
+          gh release create "$tag" "$RUNNER_TEMP/access-probe.json" --repo "$repo" --target "$target" --prerelease --title "VAN-001 cross-repository metadata probe" --notes "Static access probe only. Expected SHA-256: $digest"
+          mkdir "$RUNNER_TEMP/readback"
+          gh release download "$tag" --repo "$repo" --pattern access-probe.json --dir "$RUNNER_TEMP/readback"
+          printf '%s  %s\n' "$digest" "$RUNNER_TEMP/readback/access-probe.json" | sha256sum --check --strict
+          cmp "$RUNNER_TEMP/access-probe.json" "$RUNNER_TEMP/readback/access-probe.json"
+          echo "CROSS_REPOSITORY_METADATA_TRANSPORT_PASS"
+          echo "Tag: $tag; SHA256: $digest"
+          echo "No game assets, OCI archives, research database or production checkpoint transferred."

@@ -1,0 +1,39 @@
+name: VAN-001 11-A P04 independent preflight
+on:
+  pull_request:
+    paths:
+      - 'scripts/vanilla_presurvey/van001_p04_dispatch.py'
+      - 'scripts/vanilla_presurvey/van001_p04.py'
+      - '.github/workflows/van001-p04.yml'
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  independent:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - run: python -m pip install 'Pillow==11.3.0' 'pypng==0.20220715.0'
+      - name: Compare independent source readers and pixel decoders
+        env:
+          PYTHONPATH: src
+        run: python scripts/vanilla_presurvey/van001_p04.py --out "$RUNNER_TEMP/p04"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: van001-p04-metadata
+          path: |
+            ${{ runner.temp }}/p04/summary.json
+            ${{ runner.temp }}/p04/unsupported_holds.jsonl
+            ${{ runner.temp }}/p04/census_dispatch.jsonl
+            ${{ runner.temp }}/p04/census_dispatch_summary.json
+          retention-days: 30

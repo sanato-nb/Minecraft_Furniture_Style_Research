@@ -1,0 +1,65 @@
+name: VAN-001 P04-D4 official shader and tick diagnostic
+on:
+  pull_request:
+    paths:
+      - 'scripts/vanilla_presurvey/van001_p04_dispatch.py'
+      - 'scripts/vanilla_presurvey/van001_d4_*.py'
+      - '.github/workflows/van001-d4.yml'
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  shader:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - run: python -m pip install 'Pillow==11.3.0' 'pypng==0.20220715.0' 'numpy==2.2.6' 'moderngl==5.12.0' 'glcontext==3.0.0'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends blender libegl1 libgl1-mesa-dri
+      - run: blender --background --factory-startup --threads 2 --python-exit-code 1 --python scripts/vanilla_presurvey/van001_d4_mesh.py -- --out "$RUNNER_TEMP/d4"
+      - run: LIBGL_ALWAYS_SOFTWARE=1 python scripts/vanilla_presurvey/van001_d4_gpu.py "$RUNNER_TEMP/d4"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: van001-d4-shader-metadata
+          path: |
+            ${{ runner.temp }}/d4/mesh.json
+            ${{ runner.temp }}/d4/summary.json
+            ${{ runner.temp }}/d4/exact_channel_holds.jsonl
+            ${{ runner.temp }}/d4/exact_sample_holds.jsonl
+            ${{ runner.temp }}/d4/shader_draw_dispatch.jsonl
+            ${{ runner.temp }}/d4/shader_sample_dispatch.jsonl
+            ${{ runner.temp }}/d4/shader_dispatch_summary.json
+          retention-days: 30
+  diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - run: python scripts/vanilla_presurvey/van001_d4_diag.py "$RUNNER_TEMP/d4-diag"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: van001-d4-diagnostic
+          path: ${{ runner.temp }}/d4-diag/summary.json
+          retention-days: 30

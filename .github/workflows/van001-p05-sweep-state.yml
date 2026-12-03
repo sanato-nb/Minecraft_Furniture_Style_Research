@@ -1,0 +1,68 @@
+name: VAN-001 P05 synthetic edge sweep and state assembly
+on:
+  pull_request:
+    paths:
+      - 'scripts/vanilla_presurvey/van001_p05_sweep_*.py'
+      - 'scripts/vanilla_presurvey/van001_p05_state_fixture_*.py'
+      - '.github/workflows/van001-p05-sweep-state.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sweep:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - run: |
+          mkdir "$RUNNER_TEMP/wheels"
+          python -m pip download --only-binary=:all: --no-deps --dest "$RUNNER_TEMP/wheels" 'Pillow==11.3.0' 'pypng==0.20220715.0'
+          python scripts/vanilla_presurvey/van001_p05_synthetic_audit.py preinstall "$RUNNER_TEMP/wheels"
+          python -m pip install --no-index --no-deps "$RUNNER_TEMP"/wheels/*.whl
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends 'blender=4.0.2+dfsg-1ubuntu8' 'blender-data=4.0.2+dfsg-1ubuntu8' xvfb xauth mesa-utils
+          P05_WHEELS="$RUNNER_TEMP/wheels" python scripts/vanilla_presurvey/van001_p05_synthetic_audit.py env "$RUNNER_TEMP/environment.json"
+          xvfb-run -a blender --background --factory-startup --threads 2 --python-exit-code 1 --python scripts/vanilla_presurvey/van001_p05_sweep_render.py -- --out "$RUNNER_TEMP/sweep"
+          cp "$RUNNER_TEMP/environment.json" "$RUNNER_TEMP/sweep/"
+          python scripts/vanilla_presurvey/van001_p05_sweep_audit.py "$RUNNER_TEMP/sweep"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: van001-p05-sweep
+          path: ${{ runner.temp }}/sweep/
+          retention-days: 30
+  state:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - run: |
+          mkdir "$RUNNER_TEMP/wheels"
+          python -m pip download --only-binary=:all: --no-deps --dest "$RUNNER_TEMP/wheels" 'Pillow==11.3.0' 'pypng==0.20220715.0'
+          python scripts/vanilla_presurvey/van001_p05_synthetic_audit.py preinstall "$RUNNER_TEMP/wheels"
+          python -m pip install --no-index --no-deps "$RUNNER_TEMP"/wheels/*.whl
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends 'blender=4.0.2+dfsg-1ubuntu8' 'blender-data=4.0.2+dfsg-1ubuntu8' xvfb xauth mesa-utils
+          P05_WHEELS="$RUNNER_TEMP/wheels" python scripts/vanilla_presurvey/van001_p05_synthetic_audit.py env "$RUNNER_TEMP/environment.json"
+          PYTHONPATH=src:project/design/research_db/DBD001 python scripts/vanilla_presurvey/van001_p05_state_fixture_plan.py "$RUNNER_TEMP/state"
+          xvfb-run -a blender --background --factory-startup --threads 2 --python-exit-code 1 --python scripts/vanilla_presurvey/van001_p05_state_fixture_render.py -- --out "$RUNNER_TEMP/state"
+          cp "$RUNNER_TEMP/environment.json" "$RUNNER_TEMP/state/"
+          python scripts/vanilla_presurvey/van001_p05_state_fixture_audit.py "$RUNNER_TEMP/state"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: van001-p05-state-fixture
+          path: ${{ runner.temp }}/state/
+          retention-days: 30

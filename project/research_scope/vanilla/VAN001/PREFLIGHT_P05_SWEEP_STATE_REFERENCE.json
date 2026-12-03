@@ -1,0 +1,458 @@
+{
+  "stage": "11-A P05-F 합성 모서리 sweep 및 상태 렌더 사전 기준",
+  "gate": "PARTIAL_READ_ONLY",
+  "tested_head": "598742eb6df54bfcdf8821997ccbe43f5646c8ec",
+  "locks": {
+    "SCOPE_LOCK_V1.json": "f062658c88c404393befbe3cb7a796f6fb94a0f0",
+    "EXECUTION_PLAN_V1.json": "0a6fa978c55678680e84cceeb7fc70ba18a84521",
+    "PREFLIGHT_P05_UV_DIAGNOSTIC_AUDIT.json": "c0bad12f9abdccbc144c3ffe095d1e1f963460a3",
+    "PREFLIGHT_P05_ALPHA_AUDIT.json": "0ecff24bc17b28e2b55ad2461ae780f561dcb314",
+    "PREFLIGHT_P05_EDGE_INTERVENTION_AUDIT.json": "59b95c064877508b76cdf7016915297329438b80",
+    "PREFLIGHT_P03_FINAL_REVIEW.json": "c4cd33004ee1cddcc5e07a8fd0c08c90dd643bfa"
+  },
+  "run": 46399968869,
+  "ci_at_review": [
+    {
+      "id": 141783575671,
+      "name": "state",
+      "status": "completed",
+      "conclusion": "success",
+      "result": {
+        "empty_cases": 1,
+        "explicit_weighted_ticket_cases": 6,
+        "gate": "PARTIAL_READ_ONLY",
+        "limits": "Synthetic plates, y rotations only, explicit tickets, no registry/runtime RNG/uvlock/x rotation or actual game asset approval.",
+        "minecraft_renders": 0,
+        "multipart": 8,
+        "pixel_comparisons": 49152,
+        "pixel_mismatches": 0,
+        "rows": [
+          {
+            "actual_opaque": 192,
+            "expected_opaque": 192,
+            "id": "case_00",
+            "key": [
+              "variant",
+              "north",
+              []
+            ],
+            "parts": [
+              "base0"
+            ],
+            "pixel_mismatches": 0,
+            "png_sha256": "1287ccc7d6c26c6cbf0e634af90c9f75811216dcbaaa52dd451eb4c5bfa5e937",
+            "rgba_sha256": "6b0b0fd832ed7d74c1938231e392d18b54affdfb3206c937868528ed8e64327b"
+          },
+          {
+            "actual_opaque": 192,
+            "expected_opaque": 192,
+            "id": "case_01",
+            "key": [
+              "variant",
+              "east",
+              []
+            ],
+            "parts": [
+              "base90"
+            ],
+            "pixel_mismatches": 0,
+            "png_sha256": "a9d027a17fa514263a1b41e82d85ec637691d29c300539f35c95454c7fc4aaff",
+            "rgba_sha256": "d9a8c6ec93337ded0223f4b3b73d1cb41e98ed3b5b08622e4da633a406fa0324"
+          },
+          {
+            "actual_opaque": 192,
+            "expected_opaque": 192,
+            "id": "case_02",
+            "key": [
+              "variant",
+              "south",
+              []
+            ],
+            "parts": [
+              "base180"
+            ],
+            "pixel_mismatches": 0,
+            "png_sha256": "d6d7c40063abd33ec535b6ed57c7dcf5df2fc4f170c99ae3d0579b5336a17953",
+            "rgba_sha256": "d99a586e758f2e8b11be8fe4038a6830a14030d49d0e913a03638dc159b52fe4"
+          },
+          {
+            "actual_opaque": 192,
+            "expected_opaque": 192,
+            "id": "case_03",
+            "key": [
+              "variant",
+              "west",
+              []
+            ],
+            "parts": [
+              "base270"
+            ],
+            "pixel_mismatches": 0,
+            "png_sha256": "e42163d8ce830fb2b03047a74b3a6fe79e79888b6b204e06b7e98b4cc1a517d7",
+            "rgba_sha256": "156aa34c2e5826de1ed91a63442611c40506fcde0e01232f93a63fa5af40711a"
+          },
+          {
+            "actual_opaque": 0,
+            "expected_opaque": 0,
+            "id": "case_04",
+            "key": [
+              "multipart",
+              "false",
+              "false",
+              null
+            ],
+            "parts": [],
+            "pixel_mismatches": 0,
+            "png_sha256": "2d1e85eb816471e3d321c6bdaeb5aaa05f52876538b48f3410f78f565eb7f875",
+            "rgba_sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+          },
+          {
+            "actual_opaque": 192,
+            "expected_opaque": 192,
+            "id": "case_05",
+            "key": [
+              "multipart",
+              "false",
+              "true",
+              0
+            ],
+            "parts": [
+              "left"
+            ],
+            "pixel_mismatches": 0,
+            "png_sha256": "cec321b2a60bc950ef643cadee3c309f8aaf7894b5b77f651ca039e83ee7fabf",
+            "rgba_sha256": "eb80afc0e9910a13a61d33ce7b8537baf48a6902e56fbc99dad94e619aae21a9"
+          },
+          {
+            "actual_opaque": 192,
+            "expected_opaque": 192,
+            "id": "case_06",
+            "key": [
+              "multipart",
+              "false",
+              "true",
+              1
+            ],
+            "parts": [
+              "left"
+            ],
+            "pixel_mismatches": 0,
+            "png_sha256": "cec321b2a60bc950ef643cadee3c309f8aaf7894b5b77f651ca039e83ee7fabf",
+            "rgba_sha256": "eb80afc0e9910a13a61d33ce7b8537baf48a6902e56fbc99dad94e619aae21a9"
+          },
+          {
+            "actual_opaque": 128,
+            "expected_opaque": 128,
+            "id": "case_07",
+            "key": [
+              "multipart",
+              "false",
+              "true",
+              2
+            ],
+            "parts": [
+              "right"
+            ],
+            "pixel_mismatches": 0,
+            "png_sha256": "752e40d3f910195035500c11f3d6aea6b8016710239de28561c2a2ebec515314",
+            "rgba_sha256": "b790bda2c6b52379c9b383639aac7bab9ffe61393f9ef59dc7375a87b27e9c58"
+          },
+          {
+            "actual_opaque": 192,
+            "expected_opaque": 192,
+            "id": "case_08",
+            "key": [
+              "multipart",
+              "true",
+              "false",
+              null
+            ],
+            "parts": [
+              "base0"
+            ],
+            "pixel_mismatches": 0,
+            "png_sha256": "1287ccc7d6c26c6cbf0e634af90c9f75811216dcbaaa52dd451eb4c5bfa5e937",
+            "rgba_sha256": "6b0b0fd832ed7d74c1938231e392d18b54affdfb3206c937868528ed8e64327b"
+          },
+          {
+            "actual_opaque": 304,
+            "expected_opaque": 304,
+            "id": "case_09",
+            "key": [
+              "multipart",
+              "true",
+              "true",
+              0
+            ],
+            "parts": [
+              "base0",
+              "left"
+            ],
+            "pixel_mismatches": 0,
+            "png_sha256": "5b3ea263ec5c1f82c61d05da85cefcc9b1f9556b5a93f28ce00b52cd2233fccc",
+            "rgba_sha256": "c5592401d4f3447c1719c9075ac5e8aab2f8aba991965bbace36d0a999c55ef1"
+          },
+          {
+            "actual_opaque": 304,
+            "expected_opaque": 304,
+            "id": "case_10",
+            "key": [
+              "multipart",
+              "true",
+              "true",
+              1
+            ],
+            "parts": [
+              "base0",
+              "left"
+            ],
+            "pixel_mismatches": 0,
+            "png_sha256": "5b3ea263ec5c1f82c61d05da85cefcc9b1f9556b5a93f28ce00b52cd2233fccc",
+            "rgba_sha256": "c5592401d4f3447c1719c9075ac5e8aab2f8aba991965bbace36d0a999c55ef1"
+          },
+          {
+            "actual_opaque": 320,
+            "expected_opaque": 320,
+            "id": "case_11",
+            "key": [
+              "multipart",
+              "true",
+              "true",
+              2
+            ],
+            "parts": [
+              "base0",
+              "right"
+            ],
+            "pixel_mismatches": 0,
+            "png_sha256": "911dd3e6699f17f7833254de12a3275a931c3c62e70b8b699da221036a0e05b6",
+            "rgba_sha256": "aca3fb5c4867bb2a4de701e68cd4ea9983563e0386a20e94573bf1ed86d0ae40"
+          }
+        ],
+        "status": "PASS_BOUNDED_SYNTHETIC_STATE_RENDER",
+        "synthetic_renders": 12,
+        "unique_assignments": 8,
+        "variants": 4
+      }
+    },
+    {
+      "id": 141783576173,
+      "name": "sweep",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "code": {
+    "sweep_render": "b13ee5f742e10536d225e9ddbe2ab43ae95b4b33",
+    "sweep_audit": "ee15de37ca8cf2dc34327e4d86a8a12105321110",
+    "state_plan": "fa74031a9fcbe6aff6623cebc970e58e2edbf58b",
+    "state_render": "115aace42acde30436d27ee66e0f5aea6c5bcae1",
+    "state_audit": "414ad6f075a74415b4f6bf20cdedac8a423292f5",
+    "workflow": "cbef7874c46af9642ff66c2412f933c8760c4ddb"
+  },
+  "local_math": {
+    "method": "Independent NumPy inverse rotation and ray/AABB slab intersection; nearest texel and depth on 128x128 center rays. Not actual Blender output.",
+    "edge_endpoints": [
+      [
+        44.03068739391677,
+        40.19242514559147
+      ],
+      [
+        67.20717047868003,
+        29.473235999925606
+      ]
+    ],
+    "suspect": [
+      58,
+      33
+    ],
+    "expected_horizontal_transition_pixels": 0.0007071011033019658,
+    "rows": [
+      {
+        "offset_pixels": -0.02,
+        "opaque": 2846,
+        "overlap": 1046,
+        "expected_rgba_sha256": "5ccc22fd520184a6ae114a6f2bd7a1fdb1534d50b76a5f5296d92931b02ce64f",
+        "suspect": {
+          "object": "upright",
+          "face": "top",
+          "uv": [
+            0.9990271680231493,
+            0.6237379883615846
+          ],
+          "rgba": [
+            222,
+            110,
+            131,
+            255
+          ]
+        }
+      },
+      {
+        "offset_pixels": -0.002,
+        "opaque": 2846,
+        "overlap": 1045,
+        "expected_rgba_sha256": "4455087142a8f0f2fa541106e62bfc3f9123cf450bb3ba0e66cb57fc7c08eb6b",
+        "suspect": {
+          "object": "upright",
+          "face": "top",
+          "uv": [
+            0.9998728187733907,
+            0.6242618319908197
+          ],
+          "rgba": [
+            222,
+            110,
+            131,
+            255
+          ]
+        }
+      },
+      {
+        "offset_pixels": -0.0005,
+        "opaque": 2846,
+        "overlap": 1045,
+        "expected_rgba_sha256": "ec47363e65855580a9793806b636d934acd83828b70f44a3819f7ddf28d36eb9",
+        "suspect": {
+          "object": "upright",
+          "face": "top",
+          "uv": [
+            0.9999432896692428,
+            0.6243054856265895
+          ],
+          "rgba": [
+            222,
+            110,
+            131,
+            255
+          ]
+        }
+      },
+      {
+        "offset_pixels": 0,
+        "opaque": 2846,
+        "overlap": 1045,
+        "expected_rgba_sha256": "4d55a3ede1f2889adf9bd8d82d3aa755014e88f9f32c25e3ceec128104f6569a",
+        "suspect": {
+          "object": "upright",
+          "face": "top",
+          "uv": [
+            0.9999667799678602,
+            0.6243200368385123
+          ],
+          "rgba": [
+            222,
+            110,
+            131,
+            255
+          ]
+        }
+      },
+      {
+        "offset_pixels": 0.0005,
+        "opaque": 2846,
+        "overlap": 1045,
+        "expected_rgba_sha256": "4d55a3ede1f2889adf9bd8d82d3aa755014e88f9f32c25e3ceec128104f6569a",
+        "suspect": {
+          "object": "upright",
+          "face": "top",
+          "uv": [
+            0.9999902702664776,
+            0.6243345880504358
+          ],
+          "rgba": [
+            222,
+            110,
+            131,
+            255
+          ]
+        }
+      },
+      {
+        "offset_pixels": 0.002,
+        "opaque": 2846,
+        "overlap": 1044,
+        "expected_rgba_sha256": "9cbe4685f0a779b2119d3666740c97d1f37b1a6b0e701971cbfcd9cb5d4d647a",
+        "suspect": {
+          "object": "upright",
+          "face": "right",
+          "uv": [
+            0.6244007048607866,
+            0.999981077211922
+          ],
+          "rgba": [
+            135,
+            17,
+            131,
+            255
+          ]
+        }
+      },
+      {
+        "offset_pixels": 0.02,
+        "opaque": 2846,
+        "overlap": 1044,
+        "expected_rgba_sha256": "923c42bc3d20d9df1276134870f54868174fd6a31a4d4636a9f19d3a3c08ae58",
+        "suspect": {
+          "object": "upright",
+          "face": "right",
+          "uv": [
+            0.6252372853509492,
+            0.9997176303281283
+          ],
+          "rgba": [
+            164,
+            17,
+            212,
+            255
+          ]
+        }
+      }
+    ],
+    "state_expected_opaque": {
+      "empty": 0,
+      "base": 192,
+      "left": 192,
+      "right": 128,
+      "base_plus_left": 304,
+      "base_plus_right": 320
+    },
+    "state_expected_overlap": {
+      "base_plus_left": 80,
+      "base_plus_right": 0
+    }
+  },
+  "planned": {
+    "sweep_offsets": 7,
+    "sweep_new_procedural_outputs": 27,
+    "state_cases": 12,
+    "state_variants": 4,
+    "state_multipart_ticket_cases": 8,
+    "state_distinct_assignments": 8,
+    "weighted_ticket_cases": 6,
+    "state_pixel_comparisons": 49152,
+    "game_asset_renders": 0
+  },
+  "limits": [
+    "실제 결과 미완료 Job은 통과 판정하지 않음. CI 로그 결과와 로컬 수학 예상 구분. 현재 artifact 직접 검수 미수행.",
+    "sweep offset은 원인 진단 전용. 허용 오차 승인 또는 GPU 내부 정밀도 규칙 확정 아님.",
+    "합성 상태 평면, 네 y 회전, AND/OR, 가중치 명시적 ticket, 빈 조합 포함. Minecraft registry/RNG/x 회전/UV lock/복잡한 실제 모델 검증 아님.",
+    "기존 UV HOLD, 엄격 환경/권리/장기 목적지 HOLD 유지. 본 연구 차단, 실제 Minecraft 신규 렌더 금지."
+  ],
+  "status": {
+    "geometry": "PASS_BOUNDED",
+    "rotation": "PASS_BOUNDED",
+    "occlusion": "PASS_BOUNDED",
+    "uv_edge": "HOLD_DIAGNOSTIC_SWEEP",
+    "alpha": "PASS_BOUNDED",
+    "state_combinations": "TEST_REGISTERED_PENDING_DIRECT_AUDIT"
+  },
+  "P01": "PASS",
+  "P02": "PASS_PREFLIGHT_ONLY",
+  "P03": "PARTIAL",
+  "P04": "PASS_PREFLIGHT_ONLY",
+  "P05": "PARTIAL_READ_ONLY",
+  "P06": "NOT_EXECUTED",
+  "research_11B": "BLOCKED",
+  "next": "신규 Actions 최종 상태 확인, 두 artifact 직접 다운로드 및 독립 expected hash/face/ticket/RGBA 비교. 오류가 있으면 교정 기록. P05-G 합성 저장·복원 및 H 심사 후 권리 관련 보류 유지."
+}

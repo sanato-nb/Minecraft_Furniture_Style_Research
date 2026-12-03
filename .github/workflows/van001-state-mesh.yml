@@ -1,0 +1,37 @@
+name: VAN-001 P04-B state mesh comparison
+on:
+  pull_request:
+    paths:
+      - 'scripts/vanilla_presurvey/van001_state_mesh.py'
+      - 'scripts/vanilla_presurvey/van001_math_compare.py'
+      - '.github/workflows/van001-state-mesh.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mesh:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - name: Verify independent Python formula against stored official output
+        run: python scripts/vanilla_presurvey/van001_math_compare.py project/research_scope/vanilla/VAN001/PREFLIGHT_P04_B1_OFFICIAL.tsv
+      - name: Install Blender
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends blender
+      - name: Check actual mesh loops for representative observed state groups
+        run: blender --background --factory-startup --threads 2 --python-exit-code 1 --python scripts/vanilla_presurvey/van001_state_mesh.py -- --out "$RUNNER_TEMP/van001-mesh/summary.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: van001-state-mesh-metadata
+          path: ${{ runner.temp }}/van001-mesh/summary.json
+          retention-days: 30

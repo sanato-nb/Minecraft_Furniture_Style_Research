@@ -1,0 +1,74 @@
+name: VAN-001 P04 dispatch evidence and UV audit
+on:
+  pull_request:
+    paths:
+      - 'scripts/vanilla_presurvey/van001_dispatch_audit.py'
+      - 'scripts/vanilla_presurvey/van001_state_mesh_pin.py'
+      - 'scripts/vanilla_presurvey/van001_uv_dispatch.py'
+      - '.github/workflows/van001-p04-dispatch-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  ledger:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - uses: actions/download-artifact@v4
+        with:
+          name: van001-p04-metadata
+          run-id: 46277275136
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/inputs/census
+      - uses: actions/download-artifact@v4
+        with:
+          name: van001-d4-functions-metadata
+          run-id: 46277274946
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/inputs/vertex
+      - uses: actions/download-artifact@v4
+        with:
+          name: van001-d4-shader-metadata
+          run-id: 46277275167
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/inputs/shader
+      - uses: actions/download-artifact@v4
+        with:
+          name: van001-p04-real-writer-summary
+          run-id: 46277275251
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/inputs/writer
+      - run: python scripts/vanilla_presurvey/van001_dispatch_audit.py --inputs "$RUNNER_TEMP/inputs" --out "$RUNNER_TEMP/dispatch_audit.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: van001-dispatch-audit
+          path: ${{ runner.temp }}/dispatch_audit.json
+          retention-days: 30
+  uv:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends blender
+      - run: blender --background --factory-startup --threads 2 --python-exit-code 1 --python scripts/vanilla_presurvey/van001_uv_dispatch.py -- --out "$RUNNER_TEMP/uv-dispatch"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: van001-uv-dispatch
+          path: ${{ runner.temp }}/uv-dispatch/
+          retention-days: 30

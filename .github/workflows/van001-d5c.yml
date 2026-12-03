@@ -1,0 +1,36 @@
+name: VAN-001 P04-D5C isolated tint pixel product
+on:
+  pull_request:
+    paths:
+      - 'scripts/vanilla_presurvey/van001_d5c_color.py'
+      - '.github/workflows/van001-d5c.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tint_pixels:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - run: python -m pip install 'Pillow==11.3.0' 'pypng==0.20220715.0' 'numpy==2.2.6' 'moderngl==5.12.0' 'glcontext==3.0.0'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends blender libegl1 libgl1-mesa-dri
+      - run: blender --background --factory-startup --threads 2 --python-exit-code 1 --python scripts/vanilla_presurvey/van001_d5_mesh.py -- --out "$RUNNER_TEMP/d5c"
+      - run: LIBGL_ALWAYS_SOFTWARE=1 python scripts/vanilla_presurvey/van001_d5c_color.py "$RUNNER_TEMP/d5c"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: van001-d5c-metadata
+          path: |
+            ${{ runner.temp }}/d5c/summary.json
+            ${{ runner.temp }}/d5c/tint_dispositions.jsonl
+          retention-days: 30

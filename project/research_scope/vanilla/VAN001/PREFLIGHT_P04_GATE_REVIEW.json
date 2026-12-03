@@ -1,0 +1,186 @@
+{
+  "id": "VAN-001",
+  "stage": "11-A P04 evidence closure review",
+  "status": "PARTIAL",
+  "reviewed_head": "bf5b480fd4e8bc189b0ed59c049f8b3ab2a19b84",
+  "scope_blob": "f062658c88c404393befbe3cb7a796f6fb94a0f0",
+  "plan_blob": "0a6fa978c55678680e84cceeb7fc70ba18a84521",
+  "review_method": "Separate evidence recheck by same assistant, not an independent human or external reviewer.",
+  "regression_head": "d12bb55584e1f2d0dd202c366dc8576e690e3deb",
+  "regressions": [
+    {
+      "id": 46258620448,
+      "name": "VAN-001 P04-D5 official no-world tint providers",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46258620561,
+      "name": "VAN-001 P04-D1 special format and animation audit",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46258620325,
+      "name": "VAN-001 P04-C combined mesh and static texel probes",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46258620493,
+      "name": "VAN-001 P04-C2 bounded render pixel fixture",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46258620445,
+      "name": "VAN-001 11-A P04 independent preflight",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46258620356,
+      "name": "VAN-001 P04-D4 official tick facing and winding",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46258620454,
+      "name": "VAN-001 P04-D2 official slot and colormap comparison",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46258620556,
+      "name": "VAN-001 P04-D3 heavy core corrected binding render",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46258620494,
+      "name": "VAN-001 P04-D4 official shader and tick diagnostic",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46258620469,
+      "name": "VAN-001 P04-D3 official color helper and animation routes",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46258620344,
+      "name": "VAN-001 P04-C2 independent binding and texel retry",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46258620383,
+      "name": "VAN-001 P04-C3 full model pixel fixtures",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46258620323,
+      "name": "VAN-001 P04-D5 residual samples and tint diagnostic",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46258620311,
+      "name": "TV-001 offline render pilot (fixed 12 cases / 25 images)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46258620539,
+      "name": "VAN-001 P04-B official calculation oracle",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46258620579,
+      "name": "VAN-001 P04-D5C isolated tint pixel product",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46258620382,
+      "name": "VAN-001 P04-D2 metadata texels and official reference diagnostic",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46258620488,
+      "name": "VAN-001 P04-B state mesh comparison",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "ledger_review": {
+    "residual_files": 7,
+    "residual_rows": 2405,
+    "tint_files": 4,
+    "tint_rows": 1749,
+    "provider_files": 1,
+    "provider_rows": 178,
+    "all_exact_log_content": true,
+    "tint_id_sets_equal": true
+  },
+  "sample_summary": {
+    "denominator": 220830,
+    "bounded_pass": 219996,
+    "hold": 834,
+    "hold_state_provider": 246,
+    "hold_unregistered": 108,
+    "hold_degenerate": 480,
+    "provider_options_hold": 178
+  },
+  "checks": [
+    {
+      "id": "R01",
+      "status": "PASS",
+      "finding": "Scope and plan blobs unchanged; current PR draft unmerged."
+    },
+    {
+      "id": "R02",
+      "status": "PASS_BOUNDED",
+      "finding": "Original structure/state/PNG independent A, official six-face UV and rotation matrices B1, actual B2/B3 meshes and C1/C2 combined cases; no full research execution."
+    },
+    {
+      "id": "R03",
+      "status": "PASS_BOUNDED",
+      "finding": "Actual pixel/negative controls C2/C3/D3, D5C product; not entire runtime render."
+    },
+    {
+      "id": "R04",
+      "status": "PASS_BOUNDED",
+      "finding": "TV001 regression current run 46258620311: 25 geometry masks, 14 closure regression cases, historical overall PARTIAL unchanged."
+    },
+    {
+      "id": "R05",
+      "status": "PASS_BOUNDED",
+      "finding": "Fixed residual and provider ledgers 12 files, 2405+1749+178 rows re-read exact to logs. 834 sample HOLD plus 178 option HOLD explicitly retained."
+    },
+    {
+      "id": "R06",
+      "status": "PARTIAL",
+      "finding": "Locked plan exact pixel-channel and direction criterion: D4A 3279 exact half-tie channels differ by 1 LSB under isolated GPU fixture; D4B 3436 direction near-ties only candidate set match. These are bounded tests, not exact confirmations. Need exact reference or explicitly scoped HOLD policy linked to case IDs and verified in research oracle; no silent relaxation."
+    }
+  ],
+  "limitations": [
+    "No entire live Minecraft renderer, runtime registry, or world tint approved; unsupported formats HOLD permitted by locked P04 condition.",
+    "The review does not require game startup or expanding research scope; reconcile exactness and unsupported dispositions in existing boundaries.",
+    "18 workflow successes are run-level, not proof of all semantic checks PASS. No artifact ZIP download; actual log and committed text comparison only.",
+    "No changes to original source, plan, operational database or main."
+  ],
+  "gates": {
+    "P01": "PASS",
+    "P02": "PARTIAL",
+    "P03": "PARTIAL",
+    "P04": "PARTIAL",
+    "P05": "NOT_EXECUTED",
+    "P06": "NOT_EXECUTED"
+  },
+  "next": "P04 bounded exactness/disposition closure: derive or hold half-tie and direction-tie outputs, establish fail-closed supported-format oracle dispatch; then P02/P03/P05/P06. No 11-B."
+}

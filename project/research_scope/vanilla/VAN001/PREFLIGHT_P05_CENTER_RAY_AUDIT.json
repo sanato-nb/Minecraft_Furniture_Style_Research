@@ -1,0 +1,563 @@
+{
+  "stage": "11-A P05-F 동일 중심 광선 정밀도 후속 진단",
+  "tested_head": "2eb46c56b93a8cd6aef1f6acca67572afd5e468c",
+  "run": 46446901203,
+  "job": 141946628759,
+  "workflow_conclusion": "success",
+  "locks": {
+    "SCOPE_LOCK_V1.json": "f062658c88c404393befbe3cb7a796f6fb94a0f0",
+    "EXECUTION_PLAN_V1.json": "0a6fa978c55678680e84cceeb7fc70ba18a84521",
+    "PREFLIGHT_P05_SWEEP_STATE_DIRECT_AUDIT.json": "4dacc9ca27e46c70b24f797162368d83716aca03",
+    "PREFLIGHT_P05_CENTER_RAY_TEST_LOCK.md": "738bc5cee6e30c27847d5afb3c7c2570898f00b9"
+  },
+  "code": {
+    "render": "72d53ebbda5a932f79a738cc54f6178d66fc19b2",
+    "audit": "20faf204235517b31292706870e49f8fd1c6bb9a",
+    "workflow": "1d9d9af56533cbf7f23a641d7bba310a21290eee"
+  },
+  "ci": {
+    "controls": [
+      "one_channel_mutation",
+      "off_center_ray"
+    ],
+    "gate": "PARTIAL_READ_ONLY",
+    "limits": "Diagnostic odd-resolution center sampling only, no resampling or production resolution change. No tolerance, no renderer approval. Independent expected images match prior slab hashes.",
+    "minecraft_renders": 0,
+    "rows": [
+      {
+        "alpha_mismatch": 0,
+        "center_rgba_sha256": "1fe1816535d2217c97f4c794a1b89d6676cf0f63777a83dcf28c88be9bf87635",
+        "details": [
+          {
+            "actual": [
+              0,
+              0,
+              0,
+              255
+            ],
+            "expected": [
+              164,
+              234,
+              77,
+              255
+            ],
+            "x": 59,
+            "y": 78
+          }
+        ],
+        "expected_rgba_sha256": "5ccc22fd520184a6ae114a6f2bd7a1fdb1534d50b76a5f5296d92931b02ce64f",
+        "index": 0,
+        "mismatches": 1,
+        "offset": -0.02,
+        "pixels": 16384,
+        "png_sha256": "a7c7e839cdc831e8a7a0819d2e4fb96099a1947c51d35559c9b9d7a81dc3fd81",
+        "scale": 1
+      },
+      {
+        "alpha_mismatch": 0,
+        "center_rgba_sha256": "1fe1816535d2217c97f4c794a1b89d6676cf0f63777a83dcf28c88be9bf87635",
+        "details": [
+          {
+            "actual": [
+              0,
+              0,
+              0,
+              255
+            ],
+            "expected": [
+              164,
+              234,
+              77,
+              255
+            ],
+            "x": 59,
+            "y": 78
+          }
+        ],
+        "expected_rgba_sha256": "5ccc22fd520184a6ae114a6f2bd7a1fdb1534d50b76a5f5296d92931b02ce64f",
+        "index": 0,
+        "mismatches": 1,
+        "offset": -0.02,
+        "pixels": 16384,
+        "png_sha256": "1aade14f184042eaa2fc9fa9e1a2c2ec2fc252d8c34a49babd1cf95d95df2f69",
+        "scale": 3
+      },
+      {
+        "alpha_mismatch": 0,
+        "center_rgba_sha256": "1fe1816535d2217c97f4c794a1b89d6676cf0f63777a83dcf28c88be9bf87635",
+        "details": [
+          {
+            "actual": [
+              0,
+              0,
+              0,
+              255
+            ],
+            "expected": [
+              164,
+              234,
+              77,
+              255
+            ],
+            "x": 59,
+            "y": 78
+          }
+        ],
+        "expected_rgba_sha256": "5ccc22fd520184a6ae114a6f2bd7a1fdb1534d50b76a5f5296d92931b02ce64f",
+        "index": 0,
+        "mismatches": 1,
+        "offset": -0.02,
+        "pixels": 16384,
+        "png_sha256": "b2133247c9e9b2293eff05e26d3be73ee5343f72db0b5e6d4110b23bdfc3c690",
+        "scale": 9
+      },
+      {
+        "alpha_mismatch": 0,
+        "center_rgba_sha256": "9d039c02de16f683d5aa877a321704b3e57b22c4af8d38d811c5704415107bd6",
+        "details": [
+          {
+            "actual": [
+              0,
+              0,
+              0,
+              255
+            ],
+            "expected": [
+              222,
+              79,
+              212,
+              255
+            ],
+            "x": 87,
+            "y": 73
+          }
+        ],
+        "expected_rgba_sha256": "4455087142a8f0f2fa541106e62bfc3f9123cf450bb3ba0e66cb57fc7c08eb6b",
+        "index": 1,
+        "mismatches": 1,
+        "offset": -0.002,
+        "pixels": 16384,
+        "png_sha256": "7cf906205770f9467f2d7b0e977c9b1541434cd419fecf7376829e2a383c3fde",
+        "scale": 1
+      },
+      {
+        "alpha_mismatch": 0,
+        "center_rgba_sha256": "9d039c02de16f683d5aa877a321704b3e57b22c4af8d38d811c5704415107bd6",
+        "details": [
+          {
+            "actual": [
+              0,
+              0,
+              0,
+              255
+            ],
+            "expected": [
+              222,
+              79,
+              212,
+              255
+            ],
+            "x": 87,
+            "y": 73
+          }
+        ],
+        "expected_rgba_sha256": "4455087142a8f0f2fa541106e62bfc3f9123cf450bb3ba0e66cb57fc7c08eb6b",
+        "index": 1,
+        "mismatches": 1,
+        "offset": -0.002,
+        "pixels": 16384,
+        "png_sha256": "cb44980c11d0b76416d6f692e63540f34d5955b0bc2582880fbc59a45c23a017",
+        "scale": 3
+      },
+      {
+        "alpha_mismatch": 0,
+        "center_rgba_sha256": "9d039c02de16f683d5aa877a321704b3e57b22c4af8d38d811c5704415107bd6",
+        "details": [
+          {
+            "actual": [
+              0,
+              0,
+              0,
+              255
+            ],
+            "expected": [
+              222,
+              79,
+              212,
+              255
+            ],
+            "x": 87,
+            "y": 73
+          }
+        ],
+        "expected_rgba_sha256": "4455087142a8f0f2fa541106e62bfc3f9123cf450bb3ba0e66cb57fc7c08eb6b",
+        "index": 1,
+        "mismatches": 1,
+        "offset": -0.002,
+        "pixels": 16384,
+        "png_sha256": "576511a361ef1ceb4dde562986ead7f2669f81b9cd0dfb0f2d1cd44967d91191",
+        "scale": 9
+      },
+      {
+        "alpha_mismatch": 0,
+        "center_rgba_sha256": "de3c9b61d5fa37d94b372dcbedce164d0b64837a3602b1d08c10eb67eff2a8a0",
+        "details": [
+          {
+            "actual": [
+              0,
+              0,
+              0,
+              255
+            ],
+            "expected": [
+              222,
+              110,
+              131,
+              255
+            ],
+            "x": 58,
+            "y": 33
+          }
+        ],
+        "expected_rgba_sha256": "ec47363e65855580a9793806b636d934acd83828b70f44a3819f7ddf28d36eb9",
+        "index": 2,
+        "mismatches": 1,
+        "offset": -0.0005,
+        "pixels": 16384,
+        "png_sha256": "ccd419168a7fc3a585c3f66fb825fcddd7ff72fae85bfd6690673b07f1bedbac",
+        "scale": 1
+      },
+      {
+        "alpha_mismatch": 0,
+        "center_rgba_sha256": "ec47363e65855580a9793806b636d934acd83828b70f44a3819f7ddf28d36eb9",
+        "details": [],
+        "expected_rgba_sha256": "ec47363e65855580a9793806b636d934acd83828b70f44a3819f7ddf28d36eb9",
+        "index": 2,
+        "mismatches": 0,
+        "offset": -0.0005,
+        "pixels": 16384,
+        "png_sha256": "43f89ce324c8f8a05b4426299c50f2e9451d6d130dfd214185efa864063d4c0d",
+        "scale": 3
+      },
+      {
+        "alpha_mismatch": 0,
+        "center_rgba_sha256": "ec47363e65855580a9793806b636d934acd83828b70f44a3819f7ddf28d36eb9",
+        "details": [],
+        "expected_rgba_sha256": "ec47363e65855580a9793806b636d934acd83828b70f44a3819f7ddf28d36eb9",
+        "index": 2,
+        "mismatches": 0,
+        "offset": -0.0005,
+        "pixels": 16384,
+        "png_sha256": "08e4c5daa31181136896f687e64bee4e20b8baff6a2901577053f8c3eb304584",
+        "scale": 9
+      },
+      {
+        "alpha_mismatch": 0,
+        "center_rgba_sha256": "1f2d171f233279385eb285188cb4c9cecfefbede23d72187cc8951eaf50ff5da",
+        "details": [
+          {
+            "actual": [
+              0,
+              0,
+              0,
+              255
+            ],
+            "expected": [
+              222,
+              110,
+              131,
+              255
+            ],
+            "x": 58,
+            "y": 33
+          }
+        ],
+        "expected_rgba_sha256": "4d55a3ede1f2889adf9bd8d82d3aa755014e88f9f32c25e3ceec128104f6569a",
+        "index": 3,
+        "mismatches": 1,
+        "offset": 0,
+        "pixels": 16384,
+        "png_sha256": "08429c04e2bfadbdc81bfd6abc390c7a1ee0425429d51ec8eb33ef8da6cb8a1c",
+        "scale": 1
+      },
+      {
+        "alpha_mismatch": 0,
+        "center_rgba_sha256": "4d55a3ede1f2889adf9bd8d82d3aa755014e88f9f32c25e3ceec128104f6569a",
+        "details": [],
+        "expected_rgba_sha256": "4d55a3ede1f2889adf9bd8d82d3aa755014e88f9f32c25e3ceec128104f6569a",
+        "index": 3,
+        "mismatches": 0,
+        "offset": 0,
+        "pixels": 16384,
+        "png_sha256": "d9d106a668a82af58bf7a4b195aaf30b7822a87df68d893975c3be2015e4ca7e",
+        "scale": 3
+      },
+      {
+        "alpha_mismatch": 0,
+        "center_rgba_sha256": "4d55a3ede1f2889adf9bd8d82d3aa755014e88f9f32c25e3ceec128104f6569a",
+        "details": [],
+        "expected_rgba_sha256": "4d55a3ede1f2889adf9bd8d82d3aa755014e88f9f32c25e3ceec128104f6569a",
+        "index": 3,
+        "mismatches": 0,
+        "offset": 0,
+        "pixels": 16384,
+        "png_sha256": "59a2006f9ded01e187d28799e23092028e01ba27ba5236c92ac5155fc7247d3b",
+        "scale": 9
+      },
+      {
+        "alpha_mismatch": 0,
+        "center_rgba_sha256": "1f2d171f233279385eb285188cb4c9cecfefbede23d72187cc8951eaf50ff5da",
+        "details": [
+          {
+            "actual": [
+              0,
+              0,
+              0,
+              255
+            ],
+            "expected": [
+              222,
+              110,
+              131,
+              255
+            ],
+            "x": 58,
+            "y": 33
+          }
+        ],
+        "expected_rgba_sha256": "4d55a3ede1f2889adf9bd8d82d3aa755014e88f9f32c25e3ceec128104f6569a",
+        "index": 4,
+        "mismatches": 1,
+        "offset": 0.0005,
+        "pixels": 16384,
+        "png_sha256": "08429c04e2bfadbdc81bfd6abc390c7a1ee0425429d51ec8eb33ef8da6cb8a1c",
+        "scale": 1
+      },
+      {
+        "alpha_mismatch": 0,
+        "center_rgba_sha256": "1f2d171f233279385eb285188cb4c9cecfefbede23d72187cc8951eaf50ff5da",
+        "details": [
+          {
+            "actual": [
+              0,
+              0,
+              0,
+              255
+            ],
+            "expected": [
+              222,
+              110,
+              131,
+              255
+            ],
+            "x": 58,
+            "y": 33
+          }
+        ],
+        "expected_rgba_sha256": "4d55a3ede1f2889adf9bd8d82d3aa755014e88f9f32c25e3ceec128104f6569a",
+        "index": 4,
+        "mismatches": 1,
+        "offset": 0.0005,
+        "pixels": 16384,
+        "png_sha256": "dbec8b3e519ae299c804bf0cefeb2fd7fb44bf5035c7ed1cf9102ed272bb5d8b",
+        "scale": 3
+      },
+      {
+        "alpha_mismatch": 0,
+        "center_rgba_sha256": "1f2d171f233279385eb285188cb4c9cecfefbede23d72187cc8951eaf50ff5da",
+        "details": [
+          {
+            "actual": [
+              0,
+              0,
+              0,
+              255
+            ],
+            "expected": [
+              222,
+              110,
+              131,
+              255
+            ],
+            "x": 58,
+            "y": 33
+          }
+        ],
+        "expected_rgba_sha256": "4d55a3ede1f2889adf9bd8d82d3aa755014e88f9f32c25e3ceec128104f6569a",
+        "index": 4,
+        "mismatches": 1,
+        "offset": 0.0005,
+        "pixels": 16384,
+        "png_sha256": "00557b63fb0b5b2f9da494161942e73f328662a44e2371fcb5857bf298d9adc9",
+        "scale": 9
+      },
+      {
+        "alpha_mismatch": 0,
+        "center_rgba_sha256": "9cbe4685f0a779b2119d3666740c97d1f37b1a6b0e701971cbfcd9cb5d4d647a",
+        "details": [],
+        "expected_rgba_sha256": "9cbe4685f0a779b2119d3666740c97d1f37b1a6b0e701971cbfcd9cb5d4d647a",
+        "index": 5,
+        "mismatches": 0,
+        "offset": 0.002,
+        "pixels": 16384,
+        "png_sha256": "adda0933d110c6a1d64ea6252e85e0a85d42d20ad53185c17858649cf1926f8b",
+        "scale": 1
+      },
+      {
+        "alpha_mismatch": 0,
+        "center_rgba_sha256": "9cbe4685f0a779b2119d3666740c97d1f37b1a6b0e701971cbfcd9cb5d4d647a",
+        "details": [],
+        "expected_rgba_sha256": "9cbe4685f0a779b2119d3666740c97d1f37b1a6b0e701971cbfcd9cb5d4d647a",
+        "index": 5,
+        "mismatches": 0,
+        "offset": 0.002,
+        "pixels": 16384,
+        "png_sha256": "fa71915bf6d2627ad80cf79704a2a05932b986179f6fc5144df7b576dea8308d",
+        "scale": 3
+      },
+      {
+        "alpha_mismatch": 0,
+        "center_rgba_sha256": "9cbe4685f0a779b2119d3666740c97d1f37b1a6b0e701971cbfcd9cb5d4d647a",
+        "details": [],
+        "expected_rgba_sha256": "9cbe4685f0a779b2119d3666740c97d1f37b1a6b0e701971cbfcd9cb5d4d647a",
+        "index": 5,
+        "mismatches": 0,
+        "offset": 0.002,
+        "pixels": 16384,
+        "png_sha256": "165b3220d4cebc21ddad329dbdca9cd5cd7b5efbafbbcc6c2330098e9bb089b2",
+        "scale": 9
+      },
+      {
+        "alpha_mismatch": 0,
+        "center_rgba_sha256": "923c42bc3d20d9df1276134870f54868174fd6a31a4d4636a9f19d3a3c08ae58",
+        "details": [],
+        "expected_rgba_sha256": "923c42bc3d20d9df1276134870f54868174fd6a31a4d4636a9f19d3a3c08ae58",
+        "index": 6,
+        "mismatches": 0,
+        "offset": 0.02,
+        "pixels": 16384,
+        "png_sha256": "38b21647362c482992ed1a035d4aaec002868e4c126b93681ce9dbe1e7cf5963",
+        "scale": 1
+      },
+      {
+        "alpha_mismatch": 0,
+        "center_rgba_sha256": "923c42bc3d20d9df1276134870f54868174fd6a31a4d4636a9f19d3a3c08ae58",
+        "details": [],
+        "expected_rgba_sha256": "923c42bc3d20d9df1276134870f54868174fd6a31a4d4636a9f19d3a3c08ae58",
+        "index": 6,
+        "mismatches": 0,
+        "offset": 0.02,
+        "pixels": 16384,
+        "png_sha256": "c53dbd8a600557a1ddeb9b3cf4932d9a9a15f152536e46cc281d0400fb8ab1da",
+        "scale": 3
+      },
+      {
+        "alpha_mismatch": 0,
+        "center_rgba_sha256": "923c42bc3d20d9df1276134870f54868174fd6a31a4d4636a9f19d3a3c08ae58",
+        "details": [],
+        "expected_rgba_sha256": "923c42bc3d20d9df1276134870f54868174fd6a31a4d4636a9f19d3a3c08ae58",
+        "index": 6,
+        "mismatches": 0,
+        "offset": 0.02,
+        "pixels": 16384,
+        "png_sha256": "1942b01e9711ecda04a08b1939344b373a062ecba0758de4bd6e4ca89697ed80",
+        "scale": 9
+      }
+    ],
+    "status": "HOLD_CENTER_RAY_MISMATCH",
+    "synthetic_renders": 25,
+    "totals": {
+      "1": {
+        "alpha_mismatch": 0,
+        "exact_offsets": 2,
+        "mismatches": 5,
+        "pixels": 114688
+      },
+      "3": {
+        "alpha_mismatch": 0,
+        "exact_offsets": 4,
+        "mismatches": 3,
+        "pixels": 114688
+      },
+      "9": {
+        "alpha_mismatch": 0,
+        "exact_offsets": 4,
+        "mismatches": 3,
+        "pixels": 114688
+      }
+    }
+  },
+  "local_direct": {
+    "artifact": 15391144621,
+    "zip_sha256": "735b3bbe787242554ba9d7a81a58f4d9f473b831a764f01669830ae7eb5f768f",
+    "members": 30,
+    "crc": "PASS",
+    "summary_sha256": "7baf22ff57939ebd0a353179f91c5849f294ed7834eebd0329e00cb0dca533ae",
+    "method": "NumPy inverse rotation slab; Pillow and OpenCV independent RGBA decode; compare 21 raw PNGs sampled at odd grid centers, 7 previous CLIP PNGs and 7 frozen expected hashes",
+    "old_clip_mismatches": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0
+    ],
+    "all_21_rows_match_CI": true,
+    "all_7_expected_hashes_match": true,
+    "scale_3_vs_9_center_hash_equal": 7,
+    "compared_center_pixels": 344064,
+    "totals": {
+      "1": {
+        "alpha_mismatch": 0,
+        "exact_offsets": 2,
+        "mismatches": 5,
+        "pixels": 114688
+      },
+      "3": {
+        "alpha_mismatch": 0,
+        "exact_offsets": 4,
+        "mismatches": 3,
+        "pixels": 114688
+      },
+      "9": {
+        "alpha_mismatch": 0,
+        "exact_offsets": 4,
+        "mismatches": 3,
+        "pixels": 114688
+      }
+    }
+  },
+  "environment_recheck": {
+    "run": 46438118636,
+    "job": 141915508376,
+    "conclusion": "failure",
+    "status": "HOLD_ENVIRONMENT_DRIFT",
+    "library_expected": 339,
+    "library_equal": 339,
+    "compared_fields": 20,
+    "difference": {
+      "platform": {
+        "expected": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "actual": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39"
+      }
+    },
+    "limits": "previous closure head run; no change to strict candidate"
+  },
+  "decision": "고정 7×3 진단 종료. 3/9배 2개 위치 개선이나 3개 오류 잔존, 채택 금지. 기존 renderer, 256×256 출력, 오차 기준 불변. 다음은 기존 세 잔여 좌표의 float32 변환·래스터 면 선택·UV 보간 분리 진단 또는 권리/환경 조건 검토. 무한 해상도 sweep 금지.",
+  "P05_F": "PARTIAL_5_OF_6_UV_EDGE_HOLD",
+  "P01": "PASS",
+  "P02": "PASS_PREFLIGHT_ONLY",
+  "P03": "PARTIAL",
+  "P04": "PASS_PREFLIGHT_ONLY",
+  "P05": "PARTIAL_READ_ONLY",
+  "P06": "NOT_EXECUTED",
+  "research_11B": "BLOCKED",
+  "limits": [
+    "합성 조립 형상 한 종류와 기존 7개 카메라 위치만 검증",
+    "3/9배는 중심 좌표 읽기 전용 진단. 고해상도 전체 픽셀 또는 실제 Minecraft 정확성 검증 아님",
+    "고해상도 면 ID/float UV 출력은 이번 시험에 없음; 실제 내부 원인 확정 불가",
+    "음성 대조는 한 채널 해시 변화와 중심 광선 이동 차이 검출이며 운영 validator 전체 오류 차단 시험 아님",
+    "기존 권리·저장 목적지·엄격 환경·실제 128 렌더 HOLD 유지; 신규 Minecraft 렌더 0"
+  ]
+}

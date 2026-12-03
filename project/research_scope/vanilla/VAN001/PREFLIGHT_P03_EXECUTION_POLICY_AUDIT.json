@@ -1,0 +1,205 @@
+{
+  "stage": "11-A P03-F 실행 제한·재시도·로컬 단일 writer 제한 시험",
+  "gate": "PARTIAL",
+  "tested_head": "1681e8e7216c3136bcff581cc55017bb4065db07",
+  "run": 46373083002,
+  "job": 141694214026,
+  "locks": [
+    {
+      "name": "SCOPE_LOCK_V1.json",
+      "sha": "f062658c88c404393befbe3cb7a796f6fb94a0f0"
+    },
+    {
+      "name": "EXECUTION_PLAN_V1.json",
+      "sha": "0a6fa978c55678680e84cceeb7fc70ba18a84521"
+    },
+    {
+      "name": "PREFLIGHT_P02_INTEGRATION_CLOSURE.json",
+      "sha": "9129cf6d03597d9485e871ebee7f0a133ac0d837"
+    },
+    {
+      "name": "PREFLIGHT_P03_CROSS_JOB_RESTORE_AUDIT.json",
+      "sha": "c2ceb00381f4f99e5ce6a82f6f6e0809a522f752"
+    }
+  ],
+  "summary": {
+    "actual_events": {
+      "COMMITTED": 4,
+      "FAIL_DETERMINISTIC": 1,
+      "HOLD_RETRY_EXHAUSTED": 1,
+      "RETRY_TRANSIENT": 4,
+      "START": 10,
+      "STOP_DEADLINE": 1,
+      "STOP_TERMINAL_OR_RETRY_LIMIT": 2
+    },
+    "batch": "MODEL-0010",
+    "checkpoint_count": 4,
+    "controls": {
+      "actual_busy_recovered_after_two_retries": true,
+      "concurrent_process_rejected": true,
+      "crashed_owner_released_lease": true,
+      "deterministic_fail_no_retry": true,
+      "exact_35_minute_boundary": true,
+      "four_batch_and_sixteen_unit_caps": true,
+      "lease_reacquired": true,
+      "real_clock_offset_deadline_no_rows": true,
+      "retry_deadline_gate": true,
+      "retry_exhaustion_no_rows": true
+    },
+    "db_sha256": "53166be9d102f47278234f886fca9dc947ea436e71e6f90e2154ee7b5067d67f",
+    "event_sha256": "6adcbf432434cbe19042c05b761c156fe1e76fe1ff85f06e0ea05bc608fc0700",
+    "events": {
+      "COMMITTED": 9,
+      "FAIL_DETERMINISTIC": 1,
+      "FAIL_POLICY": 1,
+      "HOLD_RETRY_EXHAUSTED": 1,
+      "RETRY_TRANSIENT": 5,
+      "START": 16,
+      "STOP_BATCH_LIMIT": 1,
+      "STOP_DEADLINE": 3,
+      "STOP_TERMINAL_OR_RETRY_LIMIT": 2
+    },
+    "evidence": 9,
+    "gate": "PARTIAL",
+    "limits": "Linux cooperative local file lease and SQLite transaction contention; no distributed lease or production runner. Actual 35-minute elapsed duration not run; offset monotonic and exact synthetic boundary. Retry only SQLite BUSY, not all transient classes. Policy FAIL event is preflight attempt evidence, not a production validation_result.",
+    "logical_sha256": "8e6ec12809aec952f61c2fdccb92f160d951e3673eb46a6357752f64852e5f24",
+    "manifest_sha256": "92613664910a339fc9d6fdf5109395a19b092c80e959de90d98086f51046023c",
+    "rights": "UNKNOWN",
+    "rows": 64,
+    "status": "PASS_BOUNDED_P03_POLICY",
+    "verdicts": {
+      "HOLD": 1,
+      "PASS": 63
+    }
+  },
+  "local_direct_audit": {
+    "artifact": 15355655813,
+    "zip_sha256": "879f4ed6ee2f1103a3961923ee7c22171292330deb7a4ab5189cfc08fb41124c",
+    "manifest_sha256": "92613664910a339fc9d6fdf5109395a19b092c80e959de90d98086f51046023c",
+    "db_sha256": "53166be9d102f47278234f886fca9dc947ea436e71e6f90e2154ee7b5067d67f",
+    "logical_sha256": "8e6ec12809aec952f61c2fdccb92f160d951e3673eb46a6357752f64852e5f24",
+    "event_sha256": "6adcbf432434cbe19042c05b761c156fe1e76fe1ff85f06e0ea05bc608fc0700",
+    "crc": "PASS",
+    "integrity": "ok",
+    "foreign_key_violations": 0,
+    "tables": 51,
+    "evidence": 9,
+    "checkpoints": 4,
+    "cursor": 64,
+    "snapshots": 64,
+    "verdicts": {
+      "PASS": 63,
+      "HOLD": 1
+    },
+    "events": 39,
+    "previous_p03_artifact": 15353990717,
+    "previous_payload_matches": 64,
+    "previous_domain_table_matches": {
+      "research_object": 1857,
+      "object_evidence": 1857,
+      "model_definition": 160,
+      "model_slot": 267,
+      "model_element": 152,
+      "model_face": 648,
+      "geometry_instance": 149,
+      "face_binding": 630,
+      "texture_definition": 54,
+      "reference_edge": 726
+    }
+  },
+  "regression": {
+    "run": 46373082703,
+    "jobs": [
+      {
+        "id": 141694212961,
+        "name": "producer",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 141694500537,
+        "name": "consumer",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "event_readback": {
+    "busy_recovery": {
+      "attempts": 3,
+      "busy_codes": [
+        5,
+        5
+      ],
+      "committed_interval": [
+        0,
+        16
+      ]
+    },
+    "exhaustion": {
+      "attempts": 3,
+      "busy_codes": [
+        5,
+        5,
+        5
+      ],
+      "cursor": 16,
+      "additional_attempt_blocked": true
+    },
+    "deterministic_mismatch": {
+      "attempts": 1,
+      "retries": 0,
+      "status": "FAIL_DETERMINISTIC",
+      "cursor": 16
+    },
+    "offset_clock": {
+      "start_elapsed_seconds": 2098.000058,
+      "commit_elapsed_seconds": 2099.310349,
+      "stop_elapsed_seconds": 2101.185968,
+      "cursor": 32
+    },
+    "exact_boundary_fixture": {
+      "admitted": 2099.999,
+      "rejected": 2100
+    },
+    "retry_boundary_fixture": {
+      "busy_at": 2099.9,
+      "retry_blocked_at": 2100
+    },
+    "batch_cap_fixture": {
+      "admitted": 4,
+      "rejected_fifth": true,
+      "rejected_17_units": true
+    },
+    "new_invocation_resume": {
+      "start": 32,
+      "end": 64,
+      "checkpoints": 2
+    }
+  },
+  "limits": [
+    "Linux 동일 로컬 디렉터리의 협조적 flock 및 실제 SQLite 두 연결 BEGIN IMMEDIATE 경쟁. 분산 잠금·비협조적 프로세스·네트워크 파일시스템 안전 보장 아님.",
+    "실제 35분 및 45분 전체 경과를 실행하지 않음. monotonic 시작시각 offset으로 35분 임계 근처 실제 쓰기와 중단을 수행, 정확 경계와 5번째 배치/17단위 제한은 합성 fixture. 기존 45분 Actions 설정 확인.",
+    "실제 BUSY 코드 5만 일시 오류로 재시도. 다른 오류는 fail-closed, 모든 외부 일시 장애의 분류/복원 아님. 실패는 시험 이벤트 원장에 기록, production validation_result 생성 아님.",
+    "새 invocation은 별도 시험 시나리오의 시간·재시도 카운터를 재설정. 실제 한 Job의 공유 시작 시각·4배치/단위 제한 운영 통합은 후속. 정책 wrapper는 격리 시험 전용이며 기존 production runner 활성화하지 않음.",
+    "원본/운영 DB/main/고정 범위 변경 없음. 권리 UNKNOWN, 30일 임시 artifact. P03-G 승인된 복구 위치/권리 미확인, H 미실행."
+  ],
+  "status": {
+    "A": "PASS_BOUNDED",
+    "B": "PASS_BOUNDED",
+    "C": "PASS_BOUNDED",
+    "D": "PASS_BOUNDED",
+    "E": "PASS_BOUNDED",
+    "F": "PASS_BOUNDED",
+    "G": "HOLD_RIGHTS_UNKNOWN",
+    "H": "NOT_EXECUTED"
+  },
+  "P01": "PASS",
+  "P02": "PASS_PREFLIGHT_ONLY",
+  "P03": "PARTIAL",
+  "P04": "PASS_PREFLIGHT_ONLY",
+  "P05": "NOT_EXECUTED",
+  "P06": "NOT_EXECUTED",
+  "research_11B": "BLOCKED",
+  "next": "P03-G 복구 위치 및 보존 권리 확인, H 종료 심사"
+}

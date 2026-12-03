@@ -1,0 +1,5 @@
+# VAN-001 P04-D2A 메타데이터 표본 실제 재검증 및 공식 클래스 진단
+
+[Actions #46251262748](https://github.com/sanato-nb/Minecraft_Furniture_Style_Research/actions/runs/46251262748) SUCCESS, sample job 141309782957, official job 141309782811, commit e23f1a9ddda86a4bfb3fca62d025a3cfd9ca8a8a. 실제 Blender 4.0.2 UV, 원본 Pillow/PyPNG 독립 첫 프레임. 정적 metadata 1,014/1,014, 비보간 animation 1,827/1,827, 총 2,841/2,841, 59 PNG. 기존 경계 대체 859, 뒤집기 차이 1,831. C2 212,620 + D2A 2,841 = 215,461/220,830 제한 원본 텍셀 표본, 5,369 HOLD. 보간 2,946, tint 1,749, 퇴화 480, 중심 없음 176, heavy_core 18. metadata sampling 및 runtime 재생/합성 미검증.
+
+공식 JAR SHA256 1473c9489ac50fda3c435049a76a70d61a10b8610db27f5ba9d8756b686cd3bd, mapping SHA1 031a68bebf55d824f66d6573d8c752f0e1bf232a. BlockElementFace deserializer(hqc$a)는 texture 문자열 그대로 읽음; TextureSlots(hqp)의 lookup은 optional # 제거 후 map.get. 따라서 기존 literal all 직접 리소스 해석은 잘못된 후보 규칙. 실제 원본 heavy_core 6면 및 전체 고유 binding official 직접 비교는 후속 실행 commit e73ed50c7abeb05f6db865c6d6856a5816781a0a, 원본 수정 금지. Grass/Foliage/DryFoliage 공식 공통 helper 진단, block-specific tint와 runtime biome 미검증. 원본 및 계획 불변. P04 PARTIAL. 아티팩트 메타데이터/로그 검토, ZIP 직접 다운로드 없음.

@@ -1,0 +1,730 @@
+{
+  "stage": "11-A P05-B stamp 제어 및 합성 교차 커널 원본 PNG 재현 검수",
+  "gate": "PARTIAL_READ_ONLY",
+  "environment_verdict": "HOLD_STRICT_PLATFORM_MISMATCH_SYNTHETIC_EQUIVALENCE_BOUNDED",
+  "synthetic_verdict": "PASS_RAW_SYNTHETIC_CROSS_PLATFORM_BOUNDED",
+  "tested_head": "81c5a62e6433b0a766fe03ec26723260741841e5",
+  "run": 46386433252,
+  "job": 141738713127,
+  "jobs": [
+    {
+      "id": 141737845617,
+      "name": "render_d",
+      "conclusion": "success"
+    },
+    {
+      "id": 141737845889,
+      "name": "render_c",
+      "conclusion": "success"
+    },
+    {
+      "id": 141737845941,
+      "name": "render_a",
+      "conclusion": "success"
+    },
+    {
+      "id": 141737846102,
+      "name": "render_b",
+      "conclusion": "success"
+    },
+    {
+      "id": 141738713127,
+      "name": "compare",
+      "conclusion": "success"
+    }
+  ],
+  "locks": {
+    "SCOPE_LOCK_V1.json": "f062658c88c404393befbe3cb7a796f6fb94a0f0",
+    "EXECUTION_PLAN_V1.json": "0a6fa978c55678680e84cceeb7fc70ba18a84521",
+    "PREFLIGHT_P05_ENV_CANDIDATE.json": "f12b619370e87035e1fadd40425f95bcfa5c2a19",
+    "PREFLIGHT_P05_ENV_VERIFY_AUDIT.json": "80c56faac8c0819aa173a7d54c075ed2f8c9c0ca",
+    "PREFLIGHT_P05_SYNTHETIC_REPRO_AUDIT.json": "859690ca1efdda2e4c4a9f2598e0203482c67b2a",
+    "PREFLIGHT_P03_FINAL_REVIEW.json": "c4cd33004ee1cddcc5e07a8fd0c08c90dd643bfa"
+  },
+  "code": {
+    "render": "85a2f058238b44e8fd3b476cafd6b86cc88c539a",
+    "audit": "161abbe4670896f2e40d0a8f9356227710c2272d",
+    "workflow": "19f76e89a08ac57d18fcb141328b8d4699ebb624"
+  },
+  "ci": {
+    "candidate_differences": [
+      {
+        "platform": {
+          "actual": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+          "expected": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39"
+        }
+      },
+      {},
+      {
+        "platform": {
+          "actual": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+          "expected": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39"
+        }
+      },
+      {
+        "platform": {
+          "actual": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+          "expected": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39"
+        }
+      }
+    ],
+    "cases": [
+      {
+        "assembly_0.png": {
+          "opaque": 2846,
+          "partial": 0,
+          "png_sha256": "08429c04e2bfadbdc81bfd6abc390c7a1ee0425429d51ec8eb33ef8da6cb8a1c",
+          "rgba_sha256": "1f2d171f233279385eb285188cb4c9cecfefbede23d72187cc8951eaf50ff5da",
+          "transparent": 13538
+        },
+        "assembly_1.png": {
+          "opaque": 2846,
+          "partial": 0,
+          "png_sha256": "08429c04e2bfadbdc81bfd6abc390c7a1ee0425429d51ec8eb33ef8da6cb8a1c",
+          "rgba_sha256": "1f2d171f233279385eb285188cb4c9cecfefbede23d72187cc8951eaf50ff5da",
+          "transparent": 13538
+        },
+        "plane_0.png": {
+          "flipped_mismatch": 4096,
+          "opaque": 4096,
+          "oracle_mismatch": 0,
+          "partial": 0,
+          "png_sha256": "0851cabca6855599ebd97fec78a959f90a4e03c96030d12afcab46b5474f151f",
+          "rgba_sha256": "4573ecb757a7c090101406b2a211f73ff9df0b62a3594aeae03ab916ae85081f",
+          "transparent": 12288
+        },
+        "plane_1.png": {
+          "flipped_mismatch": 4096,
+          "opaque": 4096,
+          "oracle_mismatch": 0,
+          "partial": 0,
+          "png_sha256": "0851cabca6855599ebd97fec78a959f90a4e03c96030d12afcab46b5474f151f",
+          "rgba_sha256": "4573ecb757a7c090101406b2a211f73ff9df0b62a3594aeae03ab916ae85081f",
+          "transparent": 12288
+        }
+      },
+      {
+        "assembly_0.png": {
+          "opaque": 2846,
+          "partial": 0,
+          "png_sha256": "08429c04e2bfadbdc81bfd6abc390c7a1ee0425429d51ec8eb33ef8da6cb8a1c",
+          "rgba_sha256": "1f2d171f233279385eb285188cb4c9cecfefbede23d72187cc8951eaf50ff5da",
+          "transparent": 13538
+        },
+        "assembly_1.png": {
+          "opaque": 2846,
+          "partial": 0,
+          "png_sha256": "08429c04e2bfadbdc81bfd6abc390c7a1ee0425429d51ec8eb33ef8da6cb8a1c",
+          "rgba_sha256": "1f2d171f233279385eb285188cb4c9cecfefbede23d72187cc8951eaf50ff5da",
+          "transparent": 13538
+        },
+        "plane_0.png": {
+          "flipped_mismatch": 4096,
+          "opaque": 4096,
+          "oracle_mismatch": 0,
+          "partial": 0,
+          "png_sha256": "0851cabca6855599ebd97fec78a959f90a4e03c96030d12afcab46b5474f151f",
+          "rgba_sha256": "4573ecb757a7c090101406b2a211f73ff9df0b62a3594aeae03ab916ae85081f",
+          "transparent": 12288
+        },
+        "plane_1.png": {
+          "flipped_mismatch": 4096,
+          "opaque": 4096,
+          "oracle_mismatch": 0,
+          "partial": 0,
+          "png_sha256": "0851cabca6855599ebd97fec78a959f90a4e03c96030d12afcab46b5474f151f",
+          "rgba_sha256": "4573ecb757a7c090101406b2a211f73ff9df0b62a3594aeae03ab916ae85081f",
+          "transparent": 12288
+        }
+      },
+      {
+        "assembly_0.png": {
+          "opaque": 2846,
+          "partial": 0,
+          "png_sha256": "08429c04e2bfadbdc81bfd6abc390c7a1ee0425429d51ec8eb33ef8da6cb8a1c",
+          "rgba_sha256": "1f2d171f233279385eb285188cb4c9cecfefbede23d72187cc8951eaf50ff5da",
+          "transparent": 13538
+        },
+        "assembly_1.png": {
+          "opaque": 2846,
+          "partial": 0,
+          "png_sha256": "08429c04e2bfadbdc81bfd6abc390c7a1ee0425429d51ec8eb33ef8da6cb8a1c",
+          "rgba_sha256": "1f2d171f233279385eb285188cb4c9cecfefbede23d72187cc8951eaf50ff5da",
+          "transparent": 13538
+        },
+        "plane_0.png": {
+          "flipped_mismatch": 4096,
+          "opaque": 4096,
+          "oracle_mismatch": 0,
+          "partial": 0,
+          "png_sha256": "0851cabca6855599ebd97fec78a959f90a4e03c96030d12afcab46b5474f151f",
+          "rgba_sha256": "4573ecb757a7c090101406b2a211f73ff9df0b62a3594aeae03ab916ae85081f",
+          "transparent": 12288
+        },
+        "plane_1.png": {
+          "flipped_mismatch": 4096,
+          "opaque": 4096,
+          "oracle_mismatch": 0,
+          "partial": 0,
+          "png_sha256": "0851cabca6855599ebd97fec78a959f90a4e03c96030d12afcab46b5474f151f",
+          "rgba_sha256": "4573ecb757a7c090101406b2a211f73ff9df0b62a3594aeae03ab916ae85081f",
+          "transparent": 12288
+        }
+      },
+      {
+        "assembly_0.png": {
+          "opaque": 2846,
+          "partial": 0,
+          "png_sha256": "08429c04e2bfadbdc81bfd6abc390c7a1ee0425429d51ec8eb33ef8da6cb8a1c",
+          "rgba_sha256": "1f2d171f233279385eb285188cb4c9cecfefbede23d72187cc8951eaf50ff5da",
+          "transparent": 13538
+        },
+        "assembly_1.png": {
+          "opaque": 2846,
+          "partial": 0,
+          "png_sha256": "08429c04e2bfadbdc81bfd6abc390c7a1ee0425429d51ec8eb33ef8da6cb8a1c",
+          "rgba_sha256": "1f2d171f233279385eb285188cb4c9cecfefbede23d72187cc8951eaf50ff5da",
+          "transparent": 13538
+        },
+        "plane_0.png": {
+          "flipped_mismatch": 4096,
+          "opaque": 4096,
+          "oracle_mismatch": 0,
+          "partial": 0,
+          "png_sha256": "0851cabca6855599ebd97fec78a959f90a4e03c96030d12afcab46b5474f151f",
+          "rgba_sha256": "4573ecb757a7c090101406b2a211f73ff9df0b62a3594aeae03ab916ae85081f",
+          "transparent": 12288
+        },
+        "plane_1.png": {
+          "flipped_mismatch": 4096,
+          "opaque": 4096,
+          "oracle_mismatch": 0,
+          "partial": 0,
+          "png_sha256": "0851cabca6855599ebd97fec78a959f90a4e03c96030d12afcab46b5474f151f",
+          "rgba_sha256": "4573ecb757a7c090101406b2a211f73ff9df0b62a3594aeae03ab916ae85081f",
+          "transparent": 12288
+        }
+      }
+    ],
+    "comparison_count": 32,
+    "cross_platform_job_pairs": 3,
+    "device": {
+      "backend_type_get": "OPENGL",
+      "device_type_get": "SOFTWARE",
+      "renderer_get": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "vendor_get": "Mesa",
+      "version_get": "4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5"
+    },
+    "gate": "PARTIAL_READ_ONLY",
+    "jobs": [
+      {
+        "GITHUB_JOB": "render_a",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_RUN_ID": "46386433252",
+        "GITHUB_SHA": "a172ae00a1706344800923ff2095bb133fe8ddf7"
+      },
+      {
+        "GITHUB_JOB": "render_b",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_RUN_ID": "46386433252",
+        "GITHUB_SHA": "a172ae00a1706344800923ff2095bb133fe8ddf7"
+      },
+      {
+        "GITHUB_JOB": "render_c",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_RUN_ID": "46386433252",
+        "GITHUB_SHA": "a172ae00a1706344800923ff2095bb133fe8ddf7"
+      },
+      {
+        "GITHUB_JOB": "render_d",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_RUN_ID": "46386433252",
+        "GITHUB_SHA": "a172ae00a1706344800923ff2095bb133fe8ddf7"
+      }
+    ],
+    "minecraft_renders": 0,
+    "pairs": [
+      {
+        "a": "render_a",
+        "b": "render_b",
+        "matches": {
+          "assembly_0.png": {
+            "alpha_mismatches": 0,
+            "pixel_mismatches": 0,
+            "png": true,
+            "rgba": true,
+            "transparent_rgb_mismatches": 0,
+            "visible_rgb_mismatches": 0
+          },
+          "assembly_1.png": {
+            "alpha_mismatches": 0,
+            "pixel_mismatches": 0,
+            "png": true,
+            "rgba": true,
+            "transparent_rgb_mismatches": 0,
+            "visible_rgb_mismatches": 0
+          },
+          "plane_0.png": {
+            "alpha_mismatches": 0,
+            "pixel_mismatches": 0,
+            "png": true,
+            "rgba": true,
+            "transparent_rgb_mismatches": 0,
+            "visible_rgb_mismatches": 0
+          },
+          "plane_1.png": {
+            "alpha_mismatches": 0,
+            "pixel_mismatches": 0,
+            "png": true,
+            "rgba": true,
+            "transparent_rgb_mismatches": 0,
+            "visible_rgb_mismatches": 0
+          }
+        },
+        "platform_different": true
+      },
+      {
+        "a": "render_a",
+        "b": "render_c",
+        "matches": {
+          "assembly_0.png": {
+            "alpha_mismatches": 0,
+            "pixel_mismatches": 0,
+            "png": true,
+            "rgba": true,
+            "transparent_rgb_mismatches": 0,
+            "visible_rgb_mismatches": 0
+          },
+          "assembly_1.png": {
+            "alpha_mismatches": 0,
+            "pixel_mismatches": 0,
+            "png": true,
+            "rgba": true,
+            "transparent_rgb_mismatches": 0,
+            "visible_rgb_mismatches": 0
+          },
+          "plane_0.png": {
+            "alpha_mismatches": 0,
+            "pixel_mismatches": 0,
+            "png": true,
+            "rgba": true,
+            "transparent_rgb_mismatches": 0,
+            "visible_rgb_mismatches": 0
+          },
+          "plane_1.png": {
+            "alpha_mismatches": 0,
+            "pixel_mismatches": 0,
+            "png": true,
+            "rgba": true,
+            "transparent_rgb_mismatches": 0,
+            "visible_rgb_mismatches": 0
+          }
+        },
+        "platform_different": false
+      },
+      {
+        "a": "render_a",
+        "b": "render_d",
+        "matches": {
+          "assembly_0.png": {
+            "alpha_mismatches": 0,
+            "pixel_mismatches": 0,
+            "png": true,
+            "rgba": true,
+            "transparent_rgb_mismatches": 0,
+            "visible_rgb_mismatches": 0
+          },
+          "assembly_1.png": {
+            "alpha_mismatches": 0,
+            "pixel_mismatches": 0,
+            "png": true,
+            "rgba": true,
+            "transparent_rgb_mismatches": 0,
+            "visible_rgb_mismatches": 0
+          },
+          "plane_0.png": {
+            "alpha_mismatches": 0,
+            "pixel_mismatches": 0,
+            "png": true,
+            "rgba": true,
+            "transparent_rgb_mismatches": 0,
+            "visible_rgb_mismatches": 0
+          },
+          "plane_1.png": {
+            "alpha_mismatches": 0,
+            "pixel_mismatches": 0,
+            "png": true,
+            "rgba": true,
+            "transparent_rgb_mismatches": 0,
+            "visible_rgb_mismatches": 0
+          }
+        },
+        "platform_different": false
+      },
+      {
+        "a": "render_b",
+        "b": "render_c",
+        "matches": {
+          "assembly_0.png": {
+            "alpha_mismatches": 0,
+            "pixel_mismatches": 0,
+            "png": true,
+            "rgba": true,
+            "transparent_rgb_mismatches": 0,
+            "visible_rgb_mismatches": 0
+          },
+          "assembly_1.png": {
+            "alpha_mismatches": 0,
+            "pixel_mismatches": 0,
+            "png": true,
+            "rgba": true,
+            "transparent_rgb_mismatches": 0,
+            "visible_rgb_mismatches": 0
+          },
+          "plane_0.png": {
+            "alpha_mismatches": 0,
+            "pixel_mismatches": 0,
+            "png": true,
+            "rgba": true,
+            "transparent_rgb_mismatches": 0,
+            "visible_rgb_mismatches": 0
+          },
+          "plane_1.png": {
+            "alpha_mismatches": 0,
+            "pixel_mismatches": 0,
+            "png": true,
+            "rgba": true,
+            "transparent_rgb_mismatches": 0,
+            "visible_rgb_mismatches": 0
+          }
+        },
+        "platform_different": true
+      },
+      {
+        "a": "render_b",
+        "b": "render_d",
+        "matches": {
+          "assembly_0.png": {
+            "alpha_mismatches": 0,
+            "pixel_mismatches": 0,
+            "png": true,
+            "rgba": true,
+            "transparent_rgb_mismatches": 0,
+            "visible_rgb_mismatches": 0
+          },
+          "assembly_1.png": {
+            "alpha_mismatches": 0,
+            "pixel_mismatches": 0,
+            "png": true,
+            "rgba": true,
+            "transparent_rgb_mismatches": 0,
+            "visible_rgb_mismatches": 0
+          },
+          "plane_0.png": {
+            "alpha_mismatches": 0,
+            "pixel_mismatches": 0,
+            "png": true,
+            "rgba": true,
+            "transparent_rgb_mismatches": 0,
+            "visible_rgb_mismatches": 0
+          },
+          "plane_1.png": {
+            "alpha_mismatches": 0,
+            "pixel_mismatches": 0,
+            "png": true,
+            "rgba": true,
+            "transparent_rgb_mismatches": 0,
+            "visible_rgb_mismatches": 0
+          }
+        },
+        "platform_different": true
+      },
+      {
+        "a": "render_c",
+        "b": "render_d",
+        "matches": {
+          "assembly_0.png": {
+            "alpha_mismatches": 0,
+            "pixel_mismatches": 0,
+            "png": true,
+            "rgba": true,
+            "transparent_rgb_mismatches": 0,
+            "visible_rgb_mismatches": 0
+          },
+          "assembly_1.png": {
+            "alpha_mismatches": 0,
+            "pixel_mismatches": 0,
+            "png": true,
+            "rgba": true,
+            "transparent_rgb_mismatches": 0,
+            "visible_rgb_mismatches": 0
+          },
+          "plane_0.png": {
+            "alpha_mismatches": 0,
+            "pixel_mismatches": 0,
+            "png": true,
+            "rgba": true,
+            "transparent_rgb_mismatches": 0,
+            "visible_rgb_mismatches": 0
+          },
+          "plane_1.png": {
+            "alpha_mismatches": 0,
+            "pixel_mismatches": 0,
+            "png": true,
+            "rgba": true,
+            "transparent_rgb_mismatches": 0,
+            "visible_rgb_mismatches": 0
+          }
+        },
+        "platform_different": false
+      }
+    ],
+    "pixel_mismatches": 0,
+    "pixels_compared": 524288,
+    "platform_counts": {
+      "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39": 3,
+      "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39": 1
+    },
+    "platforms": [
+      "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39"
+    ],
+    "raw_equal": 32,
+    "repeats": [
+      {
+        "assembly": {
+          "alpha_mismatches": 0,
+          "pixel_mismatches": 0,
+          "png": true,
+          "rgba": true,
+          "transparent_rgb_mismatches": 0,
+          "visible_rgb_mismatches": 0
+        },
+        "plane": {
+          "alpha_mismatches": 0,
+          "pixel_mismatches": 0,
+          "png": true,
+          "rgba": true,
+          "transparent_rgb_mismatches": 0,
+          "visible_rgb_mismatches": 0
+        }
+      },
+      {
+        "assembly": {
+          "alpha_mismatches": 0,
+          "pixel_mismatches": 0,
+          "png": true,
+          "rgba": true,
+          "transparent_rgb_mismatches": 0,
+          "visible_rgb_mismatches": 0
+        },
+        "plane": {
+          "alpha_mismatches": 0,
+          "pixel_mismatches": 0,
+          "png": true,
+          "rgba": true,
+          "transparent_rgb_mismatches": 0,
+          "visible_rgb_mismatches": 0
+        }
+      },
+      {
+        "assembly": {
+          "alpha_mismatches": 0,
+          "pixel_mismatches": 0,
+          "png": true,
+          "rgba": true,
+          "transparent_rgb_mismatches": 0,
+          "visible_rgb_mismatches": 0
+        },
+        "plane": {
+          "alpha_mismatches": 0,
+          "pixel_mismatches": 0,
+          "png": true,
+          "rgba": true,
+          "transparent_rgb_mismatches": 0,
+          "visible_rgb_mismatches": 0
+        }
+      },
+      {
+        "assembly": {
+          "alpha_mismatches": 0,
+          "pixel_mismatches": 0,
+          "png": true,
+          "rgba": true,
+          "transparent_rgb_mismatches": 0,
+          "visible_rgb_mismatches": 0
+        },
+        "plane": {
+          "alpha_mismatches": 0,
+          "pixel_mismatches": 0,
+          "png": true,
+          "rgba": true,
+          "transparent_rgb_mismatches": 0,
+          "visible_rgb_mismatches": 0
+        }
+      }
+    ],
+    "rgba_equal": 32,
+    "stamp_flags": {
+      "use_stamp": false,
+      "use_stamp_camera": false,
+      "use_stamp_date": false,
+      "use_stamp_filename": false,
+      "use_stamp_frame": false,
+      "use_stamp_frame_range": false,
+      "use_stamp_hostname": false,
+      "use_stamp_labels": false,
+      "use_stamp_lens": false,
+      "use_stamp_marker": false,
+      "use_stamp_memory": false,
+      "use_stamp_note": false,
+      "use_stamp_render_time": false,
+      "use_stamp_scene": false,
+      "use_stamp_sequencer_strip": false,
+      "use_stamp_time": false
+    },
+    "status": "PASS_RAW_SYNTHETIC_CROSS_PLATFORM_BOUNDED",
+    "strict_environment_approval": false,
+    "synthetic_renders": 16,
+    "text_keys": [
+      {
+        "assembly_0.png": [],
+        "assembly_1.png": [],
+        "plane_0.png": [],
+        "plane_1.png": []
+      },
+      {
+        "assembly_0.png": [],
+        "assembly_1.png": [],
+        "plane_0.png": [],
+        "plane_1.png": []
+      },
+      {
+        "assembly_0.png": [],
+        "assembly_1.png": [],
+        "plane_0.png": [],
+        "plane_1.png": []
+      },
+      {
+        "assembly_0.png": [],
+        "assembly_1.png": [],
+        "plane_0.png": [],
+        "plane_1.png": []
+      }
+    ]
+  },
+  "actual_wheel_copy_tamper_rejected": {
+    "render_d": true,
+    "render_c": true,
+    "render_a": true,
+    "render_b": true
+  },
+  "local_direct_readback": {
+    "archives": [
+      {
+        "job": "render_a",
+        "artifact": 15361226385,
+        "zip_sha256": "f2b83ed378ebfb52378652f0b54cfdb85638ce058577c0eec319d3df77d008f3",
+        "platform": "aws",
+        "crc": "PASS",
+        "exact_member_set": true,
+        "png_count": 4,
+        "text_metadata_keys": [],
+        "stamp_flags_disabled": 16,
+        "expires_at": "2026-12-30T09:00:48Z"
+      },
+      {
+        "job": "render_b",
+        "artifact": 15361181424,
+        "zip_sha256": "31824f2a877e6699101fbfd43b7c1f4c10f12118c8e1078b3b3f9c3628dde689",
+        "platform": "azure",
+        "crc": "PASS",
+        "exact_member_set": true,
+        "png_count": 4,
+        "text_metadata_keys": [],
+        "stamp_flags_disabled": 16,
+        "expires_at": "2026-12-30T09:00:26Z"
+      },
+      {
+        "job": "render_c",
+        "artifact": 15360363648,
+        "zip_sha256": "c251951fa06952dbb683e5b4464b95b94b19e03d282fec5b2affa7b5886dd993",
+        "platform": "aws",
+        "crc": "PASS",
+        "exact_member_set": true,
+        "png_count": 4,
+        "text_metadata_keys": [],
+        "stamp_flags_disabled": 16,
+        "expires_at": "2026-12-30T09:01:18Z"
+      },
+      {
+        "job": "render_d",
+        "artifact": 15361605656,
+        "zip_sha256": "7d1f93116a1386476a1a3993150e8cbab195c49fef4fe2a56600f84aa4769687",
+        "platform": "aws",
+        "crc": "PASS",
+        "exact_member_set": true,
+        "png_count": 4,
+        "text_metadata_keys": [],
+        "stamp_flags_disabled": 16,
+        "expires_at": "2026-12-30T09:00:59Z"
+      }
+    ],
+    "all_zip_crc": "PASS",
+    "source_texture_sha256": "528cd408a83fefad1865a9226c8ea4f94bf2787cb9e1f29976af391116fd1142",
+    "hashes": {
+      "plane": {
+        "png": "0851cabca6855599ebd97fec78a959f90a4e03c96030d12afcab46b5474f151f",
+        "rgba": "4573ecb757a7c090101406b2a211f73ff9df0b62a3594aeae03ab916ae85081f"
+      },
+      "assembly": {
+        "png": "08429c04e2bfadbdc81bfd6abc390c7a1ee0425429d51ec8eb33ef8da6cb8a1c",
+        "rgba": "1f2d171f233279385eb285188cb4c9cecfefbede23d72187cc8951eaf50ff5da"
+      }
+    },
+    "old_rgba_hashes_preserved": true,
+    "old_artifacts_rechecked": [
+      15360626001,
+      15359213992
+    ],
+    "png_outputs": 16,
+    "within_job_pairs": 8,
+    "cross_job_pairs": 24,
+    "cross_platform_pairs": 12,
+    "raw_hash_pairs_matching": 32,
+    "rgba_hash_pairs_matching": 32,
+    "plane_independent_crop_resize_images": 8,
+    "plane_visible_pixels": 32768,
+    "plane_background_alpha_pixels": 98304,
+    "plane_mismatch": 0,
+    "raw_files_modified": false
+  },
+  "decision": "합성 모델 2종의 두 실제 커널 계열에서 byte 및 RGBA 재현 제한 통과. 기존 엄격 환경 후보를 수정하지 않으며 전체 환경 고정 또는 Minecraft 렌더 승인 아님.",
+  "limits": [
+    "독립 Job 4개 중 Azure 1/AWS 3. 실제 커널 식별값 차이 검증, 물리 호스트 식별이나 전체 OS/드라이버 환경 고정 아님.",
+    "사용자 공간 후보 지문과 Blender 장치 동일, 합성 모델 2종에 한정. 평면만 독립 픽셀 정확성 검증, 조립 모델은 재현성만.",
+    "원본 게임 자산 신규 렌더 0. 기존 실제 Minecraft 렌더 128 HOLD 변경 없음. P03-G 권리 및 장기 저장 목적지 HOLD.",
+    "원본 raw PNG를 후처리하지 않음. 날짜/시간 외 모든 stamp Boolean 16개 비활성화는 합성 재현 시험용 설계 선택. 기존 원본의 메타데이터 제거·대체 없음.",
+    "합성 artifact 30일 임시 보존. 실제 장기 저장/운영 runner, 전체 동적 의존성 closure 및 다양한 Minecraft 형상 정확성 승인 아님."
+  ],
+  "status": {
+    "A": "PASS_BOUNDED",
+    "B": "PARTIAL_SYNTHETIC_CROSS_PLATFORM_PASS_STRICT_HOLD",
+    "C": "PASS_BOUNDED",
+    "D": "PASS_BOUNDED",
+    "E": "PASS_BOUNDED",
+    "F": "NOT_EXECUTED_GAME_ASSETS",
+    "G": "PARTIAL_SYNTHETIC_ARTIFACT_ONLY",
+    "H": "NOT_EXECUTED"
+  },
+  "P01": "PASS",
+  "P02": "PASS_PREFLIGHT_ONLY",
+  "P03": "PARTIAL",
+  "P04": "PASS_PREFLIGHT_ONLY",
+  "P05": "PARTIAL_READ_ONLY",
+  "P06": "NOT_EXECUTED",
+  "research_11B": "BLOCKED",
+  "next": "P05-F 합성 회전·가림 조립 모델 독립 ray/UV oracle 및 추가 합성 형상/투명 시험. 실제 Minecraft 신규 렌더는 승인 전 차단. P05-G 합성 저장·복원 검증 후 H 종료 심사. P06 권리·장기 보존 근거 별도."
+}

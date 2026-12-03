@@ -1,0 +1,58 @@
+name: VAN-001 P04-D2 metadata texels and official reference diagnostic
+on:
+  pull_request:
+    paths:
+      - 'scripts/vanilla_presurvey/van001_d2_*.py'
+      - '.github/workflows/van001-d2.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  samples:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - run: python -m pip install 'Pillow==11.3.0' 'pypng==0.20220715.0'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends blender
+      - run: blender --background --factory-startup --threads 2 --python-exit-code 1 --python scripts/vanilla_presurvey/van001_d2_mesh.py -- --out "$RUNNER_TEMP/d2"
+      - run: python scripts/vanilla_presurvey/van001_d2_probe.py --out "$RUNNER_TEMP/d2"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: van001-d2-texel-metadata
+          path: |
+            ${{ runner.temp }}/d2/mesh.json
+            ${{ runner.temp }}/d2/texel.json
+          retention-days: 30
+  official:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - run: python scripts/vanilla_presurvey/van001_d2_official.py "$RUNNER_TEMP/d2-official"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: van001-d2-official-diagnostic
+          path: ${{ runner.temp }}/d2-official/diagnostic.json
+          retention-days: 30

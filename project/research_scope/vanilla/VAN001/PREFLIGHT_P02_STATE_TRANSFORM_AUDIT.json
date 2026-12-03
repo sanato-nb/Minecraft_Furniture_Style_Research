@@ -1,0 +1,616 @@
+{
+  "stage": "11-A P02-B01 블록상태 선언 옵션 회전·UV-lock writer 제한 검증",
+  "gate": "PARTIAL",
+  "tested_head": "73e7403f4fbae77baa20472edbefc74c587d1292",
+  "run": 46338718458,
+  "conclusion": "success",
+  "locks": [
+    {
+      "name": "SCOPE_LOCK_V1.json",
+      "sha": "f062658c88c404393befbe3cb7a796f6fb94a0f0"
+    },
+    {
+      "name": "EXECUTION_PLAN_V1.json",
+      "sha": "0a6fa978c55678680e84cceeb7fc70ba18a84521"
+    }
+  ],
+  "results": [
+    {
+      "job": 141585019355,
+      "profile": "state",
+      "summary": {
+        "approval": "PREFLIGHT_ONLY",
+        "checkpoints": 4,
+        "controls": {
+          "cap": 1,
+          "collision": 1,
+          "dependency_barrier": 1,
+          "gap": 1,
+          "idempotent": 1,
+          "operation_barrier": 1,
+          "partial_replay_rejected": 1,
+          "probe_isolation": 1,
+          "rollback": 1,
+          "state_domain_tamper_rejected": 4
+        },
+        "core_sources": 4768,
+        "db_sha256": "dd3e3638e0bfc3ef987003858923335b3544fd84ca68f26a7ce0f1193b0fe513",
+        "foreign_key_violations": 0,
+        "identity": {
+          "approval": "PREFLIGHT_ONLY",
+          "closure": "a5c4cbb1d41402cb79e417df167d546c1207950d",
+          "code": {
+            ".github/workflows/van001-p02-queue-writer.yml": "56df2330b30682f181946969ee8084fbcb3b289caa80d275e8b04787c168a56a",
+            "project/design/research_db/DBD001/design_contract.py": "696311fb38ff8f64d286d910930473841b45c8afc0d9df01848c0489b380e4b4",
+            "project/design/research_db/DBD001/schema_proposal.sql": "69dcad13a9bff7b7ba3020820bd321fd4397d268bef5399c6b2b5198151905ef",
+            "project/research_scope/vanilla/VAN001/PREFLIGHT_P04_B1_OFFICIAL.tsv": "19e03f220055bf9f912b94666becc9109434baf4a232862b8d6822e5441da8ee",
+            "project/research_scope/vanilla/VAN001/PREFLIGHT_P04_B3_OFFICIAL.tsv": "f9fc859f48cc6e84c57ca7ddd074ec00fe1cdf3e9342e2adec20b0ff5a530815",
+            "scripts/vanilla_presurvey/van001_dispatch_audit.py": "258f2c370aa66d7e70bc07cb6397556cac6e577684c2d74d6aefe09f3877f126",
+            "scripts/vanilla_presurvey/van001_math_compare.py": "272fa8f5b5fb5ef37543c40ec3e2a780cd6bdfbc2530ff44ac0a7e2b54f1566f",
+            "scripts/vanilla_presurvey/van001_model_domain.py": "84daf0712d92d4a4dbe851dfd71f2774fa98b2e6361905968743ac03b3498c86",
+            "scripts/vanilla_presurvey/van001_p04_writer.py": "b59215020d1bfe16d36784dd73add16f25b2cdd283513a0dd984641aa4cb4362",
+            "scripts/vanilla_presurvey/van001_preflight.py": "8ca7e0792ea68c49469d3b66e980b29e2a02ce7c77f7a809e0244cb6bea73a77",
+            "scripts/vanilla_presurvey/van001_queue_writer.py": "9999852d99dc7c35586a7d513ec843764a01bf641932bc71585e95cfa3443d76",
+            "scripts/vanilla_presurvey/van001_state_domain.py": "44ce6f6580e26cdb2003d4a15722dc41d2874f985650f8138a0baab215dd14f7",
+            "scripts/vanilla_presurvey/van001_state_mesh_pin.py": "584d2ce8aedfeeb11c45107aed44eb6bdce5ba9250d0bfa9b1f722201c4e8d93",
+            "scripts/vanilla_presurvey/van001_texture_slots.py": "06b548f28462952cc7ac857f9711106a639387e05c2cca70ec1e0b126fe4ce1e",
+            "src/mcfr/research_db.py": "d26c8e7f71651bfb7cc21bbfc487cd6813471de5472a595de2748479ce85c527",
+            "src/mcfr/research_schema.sql": "48c6ba64dc670b2a016cda9826d639ed2f910171eb0b56e03ad31be92be46dd3",
+            "src/mcfr/research_schema_v2.sql": "905a39271f934d9dcf5bbf8c126612e943119f5068281fa25b2abf5f1f50e5d1",
+            "src/mcfr/research_schema_v3.sql": "91a9f4551d6cfbbfcaff74c8045960528709c124e94ea06b818c15028390c056",
+            "src/mcfr/research_schema_v4.sql": "a914f48c1f16852c4861a705f7e1e56232858f3781344034255e966ca58ee792"
+          },
+          "config_sha256": "c9b84c4d201220d5b27e615cbc1877c4c2f9d5e1deeed079cc7995cc54ad65e0",
+          "max_batches": 4,
+          "max_checkpoint": 16,
+          "pillow": "11.3.0",
+          "plan": "0a6fa978c55678680e84cceeb7fc70ba18a84521",
+          "probe_batches": [
+            "STATE-0001"
+          ],
+          "pypng": "0.20220715.0",
+          "python": "3.12.16",
+          "queue_sha256": "fce322a49f7b6501ab3bbf31973c5774dc7e8ceff7af456196a3318cd94e0d85",
+          "scope": "f062658c88c404393befbe3cb7a796f6fb94a0f0",
+          "sqlite": "3.45.1",
+          "stop_minutes": 35,
+          "typed_ledger_hashes": {
+            "census_dispatch": "2ff3df37bfe60b594b38bc74b8cc22eb1932b737d17af820da28e9ee24eba684",
+            "shader_draw_dispatch": "05dffba7237141e6ac9f480d46253f4c07dadd2b9deaf66fde3af0374eefe7c6",
+            "shader_sample_dispatch": "edb012b625ab1b4d81adcf868981fac5891fc6d06596c863b4cba0e00e43684f",
+            "uv_dispatch": "bc6995524d42e4712c3d52d2a7ad9f290da3dc7d8369853feda78f067455546b",
+            "vertex_dispatch": "8e3d3bb6a68920227be6fc549a53a4062d61c2d7fb2d67f84934b4725244f86c"
+          }
+        },
+        "integrity": "ok",
+        "lane_counts": {
+          "MODEL": 2390,
+          "RENDER": 15284,
+          "SEMANTIC": 2390,
+          "SOURCE": 10308,
+          "STATE": 1168,
+          "TEXTURE": 1210
+        },
+        "limits": "Fixed probe profile in isolated DB, not execution of ordered research queue; all typed records mapped, only selected units stored. Model-local graph tables populated only for selected MODEL probe. No production approvals, remaining domain writes or cross-job restore. P02/P03 remain PARTIAL.",
+        "logical_db_sha256": "796433f7e0d3d3910f0e0ee9b8efd559de51f1a11b298f82e802318898aca6f6",
+        "manifest_sha256": "5405e8c396412d94cfb31552e0b0ab84fdcace2c5acd26acbbf60510e6a965c4",
+        "max_checkpoint": 16,
+        "model_domain_limit": "model-local graph, texture definitions and face UV candidates only; P04 provider digest checked; no independent new state rotation/uvlock, frame, atlas, tint or render approval; no raw original bytes copied; no design knowledge approval",
+        "model_graph_domain": {},
+        "probe_batches": {
+          "STATE-0001": {
+            "checkpoints": 4,
+            "last_position": 64,
+            "statuses": {
+              "HOLD": 12,
+              "PASS": 52
+            },
+            "typed_records": 13430,
+            "typed_statuses": {
+              "HOLD": 46,
+              "PASS": 13384
+            },
+            "units": 64
+          }
+        },
+        "profile": "state",
+        "registered_batches": 275,
+        "registered_sources": 10308,
+        "registered_units": 32750,
+        "rights": "UNKNOWN",
+        "schema": {
+          "area_map": 14,
+          "assets": 10028,
+          "tables": 51,
+          "unregistered": 280,
+          "v4_compatible": true
+        },
+        "state_domain_limit": "declared option snapshots only, original P04 row identities and new fixture comparison; no selected runtime or syntactic assembly, no final UV PASS",
+        "state_option_domain": {
+          "face_PARTIAL": 5618,
+          "faces": 5618,
+          "lock_changes_faces": 1432,
+          "mesh_PASS": 5618,
+          "options": 595,
+          "provider_hold": 10,
+          "provider_resolved": 585,
+          "rotated_options": 425,
+          "rows_analysis_snapshot": 595,
+          "rows_face_binding": 5618,
+          "rows_geometry_instance": 1205,
+          "rows_model_definition": 1439,
+          "rows_model_element": 1205,
+          "rows_model_face": 5618,
+          "rows_model_slot": 2464,
+          "rows_object_evidence": 17831,
+          "rows_reference_edge": 844,
+          "rows_research_object": 17831,
+          "rows_state_application": 595,
+          "rows_state_definition": 595,
+          "rows_state_option": 595,
+          "rows_state_rule": 595,
+          "rows_texture_definition": 961,
+          "state_units": 64,
+          "uvlock_options": 184
+        },
+        "status": "PASS_BOUNDED_P02_QUEUE_WRITER",
+        "typed_kinds": {
+          "MESH_UV_CULLFACE": 73610,
+          "MODEL_PROVIDER": 2390,
+          "PNG_DECODE": 1111,
+          "PNG_FRAME_CENSUS": 1111,
+          "POSITION_DIRECTION": 73610,
+          "SHADER_DRAW": 4702,
+          "SHADER_UV_SAMPLE": 2946,
+          "STATE_APPLICATION": 19440,
+          "STATE_OPTION": 7592,
+          "STATE_SYNTAX": 9193,
+          "UNSUPPORTED_OPTION": 178,
+          "UNSUPPORTED_RENDER_SLOT": 350,
+          "UNSUPPORTED_TEXEL_SAMPLE": 834
+        },
+        "typed_population": 197067,
+        "typed_records_written": 13430,
+        "untested_units": 32686,
+        "written_units": 64
+      },
+      "local_direct_audit": {
+        "artifact": 15340864544,
+        "zip": "ebf74b46c299ff925a7773e760e7ae1d86131d55429d6786467a52742f7be03d",
+        "db": "dd3e3638e0bfc3ef987003858923335b3544fd84ca68f26a7ce0f1193b0fe513",
+        "manifest": "5405e8c396412d94cfb31552e0b0ab84fdcace2c5acd26acbbf60510e6a965c4",
+        "logical": "796433f7e0d3d3910f0e0ee9b8efd559de51f1a11b298f82e802318898aca6f6",
+        "evidence": 9,
+        "results": 64,
+        "checkpoints": 4,
+        "typed_records": 13430,
+        "options": 595,
+        "faces": 5618,
+        "coordinates": 22472,
+        "provider": {
+          "HOLD": 10,
+          "RESOLVED": 585
+        },
+        "uv_status": {
+          "PARTIAL": 5618
+        },
+        "application_status": {
+          "UNRESOLVED": 595
+        },
+        "transform_groups": 24,
+        "locked_changed_faces": 1432,
+        "max_position_error_block": 3.942001436385567e-8,
+        "max_uv_error": 5.000000014021566e-8,
+        "face_oracle_records": 11236,
+        "crc": "PASS",
+        "integrity": "ok",
+        "foreign_key_violations": 0,
+        "all_51_logical_table_digests": "MATCH",
+        "evidence_files": "MATCH",
+        "rights": "UNKNOWN",
+        "option_identity_set": "MATCH",
+        "face_oracle_identity_set": "MATCH",
+        "numeric_comparison_against_stored_fixture_values": "MATCH"
+      }
+    },
+    {
+      "job": 141585019593,
+      "profile": "baseline",
+      "summary": {
+        "approval": "PREFLIGHT_ONLY",
+        "checkpoints": 28,
+        "controls": {
+          "cap": 4,
+          "collision": 4,
+          "dependency_barrier": 1,
+          "domain_tamper_rejected": 1,
+          "gap": 4,
+          "idempotent": 4,
+          "operation_barrier": 1,
+          "partial_replay_rejected": 4,
+          "probe_isolation": 1,
+          "resolved_domain_tamper_rejected": 3,
+          "rollback": 4
+        },
+        "core_sources": 4768,
+        "db_sha256": "be752ca1228c7ca843d1bc5c29811e7aed536f79ddd632e5fafb11052651366a",
+        "foreign_key_violations": 0,
+        "identity": {
+          "approval": "PREFLIGHT_ONLY",
+          "closure": "a5c4cbb1d41402cb79e417df167d546c1207950d",
+          "code": {
+            ".github/workflows/van001-p02-queue-writer.yml": "56df2330b30682f181946969ee8084fbcb3b289caa80d275e8b04787c168a56a",
+            "project/design/research_db/DBD001/design_contract.py": "696311fb38ff8f64d286d910930473841b45c8afc0d9df01848c0489b380e4b4",
+            "project/design/research_db/DBD001/schema_proposal.sql": "69dcad13a9bff7b7ba3020820bd321fd4397d268bef5399c6b2b5198151905ef",
+            "project/research_scope/vanilla/VAN001/PREFLIGHT_P04_B1_OFFICIAL.tsv": "19e03f220055bf9f912b94666becc9109434baf4a232862b8d6822e5441da8ee",
+            "project/research_scope/vanilla/VAN001/PREFLIGHT_P04_B3_OFFICIAL.tsv": "f9fc859f48cc6e84c57ca7ddd074ec00fe1cdf3e9342e2adec20b0ff5a530815",
+            "scripts/vanilla_presurvey/van001_dispatch_audit.py": "258f2c370aa66d7e70bc07cb6397556cac6e577684c2d74d6aefe09f3877f126",
+            "scripts/vanilla_presurvey/van001_math_compare.py": "272fa8f5b5fb5ef37543c40ec3e2a780cd6bdfbc2530ff44ac0a7e2b54f1566f",
+            "scripts/vanilla_presurvey/van001_model_domain.py": "84daf0712d92d4a4dbe851dfd71f2774fa98b2e6361905968743ac03b3498c86",
+            "scripts/vanilla_presurvey/van001_p04_writer.py": "b59215020d1bfe16d36784dd73add16f25b2cdd283513a0dd984641aa4cb4362",
+            "scripts/vanilla_presurvey/van001_preflight.py": "8ca7e0792ea68c49469d3b66e980b29e2a02ce7c77f7a809e0244cb6bea73a77",
+            "scripts/vanilla_presurvey/van001_queue_writer.py": "9999852d99dc7c35586a7d513ec843764a01bf641932bc71585e95cfa3443d76",
+            "scripts/vanilla_presurvey/van001_state_domain.py": "44ce6f6580e26cdb2003d4a15722dc41d2874f985650f8138a0baab215dd14f7",
+            "scripts/vanilla_presurvey/van001_state_mesh_pin.py": "584d2ce8aedfeeb11c45107aed44eb6bdce5ba9250d0bfa9b1f722201c4e8d93",
+            "scripts/vanilla_presurvey/van001_texture_slots.py": "06b548f28462952cc7ac857f9711106a639387e05c2cca70ec1e0b126fe4ce1e",
+            "src/mcfr/research_db.py": "d26c8e7f71651bfb7cc21bbfc487cd6813471de5472a595de2748479ce85c527",
+            "src/mcfr/research_schema.sql": "48c6ba64dc670b2a016cda9826d639ed2f910171eb0b56e03ad31be92be46dd3",
+            "src/mcfr/research_schema_v2.sql": "905a39271f934d9dcf5bbf8c126612e943119f5068281fa25b2abf5f1f50e5d1",
+            "src/mcfr/research_schema_v3.sql": "91a9f4551d6cfbbfcaff74c8045960528709c124e94ea06b818c15028390c056",
+            "src/mcfr/research_schema_v4.sql": "a914f48c1f16852c4861a705f7e1e56232858f3781344034255e966ca58ee792"
+          },
+          "config_sha256": "c9b84c4d201220d5b27e615cbc1877c4c2f9d5e1deeed079cc7995cc54ad65e0",
+          "max_batches": 4,
+          "max_checkpoint": 16,
+          "pillow": "11.3.0",
+          "plan": "0a6fa978c55678680e84cceeb7fc70ba18a84521",
+          "probe_batches": [
+            "SOURCE-0001",
+            "MODEL-0001",
+            "TEXTURE-0001",
+            "STATE-0001"
+          ],
+          "pypng": "0.20220715.0",
+          "python": "3.12.16",
+          "queue_sha256": "fce322a49f7b6501ab3bbf31973c5774dc7e8ceff7af456196a3318cd94e0d85",
+          "scope": "f062658c88c404393befbe3cb7a796f6fb94a0f0",
+          "sqlite": "3.45.1",
+          "stop_minutes": 35,
+          "typed_ledger_hashes": {
+            "census_dispatch": "2ff3df37bfe60b594b38bc74b8cc22eb1932b737d17af820da28e9ee24eba684",
+            "shader_draw_dispatch": "05dffba7237141e6ac9f480d46253f4c07dadd2b9deaf66fde3af0374eefe7c6",
+            "shader_sample_dispatch": "edb012b625ab1b4d81adcf868981fac5891fc6d06596c863b4cba0e00e43684f",
+            "uv_dispatch": "bc6995524d42e4712c3d52d2a7ad9f290da3dc7d8369853feda78f067455546b",
+            "vertex_dispatch": "8e3d3bb6a68920227be6fc549a53a4062d61c2d7fb2d67f84934b4725244f86c"
+          }
+        },
+        "integrity": "ok",
+        "lane_counts": {
+          "MODEL": 2390,
+          "RENDER": 15284,
+          "SEMANTIC": 2390,
+          "SOURCE": 10308,
+          "STATE": 1168,
+          "TEXTURE": 1210
+        },
+        "limits": "Fixed probe profile in isolated DB, not execution of ordered research queue; all typed records mapped, only selected units stored. Model-local graph tables populated only for selected MODEL probe. No production approvals, remaining domain writes or cross-job restore. P02/P03 remain PARTIAL.",
+        "logical_db_sha256": "1b1f816bcd6419ae1dbfd0ba80d6ccfb33e55b5438cf422eae02a053e4b1500d",
+        "manifest_sha256": "03795e0232ec55054369acc85f3127db6b00ae8ec0ce22fad760bf5cbad2b779",
+        "max_checkpoint": 16,
+        "model_domain_limit": "model-local graph, texture definitions and face UV candidates only; P04 provider digest checked; no independent new state rotation/uvlock, frame, atlas, tint or render approval; no raw original bytes copied; no design knowledge approval",
+        "model_graph_domain": {
+          "analysis_snapshot": 64,
+          "face_binding": 540,
+          "geometry_instance": 113,
+          "hold_face_bindings": 0,
+          "model_definition": 158,
+          "model_element": 113,
+          "model_face": 540,
+          "model_slot": 206,
+          "object_evidence": 1609,
+          "reference_edge": 94,
+          "research_object": 1609,
+          "resolved_face_bindings": 540,
+          "root_inherited": 61,
+          "root_models": 64,
+          "root_provider_resolved": 61,
+          "texture_definition": 81
+        },
+        "probe_batches": {
+          "MODEL-0001": {
+            "checkpoints": 4,
+            "last_position": 64,
+            "statuses": {
+              "HOLD": 3,
+              "PASS": 61
+            },
+            "typed_records": 64,
+            "typed_statuses": {
+              "HOLD": 3,
+              "PASS": 61
+            },
+            "units": 64
+          },
+          "SOURCE-0001": {
+            "checkpoints": 16,
+            "last_position": 256,
+            "statuses": {
+              "PASS": 256
+            },
+            "typed_records": 0,
+            "typed_statuses": {},
+            "units": 256
+          },
+          "STATE-0001": {
+            "checkpoints": 4,
+            "last_position": 64,
+            "statuses": {
+              "HOLD": 12,
+              "PASS": 52
+            },
+            "typed_records": 13430,
+            "typed_statuses": {
+              "HOLD": 46,
+              "PASS": 13384
+            },
+            "units": 64
+          },
+          "TEXTURE-0001": {
+            "checkpoints": 4,
+            "last_position": 64,
+            "statuses": {
+              "HOLD": 5,
+              "PASS": 59
+            },
+            "typed_records": 118,
+            "typed_statuses": {
+              "PASS": 118
+            },
+            "units": 64
+          }
+        },
+        "profile": "baseline",
+        "registered_batches": 275,
+        "registered_sources": 10308,
+        "registered_units": 32750,
+        "rights": "UNKNOWN",
+        "schema": {
+          "area_map": 14,
+          "assets": 10028,
+          "tables": 51,
+          "unregistered": 280,
+          "v4_compatible": true
+        },
+        "state_domain_limit": "declared option snapshots only, original P04 row identities and new fixture comparison; no selected runtime or syntactic assembly, no final UV PASS",
+        "state_option_domain": {},
+        "status": "PASS_BOUNDED_P02_QUEUE_WRITER",
+        "typed_kinds": {
+          "MESH_UV_CULLFACE": 73610,
+          "MODEL_PROVIDER": 2390,
+          "PNG_DECODE": 1111,
+          "PNG_FRAME_CENSUS": 1111,
+          "POSITION_DIRECTION": 73610,
+          "SHADER_DRAW": 4702,
+          "SHADER_UV_SAMPLE": 2946,
+          "STATE_APPLICATION": 19440,
+          "STATE_OPTION": 7592,
+          "STATE_SYNTAX": 9193,
+          "UNSUPPORTED_OPTION": 178,
+          "UNSUPPORTED_RENDER_SLOT": 350,
+          "UNSUPPORTED_TEXEL_SAMPLE": 834
+        },
+        "typed_population": 197067,
+        "typed_records_written": 13612,
+        "untested_units": 32302,
+        "written_units": 448
+      },
+      "local_direct_audit": {
+        "artifact": 15341248181,
+        "zip": "a9420917778b42dd55a8ee3754b708c9c595ccaf2c0b221486d46604a2b65c59",
+        "db": "be752ca1228c7ca843d1bc5c29811e7aed536f79ddd632e5fafb11052651366a",
+        "manifest": "03795e0232ec55054369acc85f3127db6b00ae8ec0ce22fad760bf5cbad2b779",
+        "logical": "1b1f816bcd6419ae1dbfd0ba80d6ccfb33e55b5438cf422eae02a053e4b1500d",
+        "evidence": 33,
+        "results": 448,
+        "checkpoints": 28,
+        "typed_records": 13612,
+        "crc": "PASS",
+        "integrity": "ok",
+        "foreign_key_violations": 0,
+        "all_51_logical_table_digests": "MATCH",
+        "evidence_files": "MATCH",
+        "rights": "UNKNOWN"
+      }
+    },
+    {
+      "job": 141585019642,
+      "profile": "geometry",
+      "summary": {
+        "approval": "PREFLIGHT_ONLY",
+        "checkpoints": 4,
+        "controls": {
+          "cap": 1,
+          "collision": 1,
+          "dependency_barrier": 1,
+          "domain_tamper_rejected": 1,
+          "gap": 1,
+          "geometry_tamper_rejected": 2,
+          "idempotent": 1,
+          "operation_barrier": 1,
+          "partial_replay_rejected": 1,
+          "probe_isolation": 1,
+          "resolved_domain_tamper_rejected": 3,
+          "rollback": 1
+        },
+        "core_sources": 4768,
+        "db_sha256": "f3c17a6dd876424db0230681d44a9e2fd1bc56860af64a320b74cb7f14f6e4e6",
+        "foreign_key_violations": 0,
+        "identity": {
+          "approval": "PREFLIGHT_ONLY",
+          "closure": "a5c4cbb1d41402cb79e417df167d546c1207950d",
+          "code": {
+            ".github/workflows/van001-p02-queue-writer.yml": "56df2330b30682f181946969ee8084fbcb3b289caa80d275e8b04787c168a56a",
+            "project/design/research_db/DBD001/design_contract.py": "696311fb38ff8f64d286d910930473841b45c8afc0d9df01848c0489b380e4b4",
+            "project/design/research_db/DBD001/schema_proposal.sql": "69dcad13a9bff7b7ba3020820bd321fd4397d268bef5399c6b2b5198151905ef",
+            "project/research_scope/vanilla/VAN001/PREFLIGHT_P04_B1_OFFICIAL.tsv": "19e03f220055bf9f912b94666becc9109434baf4a232862b8d6822e5441da8ee",
+            "project/research_scope/vanilla/VAN001/PREFLIGHT_P04_B3_OFFICIAL.tsv": "f9fc859f48cc6e84c57ca7ddd074ec00fe1cdf3e9342e2adec20b0ff5a530815",
+            "scripts/vanilla_presurvey/van001_dispatch_audit.py": "258f2c370aa66d7e70bc07cb6397556cac6e577684c2d74d6aefe09f3877f126",
+            "scripts/vanilla_presurvey/van001_math_compare.py": "272fa8f5b5fb5ef37543c40ec3e2a780cd6bdfbc2530ff44ac0a7e2b54f1566f",
+            "scripts/vanilla_presurvey/van001_model_domain.py": "84daf0712d92d4a4dbe851dfd71f2774fa98b2e6361905968743ac03b3498c86",
+            "scripts/vanilla_presurvey/van001_p04_writer.py": "b59215020d1bfe16d36784dd73add16f25b2cdd283513a0dd984641aa4cb4362",
+            "scripts/vanilla_presurvey/van001_preflight.py": "8ca7e0792ea68c49469d3b66e980b29e2a02ce7c77f7a809e0244cb6bea73a77",
+            "scripts/vanilla_presurvey/van001_queue_writer.py": "9999852d99dc7c35586a7d513ec843764a01bf641932bc71585e95cfa3443d76",
+            "scripts/vanilla_presurvey/van001_state_domain.py": "44ce6f6580e26cdb2003d4a15722dc41d2874f985650f8138a0baab215dd14f7",
+            "scripts/vanilla_presurvey/van001_state_mesh_pin.py": "584d2ce8aedfeeb11c45107aed44eb6bdce5ba9250d0bfa9b1f722201c4e8d93",
+            "scripts/vanilla_presurvey/van001_texture_slots.py": "06b548f28462952cc7ac857f9711106a639387e05c2cca70ec1e0b126fe4ce1e",
+            "src/mcfr/research_db.py": "d26c8e7f71651bfb7cc21bbfc487cd6813471de5472a595de2748479ce85c527",
+            "src/mcfr/research_schema.sql": "48c6ba64dc670b2a016cda9826d639ed2f910171eb0b56e03ad31be92be46dd3",
+            "src/mcfr/research_schema_v2.sql": "905a39271f934d9dcf5bbf8c126612e943119f5068281fa25b2abf5f1f50e5d1",
+            "src/mcfr/research_schema_v3.sql": "91a9f4551d6cfbbfcaff74c8045960528709c124e94ea06b818c15028390c056",
+            "src/mcfr/research_schema_v4.sql": "a914f48c1f16852c4861a705f7e1e56232858f3781344034255e966ca58ee792"
+          },
+          "config_sha256": "c9b84c4d201220d5b27e615cbc1877c4c2f9d5e1deeed079cc7995cc54ad65e0",
+          "max_batches": 4,
+          "max_checkpoint": 16,
+          "pillow": "11.3.0",
+          "plan": "0a6fa978c55678680e84cceeb7fc70ba18a84521",
+          "probe_batches": [
+            "MODEL-0010"
+          ],
+          "pypng": "0.20220715.0",
+          "python": "3.12.16",
+          "queue_sha256": "fce322a49f7b6501ab3bbf31973c5774dc7e8ceff7af456196a3318cd94e0d85",
+          "scope": "f062658c88c404393befbe3cb7a796f6fb94a0f0",
+          "sqlite": "3.45.1",
+          "stop_minutes": 35,
+          "typed_ledger_hashes": {
+            "census_dispatch": "2ff3df37bfe60b594b38bc74b8cc22eb1932b737d17af820da28e9ee24eba684",
+            "shader_draw_dispatch": "05dffba7237141e6ac9f480d46253f4c07dadd2b9deaf66fde3af0374eefe7c6",
+            "shader_sample_dispatch": "edb012b625ab1b4d81adcf868981fac5891fc6d06596c863b4cba0e00e43684f",
+            "uv_dispatch": "bc6995524d42e4712c3d52d2a7ad9f290da3dc7d8369853feda78f067455546b",
+            "vertex_dispatch": "8e3d3bb6a68920227be6fc549a53a4062d61c2d7fb2d67f84934b4725244f86c"
+          }
+        },
+        "integrity": "ok",
+        "lane_counts": {
+          "MODEL": 2390,
+          "RENDER": 15284,
+          "SEMANTIC": 2390,
+          "SOURCE": 10308,
+          "STATE": 1168,
+          "TEXTURE": 1210
+        },
+        "limits": "Fixed probe profile in isolated DB, not execution of ordered research queue; all typed records mapped, only selected units stored. Model-local graph tables populated only for selected MODEL probe. No production approvals, remaining domain writes or cross-job restore. P02/P03 remain PARTIAL.",
+        "logical_db_sha256": "6b84e66a9f5c324c510b8e3706686831597bd7205566d72ddd5d3bebac1659af",
+        "manifest_sha256": "db0df0347f3e358b456960ba498491d06422125e8e495300546742344074f5b9",
+        "max_checkpoint": 16,
+        "model_domain_limit": "model-local graph, texture definitions and face UV candidates only; P04 provider digest checked; no independent new state rotation/uvlock, frame, atlas, tint or render approval; no raw original bytes copied; no design knowledge approval",
+        "model_graph_domain": {
+          "analysis_snapshot": 64,
+          "face_binding": 630,
+          "geometry_instance": 149,
+          "hold_face_bindings": 220,
+          "model_definition": 160,
+          "model_element": 152,
+          "model_face": 648,
+          "model_slot": 267,
+          "object_evidence": 1857,
+          "reference_edge": 96,
+          "research_object": 1857,
+          "resolved_face_bindings": 410,
+          "root_inherited": 44,
+          "root_models": 64,
+          "root_provider_resolved": 63,
+          "texture_definition": 54
+        },
+        "probe_batches": {
+          "MODEL-0010": {
+            "checkpoints": 4,
+            "last_position": 64,
+            "statuses": {
+              "HOLD": 1,
+              "PASS": 63
+            },
+            "typed_records": 64,
+            "typed_statuses": {
+              "HOLD": 1,
+              "PASS": 63
+            },
+            "units": 64
+          }
+        },
+        "profile": "geometry",
+        "registered_batches": 275,
+        "registered_sources": 10308,
+        "registered_units": 32750,
+        "rights": "UNKNOWN",
+        "schema": {
+          "area_map": 14,
+          "assets": 10028,
+          "tables": 51,
+          "unregistered": 280,
+          "v4_compatible": true
+        },
+        "state_domain_limit": "declared option snapshots only, original P04 row identities and new fixture comparison; no selected runtime or syntactic assembly, no final UV PASS",
+        "state_option_domain": {},
+        "status": "PASS_BOUNDED_P02_QUEUE_WRITER",
+        "typed_kinds": {
+          "MESH_UV_CULLFACE": 73610,
+          "MODEL_PROVIDER": 2390,
+          "PNG_DECODE": 1111,
+          "PNG_FRAME_CENSUS": 1111,
+          "POSITION_DIRECTION": 73610,
+          "SHADER_DRAW": 4702,
+          "SHADER_UV_SAMPLE": 2946,
+          "STATE_APPLICATION": 19440,
+          "STATE_OPTION": 7592,
+          "STATE_SYNTAX": 9193,
+          "UNSUPPORTED_OPTION": 178,
+          "UNSUPPORTED_RENDER_SLOT": 350,
+          "UNSUPPORTED_TEXEL_SAMPLE": 834
+        },
+        "typed_population": 197067,
+        "typed_records_written": 64,
+        "untested_units": 32686,
+        "written_units": 64
+      },
+      "local_direct_audit": {
+        "artifact": 15340139918,
+        "zip": "ad6fa76cb6b6fa485b9085026d5b3550e90fa51e6904084ab44eaa71690da8d0",
+        "db": "f3c17a6dd876424db0230681d44a9e2fd1bc56860af64a320b74cb7f14f6e4e6",
+        "manifest": "db0df0347f3e358b456960ba498491d06422125e8e495300546742344074f5b9",
+        "logical": "6b84e66a9f5c324c510b8e3706686831597bd7205566d72ddd5d3bebac1659af",
+        "evidence": 9,
+        "results": 64,
+        "checkpoints": 4,
+        "typed_records": 64,
+        "crc": "PASS",
+        "integrity": "ok",
+        "foreign_key_violations": 0,
+        "all_51_logical_table_digests": "MATCH",
+        "evidence_files": "MATCH",
+        "rights": "UNKNOWN"
+      }
+    }
+  ],
+  "distinct_probe_scope": {
+    "batches": 5,
+    "units": 512,
+    "meaning": "새 STATE profile은 기존 STATE-0001을 별도 DB로 재시험. 중복 배치와 단위를 합산하지 않음."
+  },
+  "limits": [
+    "STATE-0001 64개만 시험, 595개 옵션별 snapshot. state_definition/rule/application 행은 snapshot별 반복, 595개 고유 상태 파일 또는 실제 상태 선택 아님.",
+    "P04 STATE_OPTION 원본 해시, MODEL_PROVIDER 해시 및 per-face MESH_UV_CULLFACE/POSITION_DIRECTION ID/source/config 검증; 새로운 좌표/UV 후보와 pinned official fixture 기반 reference를 허용 오차로 비교. 새 후보가 Blender 원래 값의 해시와 동일함을 주장하지 않음.",
+    "다운로드 DB의 readback은 저장된 reference와 수치 및 checkpoint 원장 identity 대조이며 새로운 외부 oracle 실행 또는 외부 검수자 승인 아님.",
+    "5,618 face_binding 모두 PARTIAL, 10 provider HOLD 별도 유지. 실제 월드 선택 595 UNRESOLVED. STATE_SYNTAX 647 및 STATE_APPLICATION 906 typed 원장은 기존 validation_result에만 저장, 정규화된 전체 상태 조합/가중치/참조 검증 후속.",
+    "P02 모델 로컬 미확정 220개 면, 텍스처 프레임 writer, 실제 상태 전용 전체 writer, 렌더/의미 writer, P03 실제 cross-job 복원, P05/P06 미완료.",
+    "권리 UNKNOWN, 30일 임시 artifact. 본 연구/운영 DB/공개/장기 저장/병합 미승인."
+  ],
+  "P01": "PASS",
+  "P02": "PARTIAL",
+  "P03": "PARTIAL",
+  "P04": "PASS_PREFLIGHT_ONLY",
+  "P05": "NOT_EXECUTED",
+  "P06": "NOT_EXECUTED",
+  "research_11B": "BLOCKED"
+}

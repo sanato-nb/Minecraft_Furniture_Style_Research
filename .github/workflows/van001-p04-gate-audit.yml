@@ -1,0 +1,23 @@
+name: VAN-001 P04 final gate audit
+on:
+  pull_request:
+    paths:
+      - 'scripts/vanilla_presurvey/van001_p04_gate_audit.py'
+      - 'project/research_scope/vanilla/VAN001/PREFLIGHT_P04_FINAL_SUPPORT_REVIEW.json'
+      - '.github/workflows/van001-p04-gate-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - run: python scripts/vanilla_presurvey/van001_p04_gate_audit.py
