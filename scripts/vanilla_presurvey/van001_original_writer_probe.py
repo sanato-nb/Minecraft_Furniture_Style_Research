@@ -253,6 +253,93 @@ def normalize(db, snap, eid, item, pins, read, attempt):
     item.update(normalized_snapshot=snap, normalized_sha256=normalized_digest(db, snap), source_pins=source_pins)
 
 
+# Only identity metadata may be returned. Never serialize source or evidence bodies.
+_RETENTION_ROLES = {
+    "original-admission": ("ALLOWED", "METADATA_REVIEW"),
+    "original-runtime": ("ALLOWED", "METADATA_REVIEW"),
+    "original-source-pins": ("ALLOWED", "SOURCE_PIN_METADATA_REVIEW"),
+    "original-scope": ("ALLOWED", "METADATA_REVIEW"),
+    "original-oracle": ("UNKNOWN", "DERIVED_WITNESS_REVIEW"),
+    "original-attempt-plan": ("UNKNOWN", "MIXED_PLAN_REGENERATE_OR_REVIEW"),
+    "queue-render-review": ("UNKNOWN", "DERIVED_RESULT_REVIEW"),
+    "render-png": ("UNKNOWN", "REGENERATE_OR_RIGHTS_REVIEW"),
+}
+
+
+def _retention_role(eid, digest, rights):
+    role, sep, suffix = eid.rpartition("-")
+    require(sep and suffix == digest and role in _RETENTION_ROLES, "unclassified evidence identity")
+    expected, handling = _RETENTION_ROLES[role]
+    require(rights == expected, "unexpected original rights label")
+    return role, handling
+
+
+def retention_inventory(db, root, cursor):
+    before = C.logical_db_digest(db)
+    reader = pre.reader(root)
+    rows = []
+    for ev in db.execute("SELECT * FROM evidence_item ORDER BY evidence_id"):
+        ev = dict(ev)
+        role, handling = _retention_role(ev["evidence_id"], ev["content_sha256"], ev["rights_state"])
+        C.require_evidence(db, ev["evidence_id"], reader)
+        raw = reader(ev)
+        require(len(raw) == ev["byte_count"] and C.sha(raw) == ev["content_sha256"], "retention evidence bytes")
+        require(ev["origin_kind"] == "DERIVED", "unexpected evidence origin")
+        require((raw.startswith(b"\x89PNG\r\n\x1a\n")) == (role == "render-png"), "evidence media type")
+        if role != "render-png":
+            json.loads(raw)
+        rows.append(dict(evidence_id=ev["evidence_id"], role=role, handling_candidate=handling,
+                         sha256=ev["content_sha256"], bytes=ev["byte_count"], rights=ev["rights_state"],
+                         origin=ev["origin_kind"], transfer_authorized=False))
+    provenance = [dict(p) for p in db.execute(
+        "SELECT provenance_id,evidence_id,rights_state FROM release_provenance ORDER BY provenance_id")]
+    require(len(provenance) == 1 and provenance[0]["rights_state"] == "RESTRICTED", "original provenance drift")
+    require(provenance[0]["evidence_id"] in {r["evidence_id"] for r in rows}, "missing provenance evidence")
+    counts = {}
+    for row in rows:
+        role = row["role"]
+        counts[role] = counts.get(role, 0) + 1
+    require(all(counts.get(role) == 1 for role in
+                ("original-admission", "original-runtime", "original-source-pins", "original-scope", "original-attempt-plan"))
+            and counts.get("original-oracle") == 6 and counts.get("queue-render-review") == cursor,
+            "original evidence denominator")
+    outputs = [dict(v) for v in db.execute(
+        "SELECT case_id,generation_status,png_evidence_id,log_evidence_id FROM render_output ORDER BY case_id")]
+    checkpoints = [dict(v) for v in db.execute(
+        "SELECT next_position,result_evidence_id,result_sha256 FROM task_checkpoint ORDER BY next_position")]
+    require(len(outputs) == len(checkpoints) == cursor, "retention cursor")
+    require([v["next_position"] for v in checkpoints] == list(range(1, cursor+1)), "retention checkpoint continuity")
+    byid = {row["evidence_id"]: row for row in rows}
+    require(all(byid[x["result_evidence_id"]]["sha256"] == x["result_sha256"] for x in checkpoints),
+            "retention checkpoint evidence identity")
+    png_ids = {v["png_evidence_id"] for v in outputs if v["png_evidence_id"] is not None}
+    require(png_ids == {row["evidence_id"] for row in rows if row["role"] == "render-png"},
+            "unlinked PNG evidence")
+    require(all(v["log_evidence_id"] in byid and byid[v["log_evidence_id"]]["role"] == "queue-render-review"
+                for v in outputs), "unlinked result evidence")
+    if cursor == 7:
+        require(counts.get("render-png") == 6 and len(rows) == 24, "final original evidence denominator")
+    controls = []
+    digest = "0"*64
+    for name, eid, rights in (
+        ("unknown_role", "unclassified-"+digest, "ALLOWED"),
+        ("wrong_identity", "render-png-"+"1"*64, "UNKNOWN"),
+        ("rights_promotion", "render-png-"+digest, "ALLOWED"),
+    ):
+        try:
+            _retention_role(eid, digest, rights)
+        except ValueError:
+            controls.append(name)
+        else:
+            raise ValueError("accepted retention control "+name)
+    require(C.logical_db_digest(db) == before, "retention inventory changed database")
+    return dict(cursor=cursor, evidence=rows, roles=counts, provenance=provenance, outputs=outputs,
+                checkpoints=checkpoints, logical_tables=len(before["tables"]), logical_sha256=fingerprint(before),
+                controls=controls, rights_labels_changed=False, media_transferred=False,
+                mixed_checkpoint_transfer_authorized=False,
+                status="HOLD_MIXED_RIGHTS_REVIEW", metadata_only=True)
+
+
 def run(root, pins, selected, queue, previous, prepared, frames, renders, runtime, read, output):
     approval = json.loads((pre.D / "APPROVALS_V1.json").read_bytes())
     admission = dict(pins=PINS, approval=approval, media_transfer=False)
@@ -391,6 +478,7 @@ def run(root, pins, selected, queue, previous, prepared, frames, renders, runtim
         (snapshot/"manifest.json").write_bytes(pre.enc(dict(cursor=1, manifest=backup,
             db_sha256=pre.digest(snapshot/"fixture.sqlite"))))
         baseline = C.logical_db_digest(db)
+        checkpoint_inventory = retention_inventory(db, store, 1)
     archive = root/"checkpoint.zip"
     pin = pack(snapshot, archive)
     recovered = root/"recovered"
@@ -398,6 +486,7 @@ def run(root, pins, selected, queue, previous, prepared, frames, renders, runtim
     require(restored["cursor"] == 1 and not restored["retention"]["transfer_authorized"], "isolated restore")
     with closing(pre.old.open_db(recovered/"fixture.sqlite", "rw")) as db:
         require(C.logical_db_digest(db) == baseline, "restored normalized data")
+        require(retention_inventory(db, recovered, 1) == checkpoint_inventory, "restored retention inventory drift")
         require(not write(db, recovered, SID, attempt, plan, 0, image(0)), "duplicate checkpoint write")
         controls = negative_controls(db, recovered, plan, image, attempt)
         for i in range(1,len(items)):
@@ -408,6 +497,9 @@ def run(root, pins, selected, queue, previous, prepared, frames, renders, runtim
         require(cursor == 7 and db.execute("PRAGMA integrity_check").fetchone()[0] == "ok" and
                 not db.execute("PRAGMA foreign_key_check").fetchall(), "final SQLite integrity/FKs")
         final = C.logical_db_digest(db)
+        final_inventory = retention_inventory(db, recovered, 7)
+        require(all(v in final_inventory["evidence"] for v in checkpoint_inventory["evidence"]),
+                "checkpoint evidence lost or relabeled")
         results = [dict(case_id=item["slot"]["case_id"], **item["queue"], **dict(C.one(db,
             """SELECT generation_status,v.status,v.reason FROM render_output r JOIN validation_result v
             ON v.render_output_id=r.output_id AND v.scope_id=r.scope_id WHERE r.case_id=? AND r.scope_id=?""",
@@ -427,6 +519,9 @@ def run(root, pins, selected, queue, previous, prepared, frames, renders, runtim
                 ("asset","asset_hash","model_definition","model_element","model_face","texture_frame",
                  "state_definition","state_option","state_application","geometry_instance","face_binding","task_checkpoint")},
             evidence_rights=dict(db.execute("SELECT rights_state,count(*) FROM evidence_item GROUP BY rights_state")),
+            retention_inventory=dict(checkpoint=checkpoint_inventory, final=final_inventory,
+                checkpoint_readback_match=True, original_rows_preserved=True,
+                independent_job_restore=False, archive_transfer_authorized=False),
             transfer_authorized=False, independent_job_restore=False)
     return summary
 
