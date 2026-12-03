@@ -371,15 +371,15 @@
     "rules": "reconcile all fixed source/option/state/slot IDs; each applicable required check PASS and N/A supported by evidence for full PASS; unresolved required HOLD/PARTIAL/FAIL not erased; separate generation and visual accuracy; unknown semantic roles not structural failure; no generalization without independent cases",
     "zero_geometry_slots": 350,
     "zero_geometry_policy": "350 slots need explicit reason/disposition, never automatic N/A",
-    "blocked": "11-A official 3/6; v1.1 candidate only. P03/P05/P06 remain blocked. Separate approval for 11-B required."
+    "blocked": "Production and 11-H closure have not started. V1.2 limited preflight closure recorded; separate 11-B execution instruction required."
   },
   "decisions": "batch sizes, camera and tolerance are operator-selected plan parameters, not measured performance; scope unchanged; first-frame render choice, frame analysis all; 8 subledger counts candidate, no actual semantic/visual research.",
   "supersedes_candidate": "EXECUTION_PLAN_V1_1.json",
   "reuse_policy": {
     "user_direction_approved": true,
     "operational_activation": false,
-    "approval_scope": "Specialist reuse and bounded A4 preflight. A1-A4 remain in effect.",
-    "selection": "Block-model-renderer for bounded candidate use, Blockbench for visual/editor review, approved Blender for historical reproduction and validated cases.",
+    "approval_scope": "A1–A4 and V1.2 section 15. Limited backend policy adopted; production execution disabled until separate authorization.",
+    "selection": "Approved Blender for validated cases and reproduction; BMR limited to the eight listed, bounded candidate outputs; Blockbench for structural and visual review.",
     "baseline": "RENDER_BACKEND_EVALUATION_PLAN.json",
     "prohibitions": [
       "No silent fallback",
@@ -404,7 +404,7 @@
       "verdict"
     ],
     "runtime": "Locked BMR/browser/Three.js and package integrity for BMR; existing approved Blender OCI retained by digest.",
-    "thresholds": "V1 camera, oracles, acceptance boundaries, independently validated binding and P03/P06 unchanged.",
+    "thresholds": "V1 camera, oracles, acceptance boundaries and binding criteria unchanged. Preserve V1 P03/P06 and apply V1.2 limited readiness findings separately.",
     "storage": "Keep Chromium/SwiftShader and Blender environments separately reproducible. Public repo metadata/code only; media/DB rights first; private approved backup and exact cross-job restore remain mandatory.",
     "readiness_vs_production": "11-A is bounded representative evidence. All-slot rendering and independent per-slot verification belong to 11-E.",
     "status_mapping": {
@@ -420,7 +420,7 @@
       "FAIL": "FAIL"
     },
     "admission": {
-      "status": "CANDIDATE_POLICY_NOT_RUNTIME_ENFORCEMENT",
+      "status": "ADOPTED_LIMITED_POLICY",
       "source_review_blob": "fde2e182d18d979ee0e683e5d53e042e4805d6c1",
       "evaluation_plan_blob": "9be58c57aca3d884446ed252c88030c022726e39",
       "reference_commit": "4a1aca81b737d5a09e38bfd94d34f75d05e2c2aa",
@@ -432,7 +432,7 @@
           "group": "MODEL",
           "disposition": "VERIFIED_BOUNDED",
           "current_accuracy": "PARTIAL",
-          "use": "RESTRICTED_PREFLIGHT_ONLY"
+          "use": "BOUNDED_CANDIDATE_EVIDENCE_ONLY"
         },
         {
           "case_id": "1b97c056c88570849bc612e4e83e2262dfeb6ed7dd03bfc43c1ceb09c98e0a9a",
@@ -441,7 +441,7 @@
           "group": "MODEL",
           "disposition": "VERIFIED_BOUNDED",
           "current_accuracy": "PARTIAL",
-          "use": "RESTRICTED_PREFLIGHT_ONLY"
+          "use": "BOUNDED_CANDIDATE_EVIDENCE_ONLY"
         },
         {
           "case_id": "544c1451d6c565ea90e2a0d6852a2a79e226e20d02ff35d4357dc0aa24d963e7",
@@ -450,7 +450,7 @@
           "group": "STATE_OPTION",
           "disposition": "VERIFIED_BOUNDED",
           "current_accuracy": "PARTIAL",
-          "use": "RESTRICTED_PREFLIGHT_ONLY"
+          "use": "BOUNDED_CANDIDATE_EVIDENCE_ONLY"
         },
         {
           "case_id": "648ee2d158fa1bc133d06993805d7b82df83a1e56c1304deeb5dd9377c4f3952",
@@ -459,7 +459,7 @@
           "group": "MODEL",
           "disposition": "VERIFIED_BOUNDED",
           "current_accuracy": "PARTIAL",
-          "use": "RESTRICTED_PREFLIGHT_ONLY"
+          "use": "BOUNDED_CANDIDATE_EVIDENCE_ONLY"
         },
         {
           "case_id": "8a15dc4568d140d885f436d5c5436b34e20eda2850881f2417afbd09843ad79c",
@@ -468,7 +468,7 @@
           "group": "MODEL",
           "disposition": "VERIFIED_BOUNDED",
           "current_accuracy": "PARTIAL",
-          "use": "RESTRICTED_PREFLIGHT_ONLY"
+          "use": "BOUNDED_CANDIDATE_EVIDENCE_ONLY"
         },
         {
           "case_id": "d8d22d64ca1192a213d8a31fa0be0d88f20e31b151968d44135abc51e22b041e",
@@ -477,7 +477,7 @@
           "group": "MODEL",
           "disposition": "VERIFIED_BOUNDED",
           "current_accuracy": "PARTIAL",
-          "use": "RESTRICTED_PREFLIGHT_ONLY"
+          "use": "BOUNDED_CANDIDATE_EVIDENCE_ONLY"
         },
         {
           "case_id": "dcb7eff5ff3b772afbbc566edfd99f0ac73caab7d34ef9625732c23e3442f3b3",
@@ -486,7 +486,7 @@
           "group": "MULTIPART_ASSEMBLY",
           "disposition": "VERIFIED_BOUNDED",
           "current_accuracy": "PARTIAL",
-          "use": "RESTRICTED_PREFLIGHT_ONLY"
+          "use": "BOUNDED_CANDIDATE_EVIDENCE_ONLY"
         },
         {
           "case_id": "e83fe219dc5ad19f610c2861fdf80f0e925dae6430fb64b27a5e0f1b85e950ea",
@@ -495,7 +495,7 @@
           "group": "MODEL",
           "disposition": "VERIFIED_BOUNDED",
           "current_accuracy": "PARTIAL",
-          "use": "RESTRICTED_PREFLIGHT_ONLY"
+          "use": "BOUNDED_CANDIDATE_EVIDENCE_ONLY"
         }
       ],
       "excluded_preflight_cases": [
@@ -619,17 +619,26 @@
         "artifact_id": 15592235816,
         "artifact_sha256": "801331b34926b18b45b9bbf40e80249e530e672e74bd9b68462f2151d2fe102c",
         "verification_scope": "Job steps and logs plus artifact API digest verified; ZIP bytes and per-case latest summary not independently downloaded; prior reviewed per-case evidence retained."
-      }
+      },
+      "limited_operating_allowlist_after_separate_research_authorization": [
+        "06e0dd5bfd2fe6c09cb007636598591a0a073b9d4c11d40b405cd3451d3d46a1",
+        "1b97c056c88570849bc612e4e83e2262dfeb6ed7dd03bfc43c1ceb09c98e0a9a",
+        "544c1451d6c565ea90e2a0d6852a2a79e226e20d02ff35d4357dc0aa24d963e7",
+        "648ee2d158fa1bc133d06993805d7b82df83a1e56c1304deeb5dd9377c4f3952",
+        "8a15dc4568d140d885f436d5c5436b34e20eda2850881f2417afbd09843ad79c",
+        "d8d22d64ca1192a213d8a31fa0be0d88f20e31b151968d44135abc51e22b041e",
+        "dcb7eff5ff3b772afbbc566edfd99f0ac73caab7d34ef9625732c23e3442f3b3",
+        "e83fe219dc5ad19f610c2861fdf80f0e925dae6430fb64b27a5e0f1b85e950ea"
+      ]
     },
     "remaining_activation_conditions": [
-      "P03 actual independent checkpoint restore and authorized durable storage",
-      "P05 admitted backend capability and runtime validation; independent actual checkpoint restore",
-      "P06 rights and approved storage/access",
-      "explicit operational plan adoption and separate 11-B approval"
+      "Separate authorization to begin actual 11-B and normal dependency order before 11-E.",
+      "Use admitted backend, original pins and rights-reviewed output for each affected case. Unknown source-dependent material remains blocked from transfer.",
+      "Existing V1 mixed checkpoint exact restore remains unresolved and retains its official status."
     ]
   },
   "legacy_reuse_policy": {
-    "status": "CANDIDATE_PENDING_OPERATIONAL_ADOPTION",
+    "status": "ADOPTED_V1_2_WITH_EVIDENCE_AND_RIGHTS_REVIEW_BEFORE_IMPORT",
     "review": "LEGACY_REUSE_REVIEW.json",
     "frozen_basis": "SCOPE_LOCK_V1.json, EXECUTION_PLAN_V1.json and all v1 denominators remain binding.",
     "priority": "Prefer eligible historical evidence at the granularity of a file, fact, measurement or claim. Preserve original and transformed versions.",
