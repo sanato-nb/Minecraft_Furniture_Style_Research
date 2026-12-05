@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "state": "PRE_DOCUMENTS_REGISTERED_PENDING_READBACK",
+  "state": "PRE_REGISTERED_PARTIAL_REVIEW",
   "total": 168,
   "states": {
     "ENC-PRE-A": "PASS",
@@ -12,7 +12,7 @@
     "ENC-PRE-G": "PASS",
     "ENC-PRE-H": "PASS",
     "ENC-PRE-I": "PARTIAL",
-    "ENC-PRE-J": "RUNNING",
+    "ENC-PRE-J": "PASS",
     "ENC-00-A": "NOT_STARTED",
     "ENC-00-B": "NOT_STARTED",
     "ENC-00-C": "NOT_STARTED",
@@ -172,13 +172,19 @@
     "ENC-12-I": "NOT_STARTED",
     "ENC-12-J": "NOT_STARTED"
   },
-  "next": "ENC-PRE-J",
-  "next_after_registration": "ENC-00-A",
+  "next": "ENC-00-A",
+  "next_after_registration": null,
   "legacy": {
     "main": "176f7f34de2336eb7984c4734e97b6eb156c19f4",
     "pr": 139,
     "sha": "b1fdd65483eb23b2b881a800eb1466529d427c63",
     "production_authorized": false
   },
-  "note": "PRE-I external independent review not performed; read-only ENC-00 preservation may proceed separately after registration, other dependent execution gates must not be bypassed."
+  "note": "PRE-I PARTIAL: independent reviewer not available; machine/self review passed. PRE-J registration/readback passed. ENC-00 read-only preservation can proceed as a separately safe action without treating PRE-I as PASS; resolve independent review before dependent implementation/migration. No VAN production authorization.",
+  "pr": 140,
+  "registration": {
+    "verified_commit": "34fd729f2b80c886e2d18c284d50e7cb612b8893",
+    "added_files": 11,
+    "old_refs_unchanged": true
+  }
 }
