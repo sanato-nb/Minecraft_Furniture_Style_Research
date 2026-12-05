@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "state": "W01_CHECKPOINT_PARTIAL",
+  "state": "W01_CLOSED_PARTIAL_BLOCKED_EXTERNAL_EVIDENCE",
   "total": 168,
   "states": {
     "ENC-PRE-A": "PASS",
@@ -180,7 +180,7 @@
     "sha": "b1fdd65483eb23b2b881a800eb1466529d427c63",
     "production_authorized": false
   },
-  "note": "PRE-I external independent audit remains PARTIAL. W01 A-F PASS; G metadata checked but TV historical archive availability and current private archive access unresolved, H management updated but formal gate PARTIAL. Next G then H. No W02 implementation/migration or VAN production authorization.",
+  "note": "W01 read-only investigation and management closure completed within accessible sources. A-F PASS, G/H PARTIAL: Drive owner-only 9 archives/6700642 bytes metadata confirmed, 1 pinned digest match; TV two historical archives not listed; private GitHub Release exact locator/access and rights unverified. Do not repeat unchanged checks. Resume G when new authorized evidence is available or explicit approval changes the dependency/disposition rule; H formal gate remains PARTIAL. PRE-I external independent audit remains PARTIAL. No W02 or VAN production execution authorized.",
   "pr": 140,
   "registration": {
     "verified_commit": "34fd729f2b80c886e2d18c284d50e7cb612b8893",
@@ -217,6 +217,11 @@
     ],
     "global_pass": 15,
     "global_partial": 3,
-    "source_coverage_note": "legacy refs metadata only; full inventory ENC-05; Actions snapshot unique 12187, no logs/accuracy claim"
+    "source_coverage_note": "legacy refs metadata only; full inventory ENC-05; Actions snapshot unique 12187, no logs/accuracy claim",
+    "followup_input_commit": "f3e1f8af9274fdb683fa496739475b76779baa38",
+    "closure": "CLOSED_PARTIAL",
+    "drive_archive_metadata": 9,
+    "tv_not_listed": 2,
+    "next_condition": "new authorized recovery evidence or explicit approved gate disposition; no repeated identical investigation"
   }
 }
