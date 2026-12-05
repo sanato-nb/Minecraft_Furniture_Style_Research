@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "state": "PRE_CLOSED_PARTIAL_HANDOFF_READY",
+  "state": "W01_CHECKPOINT_PARTIAL",
   "total": 168,
   "states": {
     "ENC-PRE-A": "PASS",
@@ -13,14 +13,14 @@
     "ENC-PRE-H": "PASS",
     "ENC-PRE-I": "PARTIAL",
     "ENC-PRE-J": "PASS",
-    "ENC-00-A": "NOT_STARTED",
-    "ENC-00-B": "NOT_STARTED",
-    "ENC-00-C": "NOT_STARTED",
-    "ENC-00-D": "NOT_STARTED",
-    "ENC-00-E": "NOT_STARTED",
-    "ENC-00-F": "NOT_STARTED",
-    "ENC-00-G": "NOT_STARTED",
-    "ENC-00-H": "NOT_STARTED",
+    "ENC-00-A": "PASS",
+    "ENC-00-B": "PASS",
+    "ENC-00-C": "PASS",
+    "ENC-00-D": "PASS",
+    "ENC-00-E": "PASS",
+    "ENC-00-F": "PASS",
+    "ENC-00-G": "PARTIAL",
+    "ENC-00-H": "PARTIAL",
     "ENC-01-A": "NOT_STARTED",
     "ENC-01-B": "NOT_STARTED",
     "ENC-01-C": "NOT_STARTED",
@@ -172,7 +172,7 @@
     "ENC-12-I": "NOT_STARTED",
     "ENC-12-J": "NOT_STARTED"
   },
-  "next": "ENC-00-A",
+  "next": "ENC-00-G",
   "next_after_registration": null,
   "legacy": {
     "main": "176f7f34de2336eb7984c4734e97b6eb156c19f4",
@@ -180,7 +180,7 @@
     "sha": "b1fdd65483eb23b2b881a800eb1466529d427c63",
     "production_authorized": false
   },
-  "note": "PRE 문서화/등록 작업 종료. PRE-I 별도 독립 검증자 미수행(PARTIAL), 다음 세션은 이 감사의 해소 가능 여부를 먼저 확인하고 기존 자료 읽기 전용 보존 W01을 수행할 수 있다. 독립 검수 완료 또는 승인된 기준 변경 전 의존 구현·이관 관문 통과 금지. VAN 생산 승인 없음.",
+  "note": "PRE-I external independent audit remains PARTIAL. W01 A-F PASS; G metadata checked but TV historical archive availability and current private archive access unresolved, H management updated but formal gate PARTIAL. Next G then H. No W02 implementation/migration or VAN production authorization.",
   "pr": 140,
   "registration": {
     "verified_commit": "34fd729f2b80c886e2d18c284d50e7cb612b8893",
@@ -199,5 +199,24 @@
     ],
     "remaining": "PRE-I external independent reviewer unavailable",
     "verdict": "CLOSED_PARTIAL"
+  },
+  "w01": {
+    "pass": 6,
+    "partial": 2,
+    "total": 8,
+    "prior_head": "bb9fa8944fa5a2a6ee2e99a8b2e2b31b53679286",
+    "outputs": [
+      "repo_refs.json",
+      "pr_runs.json",
+      "legacy_status.json",
+      "van_resume.json",
+      "legacy_contracts.json",
+      "legacy_limits.json",
+      "resume_manifest.json",
+      "handoff_snapshot.md"
+    ],
+    "global_pass": 15,
+    "global_partial": 3,
+    "source_coverage_note": "legacy refs metadata only; full inventory ENC-05; Actions snapshot unique 12187, no logs/accuracy claim"
   }
 }
