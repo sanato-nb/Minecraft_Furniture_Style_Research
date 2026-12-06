@@ -1,0 +1,167 @@
+{
+  "unit_id": "E01",
+  "status": "DESIGN_CANDIDATE",
+  "schema_id": "ENC-V2-SQL-1",
+  "inputs": {
+    "C04": {
+      "ref": "26f817610b2b068e4f655f4e55eecc3934fe847c",
+      "blob": "68bd8657f9ffd4f7db830963dcfbf1becb01ba49"
+    },
+    "C05_lock": {
+      "ref": "26f817610b2b068e4f655f4e55eecc3934fe847c",
+      "blob": "f10257e371731333a1391cf8dbfcc633167c30d3"
+    },
+    "D05": {
+      "ref": "26f817610b2b068e4f655f4e55eecc3934fe847c",
+      "blob": "33539fa2f14357aae2f8fb5a0985e3a7258d4589"
+    }
+  },
+  "canonical_path": "project/encyclopedia/v2/data/encyclopedia.sqlite",
+  "derived_path": "project/encyclopedia/v2/data/views/",
+  "ddl": "results/E01/schema.sql",
+  "catalog": "results/E01/field_mapping.json",
+  "existing_db_reuse": {
+    "policy": "Read authorized historical reports/derived rows only. No attach, overwrite, byte copy or production restore of legacy databases. A03-MIXED-DB HOLD, D01 restricted payload HOLD; old DB physical contents not accessed. Existing source history retained via pinned refs.",
+    "migration": "New empty dedicated V2 database at approved path; scratch SQLite first. E02 creates only schema/catalog + synthetic fixtures separately, E03 pilot first actual data."
+  },
+  "storage": {
+    "engine": "SQLite >=3.38 with STRICT/JSON functions; Python standard library sqlite3 proposed, version and JSON capabilities actually checked in E02.",
+    "tables": [
+      "schema_catalog",
+      "template_def",
+      "field_def",
+      "template_endpoint",
+      "link_rule",
+      "link_endpoint",
+      "page_kind",
+      "section_def",
+      "scope",
+      "approval",
+      "approval_member",
+      "revision",
+      "member_disposition",
+      "target",
+      "record",
+      "field_slot",
+      "claim_detail",
+      "field_claim",
+      "typed_link",
+      "case_context",
+      "case_asset",
+      "page",
+      "page_section",
+      "page_record",
+      "denominator",
+      "denominator_item",
+      "publication"
+    ],
+    "identity": "Revision-local record IDs scoped by immutable revision/scope; external and cross-scope refs must bind exact frozen target, not free strings. Source occurrence identity via release + path + digest algorithm/kind/context; equal reported hash not actual bytes equality.",
+    "typed_fields": "JSON value stored only once with SQL type/enum/range and null checks, complex fields require exact shape and conditional-rule validator before sealing; raw JSON null never used for unknown. Zero, false and empty array preserved.",
+    "approval": "All 162 input members frozen in approval_member before first revision; every revision has dispositions for all. Pilot subset included only if dependency closure complete, remainder NOT_ATTEMPTED. Actual migration numerator starts 0.",
+    "history": "Draft transaction -> preflight -> seal -> append publication. Revision, schema catalog, approval and publication guarded from rewrite; new revisions re-evaluate only affected scope. Backup/restore E02."
+  },
+  "preseal_application_validator": [
+    "Resolve source anchors at exact input ref/blob and approved operation/destination (no raw payload or private locator). Scope target and all external anchors registered; external references into another scope bind exact sealed revision.",
+    "Validate ALL 24 logical types (including nested vector/box/ordered step/condition/metric/parameter and digest shape, date, finite number and safe relative ref); apply all field rule IDs explicitly. For unresolved required obligations retain explicit status/reason/resume and prevent promotion of dependent claim/page; never manufacture key.",
+    "Check conditional required keys, applicable predicates, known claim coverage, claim subject/evidence exact scope, evidence kind and source level, rights basis and operation/destination, no historical status promotion. Validate raw data rights separately.",
+    "Check endpoint aliases, link cardinality, same revision and case_context expected template types, asset dedup identity and complete case context links. Validate derived reference fields vs links when both exist; nested refs must resolve (step/check/condition/parameter, etc). Validate page sections against allowed record templates; no raw source copy.",
+    "Check denominator manifests including all approved IDs; hold/quarantine/non-attempted remain in denominator, 0/0 null. Check no unapproved candidate IDs; publication is scoped and does not imply F04 or game/user validation."
+  ],
+  "reproduction_plan": {
+    "E02": {
+      "paths": [
+        "project/encyclopedia/v2/db/init_db.py",
+        "project/encyclopedia/v2/db/validate.py",
+        "project/encyclopedia/v2/db/query.py",
+        "project/encyclopedia/v2/db/test_db.py"
+      ],
+      "commands": [
+        "python -m unittest discover -s project/encyclopedia/v2/db -p 'test_*.py'",
+        "python project/encyclopedia/v2/db/init_db.py --db <scratch_path> --schema project/encyclopedia/v2/results/E01/schema.sql --catalog project/encyclopedia/v2/results/E01/field_mapping.json"
+      ],
+      "status": "PROPOSED_PATHS_NOT_IMPLEMENTED; E02 must pin actual entrypoints and record execution."
+    },
+    "E03": {
+      "strategy": "Dependency-closed pilot includes vanilla V02 and AF S01/S02 plus exact method/knowledge/rights/claim/version dependencies; determine exact record IDs before run; no HC or Macaw automatically promoted. Retain all 162 dispositions, E04/E05 continue."
+    }
+  },
+  "fixtures": [
+    {
+      "id": "T01",
+      "test": "valid catalog and minimal authorized record",
+      "expect": "schema 342 defs/36 templates; known zero/false/empty retained, unknown SQL NULL + reason"
+    },
+    {
+      "id": "T02",
+      "test": "unapproved record, dangling FK or link kind, invalid enum/vector/JSON",
+      "expect": "reject transaction; no committed mutation"
+    },
+    {
+      "id": "T03",
+      "test": "known fact lacks claim, missing slot, wrong key, rights not ALLOWED",
+      "expect": "seal rejected"
+    },
+    {
+      "id": "T04",
+      "test": "duplicate scoped record/link and inverse lookup",
+      "expect": "unique key rejection; inverse derived once"
+    },
+    {
+      "id": "T05",
+      "test": "sealed history update/delete or unauthorized catalog/member change",
+      "expect": "rejected; revision and evidence unchanged"
+    },
+    {
+      "id": "T06",
+      "test": "transaction rollback, idempotent repeat, backup restore",
+      "expect": "same logical checksum/counts, integrity_check ok and foreign_key_check empty"
+    },
+    {
+      "id": "T07",
+      "test": "partial pilot dispositions and page/search",
+      "expect": "unattempted rows counted; no false coverage or unpublished pages"
+    },
+    {
+      "id": "T08",
+      "test": "all 1664 approved candidate slots round trip in scratch only",
+      "expect": "exact typed values, unit, source, status and refs; 162 records and 88 links if testing entire scratch package; no canonical import"
+    }
+  ],
+  "query_contract": {
+    "current_only": "current_revision/current_page/current_field join; search_text filter current_revision, parameters bound, no private source content; query explicit revision for historical views.",
+    "examples": [
+      {
+        "name": "catalog by subject",
+        "sql": "SELECT * FROM current_field WHERE revision_id=? AND record_id IN (SELECT record_id FROM record WHERE revision_id=? AND subject_ref=?) ORDER BY record_id,field_id"
+      },
+      {
+        "name": "method both directions",
+        "sql": "SELECT kind,from_id,to_id FROM link_bidirectional WHERE revision_id=? AND (from_id=? OR to_id=?)"
+      },
+      {
+        "name": "keyword",
+        "sql": "SELECT DISTINCT q.record_id,q.subject_ref FROM search_text q JOIN current_revision c USING(revision_id) WHERE instr(lower(q.text_value),lower(?))>0"
+      },
+      {
+        "name": "coverage",
+        "sql": "SELECT metric_id,numerator,denominator,ratio FROM coverage WHERE revision_id=?"
+      }
+    ]
+  },
+  "checks": {
+    "fields_342": true,
+    "templates_36": true,
+    "all_types": true,
+    "enum_18": true,
+    "page_23": true,
+    "links_25": true,
+    "all_approved_slots": true,
+    "locked_alias": true,
+    "scope_approved": true,
+    "no_import": true
+  },
+  "limits": [
+    "E01 logical-to-physical design; no DB or writer executed in this call. SQL runtime test and full validator/restore remain E02. Conditional rules require explicit implementation; unimplemented predicates fail closed.",
+    "No legacy DB restore, original model/texture or game execution; no canonical rows created."
+  ]
+}
