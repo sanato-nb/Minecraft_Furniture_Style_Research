@@ -14,3 +14,5 @@
 - D05 재개 전 점검: results/D05/preapproval_recheck.json 및 checkpoint.json의 r2_preflight 참조. 고정 근거 16개 blob 및 AF 10쌍/HC 13쌍 재계산, 후보 147레코드/1521슬롯/86링크 재검사. r1 보존. 승인 대기 유지; E01 미착수. 원본/현재 게임 미검증. 후보 내 버전·HC 요소 연결 등 최종 처분 필요.
 
 - 추가: C04 method-record↔method 명칭 불일치 12연결 발견. 좁은 대응안 적용 검사 86/86; 원래 검사 74/86. preapproval_recheck.json에 후보 대응안 기록, C05 lock 및 r2는 불변. 최종 gate 전 명시 처분.
+
+- D05 PASS (approved FURNITURE-01 scope): approval.json, approved_set_FURNITURE-01.json, final_checkpoint.json. 147 r2 + 15 necessary support records; explicit scoped rights; method-record alias; HC element 12 geometry linked, separate static version contexts. HC/Macaw static releases unknown. Actual import 0, E01 next; C05 lock and historical r2 unchanged; no production.
