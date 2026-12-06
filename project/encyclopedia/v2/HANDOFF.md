@@ -22,3 +22,5 @@
 - E02 RUNNING: db/init_db.py, validate.py, writer.py, query.py, test_db.py 및 전용 read-only Actions workflow 추가. 실제 시험 결과 확인 전 PASS 금지. 정본 이관 없음.
 
 - E02 PASS (first approved scope): results/E02/execution.json 및 summary.md; 실행 HEAD abdea5e7543f3ad4dd47c13406787614adfad14e, Actions run 47651811204 / job 146089345065, SQLite 3.46.1, 12/12 실제 시험. 162레코드/1664슬롯/88링크 scratch 저장/재조회/백업복원. data/encyclopedia.sqlite 빈 정본 생성·해시 확인, 정본 데이터 0/162. 필수 미확인 3개 유지. 최초 범위의 5 structured subtype만 허용, 나머지 35 신규 known subtype fail closed. E03 다음: units/E03.json 및 D05 승인 세트/approval, E02 실행 증거를 읽고 정확한 source/manifest pin 및 의존 닫힌 vanilla/AF pilot 고정, 실제 canonical writer와 이관·멱등성/질의 시험, 미이관 분모 유지. 원본/신규 생산/main 금지.
+
+- E03 RUNNING: results/E03/pilot_plan.json의 승인·source pin·의존 닫힌 ID·3페이지·C05 원질의 고정. 실제 정본 이관/질의 전, 현재 정본 빈 DB. 비교 의존 레코드는 도감 승격 아님.
