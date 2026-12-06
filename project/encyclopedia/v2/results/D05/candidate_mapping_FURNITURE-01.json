@@ -1,0 +1,5622 @@
+{
+  "unit_id": "D05",
+  "status": "PARTIAL",
+  "executed": true,
+  "scope_id": "D03-FURNITURE-01",
+  "revision": 1,
+  "input_head": "f0b21c5d457d2baf1cbe25fcfe07ee1cbb9d1381",
+  "date_kst": "2026-12-06",
+  "scope": "Candidate mapping only. Same approved research-reading scope as D03/D04. Canonical migration approval pending.",
+  "input_pins": {
+    "D04": {
+      "results/D04/furniture_reading.md": "16a8cd0daca7e58931c4c037a8815c102e1c912214bbc65423b50b3a5ddb8a48",
+      "results/D04/claims.json": "22b4f6dd6399e0630240f73ab1c04c418636fd77d77d27a1298da1a9ab073ee2"
+    },
+    "C05": "f10257e371731333a1391cf8dbfcc633167c30d3",
+    "design": [
+      {
+        "path": "project/encyclopedia/v2/results/C01/field_catalog_1.json",
+        "ref": "0961f9de051933ff6bd244c206d78688931d4d77",
+        "algorithm": "git-blob-sha1",
+        "digest": "31b53ebf78cb2878a3e91323e5cc138eeae6c3e1"
+      },
+      {
+        "path": "project/encyclopedia/v2/results/C02/field_catalog_2.json",
+        "ref": "0961f9de051933ff6bd244c206d78688931d4d77",
+        "algorithm": "git-blob-sha1",
+        "digest": "31c5c7fb495d7e4829ffa8274445ca875be873c7"
+      },
+      {
+        "path": "project/encyclopedia/v2/results/C03/toc_links.json",
+        "ref": "0961f9de051933ff6bd244c206d78688931d4d77",
+        "algorithm": "git-blob-sha1",
+        "digest": "db2ba13ea0780809d50ecd55288aad04ab7420e1"
+      },
+      {
+        "path": "project/encyclopedia/v2/results/C04/templates.json",
+        "ref": "0961f9de051933ff6bd244c206d78688931d4d77",
+        "algorithm": "git-blob-sha1",
+        "digest": "68bd8657f9ffd4f7db830963dcfbf1becb01ba49"
+      },
+      {
+        "path": "project/encyclopedia/v2/results/C04/page_templates.md",
+        "ref": "0961f9de051933ff6bd244c206d78688931d4d77",
+        "algorithm": "git-blob-sha1",
+        "digest": "4875af72cb585c39b8bbf1ae98119a87bcabd4b0"
+      },
+      {
+        "path": "project/encyclopedia/v2/results/C05/design_overlay.json",
+        "ref": "0961f9de051933ff6bd244c206d78688931d4d77",
+        "algorithm": "git-blob-sha1",
+        "digest": "67a32a4bda63c7715f8e4e9ddbe04b66063ea157"
+      }
+    ]
+  },
+  "environment": {
+    "validation": "ChatGPT Work JavaScript",
+    "method": "Map derived D04 data to locked C04 field matrix and typed links; apply C05 overlay for report provenance, asset dedupe and literal/effective split. Verify field and template IDs, record refs, link endpoints/inverses, vector shape, claim refs and reasoned blanks.",
+    "config": {
+      "scope_id": "D03-FURNITURE-01",
+      "revision": 1,
+      "canonical": false
+    }
+  },
+  "records": [
+    {
+      "id": "frame",
+      "template_id": "coordinate",
+      "slots": [
+        {
+          "field_id": "geometry.frame_id",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.axis_convention",
+          "value": {
+            "order": [
+              "x",
+              "y",
+              "z"
+            ],
+            "y": "height"
+          },
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.unit_scale",
+          "value": {
+            "model_units_per_block": 16
+          },
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.frame_origin",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Original pivot and placement origin not checked"
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "af-chair",
+      "template_id": "furniture",
+      "slots": [
+        {
+          "field_id": "assembly.furniture_id",
+          "value": "af-chair",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-STATE"
+          ]
+        },
+        {
+          "field_id": "assembly.assembly_frame_ref",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-STATE"
+          ]
+        },
+        {
+          "field_id": "assembly.candidate_ref",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Exact PZ counterpart unverified"
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "hc-chair",
+      "template_id": "furniture",
+      "slots": [
+        {
+          "field_id": "assembly.furniture_id",
+          "value": "hc-chair",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "HC-CUSHION"
+          ]
+        },
+        {
+          "field_id": "assembly.assembly_frame_ref",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "HC-CUSHION"
+          ]
+        },
+        {
+          "field_id": "assembly.candidate_ref",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Exact PZ counterpart unverified"
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "v02",
+      "template_id": "furniture",
+      "slots": [
+        {
+          "field_id": "assembly.furniture_id",
+          "value": "v02",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "assembly.assembly_frame_ref",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "assembly.candidate_ref",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Exact PZ counterpart unverified"
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s12",
+      "template_id": "furniture",
+      "slots": [
+        {
+          "field_id": "assembly.furniture_id",
+          "value": "s12",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "assembly.assembly_frame_ref",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "assembly.candidate_ref",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Exact PZ counterpart unverified"
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s13",
+      "template_id": "furniture",
+      "slots": [
+        {
+          "field_id": "assembly.furniture_id",
+          "value": "s13",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "assembly.assembly_frame_ref",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "assembly.candidate_ref",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Exact PZ counterpart unverified"
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "af-state-asset",
+      "template_id": "asset",
+      "slots": [
+        {
+          "field_id": "source.asset_id",
+          "value": "af-state-asset",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-STATE"
+          ]
+        },
+        {
+          "field_id": "source.asset_kind",
+          "value": "blockstate",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-STATE"
+          ]
+        },
+        {
+          "field_id": "source.content_digest",
+          "value": {
+            "algorithm": "git-blob-sha1",
+            "digest": "3aad124c91f0a0f987c281026758469233d971ea",
+            "kind": "reported_source_pin"
+          },
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-STATE"
+          ]
+        },
+        {
+          "field_id": "source.access_status",
+          "value": "HISTORICAL_METADATA_ONLY",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-STATE"
+          ]
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s01",
+      "template_id": "state",
+      "slots": [
+        {
+          "field_id": "state.state_id",
+          "value": "s01",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-STATE"
+          ]
+        },
+        {
+          "field_id": "state.state_asset_ref",
+          "value": "af-state-asset",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-STATE"
+          ]
+        },
+        {
+          "field_id": "state.block_id",
+          "value": "another_furniture:oak_chair",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-STATE"
+          ]
+        },
+        {
+          "field_id": "state.properties",
+          "value": {
+            "facing": "north",
+            "tucked": "false",
+            "variant": "1"
+          },
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-STATE"
+          ]
+        },
+        {
+          "field_id": "state.registered_state_status",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Static selected report; registry not read"
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s01-app",
+      "template_id": "state-application",
+      "slots": [
+        {
+          "field_id": "state.application_id",
+          "value": "s01-app",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-STATE"
+          ]
+        },
+        {
+          "field_id": "state.rule_index",
+          "value": 0,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-STATE"
+          ]
+        },
+        {
+          "field_id": "state.option_index",
+          "value": 0,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-STATE"
+          ]
+        },
+        {
+          "field_id": "state.application_state_ref",
+          "value": "s01",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-STATE"
+          ]
+        },
+        {
+          "field_id": "state.condition_raw",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Raw source not inspected"
+        },
+        {
+          "field_id": "state.weight",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Effective summary is not literal source"
+        },
+        {
+          "field_id": "state.uvlock_declared",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Raw source not inspected"
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s01-e0",
+      "template_id": "element",
+      "slots": [
+        {
+          "field_id": "geometry.element_id",
+          "value": "s01-e0",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.provider_element_index",
+          "value": 0,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.local_size",
+          "value": [
+            2,
+            5,
+            2
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.zero_axes",
+          "value": [],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.element_frame_ref",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.element_owner_ref",
+          "value": "s01-app",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.raw_from",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Only applied assembly bounds verified"
+        },
+        {
+          "field_id": "geometry.raw_to",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Only applied assembly bounds verified"
+        },
+        {
+          "field_id": "geometry.rotation_origin",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Raw pivot unverified"
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s01-e0-b",
+      "template_id": "bounds-count",
+      "slots": [
+        {
+          "field_id": "geometry.bounds_subject_ref",
+          "value": "s01-e0",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_min",
+          "value": [
+            2,
+            0,
+            2
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_max",
+          "value": [
+            4,
+            5,
+            4
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_scope",
+          "value": "APPLIED_ASSEMBLY",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_frame_ref",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.face_count",
+          "value": 5,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.count_kind",
+          "value": "applied_static_model_faces",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s01-e1",
+      "template_id": "element",
+      "slots": [
+        {
+          "field_id": "geometry.element_id",
+          "value": "s01-e1",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.provider_element_index",
+          "value": 1,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.local_size",
+          "value": [
+            2,
+            5,
+            2
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.zero_axes",
+          "value": [],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.element_frame_ref",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.element_owner_ref",
+          "value": "s01-app",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.raw_from",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Only applied assembly bounds verified"
+        },
+        {
+          "field_id": "geometry.raw_to",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Only applied assembly bounds verified"
+        },
+        {
+          "field_id": "geometry.rotation_origin",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Raw pivot unverified"
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s01-e1-b",
+      "template_id": "bounds-count",
+      "slots": [
+        {
+          "field_id": "geometry.bounds_subject_ref",
+          "value": "s01-e1",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_min",
+          "value": [
+            12,
+            0,
+            12
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_max",
+          "value": [
+            14,
+            5,
+            14
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_scope",
+          "value": "APPLIED_ASSEMBLY",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_frame_ref",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.face_count",
+          "value": 5,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.count_kind",
+          "value": "applied_static_model_faces",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s01-e2",
+      "template_id": "element",
+      "slots": [
+        {
+          "field_id": "geometry.element_id",
+          "value": "s01-e2",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.provider_element_index",
+          "value": 2,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.local_size",
+          "value": [
+            2,
+            5,
+            2
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.zero_axes",
+          "value": [],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.element_frame_ref",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.element_owner_ref",
+          "value": "s01-app",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.raw_from",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Only applied assembly bounds verified"
+        },
+        {
+          "field_id": "geometry.raw_to",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Only applied assembly bounds verified"
+        },
+        {
+          "field_id": "geometry.rotation_origin",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Raw pivot unverified"
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s01-e2-b",
+      "template_id": "bounds-count",
+      "slots": [
+        {
+          "field_id": "geometry.bounds_subject_ref",
+          "value": "s01-e2",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_min",
+          "value": [
+            12,
+            0,
+            2
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_max",
+          "value": [
+            14,
+            5,
+            4
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_scope",
+          "value": "APPLIED_ASSEMBLY",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_frame_ref",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.face_count",
+          "value": 5,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.count_kind",
+          "value": "applied_static_model_faces",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s01-e3",
+      "template_id": "element",
+      "slots": [
+        {
+          "field_id": "geometry.element_id",
+          "value": "s01-e3",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.provider_element_index",
+          "value": 3,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.local_size",
+          "value": [
+            2,
+            5,
+            2
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.zero_axes",
+          "value": [],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.element_frame_ref",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.element_owner_ref",
+          "value": "s01-app",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.raw_from",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Only applied assembly bounds verified"
+        },
+        {
+          "field_id": "geometry.raw_to",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Only applied assembly bounds verified"
+        },
+        {
+          "field_id": "geometry.rotation_origin",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Raw pivot unverified"
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s01-e3-b",
+      "template_id": "bounds-count",
+      "slots": [
+        {
+          "field_id": "geometry.bounds_subject_ref",
+          "value": "s01-e3",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_min",
+          "value": [
+            2,
+            0,
+            12
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_max",
+          "value": [
+            4,
+            5,
+            14
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_scope",
+          "value": "APPLIED_ASSEMBLY",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_frame_ref",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.face_count",
+          "value": 5,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.count_kind",
+          "value": "applied_static_model_faces",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s01-e4",
+      "template_id": "element",
+      "slots": [
+        {
+          "field_id": "geometry.element_id",
+          "value": "s01-e4",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.provider_element_index",
+          "value": 4,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.local_size",
+          "value": [
+            12,
+            2,
+            12
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.zero_axes",
+          "value": [],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.element_frame_ref",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.element_owner_ref",
+          "value": "s01-app",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.raw_from",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Only applied assembly bounds verified"
+        },
+        {
+          "field_id": "geometry.raw_to",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Only applied assembly bounds verified"
+        },
+        {
+          "field_id": "geometry.rotation_origin",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Raw pivot unverified"
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s01-e4-b",
+      "template_id": "bounds-count",
+      "slots": [
+        {
+          "field_id": "geometry.bounds_subject_ref",
+          "value": "s01-e4",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_min",
+          "value": [
+            2,
+            5,
+            2
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_max",
+          "value": [
+            14,
+            7,
+            14
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_scope",
+          "value": "APPLIED_ASSEMBLY",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_frame_ref",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.face_count",
+          "value": 6,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.count_kind",
+          "value": "applied_static_model_faces",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s01-e5",
+      "template_id": "element",
+      "slots": [
+        {
+          "field_id": "geometry.element_id",
+          "value": "s01-e5",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.provider_element_index",
+          "value": 5,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.local_size",
+          "value": [
+            10,
+            2,
+            10
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.zero_axes",
+          "value": [],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.element_frame_ref",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.element_owner_ref",
+          "value": "s01-app",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.raw_from",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Only applied assembly bounds verified"
+        },
+        {
+          "field_id": "geometry.raw_to",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Only applied assembly bounds verified"
+        },
+        {
+          "field_id": "geometry.rotation_origin",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Raw pivot unverified"
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s01-e5-b",
+      "template_id": "bounds-count",
+      "slots": [
+        {
+          "field_id": "geometry.bounds_subject_ref",
+          "value": "s01-e5",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_min",
+          "value": [
+            3,
+            2,
+            3
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_max",
+          "value": [
+            13,
+            4,
+            13
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_scope",
+          "value": "APPLIED_ASSEMBLY",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_frame_ref",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.face_count",
+          "value": 4,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.count_kind",
+          "value": "applied_static_model_faces",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s01-e6",
+      "template_id": "element",
+      "slots": [
+        {
+          "field_id": "geometry.element_id",
+          "value": "s01-e6",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.provider_element_index",
+          "value": 6,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.local_size",
+          "value": [
+            10,
+            2,
+            10
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.zero_axes",
+          "value": [],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.element_frame_ref",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.element_owner_ref",
+          "value": "s01-app",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.raw_from",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Only applied assembly bounds verified"
+        },
+        {
+          "field_id": "geometry.raw_to",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Only applied assembly bounds verified"
+        },
+        {
+          "field_id": "geometry.rotation_origin",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Raw pivot unverified"
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s01-e6-b",
+      "template_id": "bounds-count",
+      "slots": [
+        {
+          "field_id": "geometry.bounds_subject_ref",
+          "value": "s01-e6",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_min",
+          "value": [
+            3,
+            2,
+            3
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_max",
+          "value": [
+            13,
+            4,
+            13
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_scope",
+          "value": "APPLIED_ASSEMBLY",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_frame_ref",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.face_count",
+          "value": 4,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.count_kind",
+          "value": "applied_static_model_faces",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s01-e7",
+      "template_id": "element",
+      "slots": [
+        {
+          "field_id": "geometry.element_id",
+          "value": "s01-e7",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.provider_element_index",
+          "value": 7,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.local_size",
+          "value": [
+            8,
+            9,
+            0
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.zero_axes",
+          "value": [
+            "z"
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.element_frame_ref",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.element_owner_ref",
+          "value": "s01-app",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.raw_from",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Only applied assembly bounds verified"
+        },
+        {
+          "field_id": "geometry.raw_to",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Only applied assembly bounds verified"
+        },
+        {
+          "field_id": "geometry.rotation_origin",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Raw pivot unverified"
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s01-e7-b",
+      "template_id": "bounds-count",
+      "slots": [
+        {
+          "field_id": "geometry.bounds_subject_ref",
+          "value": "s01-e7",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_min",
+          "value": [
+            4,
+            7,
+            13
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_max",
+          "value": [
+            12,
+            16,
+            13
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_scope",
+          "value": "APPLIED_ASSEMBLY",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_frame_ref",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.face_count",
+          "value": 2,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.count_kind",
+          "value": "applied_static_model_faces",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s01-e8",
+      "template_id": "element",
+      "slots": [
+        {
+          "field_id": "geometry.element_id",
+          "value": "s01-e8",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.provider_element_index",
+          "value": 8,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.local_size",
+          "value": [
+            2,
+            9,
+            2
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.zero_axes",
+          "value": [],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.element_frame_ref",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.element_owner_ref",
+          "value": "s01-app",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.raw_from",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Only applied assembly bounds verified"
+        },
+        {
+          "field_id": "geometry.raw_to",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Only applied assembly bounds verified"
+        },
+        {
+          "field_id": "geometry.rotation_origin",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Raw pivot unverified"
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s01-e8-b",
+      "template_id": "bounds-count",
+      "slots": [
+        {
+          "field_id": "geometry.bounds_subject_ref",
+          "value": "s01-e8",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_min",
+          "value": [
+            12,
+            7,
+            12
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_max",
+          "value": [
+            14,
+            16,
+            14
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_scope",
+          "value": "APPLIED_ASSEMBLY",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_frame_ref",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.face_count",
+          "value": 5,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.count_kind",
+          "value": "applied_static_model_faces",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s01-e9",
+      "template_id": "element",
+      "slots": [
+        {
+          "field_id": "geometry.element_id",
+          "value": "s01-e9",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.provider_element_index",
+          "value": 9,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.local_size",
+          "value": [
+            2,
+            9,
+            2
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.zero_axes",
+          "value": [],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.element_frame_ref",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.element_owner_ref",
+          "value": "s01-app",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.raw_from",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Only applied assembly bounds verified"
+        },
+        {
+          "field_id": "geometry.raw_to",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Only applied assembly bounds verified"
+        },
+        {
+          "field_id": "geometry.rotation_origin",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Raw pivot unverified"
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s01-e9-b",
+      "template_id": "bounds-count",
+      "slots": [
+        {
+          "field_id": "geometry.bounds_subject_ref",
+          "value": "s01-e9",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_min",
+          "value": [
+            2,
+            7,
+            12
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_max",
+          "value": [
+            4,
+            16,
+            14
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_scope",
+          "value": "APPLIED_ASSEMBLY",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_frame_ref",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.face_count",
+          "value": 5,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.count_kind",
+          "value": "applied_static_model_faces",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s02",
+      "template_id": "state",
+      "slots": [
+        {
+          "field_id": "state.state_id",
+          "value": "s02",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-STATE"
+          ]
+        },
+        {
+          "field_id": "state.state_asset_ref",
+          "value": "af-state-asset",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-STATE"
+          ]
+        },
+        {
+          "field_id": "state.block_id",
+          "value": "another_furniture:oak_chair",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-STATE"
+          ]
+        },
+        {
+          "field_id": "state.properties",
+          "value": {
+            "facing": "north",
+            "tucked": "true",
+            "variant": "1"
+          },
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-STATE"
+          ]
+        },
+        {
+          "field_id": "state.registered_state_status",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Static selected report; registry not read"
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s02-app",
+      "template_id": "state-application",
+      "slots": [
+        {
+          "field_id": "state.application_id",
+          "value": "s02-app",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-STATE"
+          ]
+        },
+        {
+          "field_id": "state.rule_index",
+          "value": 4,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-STATE"
+          ]
+        },
+        {
+          "field_id": "state.option_index",
+          "value": 0,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-STATE"
+          ]
+        },
+        {
+          "field_id": "state.application_state_ref",
+          "value": "s02",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-STATE"
+          ]
+        },
+        {
+          "field_id": "state.condition_raw",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Raw source not inspected"
+        },
+        {
+          "field_id": "state.weight",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Effective summary is not literal source"
+        },
+        {
+          "field_id": "state.uvlock_declared",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Raw source not inspected"
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s02-e0",
+      "template_id": "element",
+      "slots": [
+        {
+          "field_id": "geometry.element_id",
+          "value": "s02-e0",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.provider_element_index",
+          "value": 0,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.local_size",
+          "value": [
+            2,
+            5,
+            2
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.zero_axes",
+          "value": [],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.element_frame_ref",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.element_owner_ref",
+          "value": "s02-app",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.raw_from",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Only applied assembly bounds verified"
+        },
+        {
+          "field_id": "geometry.raw_to",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Only applied assembly bounds verified"
+        },
+        {
+          "field_id": "geometry.rotation_origin",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Raw pivot unverified"
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s02-e0-b",
+      "template_id": "bounds-count",
+      "slots": [
+        {
+          "field_id": "geometry.bounds_subject_ref",
+          "value": "s02-e0",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_min",
+          "value": [
+            2,
+            0,
+            -7
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_max",
+          "value": [
+            4,
+            5,
+            -5
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_scope",
+          "value": "APPLIED_ASSEMBLY",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_frame_ref",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.face_count",
+          "value": 5,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.count_kind",
+          "value": "applied_static_model_faces",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s02-e1",
+      "template_id": "element",
+      "slots": [
+        {
+          "field_id": "geometry.element_id",
+          "value": "s02-e1",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.provider_element_index",
+          "value": 1,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.local_size",
+          "value": [
+            2,
+            5,
+            2
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.zero_axes",
+          "value": [],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.element_frame_ref",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.element_owner_ref",
+          "value": "s02-app",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.raw_from",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Only applied assembly bounds verified"
+        },
+        {
+          "field_id": "geometry.raw_to",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Only applied assembly bounds verified"
+        },
+        {
+          "field_id": "geometry.rotation_origin",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Raw pivot unverified"
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s02-e1-b",
+      "template_id": "bounds-count",
+      "slots": [
+        {
+          "field_id": "geometry.bounds_subject_ref",
+          "value": "s02-e1",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_min",
+          "value": [
+            12,
+            0,
+            3
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_max",
+          "value": [
+            14,
+            5,
+            5
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_scope",
+          "value": "APPLIED_ASSEMBLY",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_frame_ref",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.face_count",
+          "value": 5,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.count_kind",
+          "value": "applied_static_model_faces",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s02-e2",
+      "template_id": "element",
+      "slots": [
+        {
+          "field_id": "geometry.element_id",
+          "value": "s02-e2",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.provider_element_index",
+          "value": 2,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.local_size",
+          "value": [
+            2,
+            5,
+            2
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.zero_axes",
+          "value": [],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.element_frame_ref",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.element_owner_ref",
+          "value": "s02-app",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.raw_from",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Only applied assembly bounds verified"
+        },
+        {
+          "field_id": "geometry.raw_to",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Only applied assembly bounds verified"
+        },
+        {
+          "field_id": "geometry.rotation_origin",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Raw pivot unverified"
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s02-e2-b",
+      "template_id": "bounds-count",
+      "slots": [
+        {
+          "field_id": "geometry.bounds_subject_ref",
+          "value": "s02-e2",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_min",
+          "value": [
+            12,
+            0,
+            -7
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_max",
+          "value": [
+            14,
+            5,
+            -5
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_scope",
+          "value": "APPLIED_ASSEMBLY",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_frame_ref",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.face_count",
+          "value": 5,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.count_kind",
+          "value": "applied_static_model_faces",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s02-e3",
+      "template_id": "element",
+      "slots": [
+        {
+          "field_id": "geometry.element_id",
+          "value": "s02-e3",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.provider_element_index",
+          "value": 3,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.local_size",
+          "value": [
+            2,
+            5,
+            2
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.zero_axes",
+          "value": [],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.element_frame_ref",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.element_owner_ref",
+          "value": "s02-app",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.raw_from",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Only applied assembly bounds verified"
+        },
+        {
+          "field_id": "geometry.raw_to",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Only applied assembly bounds verified"
+        },
+        {
+          "field_id": "geometry.rotation_origin",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Raw pivot unverified"
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s02-e3-b",
+      "template_id": "bounds-count",
+      "slots": [
+        {
+          "field_id": "geometry.bounds_subject_ref",
+          "value": "s02-e3",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_min",
+          "value": [
+            2,
+            0,
+            3
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_max",
+          "value": [
+            4,
+            5,
+            5
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_scope",
+          "value": "APPLIED_ASSEMBLY",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_frame_ref",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.face_count",
+          "value": 5,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.count_kind",
+          "value": "applied_static_model_faces",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s02-e4",
+      "template_id": "element",
+      "slots": [
+        {
+          "field_id": "geometry.element_id",
+          "value": "s02-e4",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.provider_element_index",
+          "value": 4,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.local_size",
+          "value": [
+            12,
+            2,
+            12
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.zero_axes",
+          "value": [],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.element_frame_ref",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.element_owner_ref",
+          "value": "s02-app",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.raw_from",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Only applied assembly bounds verified"
+        },
+        {
+          "field_id": "geometry.raw_to",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Only applied assembly bounds verified"
+        },
+        {
+          "field_id": "geometry.rotation_origin",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Raw pivot unverified"
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s02-e4-b",
+      "template_id": "bounds-count",
+      "slots": [
+        {
+          "field_id": "geometry.bounds_subject_ref",
+          "value": "s02-e4",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_min",
+          "value": [
+            2,
+            5,
+            -7
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_max",
+          "value": [
+            14,
+            7,
+            5
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_scope",
+          "value": "APPLIED_ASSEMBLY",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_frame_ref",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.face_count",
+          "value": 6,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.count_kind",
+          "value": "applied_static_model_faces",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s02-e5",
+      "template_id": "element",
+      "slots": [
+        {
+          "field_id": "geometry.element_id",
+          "value": "s02-e5",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.provider_element_index",
+          "value": 5,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.local_size",
+          "value": [
+            10,
+            2,
+            10
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.zero_axes",
+          "value": [],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.element_frame_ref",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.element_owner_ref",
+          "value": "s02-app",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.raw_from",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Only applied assembly bounds verified"
+        },
+        {
+          "field_id": "geometry.raw_to",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Only applied assembly bounds verified"
+        },
+        {
+          "field_id": "geometry.rotation_origin",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Raw pivot unverified"
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s02-e5-b",
+      "template_id": "bounds-count",
+      "slots": [
+        {
+          "field_id": "geometry.bounds_subject_ref",
+          "value": "s02-e5",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_min",
+          "value": [
+            3,
+            2,
+            -6
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_max",
+          "value": [
+            13,
+            4,
+            4
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_scope",
+          "value": "APPLIED_ASSEMBLY",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_frame_ref",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.face_count",
+          "value": 4,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.count_kind",
+          "value": "applied_static_model_faces",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s02-e6",
+      "template_id": "element",
+      "slots": [
+        {
+          "field_id": "geometry.element_id",
+          "value": "s02-e6",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.provider_element_index",
+          "value": 6,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.local_size",
+          "value": [
+            10,
+            2,
+            10
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.zero_axes",
+          "value": [],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.element_frame_ref",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.element_owner_ref",
+          "value": "s02-app",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.raw_from",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Only applied assembly bounds verified"
+        },
+        {
+          "field_id": "geometry.raw_to",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Only applied assembly bounds verified"
+        },
+        {
+          "field_id": "geometry.rotation_origin",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Raw pivot unverified"
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s02-e6-b",
+      "template_id": "bounds-count",
+      "slots": [
+        {
+          "field_id": "geometry.bounds_subject_ref",
+          "value": "s02-e6",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_min",
+          "value": [
+            3,
+            2,
+            -6
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_max",
+          "value": [
+            13,
+            4,
+            4
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_scope",
+          "value": "APPLIED_ASSEMBLY",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_frame_ref",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.face_count",
+          "value": 4,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.count_kind",
+          "value": "applied_static_model_faces",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s02-e7",
+      "template_id": "element",
+      "slots": [
+        {
+          "field_id": "geometry.element_id",
+          "value": "s02-e7",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.provider_element_index",
+          "value": 7,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.local_size",
+          "value": [
+            8,
+            9,
+            0
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.zero_axes",
+          "value": [
+            "z"
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.element_frame_ref",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.element_owner_ref",
+          "value": "s02-app",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.raw_from",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Only applied assembly bounds verified"
+        },
+        {
+          "field_id": "geometry.raw_to",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Only applied assembly bounds verified"
+        },
+        {
+          "field_id": "geometry.rotation_origin",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Raw pivot unverified"
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s02-e7-b",
+      "template_id": "bounds-count",
+      "slots": [
+        {
+          "field_id": "geometry.bounds_subject_ref",
+          "value": "s02-e7",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_min",
+          "value": [
+            4,
+            7,
+            4
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_max",
+          "value": [
+            12,
+            16,
+            4
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_scope",
+          "value": "APPLIED_ASSEMBLY",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_frame_ref",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.face_count",
+          "value": 2,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.count_kind",
+          "value": "applied_static_model_faces",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s02-e8",
+      "template_id": "element",
+      "slots": [
+        {
+          "field_id": "geometry.element_id",
+          "value": "s02-e8",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.provider_element_index",
+          "value": 8,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.local_size",
+          "value": [
+            2,
+            9,
+            2
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.zero_axes",
+          "value": [],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.element_frame_ref",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.element_owner_ref",
+          "value": "s02-app",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.raw_from",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Only applied assembly bounds verified"
+        },
+        {
+          "field_id": "geometry.raw_to",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Only applied assembly bounds verified"
+        },
+        {
+          "field_id": "geometry.rotation_origin",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Raw pivot unverified"
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s02-e8-b",
+      "template_id": "bounds-count",
+      "slots": [
+        {
+          "field_id": "geometry.bounds_subject_ref",
+          "value": "s02-e8",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_min",
+          "value": [
+            12,
+            7,
+            3
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_max",
+          "value": [
+            14,
+            16,
+            5
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_scope",
+          "value": "APPLIED_ASSEMBLY",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_frame_ref",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.face_count",
+          "value": 5,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.count_kind",
+          "value": "applied_static_model_faces",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s02-e9",
+      "template_id": "element",
+      "slots": [
+        {
+          "field_id": "geometry.element_id",
+          "value": "s02-e9",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.provider_element_index",
+          "value": 9,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.local_size",
+          "value": [
+            2,
+            9,
+            2
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.zero_axes",
+          "value": [],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.element_frame_ref",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.element_owner_ref",
+          "value": "s02-app",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.raw_from",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Only applied assembly bounds verified"
+        },
+        {
+          "field_id": "geometry.raw_to",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Only applied assembly bounds verified"
+        },
+        {
+          "field_id": "geometry.rotation_origin",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Raw pivot unverified"
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s02-e9-b",
+      "template_id": "bounds-count",
+      "slots": [
+        {
+          "field_id": "geometry.bounds_subject_ref",
+          "value": "s02-e9",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_min",
+          "value": [
+            2,
+            7,
+            3
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_max",
+          "value": [
+            4,
+            16,
+            5
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_scope",
+          "value": "APPLIED_ASSEMBLY",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_frame_ref",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.face_count",
+          "value": 5,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        },
+        {
+          "field_id": "geometry.count_kind",
+          "value": "applied_static_model_faces",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA"
+          ]
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s01-b",
+      "template_id": "bounds-count",
+      "slots": [
+        {
+          "field_id": "geometry.bounds_subject_ref",
+          "value": "s01",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-STATE"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_min",
+          "value": [
+            2,
+            0,
+            2
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-STATE"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_max",
+          "value": [
+            14,
+            16,
+            14
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-STATE"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_scope",
+          "value": "APPLIED_ASSEMBLY",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-STATE"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_frame_ref",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-STATE"
+          ]
+        },
+        {
+          "field_id": "geometry.width",
+          "value": 12,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-STATE"
+          ]
+        },
+        {
+          "field_id": "geometry.height",
+          "value": 16,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-STATE"
+          ]
+        },
+        {
+          "field_id": "geometry.depth",
+          "value": 12,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-STATE"
+          ]
+        },
+        {
+          "field_id": "geometry.element_count",
+          "value": 10,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-STATE"
+          ]
+        },
+        {
+          "field_id": "geometry.face_count",
+          "value": 46,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-STATE"
+          ]
+        },
+        {
+          "field_id": "geometry.count_kind",
+          "value": "applied_static_model_faces_and_elements",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-STATE"
+          ]
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s02-b",
+      "template_id": "bounds-count",
+      "slots": [
+        {
+          "field_id": "geometry.bounds_subject_ref",
+          "value": "s02",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-STATE"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_min",
+          "value": [
+            2,
+            0,
+            -7
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-STATE"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_max",
+          "value": [
+            14,
+            16,
+            5
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-STATE"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_scope",
+          "value": "APPLIED_ASSEMBLY",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-STATE"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_frame_ref",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-STATE"
+          ]
+        },
+        {
+          "field_id": "geometry.width",
+          "value": 12,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-STATE"
+          ]
+        },
+        {
+          "field_id": "geometry.height",
+          "value": 16,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-STATE"
+          ]
+        },
+        {
+          "field_id": "geometry.depth",
+          "value": 12,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-STATE"
+          ]
+        },
+        {
+          "field_id": "geometry.element_count",
+          "value": 10,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-STATE"
+          ]
+        },
+        {
+          "field_id": "geometry.face_count",
+          "value": 46,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-STATE"
+          ]
+        },
+        {
+          "field_id": "geometry.count_kind",
+          "value": "applied_static_model_faces_and_elements",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-STATE"
+          ]
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "v02-b",
+      "template_id": "bounds-count",
+      "slots": [
+        {
+          "field_id": "geometry.bounds_subject_ref",
+          "value": "v02",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_min",
+          "value": [
+            0,
+            0,
+            0
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_max",
+          "value": [
+            16,
+            8,
+            16
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_scope",
+          "value": "APPLIED_ASSEMBLY",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_frame_ref",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "geometry.width",
+          "value": 16,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "geometry.height",
+          "value": 8,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "geometry.depth",
+          "value": 16,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "geometry.element_count",
+          "value": 1,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "geometry.face_count",
+          "value": 6,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "geometry.count_kind",
+          "value": "applied_static_model_faces_and_elements",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s12-b",
+      "template_id": "bounds-count",
+      "slots": [
+        {
+          "field_id": "geometry.bounds_subject_ref",
+          "value": "s12",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_min",
+          "value": [
+            0,
+            0,
+            0
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_max",
+          "value": [
+            16,
+            16,
+            16
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_scope",
+          "value": "APPLIED_ASSEMBLY",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_frame_ref",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "geometry.width",
+          "value": 16,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "geometry.height",
+          "value": 16,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "geometry.depth",
+          "value": 16,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "geometry.element_count",
+          "value": 2,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "geometry.face_count",
+          "value": 11,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "geometry.count_kind",
+          "value": "applied_static_model_faces_and_elements",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s13-b",
+      "template_id": "bounds-count",
+      "slots": [
+        {
+          "field_id": "geometry.bounds_subject_ref",
+          "value": "s13",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_min",
+          "value": [
+            0,
+            14,
+            0
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_max",
+          "value": [
+            16,
+            16,
+            16
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_scope",
+          "value": "APPLIED_ASSEMBLY",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "geometry.bounds_frame_ref",
+          "value": "frame",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "geometry.width",
+          "value": 16,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "geometry.height",
+          "value": 2,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "geometry.depth",
+          "value": 16,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "geometry.element_count",
+          "value": 1,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "geometry.face_count",
+          "value": 6,
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "geometry.count_kind",
+          "value": "applied_static_model_faces_and_elements",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "legs",
+      "template_id": "part",
+      "slots": [
+        {
+          "field_id": "part.part_id",
+          "value": "legs",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-PARTS"
+          ]
+        },
+        {
+          "field_id": "part.owner_ref",
+          "value": "af-chair",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-PARTS"
+          ]
+        },
+        {
+          "field_id": "part.role_status",
+          "value": "INFERRED",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-PARTS"
+          ]
+        },
+        {
+          "field_id": "part.element_refs",
+          "value": [
+            "s01-e0",
+            "s02-e0",
+            "s01-e1",
+            "s02-e1",
+            "s01-e2",
+            "s02-e2",
+            "s01-e3",
+            "s02-e3"
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-PARTS"
+          ]
+        },
+        {
+          "field_id": "part.role",
+          "value": "다리 후보",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-PARTS"
+          ]
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "seat",
+      "template_id": "part",
+      "slots": [
+        {
+          "field_id": "part.part_id",
+          "value": "seat",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-PARTS"
+          ]
+        },
+        {
+          "field_id": "part.owner_ref",
+          "value": "af-chair",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-PARTS"
+          ]
+        },
+        {
+          "field_id": "part.role_status",
+          "value": "INFERRED",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-PARTS"
+          ]
+        },
+        {
+          "field_id": "part.element_refs",
+          "value": [
+            "s01-e4",
+            "s02-e4"
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-PARTS"
+          ]
+        },
+        {
+          "field_id": "part.role",
+          "value": "좌판 후보",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-PARTS"
+          ]
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "back",
+      "template_id": "part",
+      "slots": [
+        {
+          "field_id": "part.part_id",
+          "value": "back",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-PARTS"
+          ]
+        },
+        {
+          "field_id": "part.owner_ref",
+          "value": "af-chair",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-PARTS"
+          ]
+        },
+        {
+          "field_id": "part.role_status",
+          "value": "INFERRED",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-PARTS"
+          ]
+        },
+        {
+          "field_id": "part.element_refs",
+          "value": [
+            "s01-e7",
+            "s02-e7"
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-PARTS"
+          ]
+        },
+        {
+          "field_id": "part.role",
+          "value": "등받이 면 후보",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-PARTS"
+          ]
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "uprights",
+      "template_id": "part",
+      "slots": [
+        {
+          "field_id": "part.part_id",
+          "value": "uprights",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-PARTS"
+          ]
+        },
+        {
+          "field_id": "part.owner_ref",
+          "value": "af-chair",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-PARTS"
+          ]
+        },
+        {
+          "field_id": "part.role_status",
+          "value": "INFERRED",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-PARTS"
+          ]
+        },
+        {
+          "field_id": "part.element_refs",
+          "value": [
+            "s01-e8",
+            "s02-e8",
+            "s01-e9",
+            "s02-e9"
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-PARTS"
+          ]
+        },
+        {
+          "field_id": "part.role",
+          "value": "등받이 기둥 후보",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-PARTS"
+          ]
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "under-seat",
+      "template_id": "part",
+      "slots": [
+        {
+          "field_id": "part.part_id",
+          "value": "under-seat",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-PARTS"
+          ]
+        },
+        {
+          "field_id": "part.owner_ref",
+          "value": "af-chair",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-PARTS"
+          ]
+        },
+        {
+          "field_id": "part.role_status",
+          "value": "UNKNOWN",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-PARTS"
+          ]
+        },
+        {
+          "field_id": "part.element_refs",
+          "value": [
+            "s01-e5",
+            "s02-e5",
+            "s01-e6",
+            "s02-e6"
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-PARTS"
+          ]
+        },
+        {
+          "field_id": "part.role",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Same bounds alone do not establish semantic role"
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "cushion",
+      "template_id": "part",
+      "slots": [
+        {
+          "field_id": "part.part_id",
+          "value": "cushion",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "HC-CUSHION"
+          ]
+        },
+        {
+          "field_id": "part.owner_ref",
+          "value": "hc-chair",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "HC-CUSHION"
+          ]
+        },
+        {
+          "field_id": "part.role_status",
+          "value": "REPORTED",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "HC-CUSHION"
+          ]
+        },
+        {
+          "field_id": "part.role",
+          "value": "쿠션",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "HC-CUSHION"
+          ]
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "v02-plate",
+      "template_id": "part",
+      "slots": [
+        {
+          "field_id": "part.part_id",
+          "value": "v02-plate",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "part.owner_ref",
+          "value": "v02",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "part.role_status",
+          "value": "REPORTED",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "part.role",
+          "value": "판재 대조군",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "s13-plate",
+      "template_id": "part",
+      "slots": [
+        {
+          "field_id": "part.part_id",
+          "value": "s13-plate",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "part.owner_ref",
+          "value": "s13",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "part.role_status",
+          "value": "REPORTED",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "part.role",
+          "value": "상판",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "cushion-material",
+      "template_id": "material-assignment",
+      "slots": [
+        {
+          "field_id": "material.assignment_id",
+          "value": "cushion-material",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "HC-CUSHION"
+          ]
+        },
+        {
+          "field_id": "material.subject_ref",
+          "value": "cushion",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "HC-CUSHION"
+          ]
+        },
+        {
+          "field_id": "material.assignment_status",
+          "value": "HISTORICAL_TEXTURE_CHANGE_REPORTED",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "HC-CUSHION"
+          ]
+        },
+        {
+          "field_id": "material.texture_refs",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "Exact sprite paths and use rights unverified"
+        },
+        {
+          "field_id": "material.palette",
+          "value": null,
+          "value_status": "UNKNOWN",
+          "reason": "RGBA change is not a measured palette"
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "offset",
+      "template_id": "method",
+      "slots": [
+        {
+          "field_id": "method.method_id",
+          "value": "offset",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA",
+            "AF-FACES",
+            "AF-VERSION"
+          ]
+        },
+        {
+          "field_id": "method.title",
+          "value": "상태별 요소 이동",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA",
+            "AF-FACES",
+            "AF-VERSION"
+          ]
+        },
+        {
+          "field_id": "method.principle",
+          "value": "동일 형상의 조립 좌표를 이동",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA",
+            "AF-FACES",
+            "AF-VERSION"
+          ]
+        },
+        {
+          "field_id": "method.steps",
+          "value": [
+            {
+              "step_id": "1",
+              "action": "부품과 기준 좌표 고정",
+              "input_refs": [
+                "AF-DELTA",
+                "AF-FACES",
+                "AF-VERSION"
+              ],
+              "expected_output": "D04 후보 기준과 일치",
+              "conditions": [
+                "두 북향 상태. 다른 variant 및 게임 배치는 미검증"
+              ],
+              "check_refs": [
+                "AF-DELTA",
+                "AF-FACES",
+                "AF-VERSION"
+              ]
+            },
+            {
+              "step_id": "2",
+              "action": "각 요소의 시작점과 끝점 Z에서 9 빼기",
+              "input_refs": [
+                "AF-DELTA",
+                "AF-FACES",
+                "AF-VERSION"
+              ],
+              "expected_output": "D04 후보 기준과 일치",
+              "conditions": [
+                "두 북향 상태. 다른 variant 및 게임 배치는 미검증"
+              ],
+              "check_refs": [
+                "AF-DELTA",
+                "AF-FACES",
+                "AF-VERSION"
+              ]
+            },
+            {
+              "step_id": "3",
+              "action": "로컬 UV·PNG와 배치 대조",
+              "input_refs": [
+                "AF-DELTA",
+                "AF-FACES",
+                "AF-VERSION"
+              ],
+              "expected_output": "D04 후보 기준과 일치",
+              "conditions": [
+                "두 북향 상태. 다른 variant 및 게임 배치는 미검증"
+              ],
+              "check_refs": [
+                "AF-DELTA",
+                "AF-FACES",
+                "AF-VERSION"
+              ]
+            }
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA",
+            "AF-FACES",
+            "AF-VERSION"
+          ]
+        },
+        {
+          "field_id": "method.limitations",
+          "value": [
+            {
+              "condition": "두 북향 상태. 다른 variant 및 게임 배치는 미검증",
+              "scope": "D03-FURNITURE-01",
+              "claim_refs": [
+                "AF-DELTA",
+                "AF-FACES",
+                "AF-VERSION"
+              ],
+              "status": "BOUNDED",
+              "reason": "Fixed source scope"
+            }
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA",
+            "AF-FACES",
+            "AF-VERSION"
+          ]
+        },
+        {
+          "field_id": "method.knowledge_status",
+          "value": "BOUNDED",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA",
+            "AF-FACES",
+            "AF-VERSION"
+          ]
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "offset-on-legs",
+      "template_id": "method-application",
+      "slots": [
+        {
+          "field_id": "method.application_id",
+          "value": "offset-on-legs",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA",
+            "AF-FACES",
+            "AF-VERSION"
+          ]
+        },
+        {
+          "field_id": "method.subject_ref",
+          "value": "legs",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA",
+            "AF-FACES",
+            "AF-VERSION"
+          ]
+        },
+        {
+          "field_id": "method.application_method_ref",
+          "value": "offset",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA",
+            "AF-FACES",
+            "AF-VERSION"
+          ]
+        },
+        {
+          "field_id": "method.application_parameters",
+          "value": {
+            "delta": [
+              0,
+              0,
+              -9
+            ],
+            "unit": "model_unit"
+          },
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA",
+            "AF-FACES",
+            "AF-VERSION"
+          ]
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "offset-on-seat",
+      "template_id": "method-application",
+      "slots": [
+        {
+          "field_id": "method.application_id",
+          "value": "offset-on-seat",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA",
+            "AF-FACES",
+            "AF-VERSION"
+          ]
+        },
+        {
+          "field_id": "method.subject_ref",
+          "value": "seat",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA",
+            "AF-FACES",
+            "AF-VERSION"
+          ]
+        },
+        {
+          "field_id": "method.application_method_ref",
+          "value": "offset",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA",
+            "AF-FACES",
+            "AF-VERSION"
+          ]
+        },
+        {
+          "field_id": "method.application_parameters",
+          "value": {
+            "delta": [
+              0,
+              0,
+              -9
+            ],
+            "unit": "model_unit"
+          },
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA",
+            "AF-FACES",
+            "AF-VERSION"
+          ]
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "offset-on-back",
+      "template_id": "method-application",
+      "slots": [
+        {
+          "field_id": "method.application_id",
+          "value": "offset-on-back",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA",
+            "AF-FACES",
+            "AF-VERSION"
+          ]
+        },
+        {
+          "field_id": "method.subject_ref",
+          "value": "back",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA",
+            "AF-FACES",
+            "AF-VERSION"
+          ]
+        },
+        {
+          "field_id": "method.application_method_ref",
+          "value": "offset",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA",
+            "AF-FACES",
+            "AF-VERSION"
+          ]
+        },
+        {
+          "field_id": "method.application_parameters",
+          "value": {
+            "delta": [
+              0,
+              0,
+              -9
+            ],
+            "unit": "model_unit"
+          },
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA",
+            "AF-FACES",
+            "AF-VERSION"
+          ]
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "offset-on-uprights",
+      "template_id": "method-application",
+      "slots": [
+        {
+          "field_id": "method.application_id",
+          "value": "offset-on-uprights",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA",
+            "AF-FACES",
+            "AF-VERSION"
+          ]
+        },
+        {
+          "field_id": "method.subject_ref",
+          "value": "uprights",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA",
+            "AF-FACES",
+            "AF-VERSION"
+          ]
+        },
+        {
+          "field_id": "method.application_method_ref",
+          "value": "offset",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA",
+            "AF-FACES",
+            "AF-VERSION"
+          ]
+        },
+        {
+          "field_id": "method.application_parameters",
+          "value": {
+            "delta": [
+              0,
+              0,
+              -9
+            ],
+            "unit": "model_unit"
+          },
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "AF-DELTA",
+            "AF-FACES",
+            "AF-VERSION"
+          ]
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "swap",
+      "template_id": "method",
+      "slots": [
+        {
+          "field_id": "method.method_id",
+          "value": "swap",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "HC-CUSHION"
+          ]
+        },
+        {
+          "field_id": "method.title",
+          "value": "부품 재질 교체",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "HC-CUSHION"
+          ]
+        },
+        {
+          "field_id": "method.principle",
+          "value": "기하와 UV를 유지하며 지정 부품 면의 텍스처 변경",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "HC-CUSHION"
+          ]
+        },
+        {
+          "field_id": "method.steps",
+          "value": [
+            {
+              "step_id": "1",
+              "action": "부품과 면 슬롯 고정",
+              "input_refs": [
+                "HC-CUSHION"
+              ],
+              "expected_output": "D04 후보 기준과 일치",
+              "conditions": [
+                "가림과 게임 표시 별도"
+              ],
+              "check_refs": [
+                "HC-CUSHION"
+              ]
+            },
+            {
+              "step_id": "2",
+              "action": "지정 면 텍스처 교체",
+              "input_refs": [
+                "HC-CUSHION"
+              ],
+              "expected_output": "D04 후보 기준과 일치",
+              "conditions": [
+                "가림과 게임 표시 별도"
+              ],
+              "check_refs": [
+                "HC-CUSHION"
+              ]
+            },
+            {
+              "step_id": "3",
+              "action": "6면 UV와 PNG 지문 대조",
+              "input_refs": [
+                "HC-CUSHION"
+              ],
+              "expected_output": "D04 후보 기준과 일치",
+              "conditions": [
+                "가림과 게임 표시 별도"
+              ],
+              "check_refs": [
+                "HC-CUSHION"
+              ]
+            }
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "HC-CUSHION"
+          ]
+        },
+        {
+          "field_id": "method.limitations",
+          "value": [
+            {
+              "condition": "가림과 게임 표시 별도",
+              "scope": "D03-FURNITURE-01",
+              "claim_refs": [
+                "HC-CUSHION"
+              ],
+              "status": "BOUNDED",
+              "reason": "Fixed source scope"
+            }
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "HC-CUSHION"
+          ]
+        },
+        {
+          "field_id": "method.knowledge_status",
+          "value": "BOUNDED",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "HC-CUSHION"
+          ]
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "swap-on-cushion",
+      "template_id": "method-application",
+      "slots": [
+        {
+          "field_id": "method.application_id",
+          "value": "swap-on-cushion",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "HC-CUSHION"
+          ]
+        },
+        {
+          "field_id": "method.subject_ref",
+          "value": "cushion",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "HC-CUSHION"
+          ]
+        },
+        {
+          "field_id": "method.application_method_ref",
+          "value": "swap",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "HC-CUSHION"
+          ]
+        },
+        {
+          "field_id": "method.application_parameters",
+          "value": {
+            "changed_faces": 6,
+            "uv_changed": false
+          },
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "HC-CUSHION"
+          ]
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "plate",
+      "template_id": "method",
+      "slots": [
+        {
+          "field_id": "method.method_id",
+          "value": "plate",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "method.title",
+          "value": "판재 두께와 높이 분리",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "method.principle",
+          "value": "가로세로와 별도로 상판 두께·시작 Y를 결정",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "method.steps",
+          "value": [
+            {
+              "step_id": "1",
+              "action": "폭과 깊이 고정",
+              "input_refs": [
+                "V02-S13"
+              ],
+              "expected_output": "D04 후보 기준과 일치",
+              "conditions": [
+                "선택 반 블록과 커피 테이블"
+              ],
+              "check_refs": [
+                "V02-S13"
+              ]
+            },
+            {
+              "step_id": "2",
+              "action": "두께 및 시작 Y 입력",
+              "input_refs": [
+                "V02-S13"
+              ],
+              "expected_output": "D04 후보 기준과 일치",
+              "conditions": [
+                "선택 반 블록과 커피 테이블"
+              ],
+              "check_refs": [
+                "V02-S13"
+              ]
+            },
+            {
+              "step_id": "3",
+              "action": "지지대 접합 확인",
+              "input_refs": [
+                "V02-S13"
+              ],
+              "expected_output": "D04 후보 기준과 일치",
+              "conditions": [
+                "선택 반 블록과 커피 테이블"
+              ],
+              "check_refs": [
+                "V02-S13"
+              ]
+            }
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "method.limitations",
+          "value": [
+            {
+              "condition": "선택 반 블록과 커피 테이블",
+              "scope": "D03-FURNITURE-01",
+              "claim_refs": [
+                "V02-S13"
+              ],
+              "status": "BOUNDED",
+              "reason": "Fixed source scope"
+            }
+          ],
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "method.knowledge_status",
+          "value": "BOUNDED",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "plate-on-v02-plate",
+      "template_id": "method-application",
+      "slots": [
+        {
+          "field_id": "method.application_id",
+          "value": "plate-on-v02-plate",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "method.subject_ref",
+          "value": "v02-plate",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "method.application_method_ref",
+          "value": "plate",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "method.application_parameters",
+          "value": {
+            "unit": "model_unit"
+          },
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        }
+      ],
+      "approval": "PENDING"
+    },
+    {
+      "id": "plate-on-s13-plate",
+      "template_id": "method-application",
+      "slots": [
+        {
+          "field_id": "method.application_id",
+          "value": "plate-on-s13-plate",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "method.subject_ref",
+          "value": "s13-plate",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "method.application_method_ref",
+          "value": "plate",
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        },
+        {
+          "field_id": "method.application_parameters",
+          "value": {
+            "unit": "model_unit"
+          },
+          "value_status": "KNOWN",
+          "claim_refs": [
+            "V02-S13"
+          ]
+        }
+      ],
+      "approval": "PENDING"
+    }
+  ],
+  "links": [
+    {
+      "kind": "catalog_has_part",
+      "from": "af-chair",
+      "to": "legs",
+      "inverse": "part_of"
+    },
+    {
+      "kind": "part_has_element",
+      "from": "legs",
+      "to": "s01-e0",
+      "inverse": "element_used_by"
+    },
+    {
+      "kind": "part_has_element",
+      "from": "legs",
+      "to": "s02-e0",
+      "inverse": "element_used_by"
+    },
+    {
+      "kind": "part_has_element",
+      "from": "legs",
+      "to": "s01-e1",
+      "inverse": "element_used_by"
+    },
+    {
+      "kind": "part_has_element",
+      "from": "legs",
+      "to": "s02-e1",
+      "inverse": "element_used_by"
+    },
+    {
+      "kind": "part_has_element",
+      "from": "legs",
+      "to": "s01-e2",
+      "inverse": "element_used_by"
+    },
+    {
+      "kind": "part_has_element",
+      "from": "legs",
+      "to": "s02-e2",
+      "inverse": "element_used_by"
+    },
+    {
+      "kind": "part_has_element",
+      "from": "legs",
+      "to": "s01-e3",
+      "inverse": "element_used_by"
+    },
+    {
+      "kind": "part_has_element",
+      "from": "legs",
+      "to": "s02-e3",
+      "inverse": "element_used_by"
+    },
+    {
+      "kind": "catalog_has_part",
+      "from": "af-chair",
+      "to": "seat",
+      "inverse": "part_of"
+    },
+    {
+      "kind": "part_has_element",
+      "from": "seat",
+      "to": "s01-e4",
+      "inverse": "element_used_by"
+    },
+    {
+      "kind": "part_has_element",
+      "from": "seat",
+      "to": "s02-e4",
+      "inverse": "element_used_by"
+    },
+    {
+      "kind": "catalog_has_part",
+      "from": "af-chair",
+      "to": "back",
+      "inverse": "part_of"
+    },
+    {
+      "kind": "part_has_element",
+      "from": "back",
+      "to": "s01-e7",
+      "inverse": "element_used_by"
+    },
+    {
+      "kind": "part_has_element",
+      "from": "back",
+      "to": "s02-e7",
+      "inverse": "element_used_by"
+    },
+    {
+      "kind": "catalog_has_part",
+      "from": "af-chair",
+      "to": "uprights",
+      "inverse": "part_of"
+    },
+    {
+      "kind": "part_has_element",
+      "from": "uprights",
+      "to": "s01-e8",
+      "inverse": "element_used_by"
+    },
+    {
+      "kind": "part_has_element",
+      "from": "uprights",
+      "to": "s02-e8",
+      "inverse": "element_used_by"
+    },
+    {
+      "kind": "part_has_element",
+      "from": "uprights",
+      "to": "s01-e9",
+      "inverse": "element_used_by"
+    },
+    {
+      "kind": "part_has_element",
+      "from": "uprights",
+      "to": "s02-e9",
+      "inverse": "element_used_by"
+    },
+    {
+      "kind": "catalog_has_part",
+      "from": "af-chair",
+      "to": "under-seat",
+      "inverse": "part_of"
+    },
+    {
+      "kind": "part_has_element",
+      "from": "under-seat",
+      "to": "s01-e5",
+      "inverse": "element_used_by"
+    },
+    {
+      "kind": "part_has_element",
+      "from": "under-seat",
+      "to": "s02-e5",
+      "inverse": "element_used_by"
+    },
+    {
+      "kind": "part_has_element",
+      "from": "under-seat",
+      "to": "s01-e6",
+      "inverse": "element_used_by"
+    },
+    {
+      "kind": "part_has_element",
+      "from": "under-seat",
+      "to": "s02-e6",
+      "inverse": "element_used_by"
+    },
+    {
+      "kind": "catalog_has_part",
+      "from": "hc-chair",
+      "to": "cushion",
+      "inverse": "part_of"
+    },
+    {
+      "kind": "catalog_has_part",
+      "from": "v02",
+      "to": "v02-plate",
+      "inverse": "part_of"
+    },
+    {
+      "kind": "catalog_has_part",
+      "from": "s13",
+      "to": "s13-plate",
+      "inverse": "part_of"
+    },
+    {
+      "kind": "part_material",
+      "from": "cushion",
+      "to": "cushion-material",
+      "inverse": "material_applied_to"
+    },
+    {
+      "kind": "uses_method",
+      "from": "offset-on-legs",
+      "to": "offset",
+      "inverse": "method_applications"
+    },
+    {
+      "kind": "method_on_subject",
+      "from": "offset-on-legs",
+      "to": "legs",
+      "inverse": "subject_method_applications"
+    },
+    {
+      "kind": "uses_method",
+      "from": "offset-on-seat",
+      "to": "offset",
+      "inverse": "method_applications"
+    },
+    {
+      "kind": "method_on_subject",
+      "from": "offset-on-seat",
+      "to": "seat",
+      "inverse": "subject_method_applications"
+    },
+    {
+      "kind": "uses_method",
+      "from": "offset-on-back",
+      "to": "offset",
+      "inverse": "method_applications"
+    },
+    {
+      "kind": "method_on_subject",
+      "from": "offset-on-back",
+      "to": "back",
+      "inverse": "subject_method_applications"
+    },
+    {
+      "kind": "uses_method",
+      "from": "offset-on-uprights",
+      "to": "offset",
+      "inverse": "method_applications"
+    },
+    {
+      "kind": "method_on_subject",
+      "from": "offset-on-uprights",
+      "to": "uprights",
+      "inverse": "subject_method_applications"
+    },
+    {
+      "kind": "uses_method",
+      "from": "swap-on-cushion",
+      "to": "swap",
+      "inverse": "method_applications"
+    },
+    {
+      "kind": "method_on_subject",
+      "from": "swap-on-cushion",
+      "to": "cushion",
+      "inverse": "subject_method_applications"
+    },
+    {
+      "kind": "uses_method",
+      "from": "plate-on-v02-plate",
+      "to": "plate",
+      "inverse": "method_applications"
+    },
+    {
+      "kind": "method_on_subject",
+      "from": "plate-on-v02-plate",
+      "to": "v02-plate",
+      "inverse": "subject_method_applications"
+    },
+    {
+      "kind": "uses_method",
+      "from": "plate-on-s13-plate",
+      "to": "plate",
+      "inverse": "method_applications"
+    },
+    {
+      "kind": "method_on_subject",
+      "from": "plate-on-s13-plate",
+      "to": "s13-plate",
+      "inverse": "subject_method_applications"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "PZ-IDENTITY-DIMENSIONS",
+      "value": null,
+      "state": "UNKNOWN",
+      "reason": "Selected source set contains no exact matched PZ furniture ID, metric dimensions, verified anchors or color sample."
+    },
+    {
+      "id": "AF-TUCK-BEHAVIOR",
+      "value": null,
+      "state": "UNKNOWN",
+      "reason": "State pair does not determine trigger, collision, support, or current-game behavior."
+    },
+    {
+      "id": "AF-RAW-DECLARATIONS",
+      "value": null,
+      "state": "UNKNOWN",
+      "reason": "Effective UV lock/weight and assembly boxes do not certify literal model/state declarations or pivots."
+    },
+    {
+      "id": "AF-ELEMENTS-5-6",
+      "value": null,
+      "state": "UNKNOWN",
+      "reason": "Same bounds and face counts cannot fix function, material, face direction or duplication."
+    },
+    {
+      "id": "UV-EXACT-RECT",
+      "value": null,
+      "state": "UNKNOWN",
+      "reason": "The handoff is a count summary; individual UV rectangle and color values for this pilot are not directly read."
+    },
+    {
+      "id": "CURRENT-BLOCKBENCH",
+      "value": null,
+      "state": "UNKNOWN",
+      "reason": "No current Blockbench/game run or PZ asset observation in this scope."
+    }
+  ],
+  "claim_dispositions": [
+    {
+      "id": "AF-STATE",
+      "status": "MAPPED"
+    },
+    {
+      "id": "AF-DELTA",
+      "status": "MAPPED"
+    },
+    {
+      "id": "AF-FACES",
+      "status": "MAPPED"
+    },
+    {
+      "id": "AF-PARTS",
+      "status": "MAPPED"
+    },
+    {
+      "id": "AF-VERSION",
+      "status": "MAPPED"
+    },
+    {
+      "id": "HC-CUSHION",
+      "status": "MAPPED"
+    },
+    {
+      "id": "V02-S13",
+      "status": "MAPPED"
+    },
+    {
+      "id": "UV-RULE",
+      "status": "RETAINED_AS_EXPLANATION_EVIDENCE"
+    },
+    {
+      "id": "STYLE-GUIDANCE",
+      "status": "RETAINED_AS_EXPLANATION_EVIDENCE"
+    }
+  ],
+  "evidence_comparison": {
+    "historical_independent_support": [
+      "1-5 historical independent source and count verification",
+      "INT-2 historical independent static face-link verification"
+    ],
+    "limits": "Reports corroborate scoped evidence; no new independent review of this mapping and no runtime test."
+  },
+  "migration": {
+    "approval": "PENDING",
+    "approval_ref": null,
+    "destination": null,
+    "approved_ids": [],
+    "attempted_ids": [],
+    "candidate_held_ids": [
+      "frame",
+      "af-chair",
+      "hc-chair",
+      "v02",
+      "s12",
+      "s13",
+      "af-state-asset",
+      "s01",
+      "s01-app",
+      "s01-e0",
+      "s01-e0-b",
+      "s01-e1",
+      "s01-e1-b",
+      "s01-e2",
+      "s01-e2-b",
+      "s01-e3",
+      "s01-e3-b",
+      "s01-e4",
+      "s01-e4-b",
+      "s01-e5",
+      "s01-e5-b",
+      "s01-e6",
+      "s01-e6-b",
+      "s01-e7",
+      "s01-e7-b",
+      "s01-e8",
+      "s01-e8-b",
+      "s01-e9",
+      "s01-e9-b",
+      "s02",
+      "s02-app",
+      "s02-e0",
+      "s02-e0-b",
+      "s02-e1",
+      "s02-e1-b",
+      "s02-e2",
+      "s02-e2-b",
+      "s02-e3",
+      "s02-e3-b",
+      "s02-e4",
+      "s02-e4-b",
+      "s02-e5",
+      "s02-e5-b",
+      "s02-e6",
+      "s02-e6-b",
+      "s02-e7",
+      "s02-e7-b",
+      "s02-e8",
+      "s02-e8-b",
+      "s02-e9",
+      "s02-e9-b",
+      "s01-b",
+      "s02-b",
+      "v02-b",
+      "s12-b",
+      "s13-b",
+      "legs",
+      "seat",
+      "back",
+      "uprights",
+      "under-seat",
+      "cushion",
+      "v02-plate",
+      "s13-plate",
+      "cushion-material",
+      "offset",
+      "offset-on-legs",
+      "offset-on-seat",
+      "offset-on-back",
+      "offset-on-uprights",
+      "swap",
+      "swap-on-cushion",
+      "plate",
+      "plate-on-v02-plate",
+      "plate-on-s13-plate"
+    ],
+    "candidate_records": 75,
+    "candidate_slots": 510,
+    "approved_denominator": 0,
+    "verified_numerator": 0,
+    "percent": null,
+    "reason": "Research and draft mapping authorized; exact derived rows and canonical destination remain unapproved.",
+    "resume": "Record applicable row/operation/destination approval, validate the approved revision and excluded assets, then reassess D05."
+  },
+  "cursor": {
+    "completed": [
+      "scope candidate mapping",
+      "C05 overlay and logical checks"
+    ],
+    "isolated": [],
+    "held": [
+      "frame",
+      "af-chair",
+      "hc-chair",
+      "v02",
+      "s12",
+      "s13",
+      "af-state-asset",
+      "s01",
+      "s01-app",
+      "s01-e0",
+      "s01-e0-b",
+      "s01-e1",
+      "s01-e1-b",
+      "s01-e2",
+      "s01-e2-b",
+      "s01-e3",
+      "s01-e3-b",
+      "s01-e4",
+      "s01-e4-b",
+      "s01-e5",
+      "s01-e5-b",
+      "s01-e6",
+      "s01-e6-b",
+      "s01-e7",
+      "s01-e7-b",
+      "s01-e8",
+      "s01-e8-b",
+      "s01-e9",
+      "s01-e9-b",
+      "s02",
+      "s02-app",
+      "s02-e0",
+      "s02-e0-b",
+      "s02-e1",
+      "s02-e1-b",
+      "s02-e2",
+      "s02-e2-b",
+      "s02-e3",
+      "s02-e3-b",
+      "s02-e4",
+      "s02-e4-b",
+      "s02-e5",
+      "s02-e5-b",
+      "s02-e6",
+      "s02-e6-b",
+      "s02-e7",
+      "s02-e7-b",
+      "s02-e8",
+      "s02-e8-b",
+      "s02-e9",
+      "s02-e9-b",
+      "s01-b",
+      "s02-b",
+      "v02-b",
+      "s12-b",
+      "s13-b",
+      "legs",
+      "seat",
+      "back",
+      "uprights",
+      "under-seat",
+      "cushion",
+      "v02-plate",
+      "s13-plate",
+      "cushion-material",
+      "offset",
+      "offset-on-legs",
+      "offset-on-seat",
+      "offset-on-back",
+      "offset-on-uprights",
+      "swap",
+      "swap-on-cushion",
+      "plate",
+      "plate-on-v02-plate",
+      "plate-on-s13-plate"
+    ],
+    "remaining": [
+      "canonical approval and final D05 gate",
+      "additional legacy topics"
+    ],
+    "next": "D05_APPROVAL_DISPOSITION"
+  }
+}

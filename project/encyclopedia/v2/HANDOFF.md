@@ -8,3 +8,5 @@
 - V2-04 해당 작업 착수 전 FINAL_AUDIT_RESPONSE.json과 CONTRACT 확인. V2-05 선택 사항.
 - 목적: 좀보이드 가구 정체성을 보존하고 MC에 어울리는 Blockbench 제작 지식을 하나의 백과사전으로 통합. 기존 자료 정리는 하네스 비종속; 신규 분석 기존 하네스 우선, 실제 문제만 수정.
 - 재개: HEAD → HANDOFF/STATUS → INDEX/현재 unit → CONTRACT/직접 입력. 작업 결과·진행·인계 같은 커밋. main/PR139/V1 원본 불변.
+
+- D05 PARTIAL: results/D05/candidate_mapping_FURNITURE-01.json. 후보 75레코드·510필드 항목·43연결. 승인 대상과 정본 목적지의 확인을 기다리는 상태. 이관 0, D05 PASS 및 E01 미착수. 다음 D05 승인 처분 및 범위별 검증.
