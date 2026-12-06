@@ -292,7 +292,19 @@
     "Explicit user approval of exact candidate r2, destination and permitted derived action; general next-step instruction does not record that approval.",
     "At final D05 gate resolve record-level rights and remaining required reference/type dispositions; keep raw payload prohibited.",
     "No release/environment records instantiated in r2; exact source versions must remain traceable to pinned historical rows and be mapped with explicit scope before canonical import. HC cushion part has no structured element reference in r2 despite historical comparison; do not claim complete element coverage.",
-    "No physical SQLite schema/constraints or current Blockbench/game execution, no migration, no whole-research coverage assertion."
+    "No physical SQLite schema/constraints or current Blockbench/game execution, no migration, no whole-research coverage assertion.",
+    "Resolve C04 method-record vs method endpoint alias at final D05 gate; 86/86 endpoint-kind checks pass under proposed narrow alias, literal 74/86. Candidate r2 unchanged."
   ],
-  "next": "D05_APPROVAL_DISPOSITION"
+  "next": "D05_APPROVAL_DISPOSITION",
+  "endpoint_kind_resolution": {
+    "status": "PROPOSED_NOT_LOCKED",
+    "raw_type_failures": 12,
+    "explanation": "C04 field ownership for the method template names method-record while C04 link endpoint types name method. These are two names for the same method template, distinct from method-application. Explicitly map only this template when checking endpoint kinds; no changes to candidate IDs or C05 locked files.",
+    "test": {
+      "total": 86,
+      "passed": 86,
+      "errors": []
+    },
+    "required_before_final_gate": "Accept explicit versioned alias contract or keep affected links held; no silent baseline rewrite."
+  }
 }
