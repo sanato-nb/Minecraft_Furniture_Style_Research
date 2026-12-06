@@ -1,0 +1,23 @@
+test_T01_empty_schema (test_db.DatabaseTest.test_T01_empty_schema) ... ok
+test_T02_invalid_package (test_db.DatabaseTest.test_T02_invalid_package) ... ok
+test_T03_sql_guards (test_db.DatabaseTest.test_T03_sql_guards) ... ok
+test_T04_links (test_db.DatabaseTest.test_T04_links) ... ok
+test_T05_revision (test_db.DatabaseTest.test_T05_revision) ... ok
+test_T06_backup_restore_idempotent (test_db.DatabaseTest.test_T06_backup_restore_idempotent) ... ok
+test_T07_search_denominator (test_db.DatabaseTest.test_T07_search_denominator) ... ok
+test_T08_roundtrip (test_db.DatabaseTest.test_T08_roundtrip) ... E02_ROUNDTRIP {"counts":{"KNOWN":1070,"UNKNOWN":594},"fingerprint":"83e5b2207d5572b7031513c3ec0d92909fa1572ddfd4d728b7e170ec3381366a","links":88,"records":162,"required_gaps":[{"field":"geometry.frame_origin","id":"frame","predicate":true,"reason":"Original pivot and placement origin not checked"},{"field":"state.registered_state_status","id":"s01","predicate":true,"reason":"Static selected report; registry not read"},{"field":"state.registered_state_status","id":"s02","predicate":true,"reason":"Static selected report; registry not read"}],"slots":1664}
+ok
+test_T09_roles (test_db.DatabaseTest.test_T09_roles) ... ok
+test_T10_approval_and_structured (test_db.DatabaseTest.test_T10_approval_and_structured) ... ok
+test_T11_direct_sql_draft_guards_and_page (test_db.DatabaseTest.test_T11_direct_sql_draft_guards_and_page) ... ok
+test_T12_logical_type_shapes (test_db.DatabaseTest.test_T12_logical_type_shapes) ... ok
+test_all_current_exports_against_sql (test_read_encyclopedia.ReadAcceptance.test_all_current_exports_against_sql) ... ok
+test_all_equivalent_e04_exports (test_read_encyclopedia.ReadAcceptance.test_all_equivalent_e04_exports) ... ok
+test_input_integrity_and_index (test_read_encyclopedia.ReadAcceptance.test_input_integrity_and_index) ... ok
+test_invalid_inputs_do_not_fall_back (test_read_encyclopedia.ReadAcceptance.test_invalid_inputs_do_not_fall_back) ... ok
+test_search_and_filters (test_read_encyclopedia.ReadAcceptance.test_search_and_filters) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 5.695s
+
+OK
