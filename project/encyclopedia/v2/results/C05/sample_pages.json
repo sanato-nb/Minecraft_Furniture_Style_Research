@@ -9,7 +9,8 @@
   },
   "design_clarification": {
     "policy": "C05 overlay: envelope identity/control metadata and claim/rights bookkeeping are not separate physical claims requiring recursive claims. Known metadata uses explicit record provenance (pinned source, design registration or authorized operation), not circular claim_refs. Domain factual values still require claim IDs. source_presence refers to inspected source record, not automatically original declaration. Template per-field UNKNOWN values and uninstantiated record kinds both use explicit reason/resume. C04 catalog source/asset refs shown in identity; no new semantic fields. This fixes ambiguity without changing 342 fields.",
-    "no_physical_schema": true
+    "no_physical_schema": true,
+    "overlay": "results/C05/design_overlay.json"
   },
   "source_pins": [
     {
@@ -9925,145 +9926,6 @@
       ]
     },
     {
-      "record_id": "sample:asset:state:S02",
-      "record_template_id": "asset",
-      "subject_ref": "sample:release:af403",
-      "scope_ref": "sample:scope:C05",
-      "revision_ref": "sample:revision:C05:1",
-      "provenance": {
-        "kind": "claim",
-        "claim_refs": [
-          "sample:claim:chair"
-        ]
-      },
-      "field_entries": [
-        {
-          "field_id": "source.asset_id",
-          "applicability": "APPLICABLE",
-          "research_state": "RESEARCHED",
-          "value_status": "KNOWN",
-          "value": "sample:asset:state:S02",
-          "claim_refs": [
-            "sample:claim:chair"
-          ],
-          "reason": null,
-          "resume_condition": null,
-          "source_presence": "PRESENT",
-          "review_state": "ACCEPTED_FOR_SCOPE"
-        },
-        {
-          "field_id": "source.resource_id",
-          "applicability": "UNDETERMINED",
-          "research_state": "NOT_RESEARCHED",
-          "value_status": "UNKNOWN",
-          "value": null,
-          "claim_refs": [],
-          "reason": "Not established by selected historical rows; do not infer from summary.",
-          "resume_condition": "Check relevant permitted exact source/measurement and scope when needed.",
-          "source_presence": "NOT_INSPECTED",
-          "review_state": "NOT_REVIEWED"
-        },
-        {
-          "field_id": "source.source_path",
-          "applicability": "APPLICABLE",
-          "research_state": "RESEARCHED",
-          "value_status": "KNOWN",
-          "value": "common/src/main/resources/assets/another_furniture/blockstates/oak_chair.json",
-          "claim_refs": [
-            "sample:claim:chair"
-          ],
-          "reason": null,
-          "resume_condition": null,
-          "source_presence": "PRESENT",
-          "review_state": "ACCEPTED_FOR_SCOPE"
-        },
-        {
-          "field_id": "source.asset_kind",
-          "applicability": "APPLICABLE",
-          "research_state": "RESEARCHED",
-          "value_status": "KNOWN",
-          "value": "blockstate",
-          "claim_refs": [
-            "sample:claim:chair"
-          ],
-          "reason": null,
-          "resume_condition": null,
-          "source_presence": "PRESENT",
-          "review_state": "ACCEPTED_FOR_SCOPE"
-        },
-        {
-          "field_id": "source.content_digest",
-          "applicability": "APPLICABLE",
-          "research_state": "RESEARCHED",
-          "value_status": "KNOWN",
-          "value": {
-            "algorithm": "git-blob-sha1",
-            "digest": "3aad124c91f0a0f987c281026758469233d971ea",
-            "kind": "reported_source_pin"
-          },
-          "claim_refs": [
-            "sample:claim:chair"
-          ],
-          "reason": null,
-          "resume_condition": null,
-          "source_presence": "PRESENT",
-          "review_state": "ACCEPTED_FOR_SCOPE"
-        },
-        {
-          "field_id": "source.byte_count",
-          "applicability": "UNDETERMINED",
-          "research_state": "NOT_RESEARCHED",
-          "value_status": "UNKNOWN",
-          "value": null,
-          "claim_refs": [],
-          "reason": "Not established by selected historical rows; do not infer from summary.",
-          "resume_condition": "Check relevant permitted exact source/measurement and scope when needed.",
-          "source_presence": "NOT_INSPECTED",
-          "review_state": "NOT_REVIEWED"
-        },
-        {
-          "field_id": "source.access_status",
-          "applicability": "APPLICABLE",
-          "research_state": "RESEARCHED",
-          "value_status": "KNOWN",
-          "value": "HISTORICAL_METADATA_ONLY",
-          "claim_refs": [
-            "sample:claim:chair"
-          ],
-          "reason": null,
-          "resume_condition": null,
-          "source_presence": "PRESENT",
-          "review_state": "ACCEPTED_FOR_SCOPE"
-        },
-        {
-          "field_id": "source.rights_ref",
-          "applicability": "APPLICABLE",
-          "research_state": "RESEARCHED",
-          "value_status": "KNOWN",
-          "value": "sample:rights:raw",
-          "claim_refs": [
-            "sample:claim:chair"
-          ],
-          "reason": null,
-          "resume_condition": null,
-          "source_presence": "PRESENT",
-          "review_state": "ACCEPTED_FOR_SCOPE"
-        },
-        {
-          "field_id": "source.occurrence_context",
-          "applicability": "UNDETERMINED",
-          "research_state": "NOT_RESEARCHED",
-          "value_status": "UNKNOWN",
-          "value": null,
-          "claim_refs": [],
-          "reason": "Not established by selected historical rows; do not infer from summary.",
-          "resume_condition": "Check relevant permitted exact source/measurement and scope when needed.",
-          "source_presence": "NOT_INSPECTED",
-          "review_state": "NOT_REVIEWED"
-        }
-      ]
-    },
-    {
       "record_id": "sample:provider:S02",
       "record_template_id": "model",
       "subject_ref": "sample:mod:chair",
@@ -10453,7 +10315,7 @@
           "applicability": "APPLICABLE",
           "research_state": "RESEARCHED",
           "value_status": "KNOWN",
-          "value": "sample:asset:state:S02",
+          "value": "sample:asset:state:S01",
           "claim_refs": [
             "sample:claim:chair"
           ],
@@ -15059,7 +14921,9 @@
           "value_status": "KNOWN",
           "value": "상태별 모델 공급자를 구분하고 요소 위치만 변경하여 형상 크기 및 로컬 표면 표현을 유지한다.",
           "claim_refs": [
-            "sample:claim:shift"
+            "sample:claim:shift",
+            "sample:claim:delta",
+            "sample:claim:guidance"
           ],
           "reason": null,
           "resume_condition": null,
@@ -15130,7 +14994,9 @@
             }
           ],
           "claim_refs": [
-            "sample:claim:shift"
+            "sample:claim:shift",
+            "sample:claim:delta",
+            "sample:claim:guidance"
           ],
           "reason": null,
           "resume_condition": null,
@@ -15180,7 +15046,7 @@
             }
           ],
           "claim_refs": [
-            "sample:claim:shift"
+            "sample:claim:delta"
           ],
           "reason": null,
           "resume_condition": null,
@@ -15204,7 +15070,9 @@
             }
           ],
           "claim_refs": [
-            "sample:claim:shift"
+            "sample:claim:shift",
+            "sample:claim:delta",
+            "sample:claim:guidance"
           ],
           "reason": null,
           "resume_condition": null,
@@ -15229,7 +15097,9 @@
             }
           ],
           "claim_refs": [
-            "sample:claim:shift"
+            "sample:claim:shift",
+            "sample:claim:delta",
+            "sample:claim:guidance"
           ],
           "reason": null,
           "resume_condition": null,
@@ -15447,7 +15317,8 @@
           "value_status": "KNOWN",
           "value": "sample:vanilla:slab:knowledge",
           "claim_refs": [
-            "sample:claim:slab"
+            "sample:claim:slab",
+            "sample:claim:slab-guidance"
           ],
           "reason": null,
           "resume_condition": null,
@@ -15461,7 +15332,8 @@
           "value_status": "KNOWN",
           "value": "sample:vanilla:slab",
           "claim_refs": [
-            "sample:claim:slab"
+            "sample:claim:slab",
+            "sample:claim:slab-guidance"
           ],
           "reason": null,
           "resume_condition": null,
@@ -15475,7 +15347,8 @@
           "value_status": "KNOWN",
           "value": "1.21.11의 하단 반 블록은 가로·높이·깊이 16×8×16 모델 단위의 단일 직육면체이다. 16단위=1블록 기준 상판·판재 비교에 쓸 수 있으나 완성 책상의 크기 규격은 아니다.",
           "claim_refs": [
-            "sample:claim:slab"
+            "sample:claim:slab",
+            "sample:claim:slab-guidance"
           ],
           "reason": null,
           "resume_condition": null,
@@ -15492,7 +15365,8 @@
             "sample:claim:slab-guidance"
           ],
           "claim_refs": [
-            "sample:claim:slab"
+            "sample:claim:slab",
+            "sample:claim:slab-guidance"
           ],
           "reason": null,
           "resume_condition": null,
@@ -15511,7 +15385,8 @@
             "B03-J11"
           ],
           "claim_refs": [
-            "sample:claim:slab"
+            "sample:claim:slab",
+            "sample:claim:slab-guidance"
           ],
           "reason": null,
           "resume_condition": null,
@@ -15525,7 +15400,8 @@
           "value_status": "KNOWN",
           "value": "얇은 판재를 만들 때 대상에 맞는 두께를 선택한다. Macaw 중앙형 커피 테이블 판재는 같은 폭·깊이에도 높이 0.125블록으로 보고되었다. 반 블록을 책상의 깊이 또는 상판 두께 규격으로 강제하지 않는다.",
           "claim_refs": [
-            "sample:claim:slab"
+            "sample:claim:slab",
+            "sample:claim:slab-guidance"
           ],
           "reason": null,
           "resume_condition": null,
@@ -15574,7 +15450,8 @@
             }
           ],
           "claim_refs": [
-            "sample:claim:slab"
+            "sample:claim:slab",
+            "sample:claim:slab-guidance"
           ],
           "reason": null,
           "resume_condition": null,
@@ -15599,7 +15476,8 @@
             }
           ],
           "claim_refs": [
-            "sample:claim:slab"
+            "sample:claim:slab",
+            "sample:claim:slab-guidance"
           ],
           "reason": null,
           "resume_condition": null,
@@ -15661,7 +15539,8 @@
           "value_status": "KNOWN",
           "value": "BOUNDED",
           "claim_refs": [
-            "sample:claim:slab"
+            "sample:claim:slab",
+            "sample:claim:slab-guidance"
           ],
           "reason": null,
           "resume_condition": null,
@@ -15694,7 +15573,11 @@
           "value_status": "KNOWN",
           "value": "sample:mod:chair:knowledge",
           "claim_refs": [
-            "sample:claim:chair"
+            "sample:claim:chair",
+            "sample:claim:release",
+            "sample:claim:part-roles",
+            "sample:claim:shift",
+            "sample:claim:delta"
           ],
           "reason": null,
           "resume_condition": null,
@@ -15708,7 +15591,11 @@
           "value_status": "KNOWN",
           "value": "sample:mod:chair",
           "claim_refs": [
-            "sample:claim:chair"
+            "sample:claim:chair",
+            "sample:claim:release",
+            "sample:claim:part-roles",
+            "sample:claim:shift",
+            "sample:claim:delta"
           ],
           "reason": null,
           "resume_condition": null,
@@ -15722,7 +15609,11 @@
           "value_status": "KNOWN",
           "value": "1.21.1 비교 자료의 AF 4.0.3 고정 소스, 북향 variant=1의 펼친/넣은 상태. 두 상태 모두 10요소·46면, 12×16×12 모델 단위. S01 요소 배치에서 다리·좌판·하부 지지·등받이 판·등받이 기둥 후보가 구분된다. 의미는 추정이며 실제 재질 배정은 미확인.",
           "claim_refs": [
-            "sample:claim:chair"
+            "sample:claim:chair",
+            "sample:claim:release",
+            "sample:claim:part-roles",
+            "sample:claim:shift",
+            "sample:claim:delta"
           ],
           "reason": null,
           "resume_condition": null,
@@ -15742,7 +15633,11 @@
             "sample:claim:delta"
           ],
           "claim_refs": [
-            "sample:claim:chair"
+            "sample:claim:chair",
+            "sample:claim:release",
+            "sample:claim:part-roles",
+            "sample:claim:shift",
+            "sample:claim:delta"
           ],
           "reason": null,
           "resume_condition": null,
@@ -15764,7 +15659,11 @@
             "B03-J15"
           ],
           "claim_refs": [
-            "sample:claim:chair"
+            "sample:claim:chair",
+            "sample:claim:release",
+            "sample:claim:part-roles",
+            "sample:claim:shift",
+            "sample:claim:delta"
           ],
           "reason": null,
           "resume_condition": null,
@@ -15778,7 +15677,11 @@
           "value_status": "KNOWN",
           "value": "좌판 후보 요소4의 12×2×12, 등받이 판 후보 요소7의 8×9×0, 기둥 후보 8/9의 2×9×2를 구조 참고로 사용한다. S01 46/46 면의 로컬 밀도가 1×1인 역사 표본은 범용 기준이 아니다. S02는 Z -9 이동, 원래 폭·깊이·높이와 면 PNG·UV·RGBA 유지. 기법 사전의 위치 변경 방식을 참고하되 실제 착석·충돌·설치 기준점은 확인하지 않았다.",
           "claim_refs": [
-            "sample:claim:chair"
+            "sample:claim:chair",
+            "sample:claim:release",
+            "sample:claim:part-roles",
+            "sample:claim:shift",
+            "sample:claim:delta"
           ],
           "reason": null,
           "resume_condition": null,
@@ -15830,7 +15733,11 @@
             }
           ],
           "claim_refs": [
-            "sample:claim:chair"
+            "sample:claim:chair",
+            "sample:claim:release",
+            "sample:claim:part-roles",
+            "sample:claim:shift",
+            "sample:claim:delta"
           ],
           "reason": null,
           "resume_condition": null,
@@ -15858,7 +15765,11 @@
             }
           ],
           "claim_refs": [
-            "sample:claim:chair"
+            "sample:claim:chair",
+            "sample:claim:release",
+            "sample:claim:part-roles",
+            "sample:claim:shift",
+            "sample:claim:delta"
           ],
           "reason": null,
           "resume_condition": null,
@@ -15886,7 +15797,11 @@
             "sample:method:shift"
           ],
           "claim_refs": [
-            "sample:claim:chair"
+            "sample:claim:chair",
+            "sample:claim:release",
+            "sample:claim:part-roles",
+            "sample:claim:shift",
+            "sample:claim:delta"
           ],
           "reason": null,
           "resume_condition": null,
@@ -15924,7 +15839,11 @@
           "value_status": "KNOWN",
           "value": "BOUNDED",
           "claim_refs": [
-            "sample:claim:chair"
+            "sample:claim:chair",
+            "sample:claim:release",
+            "sample:claim:part-roles",
+            "sample:claim:shift",
+            "sample:claim:delta"
           ],
           "reason": null,
           "resume_condition": null,
@@ -15955,7 +15874,9 @@
           "value_status": "KNOWN",
           "value": "sample:method:shift:knowledge",
           "claim_refs": [
-            "sample:claim:shift"
+            "sample:claim:shift",
+            "sample:claim:delta",
+            "sample:claim:guidance"
           ],
           "reason": null,
           "resume_condition": null,
@@ -15969,7 +15890,9 @@
           "value_status": "KNOWN",
           "value": "sample:method:shift",
           "claim_refs": [
-            "sample:claim:shift"
+            "sample:claim:shift",
+            "sample:claim:delta",
+            "sample:claim:guidance"
           ],
           "reason": null,
           "resume_condition": null,
@@ -15983,7 +15906,9 @@
           "value_status": "KNOWN",
           "value": "AF 의자의 두 상태에서 크기와 로컬 면 서명을 유지하면서 모델 요소 위치만 바뀐 기존 연구에서 추출한 제한적 기법. 일반 규칙이나 실제 게임 이동 인증이 아니다.",
           "claim_refs": [
-            "sample:claim:shift"
+            "sample:claim:shift",
+            "sample:claim:delta",
+            "sample:claim:guidance"
           ],
           "reason": null,
           "resume_condition": null,
@@ -16001,7 +15926,9 @@
             "sample:claim:guidance"
           ],
           "claim_refs": [
-            "sample:claim:shift"
+            "sample:claim:shift",
+            "sample:claim:delta",
+            "sample:claim:guidance"
           ],
           "reason": null,
           "resume_condition": null,
@@ -16021,7 +15948,9 @@
             "B03-J14"
           ],
           "claim_refs": [
-            "sample:claim:shift"
+            "sample:claim:shift",
+            "sample:claim:delta",
+            "sample:claim:guidance"
           ],
           "reason": null,
           "resume_condition": null,
@@ -16035,7 +15964,9 @@
           "value_status": "KNOWN",
           "value": "상태/모델 제공자 지정 → 같은 좌표계에서 위치 차 계산 → 요소별 크기·위치와 면별 텍스처·UV·RGBA 비교 → 설치/충돌/게임 시험 분리. S01/S02 예시는 Z -9, 다른 대상 이동량은 별도 근거로 결정.",
           "claim_refs": [
-            "sample:claim:shift"
+            "sample:claim:shift",
+            "sample:claim:delta",
+            "sample:claim:guidance"
           ],
           "reason": null,
           "resume_condition": null,
@@ -16085,7 +16016,9 @@
             }
           ],
           "claim_refs": [
-            "sample:claim:shift"
+            "sample:claim:shift",
+            "sample:claim:delta",
+            "sample:claim:guidance"
           ],
           "reason": null,
           "resume_condition": null,
@@ -16111,7 +16044,9 @@
             }
           ],
           "claim_refs": [
-            "sample:claim:shift"
+            "sample:claim:shift",
+            "sample:claim:delta",
+            "sample:claim:guidance"
           ],
           "reason": null,
           "resume_condition": null,
@@ -16139,7 +16074,9 @@
             "sample:method:shift"
           ],
           "claim_refs": [
-            "sample:claim:shift"
+            "sample:claim:shift",
+            "sample:claim:delta",
+            "sample:claim:guidance"
           ],
           "reason": null,
           "resume_condition": null,
@@ -16177,7 +16114,9 @@
           "value_status": "KNOWN",
           "value": "BOUNDED",
           "claim_refs": [
-            "sample:claim:shift"
+            "sample:claim:shift",
+            "sample:claim:delta",
+            "sample:claim:guidance"
           ],
           "reason": null,
           "resume_condition": null,
@@ -16209,7 +16148,10 @@
           "value_status": "KNOWN",
           "value": "sample:case:experience:knowledge",
           "claim_refs": [
-            "sample:claim:material-case"
+            "sample:claim:material-case",
+            "sample:claim:placement-case",
+            "sample:claim:contact-case",
+            "sample:claim:guidance-case"
           ],
           "reason": null,
           "resume_condition": null,
@@ -16223,7 +16165,10 @@
           "value_status": "KNOWN",
           "value": "sample:case:experience",
           "claim_refs": [
-            "sample:claim:material-case"
+            "sample:claim:material-case",
+            "sample:claim:placement-case",
+            "sample:claim:contact-case",
+            "sample:claim:guidance-case"
           ],
           "reason": null,
           "resume_condition": null,
@@ -16237,7 +16182,10 @@
           "value_status": "KNOWN",
           "value": "B02가 분석한 역사 보고서에서는 RW-389 목재 좌판을 쿠션으로 오해했다가 목재 좌판/하부를 유지하고 세로 등받이만 패딩으로 정정했다. 설치 그리드를 외형 깊이 변경으로 혼동한 경험도 있었다. 이는 보고서 유래의 사례이며 원본 자산을 이번에 다시 검증하지 않았다.",
           "claim_refs": [
-            "sample:claim:material-case"
+            "sample:claim:material-case",
+            "sample:claim:placement-case",
+            "sample:claim:contact-case",
+            "sample:claim:guidance-case"
           ],
           "reason": null,
           "resume_condition": null,
@@ -16256,7 +16204,10 @@
             "sample:claim:guidance-case"
           ],
           "claim_refs": [
-            "sample:claim:material-case"
+            "sample:claim:material-case",
+            "sample:claim:placement-case",
+            "sample:claim:contact-case",
+            "sample:claim:guidance-case"
           ],
           "reason": null,
           "resume_condition": null,
@@ -16279,7 +16230,10 @@
             "B03-J15"
           ],
           "claim_refs": [
-            "sample:claim:material-case"
+            "sample:claim:material-case",
+            "sample:claim:placement-case",
+            "sample:claim:contact-case",
+            "sample:claim:guidance-case"
           ],
           "reason": null,
           "resume_condition": null,
@@ -16293,7 +16247,10 @@
           "value_status": "KNOWN",
           "value": "부품별 보호 범위와 재질을 먼저 정한다. 목재 결 방향/굵기와 천의 낮은 대비를 별도 검토하고 원본 색 확인 전 확정 금지. 접합은 지지 관계·접점/끝단·정렬·의도적 틈을 비교하며 역사 허용오차를 일반화하지 않는다. 면의 연속 UV 폭·높이를 실제 PNG 프레임 픽셀로 환산하고 대응 로컬 면 길이로 나눠 축별 밀도를 산출, 90/270도 UV 회전의 축 교환과 위치 기반 무늬 오프셋을 점검한다. 점유 칸·bounds·anchor·pivot·정면·변환을 분리; 동일 카메라·배율·좌표계에서 비교하고 실제 설치·착석·사용자 검수는 별개. 과거 특정 좌판/책상 시안 치수는 보편 기준 아님.",
           "claim_refs": [
-            "sample:claim:material-case"
+            "sample:claim:material-case",
+            "sample:claim:placement-case",
+            "sample:claim:contact-case",
+            "sample:claim:guidance-case"
           ],
           "reason": null,
           "resume_condition": null,
@@ -16344,7 +16301,10 @@
             }
           ],
           "claim_refs": [
-            "sample:claim:material-case"
+            "sample:claim:material-case",
+            "sample:claim:placement-case",
+            "sample:claim:contact-case",
+            "sample:claim:guidance-case"
           ],
           "reason": null,
           "resume_condition": null,
@@ -16371,7 +16331,10 @@
             }
           ],
           "claim_refs": [
-            "sample:claim:material-case"
+            "sample:claim:material-case",
+            "sample:claim:placement-case",
+            "sample:claim:contact-case",
+            "sample:claim:guidance-case"
           ],
           "reason": null,
           "resume_condition": null,
@@ -16433,7 +16396,10 @@
           "value_status": "KNOWN",
           "value": "BOUNDED",
           "claim_refs": [
-            "sample:claim:material-case"
+            "sample:claim:material-case",
+            "sample:claim:placement-case",
+            "sample:claim:contact-case",
+            "sample:claim:guidance-case"
           ],
           "reason": null,
           "resume_condition": null,
@@ -16484,7 +16450,10 @@
           "section_id": "identity",
           "record_refs": [
             "sample:release:vanilla12111",
-            "sample:env:vanilla12111"
+            "sample:env:vanilla12111",
+            "sample:asset:model:V02",
+            "sample:asset:provider:V02",
+            "sample:asset:state:V02"
           ],
           "disposition": "PARTIAL_OR_BOUNDED",
           "explanation": "Bounded actual values and scoped missing slots shown in linked records; not all fields verified.",
@@ -16492,7 +16461,7 @@
             {
               "template": "revision",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             }
           ]
         },
@@ -16526,17 +16495,17 @@
             {
               "template": "validation",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             },
             {
               "template": "revision",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             },
             {
               "template": "approval-event",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             }
           ]
         },
@@ -16551,7 +16520,7 @@
             {
               "template": "method-application",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             }
           ]
         },
@@ -16571,7 +16540,7 @@
             {
               "template": "assembly-member",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             }
           ]
         },
@@ -16584,7 +16553,7 @@
             {
               "template": "observation",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             }
           ]
         },
@@ -16602,12 +16571,12 @@
             {
               "template": "part",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             },
             {
               "template": "connection",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             }
           ]
         },
@@ -16620,32 +16589,32 @@
             {
               "template": "material-concept",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             },
             {
               "template": "material-assignment",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             },
             {
               "template": "texture",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             },
             {
               "template": "texture-frame",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             },
             {
               "template": "atlas-region",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             },
             {
               "template": "face",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             }
           ]
         },
@@ -16658,17 +16627,17 @@
             {
               "template": "method-application",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             },
             {
               "template": "method",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             },
             {
               "template": "style-comparison",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             }
           ]
         },
@@ -16685,12 +16654,12 @@
             {
               "template": "placement",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             },
             {
               "template": "function",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             }
           ]
         },
@@ -16703,27 +16672,27 @@
             {
               "template": "style-profile",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             },
             {
               "template": "style-comparison",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             },
             {
               "template": "render",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             },
             {
               "template": "performance",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             },
             {
               "template": "validation",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             }
           ]
         }
@@ -16815,7 +16784,6 @@
         "sample:element:S01:9:bounds",
         "sample:asset:model:S02",
         "sample:asset:provider:S02",
-        "sample:asset:state:S02",
         "sample:provider:S02",
         "sample:model:S02",
         "sample:state:S02",
@@ -16848,14 +16816,20 @@
         "sample:part:panel",
         "sample:part:uprights",
         "sample:methodapp:chair-shift",
-        "sample:mod:chair:knowledge"
+        "sample:mod:chair:knowledge",
+        "sample:method:shift"
       ],
       "sections": [
         {
           "section_id": "identity",
           "record_refs": [
             "sample:release:af403",
-            "sample:env:afsource403"
+            "sample:env:afsource403",
+            "sample:asset:model:S01",
+            "sample:asset:provider:S01",
+            "sample:asset:state:S01",
+            "sample:asset:model:S02",
+            "sample:asset:provider:S02"
           ],
           "disposition": "PARTIAL_OR_BOUNDED",
           "explanation": "Bounded actual values and scoped missing slots shown in linked records; not all fields verified.",
@@ -16863,7 +16837,7 @@
             {
               "template": "revision",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             }
           ]
         },
@@ -16898,17 +16872,17 @@
             {
               "template": "validation",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             },
             {
               "template": "revision",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             },
             {
               "template": "approval-event",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             }
           ]
         },
@@ -16943,7 +16917,7 @@
             {
               "template": "assembly-member",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             }
           ]
         },
@@ -16956,7 +16930,7 @@
             {
               "template": "observation",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             }
           ]
         },
@@ -17018,7 +16992,7 @@
             {
               "template": "connection",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             }
           ]
         },
@@ -17031,52 +17005,48 @@
             {
               "template": "material-concept",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             },
             {
               "template": "material-assignment",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             },
             {
               "template": "texture",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             },
             {
               "template": "texture-frame",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             },
             {
               "template": "atlas-region",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             },
             {
               "template": "face",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             }
           ]
         },
         {
           "section_id": "technique",
           "record_refs": [
-            "sample:methodapp:chair-shift"
+            "sample:methodapp:chair-shift",
+            "sample:method:shift"
           ],
           "disposition": "PARTIAL_OR_BOUNDED",
           "explanation": "State-specific position shift, linked to method application; no general movement amount.",
           "missing_record_templates": [
             {
-              "template": "method",
-              "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
-            },
-            {
               "template": "style-comparison",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             }
           ]
         },
@@ -17095,12 +17065,12 @@
             {
               "template": "placement",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             },
             {
               "template": "function",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             }
           ]
         },
@@ -17113,27 +17083,27 @@
             {
               "template": "style-profile",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             },
             {
               "template": "style-comparison",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             },
             {
               "template": "render",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             },
             {
               "template": "performance",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             },
             {
               "template": "validation",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             }
           ]
         }
@@ -17192,7 +17162,13 @@
         "sample:frame:model16",
         "sample:method:shift",
         "sample:methodapp:chair-shift",
-        "sample:method:shift:knowledge"
+        "sample:method:shift:knowledge",
+        "sample:mod:chair",
+        "sample:part:legs",
+        "sample:part:seat",
+        "sample:part:supports",
+        "sample:part:panel",
+        "sample:part:uprights"
       ],
       "sections": [
         {
@@ -17204,17 +17180,22 @@
             {
               "template": "release",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             },
             {
               "template": "environment",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             },
             {
               "template": "revision",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
+            },
+            {
+              "template": "asset",
+              "status": "UNDETERMINED",
+              "reason": "No scoped record established in pilot; not N/A."
             }
           ]
         },
@@ -17249,17 +17230,17 @@
             {
               "template": "validation",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             },
             {
               "template": "revision",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             },
             {
               "template": "approval-event",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             }
           ]
         },
@@ -17294,17 +17275,17 @@
             {
               "template": "element",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             },
             {
               "template": "face",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             },
             {
               "template": "reference",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             }
           ]
         },
@@ -17320,34 +17301,29 @@
             {
               "template": "style-comparison",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             },
             {
               "template": "validation",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             }
           ]
         },
         {
           "section_id": "applications",
           "record_refs": [
-            "sample:methodapp:chair-shift"
+            "sample:methodapp:chair-shift",
+            "sample:mod:chair",
+            "sample:part:legs",
+            "sample:part:seat",
+            "sample:part:supports",
+            "sample:part:panel",
+            "sample:part:uprights"
           ],
           "disposition": "PARTIAL_OR_BOUNDED",
           "explanation": "One actual historical chair state pair; forward method application and inverse subject query.",
-          "missing_record_templates": [
-            {
-              "template": "furniture",
-              "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
-            },
-            {
-              "template": "part",
-              "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
-            }
-          ]
+          "missing_record_templates": []
         }
       ],
       "quality_axes": {
@@ -17415,17 +17391,22 @@
             {
               "template": "release",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             },
             {
               "template": "environment",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             },
             {
               "template": "revision",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
+            },
+            {
+              "template": "asset",
+              "status": "UNDETERMINED",
+              "reason": "No scoped record established in pilot; not N/A."
             }
           ]
         },
@@ -17461,17 +17442,17 @@
             {
               "template": "validation",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             },
             {
               "template": "revision",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             },
             {
               "template": "approval-event",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             }
           ]
         },
@@ -17486,7 +17467,7 @@
             {
               "template": "method-application",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             }
           ]
         },
@@ -17505,7 +17486,7 @@
             {
               "template": "observation",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             }
           ]
         },
@@ -17518,27 +17499,27 @@
             {
               "template": "revision",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             },
             {
               "template": "part",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             },
             {
               "template": "bounds-count",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             },
             {
               "template": "face",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             },
             {
               "template": "material-assignment",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             }
           ]
         },
@@ -17551,22 +17532,22 @@
             {
               "template": "method-application",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             },
             {
               "template": "method",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             },
             {
               "template": "validation",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             },
             {
               "template": "approval-event",
               "status": "UNDETERMINED",
-              "reason": "No applicable scoped record established from pilot; not declared N/A."
+              "reason": "No scoped record established in pilot; not N/A."
             }
           ]
         }
@@ -18388,9 +18369,9 @@
   ],
   "counts": {
     "pages": 4,
-    "records": 101,
-    "slots": 1071,
-    "known_slots": 666,
+    "records": 100,
+    "slots": 1062,
+    "known_slots": 660,
     "claims": 12,
     "links": 23
   },
@@ -18398,6 +18379,6 @@
     "Actual existing derived research rows, not fabricated sample data. Synthetic sample IDs are local draft identifiers only.",
     "Known slot counts include metadata; not a knowledge-completeness percentage. Some required keys or actual value conditions unresolved; sample remains bounded and noncanonical.",
     "No raw original assets, face-level UV values, current tool/game/visual checks, user approval or production.",
-    "Shared source occurrence aliases in sample are scoped source-reference views; physical dedup and stable canonical IDs deferred to D/E."
+    "Exact duplicate state source occurrence removed; full D/E source dedup and physical constraints remain later."
   ]
 }
