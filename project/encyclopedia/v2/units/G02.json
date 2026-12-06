@@ -1,6 +1,6 @@
 {
   "id": "G02",
-  "name": "신규 기법·갱신·빈칸·검증 연결",
+  "name": "신규 발견의 백과사전 갱신 연동",
   "v1_ids": [
     "ENC-10-H",
     "ENC-10-I",
@@ -9,14 +9,15 @@
     "ENC-10-O"
   ],
   "requires_pass": [
-    "G01",
     "E06"
   ],
-  "requires_disposition": [],
+  "requires_disposition": [
+    "G01"
+  ],
   "inputs": "기존 writer/query 및 독립 기법 구조",
   "output": "results/G02/",
   "deliverable": "후보/유사/변형/개정/빈칸 큐 및 검증 연결",
-  "acceptance": "새 분류 등록·중복 방지·근거 보호·승격 차단 테스트",
-  "local_hold": "자동화 미지원 시 수동 경로와 실제 시험 증거 구분",
-  "mode": "execution"
+  "acceptance": "새 분류 등록, 기존 페이지의 종합 설명 및 관계 갱신, 중복 방지, 근거 보호·승격 차단; 하네스가 맞지 않으면 필요한 부분만 수정하고 회귀 검사",
+  "local_hold": "실패한 신규 자동화만 보류; 기존 지식 통합은 독립",
+  "mode": "new_research_support"
 }

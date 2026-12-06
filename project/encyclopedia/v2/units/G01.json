@@ -1,6 +1,6 @@
 {
   "id": "G01",
-  "name": "기존 하네스 최소 연결",
+  "name": "신규 연구용 기존 하네스 적합성 확인",
   "v1_ids": [
     "ENC-10-A",
     "ENC-10-B",
@@ -17,8 +17,8 @@
   "requires_disposition": [],
   "inputs": "기존 하네스/기존 분석기 및 승인 DB",
   "output": "results/G01/",
-  "deliverable": "기존 인터페이스 매핑 및 필요한 adapter 코드/fixture",
-  "acceptance": "원본/계산/추론 구분, 기존 parser/renderer 지원 범위, no silent fallback; 수동 연구 경로 유지",
-  "local_hold": "새 렌더러/전면 하네스 개발 금지; 해당 adapter만 보류",
-  "mode": "execution"
+  "deliverable": "기존 하네스 실제 이용 가능 범위와 필요시 최소 adapter 수정·fixture",
+  "acceptance": "신규 분석에는 기존 하네스 우선 사용; 백과사전의 수집 양식과 실제 분석 결과 일치 확인; 맞지 않는 부분만 근거 기반 수정하고 영향 범위 시험; 원본/계산/추론 구분; no silent fallback",
+  "local_hold": "하네스 오류는 해당 신규 분석 범위만 보류 또는 승인된 직접 분석으로 대체; 기존 지식 통합과 완료 심사 차단 금지",
+  "mode": "new_research_support"
 }
