@@ -56,3 +56,9 @@
 - F04 RUNNING: separate read-only cross-check; no independent human/blind reviewer. F01/F03 gaps remain open. Await actual execution.
 
 - F04 PARTIAL (executed): results/F04/preflight.json, execution.json, verification.log, summary.md. Separate read-only audit 10/10 actual checks (run 47673104175/job 146156590844), 4 historical source spot checks; same assistant, not external/blind. F01/F03 PARTIAL and F02 scoped PASS unchanged. Eight gap dispositions and bounded public scope recorded; canonical E05 hash unchanged. Core 24/29 PASS, 3 PARTIAL, 2 not started. Next G01 recommended; H01 independently eligible under actual disposition and pass gates; no new VAN/H02 production or main merge.
+
+## Work F-stage revalidation (2026-12-07 KST)
+
+- Work F01-W/F02-W/F03-W/F04-W each PARTIAL. The historical F02 fixed-fixture PASS remains in effect. Read `results/WORK_REVALIDATION/final_report.md` and `final_verdict.json` for Work dispositions and evidence. Official core PASS remains 24/29.
+- Two authored single-cell visual prototypes (Medium Table and Washing Machine) passed static face checks and six-direction offline rendering each. Blockbench WebGL initialization, actual game, and user acceptance remain HOLD.
+- Resume at the bounded F01 integration candidate and F03 actual editor/game checks already identified in the Work F04 record. No approved SQLite revision change followed this audit.
