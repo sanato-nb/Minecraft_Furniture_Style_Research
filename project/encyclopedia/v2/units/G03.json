@@ -1,0 +1,20 @@
+{
+  "id": "G03",
+  "name": "연구 모드·재개·변경 추적",
+  "v1_ids": [
+    "ENC-10-L",
+    "ENC-10-M",
+    "ENC-10-N",
+    "ENC-11-K"
+  ],
+  "requires_pass": [
+    "G02"
+  ],
+  "requires_disposition": [],
+  "inputs": "기존 watcher·checkpoint·4모드",
+  "output": "results/G03/",
+  "deliverable": "기존 watcher 재사용 및 synthetic delta/restore 증거",
+  "acceptance": "NEW/INCREMENTAL/REVALIDATE/FRESH 구분, 입력·코드·설정 hash, 변조/중복 거부, 변경 범위 시험",
+  "local_hold": "새 운영 서비스 개발 금지; 실제 영향을 받는 자동화만 HOLD",
+  "mode": "execution"
+}

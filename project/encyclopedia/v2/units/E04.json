@@ -1,0 +1,20 @@
+{
+  "id": "E04",
+  "name": "바닐라·모드·UV·상태 근거 이관",
+  "v1_ids": [
+    "ENC-08-D",
+    "ENC-08-E",
+    "ENC-08-F",
+    "ENC-08-G"
+  ],
+  "requires_pass": [
+    "E03"
+  ],
+  "requires_disposition": [],
+  "inputs": "D05 승인 행 및 E03 검증 변환",
+  "output": "results/E04/",
+  "deliverable": "분할 이관 DB·행별 원장",
+  "acceptance": "승인 행별 성공/격리/보류, 단위·면·버전·근거 검증; idempotency",
+  "local_hold": "batch 단위 중단; 미승인 자료 제외",
+  "mode": "execution"
+}

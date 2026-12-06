@@ -1,0 +1,24 @@
+{
+  "id": "G01",
+  "name": "기존 하네스 최소 연결",
+  "v1_ids": [
+    "ENC-10-A",
+    "ENC-10-B",
+    "ENC-10-C",
+    "ENC-10-D",
+    "ENC-10-E",
+    "ENC-10-F",
+    "ENC-10-G"
+  ],
+  "requires_pass": [
+    "E02",
+    "E03"
+  ],
+  "requires_disposition": [],
+  "inputs": "기존 하네스/기존 분석기 및 승인 DB",
+  "output": "results/G01/",
+  "deliverable": "기존 인터페이스 매핑 및 필요한 adapter 코드/fixture",
+  "acceptance": "원본/계산/추론 구분, 기존 parser/renderer 지원 범위, no silent fallback; 수동 연구 경로 유지",
+  "local_hold": "새 렌더러/전면 하네스 개발 금지; 해당 adapter만 보류",
+  "mode": "execution"
+}

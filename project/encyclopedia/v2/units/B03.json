@@ -1,0 +1,20 @@
+{
+  "id": "B03",
+  "name": "제작 판단·입력·품질 요구사항",
+  "v1_ids": [
+    "ENC-01-D",
+    "ENC-01-F",
+    "ENC-01-G"
+  ],
+  "requires_pass": [
+    "B01"
+  ],
+  "requires_disposition": [
+    "B02"
+  ],
+  "inputs": "B01 목표 및 B02 확인된 근거·미확인 처분",
+  "output": "results/B03/",
+  "deliverable": "판단 ID→필요 입력→품질·검증 기준 매핑",
+  "acceptance": "필수/조건부 판단, 기술·스타일·게임·사용자 평가 분리; 근거 없는 적정 수치 금지",
+  "local_hold": "누락 근거는 명시하고 필수 판단의 미충족은 설계 lock에 반영"
+}

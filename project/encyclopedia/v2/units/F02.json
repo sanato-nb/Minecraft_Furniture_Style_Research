@@ -1,0 +1,23 @@
+{
+  "id": "F02",
+  "name": "등록·개정·새 기법·상태·복구 통합 시험",
+  "v1_ids": [
+    "ENC-11-E",
+    "ENC-11-F",
+    "ENC-11-G",
+    "ENC-11-H",
+    "ENC-11-I",
+    "ENC-11-J"
+  ],
+  "requires_pass": [
+    "E02",
+    "E06"
+  ],
+  "requires_disposition": [],
+  "inputs": "실제 DB, 고정 허용/합성 fixture",
+  "output": "results/F02/",
+  "deliverable": "등록·개정·새 기법/변형·null/N/A·실패 주입 복원 증거",
+  "acceptance": "기존 근거 보존, 중복 0, 분모 일치, 실패 원자성, 변조 거부",
+  "local_hold": "실패 기능만 격리, 핵심 DB 무결성 실패 시 종료 PASS 금지",
+  "mode": "execution"
+}
