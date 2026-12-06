@@ -1,0 +1,54 @@
+"""Transactional E02 scratch round-trip; canonical import remains disabled until E03."""
+from pathlib import Path
+from init_db import encode, ROOT
+from validate import validate_package, require
+
+def write_scratch(db,catalog,manifest,approval,manifest_blob,revision_id="E02-SCRATCH-1",publish=False,selected=None):
+    result=validate_package(catalog,manifest,approval)
+    sid=catalog["schema_id"];scope=manifest["scope_id"];aid=approval["id"];rid=revision_id
+    rs={r["record_id"]:r for r in manifest["records"]}
+    included=set(rs) if selected is None else set(selected)
+    require(included<=set(rs),"unapproved selection")
+    # E02 only. E03 must implement dependency-closed pilot and destination gate.
+    require(included==set(rs),"partial pilot writer not authorized/implemented in E02")
+    path=db.execute("PRAGMA database_list").fetchone()[2]
+    require(not path or Path(path).resolve()!= (ROOT/"data/encyclopedia.sqlite").resolve(),"E02 scratch only")
+    old=db.execute("SELECT input_manifest_blob,state FROM revision WHERE revision_id=?",(rid,)).fetchone()
+    if old:
+        require(old==(manifest_blob,"SEALED"),"revision identity conflict")
+        return {"idempotent":True,**result}
+    with db:
+        if not db.execute("SELECT 1 FROM scope WHERE scope_id=?",(scope,)).fetchone():
+            db.execute("INSERT INTO scope VALUES(?,?)",(scope,"approved report-derived scope; scratch only"))
+        if not db.execute("SELECT 1 FROM approval WHERE approval_id=?",(aid,)).fetchone():
+            db.execute("INSERT INTO approval VALUES(?,?,?,?,?,?,?,?)",(aid,scope,approval["candidate_pin"]["blob"],manifest_blob,approval["destination"],approval["views"],approval["allowed_action"],encode(approval)))
+            db.executemany("INSERT INTO approval_member VALUES(?,?,?)",[(aid,x,origin) for origin,k in (("approved_r2","approved_candidate_ids"),("necessary_support","necessary_support_ids")) for x in approval[k]])
+        db.execute("INSERT INTO revision(revision_id,scope_id,schema_id,approval_id,created_at,input_manifest_blob) VALUES(?,?,?,?,?,?)",(rid,scope,sid,aid,"2026-12-06",manifest_blob))
+        for r in manifest["records"]:
+            x=r["record_id"];db.execute("INSERT INTO member_disposition VALUES(?,?,?,?,?)",(rid,aid,x,"INCLUDED",None))
+            db.execute("INSERT INTO target VALUES(?,?,?,?)",(rid,x,"record",None))
+        db.execute("INSERT INTO target VALUES(?,?,?,?)",(rid,scope,"scope",encode({"scope_id":scope})))
+        for e in manifest["external_refs"]:db.execute("INSERT INTO target VALUES(?,?,?,?)",(rid,e["id"],"external",encode(e)))
+        for r in manifest["records"]:
+            x=r["record_id"];t=r["record_template_id"];role=result["roles"][x]
+            db.execute("INSERT INTO record(revision_id,schema_id,record_id,template_id,endpoint_kind,subject_ref,rights_ref,provenance_json) VALUES(?,?,?,?,?,?,?,?)",(rid,sid,x,t,role,r["subject_ref"],r["import_rights_ref"],encode(r["provenance"])))
+            db.execute("INSERT INTO record_role VALUES(?,?,?,?,?)",(rid,sid,x,t,role))
+            for f in r["field_entries"]:
+                db.execute("INSERT INTO field_slot VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",(rid,sid,x,t,f["field_id"],f["applicability"],f["research_state"],f["value_status"],encode(f["value"]) if f["value_status"]=="KNOWN" else None,f["reason"],f["resume_condition"],f["source_presence"],f["review_state"]))
+        for c in manifest["claims"]:db.execute("INSERT INTO claim_detail VALUES(?,?,?,?,?)",(rid,c["id"],c["statement"],c["kind"],encode(c["evidence"])))
+        for r in manifest["records"]:
+            for f in r["field_entries"]:
+                db.executemany("INSERT INTO field_claim VALUES(?,?,?,?)",[(rid,r["record_id"],f["field_id"],z) for z in f["claim_refs"]])
+        for l in manifest["links"]:
+            db.execute("INSERT INTO typed_link(revision_id,schema_id,kind,from_id,to_id,from_kind,to_kind) VALUES(?,?,?,?,?,?,?)",(rid,sid,l["kind"],l["from"],l["to"],result["roles"][l["from"]],result["roles"][l["to"]]))
+        for c in manifest["case_contexts"]:
+            db.execute("INSERT INTO case_context VALUES(?,?,?,?,?,?,?,?,?,?)",(rid,c["case_id"],c["subject"],c["state"],c["app"],c["model"],c["provider"],c["release_ref"],c["environment_ref"],encode(c["source_refs"])))
+            db.executemany("INSERT INTO case_asset VALUES(?,?,?)",[(rid,c["case_id"],x) for x in c["asset_refs"]])
+        db.execute("INSERT INTO denominator VALUES(?,?,?)",(rid,"MIGRATION","E02 scratch; not canonical migration"))
+        db.executemany("INSERT INTO denominator_item VALUES(?,?,?,?,?,?,?)",[(rid,"MIGRATION",x,"NOT_ATTEMPTED",1,0,"E02 scratch only") for x in rs])
+        db.execute("UPDATE revision SET state='SEALED' WHERE revision_id=?",(rid,))
+        require(not db.execute("PRAGMA foreign_key_check").fetchall(),"foreign key check")
+        if publish:
+            seq=db.execute("SELECT coalesce(max(sequence),0)+1 FROM publication WHERE scope_id=?",(scope,)).fetchone()[0]
+            db.execute("INSERT INTO publication VALUES(?,?,?,?,?)",(scope,seq,rid,"2026-12-06",encode({"scratch_only":True})))
+    return {"idempotent":False,**result}

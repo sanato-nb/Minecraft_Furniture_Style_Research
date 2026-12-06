@@ -1,0 +1,33 @@
+name: Encyclopedia V2 E02 SQLite scratch
+on:
+  push:
+    branches: [work/enc-encyclopedia-20261206]
+    paths:
+      - 'project/encyclopedia/v2/db/**'
+      - 'project/encyclopedia/v2/results/E01/**'
+      - '.github/workflows/encyclopedia-v2-e02.yml'
+permissions:
+  contents: read
+jobs:
+  sqlite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Execute SQLite tests
+        run: |
+          python -m unittest discover -s project/encyclopedia/v2/db -p 'test_*.py' -v
+      - name: Generate empty schema-only database
+        run: |
+          python project/encyclopedia/v2/db/init_db.py --db "$RUNNER_TEMP/encyclopedia.sqlite"
+          python -c 'import sqlite3,sys,hashlib; p=sys.argv[1]; db=sqlite3.connect(p); assert db.execute("PRAGMA integrity_check").fetchall()==[("ok",)]; assert db.execute("SELECT count(*) FROM record").fetchone()[0]==0; print("E02_EMPTY_SHA256",hashlib.sha256(open(p,"rb").read()).hexdigest())' "$RUNNER_TEMP/encyclopedia.sqlite"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: e02-empty-encyclopedia
+          path: ${{ runner.temp }}/encyclopedia.sqlite
+          retention-days: 14

@@ -18,3 +18,5 @@
 - D05 PASS (approved FURNITURE-01 scope): approval.json, approved_set_FURNITURE-01.json, final_checkpoint.json. 147 r2 + 15 necessary support records; explicit scoped rights; method-record alias; HC element 12 geometry linked, separate static version contexts. HC/Macaw static releases unknown. Actual import 0, E01 next; C05 lock and historical r2 unchanged; no production.
 
 - E01 PASS (설계만): results/E01/schema.sql, field_mapping.json, schema_contract.json, summary.md. 342필드/36양식/23페이지/25관계 전수 대응; page/record endpoint 역할 M:N 명시. 실제 SQLite 구문/제약·writer/query·복원 시험 미수행, E02에서 scratch 실행/실제 증거 및 canonical empty DB 생성. E03 첫 정본 이관. 승인 162레코드, 실제 이관 0. 기존 DB/원본/신규 생산 불변.
+
+- E02 RUNNING: db/init_db.py, validate.py, writer.py, query.py, test_db.py 및 전용 read-only Actions workflow 추가. 실제 시험 결과 확인 전 PASS 금지. 정본 이관 없음.
