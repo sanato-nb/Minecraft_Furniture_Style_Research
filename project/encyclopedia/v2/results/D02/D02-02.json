@@ -1,0 +1,328 @@
+{
+  "unit_id": "D02",
+  "batch_id": "D02-02-HISTORICAL-EVIDENCE",
+  "status": "PASS",
+  "input_head": "6d80c224fad9d294ee58676b501123185a2c76c6",
+  "date_kst": "2026-12-06",
+  "scope": "D01 직접 출처 중 11개 공개 역사 보고서와 A03/A04의 제한 자료 처분. 판독 배치 완료, 전체 역사 자료의 내용 검수와 복원은 미완료.",
+  "input_pins": {
+    "D01": "863b9f75ab2025566b76d58d088555c4941681dd",
+    "previous_batch": "6d80c224fad9d294ee58676b501123185a2c76c6",
+    "A03": "523214535831ac7910a6bb526ac5617df21d0285",
+    "A04": "11e050f77e6af585b2ed492c820989031f775763"
+  },
+  "environment": {
+    "retrieval": "GitHub connector fetch_file immutable ref",
+    "validation": "Python 3.12.16",
+    "code": "inspect_sources.py",
+    "config": {
+      "csv_strict": true,
+      "encoding": "UTF-8"
+    }
+  },
+  "receipts": [
+    {
+      "id": "1-1",
+      "ref": "176f7f34de2336eb7984c4734e97b6eb156c19f4",
+      "path": "docs/vanilla_texture_1-1/CURRENT_STATUS.md",
+      "blob": "db60dc1b25703fcdb775e4768298138a3310d1ae",
+      "format_validation": {
+        "bytes": 4854,
+        "sha256": "032f9219b6a39dea05dd38311b1a5563fb8b6eba2f94f4088fa9207f22b683cc",
+        "git_blob_sha1": "db60dc1b25703fcdb775e4768298138a3310d1ae",
+        "lines": 38,
+        "lfs_pointer": false,
+        "format": "markdown"
+      },
+      "bytes_status": "READ_VERIFIED_GIT_BLOB",
+      "source_type": "HISTORICAL_PUBLIC_REPORT",
+      "rights": "Read existing research report; underlying asset rights separate.",
+      "read_scope": "28–32",
+      "reading_observation": "150개 PNG 원격 pin 대조와 전량 재디코딩 미실행을 분리하고, 고정 25종 후속에서 프레임 애니메이션 0/25인 범위를 확인.",
+      "question_for_D04": "PNG 존재·해시와 실제 렌더 결과를 어디에서 분리하는가?"
+    },
+    {
+      "id": "1-2",
+      "ref": "176f7f34de2336eb7984c4734e97b6eb156c19f4",
+      "path": "research/vanilla_models/phase_1-2-review/REPORT.md",
+      "blob": "b8baa21ebeb0471fef0b78ce94aa1727baa89642",
+      "format_validation": {
+        "bytes": 4486,
+        "sha256": "65f0f5e015de19768454e23430575fd2eed8d1fbef075512c03b66edbd8ec3c4",
+        "git_blob_sha1": "b8baa21ebeb0471fef0b78ce94aa1727baa89642",
+        "lines": 27,
+        "lfs_pointer": false,
+        "format": "markdown"
+      },
+      "bytes_status": "READ_VERIFIED_GIT_BLOB",
+      "source_type": "HISTORICAL_PUBLIC_REPORT",
+      "rights": "Read existing research report; underlying asset rights separate.",
+      "read_scope": "9–15",
+      "reading_observation": "명시 UV/키 생략과 PNG 결합/템플릿 슬롯 미바인딩이 별도 분모. 대표 84+템플릿 2의 종료 범위 확인.",
+      "question_for_D04": "기본 UV, 미결합 템플릿, 특수 모델을 동일 값으로 처리하면 어떤 오류가 생기는가?"
+    },
+    {
+      "id": "1-3",
+      "ref": "176f7f34de2336eb7984c4734e97b6eb156c19f4",
+      "path": "research/furniture_mods/phase_1-3/G/1-3_FINAL_REPORT.md",
+      "blob": "c196349e7fe8a264b96a630cabce501ce7000bbe",
+      "format_validation": {
+        "bytes": 3652,
+        "sha256": "404d98d4bd006954f60a2e7fb89db2955f9d855060de3b5cf105c0f58021e407",
+        "git_blob_sha1": "c196349e7fe8a264b96a630cabce501ce7000bbe",
+        "lines": 25,
+        "lfs_pointer": false,
+        "format": "markdown"
+      },
+      "bytes_status": "READ_VERIFIED_GIT_BLOB",
+      "source_type": "HISTORICAL_PUBLIC_REPORT",
+      "rights": "Read existing research report; underlying asset rights separate.",
+      "read_scope": "7–21",
+      "reading_observation": "모델 원형 요소 1,911과 적용 요소 105,383의 단위가 다르다. 상태 네 선택과 의자 예외 두 건의 처분을 따로 기록.",
+      "question_for_D04": "모델 정의와 상태별 요소 상속을 어떻게 중복 없이 연결하는가?"
+    },
+    {
+      "id": "1-4",
+      "ref": "176f7f34de2336eb7984c4734e97b6eb156c19f4",
+      "path": "research/furniture_mods/phase_1-4/F/REPORT.md",
+      "blob": "beb4a7f0954393666b7e32f9f353834cd0df6289",
+      "format_validation": {
+        "bytes": 3372,
+        "sha256": "c5d9fa9a67e9929ad6bd4d566ab5d48391cf8d250ed61d38bfcaa99a9af810bd",
+        "git_blob_sha1": "beb4a7f0954393666b7e32f9f353834cd0df6289",
+        "lines": 36,
+        "lfs_pointer": false,
+        "format": "markdown"
+      },
+      "bytes_status": "READ_VERIFIED_GIT_BLOB",
+      "source_type": "HISTORICAL_PUBLIC_REPORT",
+      "rights": "Read existing research report; underlying asset rights separate.",
+      "read_scope": "9–26",
+      "reading_observation": "592,312 면 키 중 원본 화소 근거 585,969와 예외를 분리. SQLite 앵커 경로와 역사 검사만 식별.",
+      "question_for_D04": "면 링크 전수 검증에서 원본 화소가 없는 예외를 어떻게 표시하는가?"
+    },
+    {
+      "id": "1-5",
+      "ref": "176f7f34de2336eb7984c4734e97b6eb156c19f4",
+      "path": "research/furniture_mods/phase_1-5/F/REPORT.md",
+      "blob": "bfd62c668e1d4eac973071e1cec1185cac9ad958",
+      "format_validation": {
+        "bytes": 3878,
+        "sha256": "b6dc781d873704de117a1845bc5a4abab3e68af56199547d50e75741627b6009",
+        "git_blob_sha1": "bfd62c668e1d4eac973071e1cec1185cac9ad958",
+        "lines": 35,
+        "lfs_pointer": false,
+        "format": "markdown"
+      },
+      "bytes_status": "READ_VERIFIED_GIT_BLOB",
+      "source_type": "HISTORICAL_PUBLIC_REPORT",
+      "rights": "Read existing research report; underlying asset rights separate.",
+      "read_scope": "9–16, 27–31",
+      "reading_observation": "표본 62와 모델 적용 74의 별도 분모, 기법 후보 14와 제한 7을 보고. 가구별 실게임 판단은 고정 표본 범위.",
+      "question_for_D04": "C05 표본 수치와 역사적 독립 검산을 어떻게 별도로 인용하는가?"
+    },
+    {
+      "id": "INT-2",
+      "ref": "98c29aa824d5192c786adc8255f9287958163db3",
+      "path": "project/integration/INT2_1_4_FULL_LINKS_REPORT.md",
+      "blob": "f2f870144bb99625ff40cdc62b9641e8c3b13764",
+      "format_validation": {
+        "bytes": 6914,
+        "sha256": "6f5697219bc47f61d2788a26ed1113ef9081488f98a8a50a73bbc50f7a880ca2",
+        "git_blob_sha1": "f2f870144bb99625ff40cdc62b9641e8c3b13764",
+        "lines": 75,
+        "lfs_pointer": false,
+        "format": "markdown"
+      },
+      "bytes_status": "READ_VERIFIED_GIT_BLOB",
+      "source_type": "HISTORICAL_PUBLIC_REPORT",
+      "rights": "Read existing research report; underlying asset rights separate.",
+      "read_scope": "18–57",
+      "reading_observation": "원본 면 링크 독립 재계산에서 592,312건 일치. 원본 PNG의 영면적, 클리핑, 누락·미결합을 일괄 성공으로 바꾸지 않음.",
+      "question_for_D04": "정적 면→텍스처 추적을 게임 픽셀 확인과 어떻게 구분하는가?"
+    },
+    {
+      "id": "INT-4",
+      "ref": "83e310f58f55eb8bae91c1820a83635c800a8177",
+      "path": "project/integration/INT4_H03_H05_MODELING_SCOPED_EXIT_REPORT_V1.md",
+      "blob": "46c12d6068f1e4e7b31e58957c39fca0ea84333b",
+      "format_validation": {
+        "bytes": 4872,
+        "sha256": "deba1136ad5710049072085615e3d404db4aca08d760a54b6b6fcae8dadbf41d",
+        "git_blob_sha1": "46c12d6068f1e4e7b31e58957c39fca0ea84333b",
+        "lines": 50,
+        "lfs_pointer": false,
+        "format": "markdown"
+      },
+      "bytes_status": "READ_VERIFIED_GIT_BLOB",
+      "source_type": "HISTORICAL_PUBLIC_REPORT",
+      "rights": "Read existing research report; underlying asset rights separate.",
+      "read_scope": "12–28, 44–",
+      "reading_observation": "모델링 용도 70/70와 엄격 검수 0/70 무조건 PASS를 서로 다른 판정으로 읽음. 부품 의미·권리·GPU 소유까지 확장 안 됨.",
+      "question_for_D04": "모델링 비교에 허용되는 화면 근거와 인과·권리 판정의 차이는 무엇인가?"
+    },
+    {
+      "id": "INT-5",
+      "ref": "492a146bd2b70b9e6c0c7346088570f4a0378c29",
+      "path": "project/integration/INT5_B31_B32_B33_THREE_PARALLEL_ORIGINAL_RESEARCH_REPORT_V1.md",
+      "blob": "ca2e0d75d1a3f3f9f54b289eee648bc4bd4e2ff9",
+      "format_validation": {
+        "bytes": 8331,
+        "sha256": "a4f586cd5b22a994d29d27e35b0c4eb22a023a81c3d47a0ceb4943cfab026d15",
+        "git_blob_sha1": "ca2e0d75d1a3f3f9f54b289eee648bc4bd4e2ff9",
+        "lines": 56,
+        "lfs_pointer": false,
+        "format": "markdown"
+      },
+      "bytes_status": "READ_VERIFIED_GIT_BLOB",
+      "source_type": "HISTORICAL_PUBLIC_REPORT",
+      "rights": "Read existing research report; underlying asset rights separate.",
+      "read_scope": "7–23, B33",
+      "reading_observation": "560 F2·70 로그는 B26+B31 합계. 텍스처 단서 10/45 및 소스/런타임 버전 제한을 분리.",
+      "question_for_D04": "부품 명칭 후보를 엄격 기능/재질 판정에 쓰면 무엇을 과장하는가?"
+    },
+    {
+      "id": "RQ-001",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "path": "project/research_scope/vanilla/VAN001/LEGACY_REUSE_REVIEW.md",
+      "blob": "dbfd1547786ae40e21d9280a17e8f07a96e2d5d1",
+      "format_validation": {
+        "bytes": 8605,
+        "sha256": "c60f1aa4b242ce8632517fa476196625e45ae283bab66394cdae71936815d049",
+        "git_blob_sha1": "dbfd1547786ae40e21d9280a17e8f07a96e2d5d1",
+        "lines": 46,
+        "lfs_pointer": false,
+        "format": "markdown"
+      },
+      "bytes_status": "READ_VERIFIED_GIT_BLOB",
+      "source_type": "HISTORICAL_PUBLIC_REPORT",
+      "rights": "Read existing research report; underlying asset rights separate.",
+      "read_scope": "17–23",
+      "reading_observation": "형식 실패 두 CSV는 원본 보존 및 자동 이관 제외. SQLite 9경로/8 고유는 역사 수치.",
+      "question_for_D04": "D03에서 현재 배치에 없는 기존 오류 파일을 전체 커버리지에 어떻게 남기는가?"
+    },
+    {
+      "id": "TV-001",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "path": "project/audits/tv001/TV001_T4_T8_CLOSURE_2026-11-28.md",
+      "blob": "4e503a8cad455f2775d7f2da140b4ca8812a1a68",
+      "format_validation": {
+        "bytes": 8385,
+        "sha256": "c77e97b497a80932bd7657923f6dacdd62b494d12c9da5d202ce466d8812be97",
+        "git_blob_sha1": "4e503a8cad455f2775d7f2da140b4ca8812a1a68",
+        "lines": 122,
+        "lfs_pointer": false,
+        "format": "markdown"
+      },
+      "bytes_status": "READ_VERIFIED_GIT_BLOB",
+      "source_type": "HISTORICAL_PUBLIC_REPORT",
+      "rights": "Read existing research report; underlying asset rights separate.",
+      "read_scope": "18–35, T4/T8",
+      "reading_observation": "투영 외곽 2px 허용 기준, P06 투명 UV 방향 검사를 읽음. 일부 UV lock/정확 texel, 교차 job 복원에 공백.",
+      "question_for_D04": "투영 외곽이 맞더라도 텍셀과 게임 런타임 동등성을 왜 판단할 수 없는가?"
+    },
+    {
+      "id": "INT-0/1",
+      "ref": "a3bb8b5a656972aa315c1a7c3bcf25753313ac6c",
+      "path": "project/integration/INT1_REPORT.md",
+      "blob": "dfe2776fdf23bae4ac7ac25f26ab816967d2b4f0",
+      "format_validation": {
+        "bytes": 5363,
+        "sha256": "22abd9c71f2bcff447c1cc0fea623215a85b80a6ed66533afde32a43b0c03a31",
+        "git_blob_sha1": "dfe2776fdf23bae4ac7ac25f26ab816967d2b4f0",
+        "lines": 58,
+        "lfs_pointer": false,
+        "format": "markdown"
+      },
+      "bytes_status": "READ_VERIFIED_GIT_BLOB",
+      "source_type": "HISTORICAL_PUBLIC_REPORT",
+      "rights": "Read existing research report; underlying asset rights separate.",
+      "read_scope": "5–12, 33–39",
+      "reading_observation": "3,167 연구 파일 목록에서 추출 원본 트리 제외. 39개 근거와 23개 의존은 목록, 9건의 재판정은 당시 미실행.",
+      "question_for_D04": "전체 분모를 재사용할 때 추출 자산 및 내용 검증 분모와 어떻게 분리하는가?"
+    }
+  ],
+  "format_dispositions": [
+    {
+      "id": "LEGACY-SQLITE",
+      "format": "SQLite / xz",
+      "status": "HISTORICAL_REPORT_ONLY",
+      "references": [
+        "1-4",
+        "1-5",
+        "RQ-001"
+      ],
+      "reason": "Actual bytes/schema/rows and restoration outside this first targeted reading; INT/RQ historical dispositions preserved."
+    },
+    {
+      "id": "MIXED-DB",
+      "format": "SQLite / checkpoint",
+      "status": "HOLD",
+      "references": [
+        "A03-MIXED-DB",
+        "A04"
+      ],
+      "reason": "Rights, bytes and full restore unverified."
+    },
+    {
+      "id": "SOURCE-ORIGINALS",
+      "format": "PNG / JAR / model JSON",
+      "status": "HOLD_FOR_PAYLOAD_OR_DEFERRED",
+      "references": [
+        "A03-RIGHTS",
+        "A03-TV-ORIGINAL",
+        "A04"
+      ],
+      "reason": "Report references are available; the batch does not require original asset bytes."
+    },
+    {
+      "id": "TRANSPORT",
+      "format": "ZIP / Releases / Drive",
+      "status": "HISTORICAL_METADATA_ONLY",
+      "references": [
+        "A03-PUBLIC-TRANSPORT",
+        "A03-DRIVE",
+        "A03-PRIVATE-RELEASE"
+      ],
+      "reason": "Use only for permitted item and destination with payload hash and restoration."
+    },
+    {
+      "id": "RQ-CSV-2",
+      "format": "CSV",
+      "status": "QUARANTINE_INHERITED",
+      "references": [
+        "RQ-001"
+      ],
+      "reason": "Original audit records two format failures. No automatic import."
+    }
+  ],
+  "cursor": {
+    "completed": [
+      "1-1",
+      "1-2",
+      "1-3",
+      "1-4",
+      "1-5",
+      "INT-2",
+      "INT-4",
+      "INT-5",
+      "RQ-001",
+      "TV-001",
+      "INT-0/1"
+    ],
+    "direct_reads_total_D02": 20,
+    "isolated": [
+      "RQ-CSV-2"
+    ],
+    "held": [
+      "MIXED-DB",
+      "SOURCE-ORIGINALS",
+      "TRANSPORT payload"
+    ],
+    "remaining": [
+      "unselected reports, DB and original formats outside the first scope",
+      "all global knowledge coverage"
+    ],
+    "next": "D03"
+  }
+}

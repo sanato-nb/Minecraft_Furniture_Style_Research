@@ -1,0 +1,271 @@
+{
+  "unit_id": "F04",
+  "status": "PARTIAL",
+  "executed": true,
+  "date_kst": "2026-12-07",
+  "input_head": "b95df9a1d0899d6c2e197f97d79d0afc37f36437",
+  "execution_head": "96f01e31b87075f8e6f59d0e44505e0a4c33dd61",
+  "scope": "Closure of V2 approved FURNITURE-01 pilot evidence, not full historic knowledge or production certification",
+  "pins": {
+    "unit": "739ae26ebdd0a2e1554fc6a83375935e184f50f6",
+    "preflight": "203203e083e2ebda0862ab12413e1d3b585e8cfe",
+    "code": "42675f51fbfe8f0a14cced56728b532ac577c13d",
+    "canonical_db": "b6111c21e6c48f37473ababc4135ac2e7b39e7f2",
+    "source_receipts": {
+      "results/F01/execution.json": "8f51d4eaf5a3e9b883372a6919523cee10ff6e0b",
+      "results/F02/execution.json": "845ba498ad019e093f72378a7ff3e23d821f635b",
+      "results/F03/execution.json": "4bc6e55a25edebd00a8198c6990de469830bcaa7",
+      "results/F01/gaps.json": "d7731c843773df8b83407cfd4ec0ced0ad524f7b"
+    }
+  },
+  "actions": {
+    "run": 47673104175,
+    "job": 146156590844,
+    "conclusion": "success",
+    "exit_status": 0,
+    "command": "python project/encyclopedia/v2/db/audit_f04.py"
+  },
+  "observed": {
+    "tests": {
+      "P01_pins": {
+        "receipt_and_unit_pins": 5,
+        "db_blob": "b6111c21e6c48f37473ababc4135ac2e7b39e7f2",
+        "sha256": "a71e0be767e2af643a6823f1582a17634f24fcf8bfa6ff35810ce01e41e5c6bd"
+      },
+      "P02_database": {
+        "records": 162,
+        "slots": 1664,
+        "field_claim": 1105,
+        "claims": 10,
+        "links": 88,
+        "directions": 176,
+        "pages": 15,
+        "cases": 7,
+        "integrity": [
+          [
+            "ok"
+          ]
+        ],
+        "fk_count": 0
+      },
+      "P03_states": {
+        "states": {
+          "KNOWN": 1070,
+          "UNKNOWN": 594
+        },
+        "invalid_states": 0,
+        "known_fraction": 0.6430288461538461
+      },
+      "P04_coverage": {
+        "approved_batch": [
+          162,
+          162
+        ],
+        "synthetic_rows": 0,
+        "global_knowledge": "UNMEASURED"
+      },
+      "P05_history": {
+        "lineage": [
+          "E05-FURNITURE-01-DICTIONARY-1",
+          "E04-FURNITURE-01-CATALOG-1",
+          "E03-FURNITURE-01-PILOT-1"
+        ],
+        "pages_by_revision": {
+          "E03-FURNITURE-01-PILOT-1": 3,
+          "E04-FURNITURE-01-CATALOG-1": 6,
+          "E05-FURNITURE-01-DICTIONARY-1": 15
+        }
+      },
+      "P06_model": {
+        "elements": 9,
+        "bounds": [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            15,
+            12,
+            15
+          ]
+        ],
+        "atlas": [
+          64,
+          64
+        ]
+      },
+      "P07_uv": {
+        "faces_1x1": 54,
+        "shared_texels": 0,
+        "unique_texels": 1144
+      },
+      "P08_contact": {
+        "contacts": 16,
+        "positive_overlap": 0
+      },
+      "P09_renders": {
+        "verified_png_hash_and_header": 6,
+        "scope": "not rerender or visual accuracy"
+      },
+      "P10_unchanged": {
+        "db_unchanged": true,
+        "tracked_changes": 0
+      }
+    },
+    "python": "3.12.16",
+    "sqlite": "3.46.1"
+  },
+  "prior_actions": [
+    {
+      "unit": "F01",
+      "run": 47665864024,
+      "job": 146133548309,
+      "conclusion": "success",
+      "disposition": "PARTIAL"
+    },
+    {
+      "unit": "F02",
+      "run": 47668597309,
+      "job": 146142192450,
+      "conclusion": "success",
+      "disposition": "PASS"
+    },
+    {
+      "unit": "F03",
+      "run": 47671871814,
+      "jobs": [
+        146152629098,
+        146152703087
+      ],
+      "conclusion": "success",
+      "disposition": "PARTIAL"
+    }
+  ],
+  "source_spot_check": {
+    "method": "Connector opened 4 fixed historical text/CSV files; blob IDs matched D03; read and compared relevant rows. Not fresh raw asset verification.",
+    "files": [
+      {
+        "id": "cases",
+        "blob": "aebf449326b1e015c91b40417dde6e3e2dddd4f3",
+        "observations": "S01/S02 10 elements, 46 faces, 46 density 1:1 each; V02 height 8; S13 height 2."
+      },
+      {
+        "id": "elements",
+        "blob": "d33bae64c9ea3d3e4a491b4e8f531af3a0d037d3",
+        "observations": "S01/S02 ten matched rows show identical sizes, Z translation -9."
+      },
+      {
+        "id": "measure",
+        "blob": "624bab732591721da098fef28966a148be34469c",
+        "observations": "16 units/block; axis-specific density calculation and rotation caveats."
+      },
+      {
+        "id": "compare",
+        "blob": "6c4964c64dc738fe89f859982c17308f2359e2b0",
+        "observations": "C02 state translation; C03 HC element 12 six faces swap PNG/RGBA with UV unchanged; C04 plate comparison scoped."
+      }
+    ]
+  },
+  "assessment": {
+    "data_integrity": "PASS",
+    "source_trace": "PASS for previously approved report scope with 4 source spot checks; no external semantic certification",
+    "knowledge_sufficiency": "PARTIAL",
+    "search": "PARTIAL",
+    "update_recovery": "PASS fixed synthetic scope only",
+    "generic_future_writer": "PARTIAL",
+    "prototype_technical": "PASS bounded",
+    "source_identity_style": "PARTIAL",
+    "editor_game_user": "HOLD",
+    "independent_review": "HOLD"
+  },
+  "independence": {
+    "separate_implementation": true,
+    "imports_prior_audits": false,
+    "same_assistant": true,
+    "external_or_blind": false,
+    "pr140_review_count_at_input": 0,
+    "limitation": "Does not meet independent comprehension and real-use verification; do not claim full PASS."
+  },
+  "dispositions": [
+    {
+      "id": "F04-G01",
+      "status": "PARTIAL",
+      "scope": "Existing approved knowledge sufficiency",
+      "evidence": "F01-G01–G04; C05 5 PASS/5 PARTIAL; F03 same result",
+      "resume": "D02–D05 scoped evidence synthesis and approval; migrate only approved derived additions; repeat original C05 criteria.",
+      "blocks": "Full knowledge sufficiency"
+    },
+    {
+      "id": "F04-G02",
+      "status": "PARTIAL",
+      "scope": "Search relevance and complete anchor presentation",
+      "evidence": "F01-G05; chair/offset 15 of 15 pages",
+      "resume": "Targeted ranking and anchor resolution improvement, with existing hits preserved and query regression tests.",
+      "blocks": "Full retrieval usability"
+    },
+    {
+      "id": "F04-G03",
+      "status": "PARTIAL",
+      "scope": "Generic registration and revision writer",
+      "evidence": "F02 fixed scratch SQL integration 11/11 plus 17 regression; original validator 35 unsupported structured subtypes",
+      "resume": "When actual approved new scope needs it, extend writer and subtype validation with fixed fixtures; no blanket certification.",
+      "blocks": "General future import guarantee; not existing approved batch"
+    },
+    {
+      "id": "F04-G04",
+      "status": "PARTIAL",
+      "scope": "PZ identity and Minecraft style",
+      "evidence": "F03 one Medium Table prototype, one source direction, qualitative review only",
+      "resume": "Obtain permitted additional views and comparable camera/scale; protect visible source features, distinguish trial dimensions; evaluate identity and style independently.",
+      "blocks": "Exact source reconstruction or design approval"
+    },
+    {
+      "id": "F04-G05",
+      "status": "HOLD",
+      "scope": "Blockbench editing and actual Minecraft application",
+      "evidence": "F03 EDIT/GAME HOLD; no actual round trip or game placement/registration",
+      "resume": "Actual editor import/edit/export and appropriate game test with authorized target/environment; record separately.",
+      "blocks": "Editor/game claims"
+    },
+    {
+      "id": "F04-G06",
+      "status": "HOLD",
+      "scope": "External independent comprehension/use and user design approval",
+      "evidence": "PR #140 reviews empty at input; prior and current assistant checks not external or blinded",
+      "resume": "Separate reviewer or valid blind task with fixed C05 questions and independent judgments; actual user design approval when required.",
+      "blocks": "Full F04 PASS"
+    },
+    {
+      "id": "F04-G07",
+      "status": "PARTIAL",
+      "scope": "Whole historical research coverage",
+      "evidence": "D03 first approved batch only; E06 8/12 chapter entries with published pages; global knowledge unmeasured",
+      "resume": "Inventory remaining sources by topic and rights, measure actual coverage, approve and integrate later batches.",
+      "blocks": "Whole encyclopedia completeness"
+    },
+    {
+      "id": "F04-G08",
+      "status": "HOLD",
+      "scope": "New production",
+      "evidence": "No VAN or H02 approval; V2-04 pending before affected new analysis",
+      "resume": "H01 actual resume candidate and preconditions, affected harness compatibility, rights and recovery, explicit production approval.",
+      "blocks": "H02/new production only; not G01 or H01 record work"
+    }
+  ],
+  "public_scope": {
+    "allowed": "Already approved derived FURNITURE-01 content with historical/UNKNOWN labels; authored F03 limited trial and scoped audit evidence on existing draft branch, under original rights/approval boundaries.",
+    "not_allowed": "Raw PNG/JAR/model payload, private original/mixed DB, private locations, canonical changes without approval, production reuse of trial, new VAN, H02, main merge."
+  },
+  "progress": {
+    "core_pass": 24,
+    "core_total": 29,
+    "partial": 3,
+    "core_not_started": 2,
+    "total_pass": 24,
+    "total": 33,
+    "global_knowledge_coverage": "UNMEASURED"
+  },
+  "next": "G01",
+  "next_note": "G01 recommended next in plan order for future research support; H01 eligible independently because F04 disposition exists and C05/D05 PASS. No production. H03 conditional handoff allowed after H01 disposition."
+}

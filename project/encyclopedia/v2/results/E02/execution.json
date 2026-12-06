@@ -1,0 +1,329 @@
+{
+  "unit_id": "E02",
+  "status": "PASS",
+  "verdict_scope": "First approved FURNITURE-01 batch; executable DB foundation, not universal future-field semantic certification.",
+  "date_kst": "2026-12-06",
+  "input_head": "cad2fd5df322e436c66e7faf60ad1d78f6ae5f7c",
+  "execution_head": "abdea5e7543f3ad4dd47c13406787614adfad14e",
+  "executed": true,
+  "unit_pin": "1eb9d217370a8b2c766750592064f9bc21ef0fc3",
+  "design_contract_pin": "1aad8bdf29c4aa78580715efdf2ec399d52283f2",
+  "code_pins": [
+    {
+      "path": "project/encyclopedia/v2/db/init_db.py",
+      "blob": "aa64d9c1322ea6e73632208371570ba46b1c7ddc",
+      "ref": "abdea5e7543f3ad4dd47c13406787614adfad14e"
+    },
+    {
+      "path": "project/encyclopedia/v2/db/validate.py",
+      "blob": "5d8fbb6eda363974de2dc41105bd192c695e6090",
+      "ref": "abdea5e7543f3ad4dd47c13406787614adfad14e"
+    },
+    {
+      "path": "project/encyclopedia/v2/db/writer.py",
+      "blob": "b142648ce0f645d9bf905361b4f92a07bc262c29",
+      "ref": "abdea5e7543f3ad4dd47c13406787614adfad14e"
+    },
+    {
+      "path": "project/encyclopedia/v2/db/query.py",
+      "blob": "3125a1a327e3b6da362bb33268c10ce7aaf3871b",
+      "ref": "abdea5e7543f3ad4dd47c13406787614adfad14e"
+    },
+    {
+      "path": "project/encyclopedia/v2/db/test_db.py",
+      "blob": "c49f9893601a257aea59747f7db7d83825579574",
+      "ref": "abdea5e7543f3ad4dd47c13406787614adfad14e"
+    },
+    {
+      "path": "project/encyclopedia/v2/results/E01/schema.sql",
+      "blob": "b362bf12fff3c8581ca1021c079abb9016890d01",
+      "ref": "abdea5e7543f3ad4dd47c13406787614adfad14e"
+    },
+    {
+      "path": "project/encyclopedia/v2/results/E01/field_mapping.json",
+      "blob": "0955b0ef0960ebd8be86a42d2ab65ae02ab8c64f",
+      "ref": "abdea5e7543f3ad4dd47c13406787614adfad14e"
+    },
+    {
+      "path": "project/encyclopedia/v2/results/D05/approved_set_FURNITURE-01.json",
+      "blob": "33539fa2f14357aae2f8fb5a0985e3a7258d4589",
+      "ref": "abdea5e7543f3ad4dd47c13406787614adfad14e"
+    },
+    {
+      "path": "project/encyclopedia/v2/results/D05/approval.json",
+      "blob": "6c71326f6ebbb79c6a2962681ee6608451f76097",
+      "ref": "abdea5e7543f3ad4dd47c13406787614adfad14e"
+    }
+  ],
+  "execution": {
+    "runner": "GitHub Actions ubuntu-latest Python 3.12",
+    "sqlite": "3.46.1",
+    "run": 47651811204,
+    "job": 146089345065,
+    "conclusion": "success",
+    "prior_runs": [
+      47651203727,
+      47651626696
+    ],
+    "tests": [
+      {
+        "id": "T01",
+        "name": "T01_empty_schema",
+        "verdict": "PASS",
+        "log": "2026-12-06T12:53:57.0710908Z test_T01_empty_schema (test_db.DatabaseTest.test_T01_empty_schema) ... ok"
+      },
+      {
+        "id": "T02",
+        "name": "T02_invalid_package",
+        "verdict": "PASS",
+        "log": "2026-12-06T12:53:57.2342922Z test_T02_invalid_package (test_db.DatabaseTest.test_T02_invalid_package) ... ok"
+      },
+      {
+        "id": "T03",
+        "name": "T03_sql_guards",
+        "verdict": "PASS",
+        "log": "2026-12-06T12:53:57.5141522Z test_T03_sql_guards (test_db.DatabaseTest.test_T03_sql_guards) ... ok"
+      },
+      {
+        "id": "T04",
+        "name": "T04_links",
+        "verdict": "PASS",
+        "log": "2026-12-06T12:53:57.6345243Z test_T04_links (test_db.DatabaseTest.test_T04_links) ... ok"
+      },
+      {
+        "id": "T05",
+        "name": "T05_revision",
+        "verdict": "PASS",
+        "log": "2026-12-06T12:53:57.8160905Z test_T05_revision (test_db.DatabaseTest.test_T05_revision) ... ok"
+      },
+      {
+        "id": "T06",
+        "name": "T06_backup_restore_idempotent",
+        "verdict": "PASS",
+        "log": "2026-12-06T12:53:58.0563686Z test_T06_backup_restore_idempotent (test_db.DatabaseTest.test_T06_backup_restore_idempotent) ... ok"
+      },
+      {
+        "id": "T07",
+        "name": "T07_search_denominator",
+        "verdict": "PASS",
+        "log": "2026-12-06T12:53:58.2768849Z test_T07_search_denominator (test_db.DatabaseTest.test_T07_search_denominator) ... ok"
+      },
+      {
+        "id": "T08",
+        "name": "T08_roundtrip",
+        "verdict": "PASS",
+        "log": "2026-12-06T12:53:58.4152251Z test_T08_roundtrip (test_db.DatabaseTest.test_T08_roundtrip) ... ok"
+      },
+      {
+        "id": "T09",
+        "name": "T09_roles",
+        "verdict": "PASS",
+        "log": "2026-12-06T12:53:58.5266304Z test_T09_roles (test_db.DatabaseTest.test_T09_roles) ... ok"
+      },
+      {
+        "id": "T10",
+        "name": "T10_approval_and_structured",
+        "verdict": "PASS",
+        "log": "2026-12-06T12:53:58.5887302Z test_T10_approval_and_structured (test_db.DatabaseTest.test_T10_approval_and_structured) ... ok"
+      },
+      {
+        "id": "T11",
+        "name": "T11_direct_sql_draft_guards_and_page",
+        "verdict": "PASS",
+        "log": "2026-12-06T12:53:58.7376056Z test_T11_direct_sql_draft_guards_and_page (test_db.DatabaseTest.test_T11_direct_sql_draft_guards_and_page) ... ok"
+      },
+      {
+        "id": "T12",
+        "name": "T12_logical_type_shapes",
+        "verdict": "PASS",
+        "log": "2026-12-06T12:53:58.7853318Z test_T12_logical_type_shapes (test_db.DatabaseTest.test_T12_logical_type_shapes) ... ok"
+      }
+    ],
+    "roundtrip": {
+      "counts": {
+        "KNOWN": 1070,
+        "UNKNOWN": 594
+      },
+      "fingerprint": "83e5b2207d5572b7031513c3ec0d92909fa1572ddfd4d728b7e170ec3381366a",
+      "links": 88,
+      "records": 162,
+      "required_gaps": [
+        {
+          "field": "geometry.frame_origin",
+          "id": "frame",
+          "predicate": true,
+          "reason": "Original pivot and placement origin not checked"
+        },
+        {
+          "field": "state.registered_state_status",
+          "id": "s01",
+          "predicate": true,
+          "reason": "Static selected report; registry not read"
+        },
+        {
+          "field": "state.registered_state_status",
+          "id": "s02",
+          "predicate": true,
+          "reason": "Static selected report; registry not read"
+        }
+      ],
+      "slots": 1664
+    },
+    "log_summary": [
+      "2026-12-06T12:53:58.7854843Z Ran 12 tests in 1.796s",
+      "2026-12-06T12:53:58.8789410Z EMPTY_DB 3.46.1 342",
+      "2026-12-06T12:53:58.8978764Z E02_EMPTY_SHA256 24b1461b9a98d2d637433c467dda4c0df0ff8bb50dc00dbe34c006db5adb8ec6"
+    ]
+  },
+  "canonical": {
+    "path": "project/encyclopedia/v2/data/encyclopedia.sqlite",
+    "git_blob_sha1": "6af0d0d803d1f7b381d4d08abd82f150b264d514",
+    "size_bytes": 454656,
+    "sha256": "24b1461b9a98d2d637433c467dda4c0df0ff8bb50dc00dbe34c006db5adb8ec6",
+    "artifact_downloaded": 15988895401,
+    "artifact_latest": 15988284019,
+    "local_recheck": {
+      "integrity_check": "ok",
+      "foreign_key_check": [],
+      "sqlite": "3.46.1",
+      "schema_catalog": 1,
+      "field_def": 342,
+      "template_def": 36,
+      "link_rule": 25,
+      "page_kind": 23,
+      "record": 0,
+      "revision": 0,
+      "publication": 0,
+      "approval": 0,
+      "field_slot": 0
+    },
+    "comparison": "Original artifact extracted in local container; SHA256 and Git blob SHA1 computed. Second run base64 bytes created Git blob with matching SHA1. Final run regenerated same SHA256; exact blob located at canonical path via tree metadata. No raw assets."
+  },
+  "acceptance_comparison": {
+    "method": "Direct E02 unit and E01 fixture contract compared to actual job log and verified binary. Same-assistant review, not independent external audit.",
+    "items": [
+      [
+        "registration/query",
+        "T01,T04,T07,T08,T11",
+        "Actual scratch writes, reads and page fixture; no canonical research rows"
+      ],
+      [
+        "revision",
+        "T05,T11",
+        "Two sealed revisions/current pointer; historical parent fixture"
+      ],
+      [
+        "FK/duplicates",
+        "T03,T04,T11",
+        "Direct SQL rejection, typed link inverse, duplicate rollback"
+      ],
+      [
+        "rollback/idempotency/restore",
+        "T06",
+        "Actual SQLite backup and restore with logical fingerprint and integrity checks"
+      ],
+      [
+        "approved subset/rights",
+        "T02,T07,T10,T11",
+        "One dependency-closed scratch subset; 161 not attempted; malformed or changed input rejected; actual canonical subset E03"
+      ],
+      [
+        "field types",
+        "T08,T10,T12",
+        "24 base shape fixtures, 1664 slots; 5 structured subtypes validated for first batch, future known subtype fails closed"
+      ],
+      [
+        "new category/role",
+        "T09,T11",
+        "Representability + actual alternate allowed role, unsupported role rejected"
+      ],
+      [
+        "reproducibility",
+        "T01-T12",
+        "Exact code/schema/approved manifest pins, job logs, empty binary hash"
+      ]
+    ]
+  },
+  "remaining": {
+    "required_unknowns": [
+      {
+        "field": "geometry.frame_origin",
+        "id": "frame",
+        "predicate": true,
+        "reason": "Original pivot and placement origin not checked"
+      },
+      {
+        "field": "state.registered_state_status",
+        "id": "s01",
+        "predicate": true,
+        "reason": "Static selected report; registry not read"
+      },
+      {
+        "field": "state.registered_state_status",
+        "id": "s02",
+        "predicate": true,
+        "reason": "Static selected report; registry not read"
+      }
+    ],
+    "structured_enabled": [
+      "geometry.axis_convention",
+      "geometry.unit_scale",
+      "state.properties",
+      "method.application_parameters",
+      "reference.resolution_context"
+    ],
+    "structured_future_hold": [
+      "environment.resource_configuration",
+      "environment.tool_versions",
+      "format.display_transforms",
+      "format.rotation_support",
+      "observation.camera_frame",
+      "observation.scale_basis",
+      "observation.occlusion",
+      "observation.map_context",
+      "geometry.rotation_raw",
+      "part.protected_scope",
+      "connection.contact_geometry",
+      "material.palette",
+      "material.contrast",
+      "material.pattern_direction",
+      "material.pattern_scale",
+      "texture.alpha_counts",
+      "texture.frame_timing",
+      "uv.uv_declared",
+      "uv.uv_resolved",
+      "uv.uv_space",
+      "uv.surface_dimensions",
+      "uv.sample_pixel_region",
+      "uv.density_axes",
+      "uv.pattern_continuity",
+      "state.condition_raw",
+      "state.state_rotation",
+      "placement.support_faces",
+      "placement.world_context",
+      "function.declared_parameters",
+      "function.observed_behavior",
+      "style.comparison_basis",
+      "style.symmetry_observation",
+      "render.render_settings",
+      "validation.disposition_counts",
+      "performance.scenario"
+    ],
+    "scope": "Future structured values (35 field-specific subtypes) blocked until versioned semantic validator; unimplemented rule rejected, unresolved prerequisites recorded, not promotion. No general-purpose production writer; exact first package scratch writer intentionally restricted to noncanonical path. E03 must authenticate input/source anchor pins, select dependency-closed V02/AF scope, implement real canonical destination gate and use actual migration dispositions; do not interpret scratch publication as canonical.",
+    "not_executed": [
+      "Actual canonical import",
+      "C05 production question retrial",
+      "full page content construction",
+      "Blockbench/current game/user validation",
+      "external independent audit",
+      "global historical coverage"
+    ]
+  },
+  "migration": {
+    "approved_records": 162,
+    "canonical_records": 0,
+    "approved_set_blob": "33539fa2f14357aae2f8fb5a0985e3a7258d4589",
+    "actual_import": "NOT_ATTEMPTED"
+  },
+  "next": "E03"
+}

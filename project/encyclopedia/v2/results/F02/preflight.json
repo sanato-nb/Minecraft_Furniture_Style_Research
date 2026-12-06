@@ -1,0 +1,192 @@
+{
+  "unit_id": "F02",
+  "kind": "SYNTHETIC_SCRATCH_ONLY",
+  "input_head": "4b9d7f3971983b072482e13f54c0f4f8779857cb",
+  "db_blob": "b6111c21e6c48f37473ababc4135ac2e7b39e7f2",
+  "db_sha256": "a71e0be767e2af643a6823f1582a17634f24fcf8bfa6ff35810ce01e41e5c6bd",
+  "parent": "E05-FURNITURE-01-DICTIONARY-1",
+  "revision_ids": [
+    "F02-SCRATCH-1",
+    "F02-SCRATCH-2"
+  ],
+  "approval": "F02-SYNTHETIC-NONPRODUCTION",
+  "page": "fixture:f02:method",
+  "anchor": "F02-SYNTHETIC-EVIDENCE",
+  "claim": "F02-claim",
+  "original_title": "상태별 요소 이동",
+  "revised_title": "F02 SYNTHETIC revised offset title",
+  "records": [
+    {
+      "id": "F02-claim",
+      "template": "claim",
+      "role": "claim-rights-record",
+      "subject": "F02-method",
+      "known": {
+        "evidence.claim_id": "F02-claim",
+        "evidence.subject_field_ref": "F02-method",
+        "evidence.evidence_kind": "SOURCE",
+        "evidence.evidence_refs": [
+          "F02-SYNTHETIC-EVIDENCE"
+        ],
+        "evidence.actor": "F02 synthetic test",
+        "evidence.applicable_scope": "scratch fixture only; not research",
+        "evidence.certainty": "BOUNDED_DRAFT",
+        "evidence.historical_status": "SYNTHETIC",
+        "evidence.value_status": "KNOWN"
+      }
+    },
+    {
+      "id": "F02-method",
+      "template": "method",
+      "role": "method",
+      "subject": "F02-method",
+      "known": {
+        "method.method_id": "F02-method",
+        "method.title": "F02 SYNTHETIC test technique",
+        "method.principle": "Fixture-only technique; no design inference",
+        "method.steps": [
+          {
+            "step_id": "1",
+            "action": "test registration",
+            "input_refs": [],
+            "expected_output": "fixture only",
+            "conditions": [],
+            "check_refs": [
+              "F02-claim"
+            ]
+          }
+        ],
+        "method.prerequisites": [
+          {
+            "condition": "scratch only",
+            "scope": "F02",
+            "claim_refs": [
+              "F02-claim"
+            ],
+            "status": "BOUNDED",
+            "reason": "synthetic"
+          }
+        ],
+        "method.applicability": [
+          {
+            "condition": "scratch only",
+            "scope": "F02",
+            "claim_refs": [
+              "F02-claim"
+            ],
+            "status": "BOUNDED",
+            "reason": "synthetic"
+          }
+        ],
+        "method.limitations": [
+          {
+            "condition": "not real knowledge",
+            "scope": "F02",
+            "claim_refs": [
+              "F02-claim"
+            ],
+            "status": "BOUNDED",
+            "reason": "synthetic"
+          }
+        ],
+        "method.knowledge_status": "CANDIDATE"
+      },
+      "na": [
+        "method.alternative_refs"
+      ]
+    },
+    {
+      "id": "F02-variant",
+      "template": "furniture",
+      "role": "mod-variant",
+      "subject": "af-chair",
+      "known": {
+        "assembly.furniture_id": "F02-variant",
+        "assembly.variant_id": "F02-variant",
+        "assembly.base_furniture_ref": "af-chair",
+        "assembly.association_status": "INFERRED"
+      }
+    },
+    {
+      "id": "F02-application",
+      "template": "method-application",
+      "role": "method-application",
+      "subject": "F02-variant",
+      "known": {
+        "method.application_id": "F02-application",
+        "method.subject_ref": "F02-variant",
+        "method.application_method_ref": "F02-method",
+        "method.application_parameters": {
+          "delta": [
+            0,
+            0,
+            0
+          ],
+          "unit": "model_unit"
+        },
+        "method.tradeoff": "synthetic only"
+      }
+    }
+  ],
+  "links": [
+    [
+      "catalog_has_variant",
+      "af-chair",
+      "F02-variant",
+      "mod-furniture",
+      "mod-variant",
+      "variant_of"
+    ],
+    [
+      "uses_method",
+      "F02-application",
+      "F02-method",
+      "method-application",
+      "method",
+      "method_applications"
+    ],
+    [
+      "method_on_subject",
+      "F02-application",
+      "F02-variant",
+      "method-application",
+      "mod-variant",
+      "subject_method_applications"
+    ]
+  ],
+  "expected": {
+    "records": 166,
+    "slots": 1705,
+    "known": 1096,
+    "unknown": 608,
+    "na": 1,
+    "links": 91,
+    "directions": 182,
+    "pages": 16,
+    "coverage": [
+      166,
+      166,
+      1
+    ],
+    "real_migration": [
+      162,
+      162,
+      1
+    ]
+  },
+  "tests": [
+    "T01_baseline",
+    "T02_registration",
+    "T03_idempotence",
+    "T04_revision_history",
+    "T05_new_method_variant_links",
+    "T06_states",
+    "T07_denominators",
+    "T08_atomic_failure",
+    "T09_invalid_tamper",
+    "T10_backup_restore",
+    "T11_reader_export"
+  ],
+  "command": "python project/encyclopedia/v2/db/audit_f02.py",
+  "limits": "Synthetic scratch SQL update path only; no new production writer authorization, no canonical migration, no research claims or external audit."
+}

@@ -1,0 +1,60 @@
+name: Encyclopedia V2 E05 dictionary
+on:
+  push:
+    branches: [work/enc-encyclopedia-20261206]
+    paths:
+      - 'project/encyclopedia/v2/db/build_dictionary.py'
+      - 'project/encyclopedia/v2/results/E05/dictionary_plan.json'
+      - '.github/workflows/encyclopedia-v2-e05.yml'
+permissions:
+  contents: read
+jobs:
+  dictionary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Regression
+        run: python -m unittest discover -s project/encyclopedia/v2/db -p 'test_*.py' -v
+      - name: Resolve historical refs
+        run: |
+          python - <<'PY'
+          import json,subprocess,pathlib
+          root=pathlib.Path('project/encyclopedia/v2/results')
+          p=json.load(open(root/'E03/pilot_plan.json'))
+          refs={x['ref'] for k in ('input_pins','source_pins','external_pins') for x in p[k]}
+          for f in ('E04/batch_plan.json','E05/dictionary_plan.json'):
+              refs.update(x['ref'] for x in json.load(open(root/f))['extra_pins'])
+          for ref in sorted(refs):
+              if subprocess.run(['git','cat-file','-e',ref+'^{commit}']).returncode:
+                  subprocess.check_call(['git','fetch','--no-tags','origin',ref])
+          PY
+      - name: Execute same-approval dictionary revision and restore
+        run: python project/encyclopedia/v2/db/build_dictionary.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: e05-dictionary-output
+          path: |
+            project/encyclopedia/v2/data/encyclopedia.sqlite
+            project/encyclopedia/v2/data/views/dictionary.*
+            project/encyclopedia/v2/results/E05/execution.json
+          retention-days: 14
+      - name: Exact outputs for Git transfer
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,base64
+          root=pathlib.Path('project/encyclopedia/v2')
+          for p in (root/'data/encyclopedia.sqlite',root/'data/views/dictionary.md',root/'data/views/dictionary.json',root/'results/E05/execution.json'):
+              b=p.read_bytes()
+              gitblob=hashlib.sha1(('blob '+str(len(b))+chr(0)).encode()+b).hexdigest()
+              print('E05_FILE_BEGIN '+str(p)+' '+hashlib.sha256(b).hexdigest()+' '+str(len(b))+' '+gitblob,flush=True)
+              x=base64.b64encode(b).decode()
+              for i in range(0,len(x),4096):print('E05_B64 '+x[i:i+4096])
+              print('E05_FILE_END',flush=True)
+          PY

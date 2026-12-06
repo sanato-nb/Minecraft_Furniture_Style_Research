@@ -1,0 +1,17 @@
+{
+  "unit": "F03",
+  "prior_run": 47671383353,
+  "prior_job": 146151164636,
+  "prior_render_step": "PASS: Blender 4.0.2 saved six PNG files",
+  "prior_postcheck": "FAIL: alpha extrema assertion at stdin line 11, actual values not logged; no artifact preserved",
+  "new_diagnostic": "Retain exact alpha=255 indicator per view; record actual extrema, bbox, >=250 alpha interior count and distinct interior RGB; require transparent background, maximum >=250, >100 near-opaque pixels and >1 color; retain images even on failure. This checks nonempty textured output only, not geometric, UV orientation, visual style, game or editor equivalence.",
+  "criterion_change": "Exact alpha maximum 255 was an implementation detail of PNG postcheck, not F03 design criterion. Separately record it rather than silently claiming it passed.",
+  "no_changes": [
+    "model geometry",
+    "texture generation",
+    "UV checks",
+    "locked decisions",
+    "six render directions",
+    "canonical SQLite"
+  ]
+}

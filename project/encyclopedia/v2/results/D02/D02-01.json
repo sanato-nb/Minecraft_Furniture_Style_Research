@@ -1,0 +1,450 @@
+{
+  "unit_id": "D02",
+  "batch_id": "D02-01-FURNITURE-GEOMETRY-UV",
+  "batch_status": "PASS",
+  "unit_status": "RUNNING",
+  "input_head": "63a2c5b2464324414efe676b9532176e20878e46",
+  "date_kst": "2026-12-06",
+  "input_pins": {
+    "D02_unit": "118ef134443dbaeb32fc0aebf0da3c7cab236154",
+    "D01_commit": "863b9f75ab2025566b76d58d088555c4941681dd",
+    "C05_lock": "f10257e371731333a1391cf8dbfcc633167c30d3",
+    "C05_overlay": "67a32a4bda63c7715f8e4e9ddbe04b66063ea157"
+  },
+  "scope": "C05가 사용한 기존 공개 근거와 B02 파생 원장. D02 실제 판독 작업이며 D03 범위 고정 또는 D05 승인으로 사용 금지.",
+  "approval_ref": "A01 activation + user D-stage instruction + A03 pinned reports disposition",
+  "environment": {
+    "retrieval": "GitHub connector fetch_file UTF-8 at exact commit",
+    "validation": "Python 3.12.16",
+    "code": "inspect_sources.py",
+    "config": {
+      "csv_strict": true,
+      "encoding": "UTF-8",
+      "selected_csv_keys": {
+        "cases": [
+          "V02",
+          "S01",
+          "S02"
+        ],
+        "apps": [
+          "V02",
+          "S01",
+          "S02"
+        ],
+        "elements": [
+          "V02",
+          "S01",
+          "S02"
+        ],
+        "compare": [
+          "C02",
+          "C03",
+          "C04"
+        ],
+        "uv": [
+          "S01",
+          "S02"
+        ]
+      }
+    }
+  },
+  "receipts": [
+    {
+      "id": "cases",
+      "path": "research/furniture_mods/phase_1-5/B/CASES.csv",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "bytes_status": "READ_VERIFIED_GIT_BLOB",
+      "source_type": "PUBLIC_RESEARCH_EVIDENCE",
+      "rights": "Existing report/derived research reading. Underlying restricted asset rights not inferred.",
+      "format_validation": {
+        "bytes": 9010,
+        "sha256": "577758fa338906af64e62405232b858243fa608008fe87df57116ab0a5a796e8",
+        "git_blob_sha1": "aebf449326b1e015c91b40417dde6e3e2dddd4f3",
+        "lines": 63,
+        "lfs_pointer": false,
+        "format": "csv",
+        "schema": [
+          "case",
+          "cohort",
+          "minecraft",
+          "category",
+          "block",
+          "applications",
+          "elements",
+          "faces",
+          "bbox",
+          "span_blocks",
+          "zero_thickness_elements",
+          "min_positive_local_thickness_blocks",
+          "default_uv_faces",
+          "explicit_uv_faces",
+          "uvlock_declared_faces",
+          "status_counts",
+          "faces_measured",
+          "faces_with_first_frame_alpha_zero",
+          "faces_with_first_frame_alpha_partial",
+          "density_axis_median",
+          "faces_at_density_1x1"
+        ],
+        "rows": 62,
+        "width_error_lines": [],
+        "selected_lines": {
+          "V02": [
+            3
+          ],
+          "S01": [
+            17
+          ],
+          "S02": [
+            18
+          ]
+        }
+      },
+      "read_scope": "V02·S01·S02, CSV 3/17/18행",
+      "reading_observation": "세 사례의 모델 적용 수·요소/면 수·합성 경계·두께·밀도 열을 확인. 두 의자 상태는 점유 경계 위치와 상대 폭/깊이 구분에 적합.",
+      "question_for_D04": "판재 두께의 바닐라 기준과 의자 상태 전환에서 유지되는 치수는 무엇인가?"
+    },
+    {
+      "id": "apps",
+      "path": "research/furniture_mods/phase_1-5/B/APPLICATIONS.csv",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "bytes_status": "READ_VERIFIED_GIT_BLOB",
+      "source_type": "PUBLIC_RESEARCH_EVIDENCE",
+      "rights": "Existing report/derived research reading. Underlying restricted asset rights not inferred.",
+      "format_validation": {
+        "bytes": 42187,
+        "sha256": "da2a2c907dfe1fde0a9c5118feaa74efcdb1f91e33533147c9e6c237cb72581e",
+        "git_blob_sha1": "56e6f4c21c50714b97079ec61f7219bea845f179",
+        "lines": 75,
+        "lfs_pointer": false,
+        "format": "csv",
+        "schema": [
+          "case",
+          "cohort",
+          "minecraft",
+          "category",
+          "block",
+          "state",
+          "rule_index",
+          "option_index",
+          "model",
+          "provider",
+          "x",
+          "y",
+          "uvlock",
+          "weight",
+          "geometry_status",
+          "state_path",
+          "state_sha",
+          "model_path",
+          "model_sha",
+          "provider_path",
+          "provider_sha",
+          "model_hash_kind",
+          "elements",
+          "faces",
+          "zero_thickness_elements",
+          "assembly_bbox",
+          "span_blocks"
+        ],
+        "rows": 74,
+        "width_error_lines": [],
+        "selected_lines": {
+          "V02": [
+            3
+          ],
+          "S01": [
+            24
+          ],
+          "S02": [
+            25
+          ]
+        }
+      },
+      "read_scope": "V02·S01·S02, CSV 3/24–25행",
+      "reading_observation": "상태 표현·규칙/옵션과 model/provider 경로·해시 열 확인. S01/S02 상태 원장은 동일 digest를 참조하고 적용 모델 키는 다르다.",
+      "question_for_D04": "같은 상태 파일을 근거로 두 상태와 각 모델 적용을 어떻게 따로 기록하는가?"
+    },
+    {
+      "id": "elements",
+      "path": "research/furniture_mods/phase_1-5/B/ELEMENTS.csv",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "bytes_status": "READ_VERIFIED_GIT_BLOB",
+      "source_type": "PUBLIC_RESEARCH_EVIDENCE",
+      "rights": "Existing report/derived research reading. Underlying restricted asset rights not inferred.",
+      "format_validation": {
+        "bytes": 15082,
+        "sha256": "aa4dc284d948912c7a991deb52261244cc2008668695625e2c2e22d3be9b25c2",
+        "git_blob_sha1": "d33bae64c9ea3d3e4a491b4e8f531af3a0d037d3",
+        "lines": 391,
+        "lfs_pointer": false,
+        "format": "csv",
+        "schema": [
+          "case",
+          "rule_index",
+          "option_index",
+          "element_index",
+          "local_size",
+          "zero_axes",
+          "assembly_bbox",
+          "faces"
+        ],
+        "rows": 390,
+        "width_error_lines": [],
+        "selected_lines": {
+          "V02": [
+            4
+          ],
+          "S01": [
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66
+          ],
+          "S02": [
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76
+          ]
+        }
+      },
+      "read_scope": "CSV 4/57–76행",
+      "reading_observation": "요소 인덱스, 로컬 크기, 합성 경계와 면 수가 같은 키에 있다. 조립값을 Blockbench 원시 element 선언과 구분해야 한다.",
+      "question_for_D04": "같은 요소 인덱스의 두 경계 최소/최대점을 비교하면 균일 이동인가?"
+    },
+    {
+      "id": "measure",
+      "path": "research/furniture_mods/phase_1-5/B/REPORT.md",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "bytes_status": "READ_VERIFIED_GIT_BLOB",
+      "source_type": "PUBLIC_RESEARCH_EVIDENCE",
+      "rights": "Existing report/derived research reading. Underlying restricted asset rights not inferred.",
+      "format_validation": {
+        "bytes": 3172,
+        "sha256": "1e3dd9a260e6acbe7349aabc108788b6c1d26e7cd6164798cdbc20f3f1053b9c",
+        "git_blob_sha1": "624bab732591721da098fef28966a148be34469c",
+        "lines": 37,
+        "lfs_pointer": false,
+        "format": "markdown"
+      },
+      "read_scope": "공통 단위·비교 예시·산출물 절",
+      "reading_observation": "축별 밀도는 프레임 화소 폭/높이와 로컬 면 길이를 대응시킨다. 90°·270° 면 회전에는 두 축 교환이 기록돼 있다.",
+      "question_for_D04": "화소와 프로젝트 UV의 단위 변환은 어디까지 재현 가능하며 게임 아틀라스 한계는 무엇인가?"
+    },
+    {
+      "id": "compare",
+      "path": "research/furniture_mods/phase_1-5/C/CROSS_CATEGORY_FINDINGS.csv",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "bytes_status": "READ_VERIFIED_GIT_BLOB",
+      "source_type": "PUBLIC_RESEARCH_EVIDENCE",
+      "rights": "Existing report/derived research reading. Underlying restricted asset rights not inferred.",
+      "format_validation": {
+        "bytes": 15584,
+        "sha256": "1d2100d502d424bc8414594303221dd30eae4ff01bbd0f873d48abd430e287ab",
+        "git_blob_sha1": "6c4964c64dc738fe89f859982c17308f2359e2b0",
+        "lines": 22,
+        "lfs_pointer": false,
+        "format": "csv",
+        "schema": [
+          "finding_id",
+          "category",
+          "classification",
+          "axis",
+          "cases",
+          "cohorts",
+          "measurement",
+          "observation",
+          "scope_limit"
+        ],
+        "rows": 21,
+        "width_error_lines": [],
+        "selected_lines": {
+          "C02": [
+            3
+          ],
+          "C03": [
+            4
+          ],
+          "C04": [
+            5
+          ]
+        }
+      },
+      "read_scope": "C02/C03/C04, CSV 3–5행",
+      "reading_observation": "AF의 상태별 형상 이동, HC 쿠션 면의 변경, 판재 비교가 서로 다른 분류와 제한에 배정된다.",
+      "question_for_D04": "이동·재질 교체·판재 외형 유사를 하나의 제작 규칙으로 일반화하면 무엇을 놓치는가?"
+    },
+    {
+      "id": "cross",
+      "path": "research/furniture_mods/phase_1-5/C/REPORT.md",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "bytes_status": "READ_VERIFIED_GIT_BLOB",
+      "source_type": "PUBLIC_RESEARCH_EVIDENCE",
+      "rights": "Existing report/derived research reading. Underlying restricted asset rights not inferred.",
+      "format_validation": {
+        "bytes": 4592,
+        "sha256": "3863994d906b021c27debef846fbc299a06e7f57c554e42e723b2245f8a80e26",
+        "git_blob_sha1": "70d8dc45834c8120079149b4e6ed90eb37913357",
+        "lines": 38,
+        "lfs_pointer": false,
+        "format": "markdown"
+      },
+      "read_scope": "유형별 핵심 판정과 서명 비교 절",
+      "reading_observation": "로컬 요소 번호를 보존하는 비교와 재배열에서 사용하는 다중집합 비교를 구분한다. 정적 출처는 조명·가림·충돌을 확정하지 않는다.",
+      "question_for_D04": "기법을 독립 항목으로 만들 때 어느 비교 규칙과 실패 조건을 함께 적어야 하는가?"
+    },
+    {
+      "id": "runtime",
+      "path": "research/furniture_mods/phase_1-5/runtime_followup/REPORT.md",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "bytes_status": "READ_VERIFIED_GIT_BLOB",
+      "source_type": "PUBLIC_RESEARCH_EVIDENCE",
+      "rights": "Existing report/derived research reading. Underlying restricted asset rights not inferred.",
+      "format_validation": {
+        "bytes": 8778,
+        "sha256": "2dc29a593ae2c2aa9abbc02d07768bd4aa3cf36482875cf22b771d897b3d57e9",
+        "git_blob_sha1": "e52be567bd08324e4d9e0dcf893e3e59a5b970af",
+        "lines": 56,
+        "lfs_pointer": false,
+        "format": "markdown"
+      },
+      "read_scope": "재현 자료·엔진 확인의 범위·R10 절",
+      "reading_observation": "고정 소스 AF 4.0.3과 게임 배포 4.0.2의 구조 비교 및 실제 실행 버전 구분을 확인. 대표 의자의 tuck 조작 조건은 별도 필요.",
+      "question_for_D04": "상태 형상 변경의 정적 근거를 재현 절차 또는 게임 동작으로 확장할 수 있는가?"
+    },
+    {
+      "id": "uv",
+      "path": "research/furniture_mods/phase_1-4/entry04/1-5_TEXTURE_UV_HANDOFF.csv",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "bytes_status": "READ_VERIFIED_GIT_BLOB",
+      "source_type": "PUBLIC_RESEARCH_EVIDENCE",
+      "rights": "Existing report/derived research reading. Underlying restricted asset rights not inferred.",
+      "format_validation": {
+        "bytes": 12327,
+        "sha256": "985a546916e20d1fec87e0854376aceff46365c91c4d75fbeb91ff12f14c3353",
+        "git_blob_sha1": "b80e2fc0bbae365a3cfe90e9acbdf23333b88501",
+        "lines": 53,
+        "lfs_pointer": false,
+        "format": "csv",
+        "schema": [
+          "case",
+          "rule_index",
+          "option_index",
+          "category",
+          "mod",
+          "state_id",
+          "state_sha",
+          "model_key",
+          "model_sha",
+          "provider_key",
+          "provider_sha",
+          "x",
+          "y",
+          "uvlock",
+          "face_instances",
+          "static_faces",
+          "animated_faces",
+          "zero_uv_faces",
+          "distinct_texture_ids",
+          "sampled_vanilla_faces"
+        ],
+        "rows": 52,
+        "width_error_lines": [],
+        "selected_lines": {
+          "S01": [
+            2
+          ],
+          "S02": [
+            3
+          ]
+        }
+      },
+      "read_scope": "S01/S02 및 열 정의, CSV 1–3행",
+      "reading_observation": "face_instances/static_faces/animated_faces/zero_uv_faces와 texture ID 수가 상태 적용 키별로 있다. 개별 UV 사각형은 이 집계에 없다.",
+      "question_for_D04": "면 개수와 텍스처 종류 수의 동일성만으로 UV 또는 픽셀 일치까지 주장할 수 있는가?"
+    },
+    {
+      "id": "experience",
+      "path": "project/encyclopedia/v2/results/B02/experience_requirements.json",
+      "ref": "677a327895ae2cc325b95e212a374dc24a89c561",
+      "bytes_status": "READ_VERIFIED_GIT_BLOB",
+      "source_type": "B02_DERIVED_LEDGER",
+      "rights": "Existing report/derived research reading. Underlying restricted asset rights not inferred.",
+      "format_validation": {
+        "bytes": 17632,
+        "sha256": "3b5dc14ab824b3dd3c4465a56958b1d41575002eff48c1cbf57d259cff08c677",
+        "git_blob_sha1": "02440c961a1dc982db553291df40a27e8d2aa228",
+        "lines": 288,
+        "lfs_pointer": false,
+        "format": "json",
+        "keys": [
+          "unit_id",
+          "status",
+          "executed",
+          "date_kst",
+          "input_head",
+          "scope",
+          "source",
+          "b01_pin",
+          "reported_inventory",
+          "knowledge_requirements",
+          "workflow",
+          "priorities",
+          "limitations",
+          "checks",
+          "next"
+        ],
+        "array_counts": {
+          "knowledge_requirements": 12,
+          "workflow": 8,
+          "limitations": 4
+        }
+      },
+      "read_scope": "B02-K02/03/04/06/07/09/11, source/limitations",
+      "reading_observation": "조립 anchor·점유·pivot의 분리, 접합과 시각 검수, UV 밀도와 패턴 크기 분리 등 판독 대상 메모를 확인. 원문 SHA와 위치는 B02의 실제 원문 판독 영수증을 재사용.",
+      "question_for_D04": "원본 PZ 치수가 없을 때 제작 제안과 측정값을 구분하고 어느 값에 근거 있는 빈칸을 남기는가?"
+    }
+  ],
+  "original_report": {
+    "disposition": "INHERIT_VERIFIED_READ_RECEIPT_B02",
+    "sha256": "984e7f8e829a9b016711f6d3f228c87dfa4d9c4a3b6f0a18c0b21a9e7d896cb7",
+    "lines": 945,
+    "note": "B02 directly read original and calculated raw SHA. This batch directly read the pinned derivative only."
+  },
+  "cursor": {
+    "completed": [
+      "cases",
+      "apps",
+      "elements",
+      "measure",
+      "compare",
+      "cross",
+      "runtime",
+      "uv",
+      "experience"
+    ],
+    "isolated": [],
+    "held": [
+      "original assets/byte restoration",
+      "literal state declarations not inspected"
+    ],
+    "remaining": [
+      "D02-02-HISTORICAL-EVIDENCE",
+      "other approved topics after scoped selection"
+    ],
+    "next": "D02-02-HISTORICAL-EVIDENCE"
+  }
+}

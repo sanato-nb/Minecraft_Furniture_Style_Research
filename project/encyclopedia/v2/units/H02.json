@@ -1,0 +1,19 @@
+{
+  "id": "H02",
+  "name": "별도 승인된 VAN 실행 및 반영",
+  "v1_ids": [
+    "ENC-12-G",
+    "ENC-12-H"
+  ],
+  "requires_pass": [
+    "H01"
+  ],
+  "requires_disposition": [],
+  "inputs": "실제 유효한 사용자 생산 승인·권리·checkpoint·필수 검증",
+  "output": "results/H02/",
+  "deliverable": "실제 승인 배치 결과와 백과사전 반영 증거",
+  "acceptance": "정확한 기존 범위·입력 pin·실행/검증 결과·DB 연결; 생산 미실행은 HOLD",
+  "local_hold": "별도 생산 승인 없으면 실행 금지; 개편 종료 분모와 분리",
+  "mode": "optional_production",
+  "external_gate": "explicit_van_production_approval_and_actual_prerequisites"
+}

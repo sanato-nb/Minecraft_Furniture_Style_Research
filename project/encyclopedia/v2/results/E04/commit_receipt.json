@@ -1,0 +1,114 @@
+{
+  "unit_id": "E04",
+  "status": "PASS",
+  "verdict_scope": "First D05-approved batch only, with explicit unknowns. Not all historical research or current runtime validation.",
+  "execution_head": "7696895a21b9a4b13bea483e562b42c449a11f34",
+  "run": 47655080914,
+  "job": 146099551999,
+  "artifact": 15989199585,
+  "job_conclusion": "success",
+  "regression": "12/12",
+  "counts": {
+    "records": 162,
+    "slots": 1664,
+    "known": 1070,
+    "unknown": 594,
+    "links": 88,
+    "cases": 7,
+    "pages": 6,
+    "not_attempted": 0
+  },
+  "files": [
+    {
+      "path": "project/encyclopedia/v2/data/encyclopedia.sqlite",
+      "blob": "6c420467e511c9b66fa54ab9a4b309029a84bfd9",
+      "size": 2596864,
+      "sha256": "fdcd48316c676097ba886d39daf187c95c61dbbe392eb7775df08eac6b966f40"
+    },
+    {
+      "path": "project/encyclopedia/v2/results/E04/execution.json",
+      "blob": "cfc9149282f509a2a9654626fdd61aadb36897ef",
+      "size": 34161,
+      "sha256": "142e36b3dd2c0ce33b17b9ed483b6fa5746041bfd38ee5fae2a7c40da3f60d30"
+    },
+    {
+      "path": "project/encyclopedia/v2/data/views/af-chair.md",
+      "blob": "db5560086925e95962caca7ab1bcc2aca36968f5",
+      "size": 98463,
+      "sha256": "cff26d0ff01c50652c5c55eae2aef0e858bc734bafcd8837aa87f1ef19ef8b74"
+    },
+    {
+      "path": "project/encyclopedia/v2/data/views/hc-chair.md",
+      "blob": "c86ee94fcdcd001af7c8eab050da031edab67cd9",
+      "size": 40846,
+      "sha256": "c428fb200e50084ca1023928281c742b146ef9cb1e0bf27f6d4a77c5860d2e19"
+    },
+    {
+      "path": "project/encyclopedia/v2/data/views/offset.md",
+      "blob": "21793b3301e6344d86ee5f79a7c90176c2491a0e",
+      "size": 56142,
+      "sha256": "993e9f013a2c66b9171eabb543332017da045ae665fc16b55cd493995b50fc18"
+    },
+    {
+      "path": "project/encyclopedia/v2/data/views/s12.md",
+      "blob": "d83a9c533dac4e0a8096f6e8b4eabdaf952edc9e",
+      "size": 29146,
+      "sha256": "ffe5c5072e02006bc06254ccad688f42f0d1b7e3dcb47270ab70d62dc9245404"
+    },
+    {
+      "path": "project/encyclopedia/v2/data/views/s13.md",
+      "blob": "8f9350122d93ef93a1cce4a3d6a476e276a360f8",
+      "size": 27874,
+      "sha256": "5048d08d8e000f31630049e112e0219f01ca4f7b3ac7db6415d9afcbfccdc255"
+    },
+    {
+      "path": "project/encyclopedia/v2/data/views/v02.md",
+      "blob": "d4812a9dc87bbdc392ecbcdfdeadfdda9e5f4c7e",
+      "size": 26898,
+      "sha256": "1ef1256e6593b53738db191c6914bfdba3d44ff1aec61f9b339adf783e70e615"
+    },
+    {
+      "path": "project/encyclopedia/v2/data/views/af-chair.json",
+      "blob": "e4ffda8f40cf1ee56884b9462daa7ada2c30d105",
+      "size": 319573,
+      "sha256": "d524c255e4fe94dd02a272e11c14d933e64b543908abe9a9a29e7f0b2271e725"
+    },
+    {
+      "path": "project/encyclopedia/v2/data/views/hc-chair.json",
+      "blob": "8d1096644e7024fd9cc5deb2e57b0cceaeefcf65",
+      "size": 157168,
+      "sha256": "295f48d307641b138228919575c8ce6fb18a2aa87f89902eb4e89b812d1e128e"
+    },
+    {
+      "path": "project/encyclopedia/v2/data/views/offset.json",
+      "blob": "5bf12d34340a4822ad5e008d498ba8e11ce17095",
+      "size": 197281,
+      "sha256": "1f06abd2e9a2c87b2f20daa5391fd1499522685adf3e06a0852a7163ce9e1a13"
+    },
+    {
+      "path": "project/encyclopedia/v2/data/views/s12.json",
+      "blob": "43962b46fe676146f79b01d2e607c00477c9140b",
+      "size": 110365,
+      "sha256": "5d0e7485c9ea739c5172e8863f202a31ce844c02912725c50f18c230ffa2f663"
+    },
+    {
+      "path": "project/encyclopedia/v2/data/views/s13.json",
+      "blob": "12a2c1bfaeb72c847d4ef11f0bc40491bd074d86",
+      "size": 108699,
+      "sha256": "734a93f8f2b46ddb4d810412299561e27bfe2e6d5502a295327594979f2df13f"
+    },
+    {
+      "path": "project/encyclopedia/v2/data/views/v02.json",
+      "blob": "4f289c4c864782337d918dac562c1222bc70cb51",
+      "size": 103067,
+      "sha256": "23cebb38d02dce4f993f2da5ad8376a97e67d1f924c1f6e6157112aa24642f9f"
+    }
+  ],
+  "verification": "Runner-generated exact bytes; database Git blob matches runner computed hash; all 14 base64 lengths checked. Detailed original results in execution.json.",
+  "limitations": [
+    "Only first approved scope; global coverage unmeasured.",
+    "S12 dedicated part/method application missing; UV/PNG/placement and explicit counterexample gaps remain.",
+    "C05 question trial 5 PASS/5 PARTIAL remains. No new original assets, runtime or user validation."
+  ],
+  "next": "E05"
+}
