@@ -1,0 +1,506 @@
+{
+  "unit_id": "A02",
+  "status": "PASS",
+  "executed": true,
+  "scope": "보존 원장 재사용 및 기준 ref의 차이 확인. 기존 역사 판정과 기술 한계 보존. 신규 연구/지식 승인 아님.",
+  "date_kst": "2026-12-06",
+  "input_head": "e0bcca8a326489e05ce29366353ead8494d83873",
+  "v1_pin": "a5b1827b5e6779c066f714c595877a8d390fc17d",
+  "source_pins": [
+    {
+      "path": "project/encyclopedia/results/ENC-00/repo_refs.json",
+      "ref": "a5b1827b5e6779c066f714c595877a8d390fc17d",
+      "blob": "6234b7b8f31f911359d4bd9ae8b0c370fa140a3f"
+    },
+    {
+      "path": "project/encyclopedia/results/ENC-00/pr_runs.json",
+      "ref": "a5b1827b5e6779c066f714c595877a8d390fc17d",
+      "blob": "c3f679b247fbad75cf4bef513414a3908dbaaa5e"
+    },
+    {
+      "path": "project/encyclopedia/results/ENC-00/legacy_status.json",
+      "ref": "a5b1827b5e6779c066f714c595877a8d390fc17d",
+      "blob": "4a2cfb9a18aa3af6c56d64f9fe5487b4bfef042e"
+    },
+    {
+      "path": "project/encyclopedia/results/ENC-00/legacy_contracts.json",
+      "ref": "a5b1827b5e6779c066f714c595877a8d390fc17d",
+      "blob": "00e1aea295a9baf1e0fa3de252f6c8c6a6b87669"
+    },
+    {
+      "path": "project/encyclopedia/results/ENC-00/legacy_limits.json",
+      "ref": "a5b1827b5e6779c066f714c595877a8d390fc17d",
+      "blob": "2d3cc2c8a0ba0467f567c8ed0b713f6b76c5ff27"
+    },
+    {
+      "path": "project/encyclopedia/SOURCE_LOCK.json",
+      "ref": "a5b1827b5e6779c066f714c595877a8d390fc17d",
+      "blob": "ab723d1bfdec621b3dabbde251998dd2550ee181"
+    }
+  ],
+  "checks": {
+    "active_and_ready": true,
+    "lock_blob": true,
+    "ref_pins": true,
+    "pr_count": true,
+    "run_summary": true,
+    "shard_blob_pins": true,
+    "historical_stages": true,
+    "historical_contracts": true,
+    "technical_limits": true,
+    "main_preserved": true,
+    "pr139_preserved": true,
+    "production_not_authorized": true
+  },
+  "ref_snapshot": {
+    "count": 147,
+    "comparison": "V1 SOURCE_LOCK와 W01 147개 행의 고정 SHA 대조. 현재 모든 브랜치 재조회 아님.",
+    "current_checked": [
+      {
+        "name": "main",
+        "sha": "176f7f34de2336eb7984c4734e97b6eb156c19f4",
+        "change": "unchanged"
+      },
+      {
+        "name": "work/tv001-offline-render-pilot-20261127",
+        "sha": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "change": "unchanged"
+      },
+      {
+        "name": "work/enc-encyclopedia-20261206",
+        "sha": "e0bcca8a326489e05ce29366353ead8494d83873",
+        "previous": "4013026d0de22c5189f14b9a883d59e659737b5a",
+        "change": "V2 planning and activation; excluded from historical denominator"
+      }
+    ]
+  },
+  "run_snapshot": {
+    "prs": 140,
+    "runs": 12187,
+    "conclusions": {
+      "success": 10324,
+      "failure": 1351,
+      "cancelled": 28,
+      "skipped": 1,
+      "action_required": 483
+    },
+    "shards": [
+      {
+        "path": "project/encyclopedia/results/ENC-00/runs/run_pages_001_008.json",
+        "blob": "82bfbf5dc6b1cd0f315a6261378cf8ac293a1e25",
+        "size": 169748
+      },
+      {
+        "path": "project/encyclopedia/results/ENC-00/runs/run_pages_009_016.json",
+        "blob": "d0461f4f49518f73adeaf05739beaf7d91ef9738",
+        "size": 170404
+      },
+      {
+        "path": "project/encyclopedia/results/ENC-00/runs/run_pages_017_024.json",
+        "blob": "fe535cbf51c16bd0bf133c1e48f2ed6576efbed1",
+        "size": 171045
+      },
+      {
+        "path": "project/encyclopedia/results/ENC-00/runs/run_pages_025_032.json",
+        "blob": "60eaeb1cab9c3d9670551cf7c4c192b4a629c12c",
+        "size": 171100
+      },
+      {
+        "path": "project/encyclopedia/results/ENC-00/runs/run_pages_033_040.json",
+        "blob": "30c749370ff8124d21875d502c8541d3dd30608e",
+        "size": 170647
+      },
+      {
+        "path": "project/encyclopedia/results/ENC-00/runs/run_pages_041_048.json",
+        "blob": "95df91e835e1caa0a371d7b47128c98742d97979",
+        "size": 170326
+      },
+      {
+        "path": "project/encyclopedia/results/ENC-00/runs/run_pages_049_056.json",
+        "blob": "2fcc2a529bdb640532baed7dcf0272d8b1b1fbe1",
+        "size": 170783
+      },
+      {
+        "path": "project/encyclopedia/results/ENC-00/runs/run_pages_057_064.json",
+        "blob": "de7643e07103b26091c8f57742b5f0177c173f45",
+        "size": 168430
+      },
+      {
+        "path": "project/encyclopedia/results/ENC-00/runs/run_pages_065_072.json",
+        "blob": "1b967f9f2814be412ee094cd1c24644a643bf264",
+        "size": 181830
+      },
+      {
+        "path": "project/encyclopedia/results/ENC-00/runs/run_pages_073_080.json",
+        "blob": "bf0dd76ddcde526a6c170ea5ff81f2984cd59318",
+        "size": 194050
+      },
+      {
+        "path": "project/encyclopedia/results/ENC-00/runs/run_pages_081_088.json",
+        "blob": "abb7ce8c8f0f174e5610ccb92112241e702b2155",
+        "size": 187315
+      },
+      {
+        "path": "project/encyclopedia/results/ENC-00/runs/run_pages_089_096.json",
+        "blob": "f09ae46d174af103b9968ee7d1a4e8bbedbdcd3e",
+        "size": 190008
+      },
+      {
+        "path": "project/encyclopedia/results/ENC-00/runs/run_pages_097_104.json",
+        "blob": "e271fbec8947307eefe03d941b1c7ea7a683f691",
+        "size": 190672
+      },
+      {
+        "path": "project/encyclopedia/results/ENC-00/runs/run_pages_105_112.json",
+        "blob": "cecb4e2e6e158f2e3f14fc86c4f197837c4c51f3",
+        "size": 187999
+      },
+      {
+        "path": "project/encyclopedia/results/ENC-00/runs/run_pages_113_120.json",
+        "blob": "21c8ebfa2456ea39982c4034581c7e553908138c",
+        "size": 181733
+      },
+      {
+        "path": "project/encyclopedia/results/ENC-00/runs/run_pages_121_123.json",
+        "blob": "7d5296d58eb188dfbe500073e305b6781ff50da9",
+        "size": 39672
+      }
+    ],
+    "verification": "16/16 GitHub pinned directory entry SHA matches. Prior row-level uniqueness and count inherited from W01; no new download of all shard contents or log/artifact verification.",
+    "limits": [
+      "Filtered PR139 branch query reported 2500 then returned empty after page 10; unfiltered repository enumeration labels 6832 rows with that head_branch. Counts are query-specific and inconsistent; do not infer exact historical PR-associated run count from branch filter; unfiltered records and earlier snapshots retained.",
+      "Snapshot is pre-B final commit; new ENC workflow runs excluded from fixed legacy scope, no logs/artifact bytes or independent accuracy verification implied.",
+      "PR #139 source status separately checked; individual run conclusions are technical execution only."
+    ]
+  },
+  "historical_status": [
+    {
+      "id": "1-1",
+      "historical": "PASS fixed sample",
+      "scope": "PNG 150/150, materials 11; 25 animation follow-up",
+      "limits": "Independent re-audit did not re-decode every PNG; no new official JAR/runtime certification under that scope",
+      "source": {
+        "ref": "176f7f34de2336eb7984c4734e97b6eb156c19f4",
+        "path": "docs/vanilla_texture_1-1/CURRENT_STATUS.md",
+        "blob": "db60dc1b25703fcdb775e4768298138a3310d1ae"
+      }
+    },
+    {
+      "id": "1-2",
+      "historical": "PASS A-G fixed scope",
+      "scope": "2390 models,1168 blockstates,1111 PNG,99 sidecars=4768; 84/84 representative states, 2 templates",
+      "limits": "not all variants, resource packs, animation playback or interpolation",
+      "source": {
+        "ref": "176f7f34de2336eb7984c4734e97b6eb156c19f4",
+        "path": "research/vanilla_models/phase_1-2-review/REPORT.md",
+        "blob": "b8baa21ebeb0471fef0b78ce94aa1727baa89642"
+      }
+    },
+    {
+      "id": "1-3",
+      "historical": "PASS M1-M6 6/6",
+      "scope": "Another/Handcrafted/Macaw 16572 models,1158 blockstates; 115986 registered states and 263886 default-context collision boxes per phase summary",
+      "limits": "48 missing parents,108 no/resolution geometry,4 unresolved selections,2 chair exceptions; placement/transitions/dynamic collision representative",
+      "source": {
+        "ref": "176f7f34de2336eb7984c4734e97b6eb156c19f4",
+        "path": "research/furniture_mods/phase_1-3/G/1-3_FINAL_REPORT.md",
+        "blob": "c196349e7fe8a264b96a630cabce501ce7000bbe"
+      }
+    },
+    {
+      "id": "1-4",
+      "historical": "PASS A-F 6/6",
+      "scope": "592312 faces dispositioned; 585969 source pixel evidence",
+      "limits": "6343 without direct source pixels: 6202 unbound,139 missing PNG,2 outside UV",
+      "source": {
+        "ref": "176f7f34de2336eb7984c4734e97b6eb156c19f4",
+        "path": "research/furniture_mods/phase_1-4/F/REPORT.md",
+        "blob": "beb4a7f0954393666b7e32f9f353834cd0df6289"
+      }
+    },
+    {
+      "id": "1-5",
+      "historical": "PASS fixed comparison",
+      "scope": "9 types,47 mod+15 vanilla states,21 findings,10/10 runtime,77/77 R10 displays",
+      "limits": "14 technique candidates and 7 limitations/counterexamples not universal rules; older report 4/5 superseded by phase summary 5/5",
+      "source": {
+        "ref": "176f7f34de2336eb7984c4734e97b6eb156c19f4",
+        "path": "research/furniture_mods/phase_1-5/F/REPORT.md",
+        "blob": "bfd62c668e1d4eac973071e1cec1185cac9ad958"
+      }
+    },
+    {
+      "id": "INT-0/1",
+      "historical": "inventory scope complete",
+      "scope": "3167 paths excluding extracted 1.21.11 source tree,39 evidence pins,23 dependencies",
+      "limits": "9 findings then NOT_REVALIDATED; no content approval by inventory",
+      "source": {
+        "ref": "a3bb8b5a656972aa315c1a7c3bcf25753313ac6c",
+        "path": "project/integration/INT1_REPORT.md",
+        "blob": "dfe2776fdf23bae4ac7ac25f26ab816967d2b4f0"
+      }
+    },
+    {
+      "id": "INT-2",
+      "historical": "PASS_ALL_592312_FACE_LINKS_RECONSTRUCTED_FROM_ORIGINALS",
+      "scope": "16572 model,81641 slots,592312 face links zero mismatch",
+      "limits": "static source only; bake/atlas/uvlock/tint and rights not approved",
+      "source": {
+        "ref": "98c29aa824d5192c786adc8255f9287958163db3",
+        "path": "project/integration/INT2_1_4_FULL_LINKS_REPORT.md",
+        "blob": "f2f870144bb99625ff40cdc62b9641e8c3b13764"
+      }
+    },
+    {
+      "id": "INT-3",
+      "historical": "PASS structural fixed scope",
+      "scope": "45 role hypotheses,180 element-direction links,16 F2 anchors; model/face relationships",
+      "limits": "INT4 whole visual validation not completed; role/material/training approval zero",
+      "source": {
+        "ref": "7c386b9686b0c8f37628c73759b5779c89b4229e",
+        "path": "project/integration/INT4_CHAIR_PROVENANCE_AUDIT_RESULT.json",
+        "blob": "c64d51597ded7a7ec9fea4ff6290346b79c413f0"
+      }
+    },
+    {
+      "id": "INT-4",
+      "historical": "MODELING_H03/H05 fixed 70/70 scope complete; original strict H03 HOLD/H05 CONDITIONAL",
+      "scope": "62 historic+8 risk; legacy ZIP20/PNG91/log21 evidence",
+      "limits": "strict F70 0/70 unconditional, conditional 70/70; no new game/capture/manual review in scoped exit",
+      "source": {
+        "ref": "83e310f58f55eb8bae91c1820a83635c800a8177",
+        "path": "project/integration/INT4_H03_H05_MODELING_SCOPED_EXIT_REPORT_V1.md",
+        "blob": "46c12d6068f1e4e7b31e58957c39fca0ea84333b"
+      }
+    },
+    {
+      "id": "INT-5",
+      "historical": "partial semantic approval",
+      "scope": "B26+B31 45 elements,560 native F2,70 logs; B27 response43/45; B32 cues10/45; B33 conditional 7/8",
+      "limits": "strict role/material/style 0/45, GPU exclusive ownership 0; version caveats20+25",
+      "source": {
+        "ref": "492a146bd2b70b9e6c0c7346088570f4a0378c29",
+        "path": "project/integration/INT5_B31_B32_B33_THREE_PARALLEL_ORIGINAL_RESEARCH_REPORT_V1.md",
+        "blob": "ca2e0d75d1a3f3f9f54b289eee648bc4bd4e2ff9"
+      }
+    },
+    {
+      "id": "INT-6/7",
+      "historical": "rights approval 0; final audit not established",
+      "scope": "not approved by INT4/5",
+      "limits": "do not infer learning/republication permission or final closure",
+      "source": {
+        "ref": "7c386b9686b0c8f37628c73759b5779c89b4229e",
+        "path": "project/integration/INT4_CHAIR_PROVENANCE_AUDIT_RESULT.json",
+        "blob": "c64d51597ded7a7ec9fea4ff6290346b79c413f0"
+      }
+    },
+    {
+      "id": "H0-H7",
+      "historical": "historical implementation and bounded tests",
+      "scope": "H0 tree32148/files31242; H2 25387 asset records; H3 engine; H4 resume/approval mock API; H5 extensions; H6-H7 Adorn 7.6.0/7.6.1, BWG checks",
+      "limits": "not newly regression-tested; no actual paid API; bounded historical runs only",
+      "source": {
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "path": "project/STATUS.md",
+        "blob": "45c4e0b7e60ec34845bb2a740029ce55866c9a21"
+      }
+    },
+    {
+      "id": "RQ-001",
+      "historical": "audit procedure9/9; quality FAIL",
+      "scope": "3167 hashes; format3165 pass/2 fail; 11 limited reuse,2268 revalidation,874 historical,14 duplicate candidates",
+      "limits": "historical 5/5 is not superseded; 2 malformed files excluded from automatic import; review ENC05/06",
+      "source": {
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "path": "project/research_scope/vanilla/VAN001/LEGACY_REUSE_REVIEW.md",
+        "blob": "dbfd1547786ae40e21d9280a17e8f07a96e2d5d1"
+      }
+    },
+    {
+      "id": "TV-001",
+      "historical": "CLOSED_PARTIAL",
+      "scope": "12 cases 25 PNG; geometry projection25/25; P06 orientation; same-job resume",
+      "limits": "uvlock defect, full texel UV and cross-job restore not established in TV",
+      "source": {
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "path": "project/audits/tv001/TV001_T4_T8_CLOSURE_2026-11-28.md",
+        "blob": "4e503a8cad455f2775d7f2da140b4ca8812a1a68"
+      }
+    },
+    {
+      "id": "VAN-001",
+      "historical": "V1 3/6; V1.2 COMPLETE_WITH_LIMITATIONS",
+      "scope": "11-A limited preflight, production0/275",
+      "limits": "separate 11-B approval; restricted data transfer, supported rendering only",
+      "source": {
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "path": "project/research_scope/vanilla/VAN001/PREFLIGHT_11A_FINAL_REVIEW_V1_2.json",
+        "blob": "9d44bf385a8cd3b896e66f4feb1186ba97e2ea68"
+      }
+    }
+  ],
+  "historical_contracts": [
+    {
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "path": "docs/research_governance/PROJECT_AGREEMENTS_2026-11-27_FULL.md",
+      "blob": "a290568e80060aaa44e769abe3808ad53f649fc7",
+      "authority": "user supplied 13-section summary preserved; historical snapshot, not whole prior chat"
+    },
+    {
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "path": "docs/research_governance/RESEARCH_CONTRACT_V0_6_RECONSTRUCTED.md",
+      "blob": "f50f148dde45bcf18d3bd4908233abf52e29ede5",
+      "authority": "reconstructed working contract; not exact previous chat original"
+    },
+    {
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "path": "docs/research_governance/DATA_SPEC_V0_2_RECONSTRUCTED.md",
+      "blob": "73d8f6a9b905c953a8d6d6928e58c3f9dbc7bbfe",
+      "authority": "reconstructed working spec; 14 areas, not exact previous chat original"
+    },
+    {
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "path": "docs/research_governance/README.md",
+      "blob": "a178044695dd10a61b8768c7341df85aca6c3823",
+      "authority": "governance index; later closure supersedes early status"
+    },
+    {
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "path": "project/research_scope/vanilla/VAN001/SCOPE_LOCK_V1.json",
+      "blob": "f062658c88c404393befbe3cb7a796f6fb94a0f0",
+      "authority": "fixed VAN scope v1"
+    },
+    {
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "path": "project/research_scope/vanilla/VAN001/EXECUTION_PLAN_V1.json",
+      "blob": "0a6fa978c55678680e84cceeb7fc70ba18a84521",
+      "authority": "historical locked v1 preconditions pending"
+    },
+    {
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "path": "project/research_scope/vanilla/VAN001/EXECUTION_PLAN_V1_1.json",
+      "blob": "ee6b4827ededa5cddd073f8ff423425b62af804d",
+      "authority": "v1.1 candidate preflight only"
+    },
+    {
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "path": "project/research_scope/vanilla/VAN001/EXECUTION_PLAN_V1_2.json",
+      "blob": "766a11bb4b09f42c525904ea4ab9148c5dd436c1",
+      "authority": "adopted v1.2 limited operating preparation; frozen denominators"
+    },
+    {
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "path": "project/research_scope/vanilla/VAN001/APPROVALS_V1.json",
+      "blob": "5539367abffdd2529e4abc402ce889a7789e81d8",
+      "authority": "production_11B_authorized false"
+    },
+    {
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "path": "project/research_scope/vanilla/VAN001/PREFLIGHT_11A_FINAL_REVIEW_V1_2.json",
+      "blob": "9d44bf385a8cd3b896e66f4feb1186ba97e2ea68",
+      "authority": "v1.2 closure and exact approval boundaries"
+    },
+    {
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "path": "project/research_scope/vanilla/VAN001/LEGACY_REUSE_REVIEW.md",
+      "blob": "dbfd1547786ae40e21d9280a17e8f07a96e2d5d1",
+      "authority": "legacy evidence reuse review, claim-level admission required"
+    }
+  ],
+  "contract_limits": [
+    "Original earlier chat v0.6/v0.2 byte versions not available; do not assert exact source equivalence.",
+    "No new contract or modification of old contract; current explicit user decisions and locked per-run contracts govern."
+  ],
+  "technical_issues": [
+    {
+      "id": "TV-UVLOCK",
+      "historical": "confirmed defect",
+      "scope": "TV001 R03-inner x=180 uvlock=true not applied in historical Blender implementation",
+      "requirement": "retain T4 PARTIAL; independently verify UV behavior before equivalent accuracy claim",
+      "source": {
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "path": "project/audits/tv001/TV001_T4_T8_CLOSURE_2026-11-28.md",
+        "blob": "4e503a8cad455f2775d7f2da140b4ca8812a1a68"
+      }
+    },
+    {
+      "id": "TV-TEXEL",
+      "historical": "unverified",
+      "scope": "all 25 renders full-face texel UV",
+      "requirement": "independent per-face texel expected values before claim",
+      "source": {
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "path": "project/audits/tv001/T4_T8_2026-11-28_EVIDENCE_SUMMARY.json",
+        "blob": "8a6a26d8a33fc6a3e4f3d824457defe97c9ea07a"
+      }
+    },
+    {
+      "id": "TV-RESTORE",
+      "historical": "same-job PASS only",
+      "scope": "12->13->0 process resume; not cross-job",
+      "requirement": "do not promote historical TV; VAN later bounded restore separate",
+      "source": {
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "path": "project/audits/tv001/TV001_T4_T8_CLOSURE_2026-11-28.md",
+        "blob": "4e503a8cad455f2775d7f2da140b4ca8812a1a68"
+      }
+    },
+    {
+      "id": "VAN-MIXED-RESTORE",
+      "historical": "V1 P03 PARTIAL",
+      "scope": "whole mixed original checkpoint exact cross-job bytes not restored; v1.2 2 metadata rows checkpoint only",
+      "requirement": "production-scale source DB restore in 11-B after authorization; preserve old state",
+      "source": {
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "path": "project/research_scope/vanilla/VAN001/PREFLIGHT_11A_FINAL_REVIEW_V1_2.json",
+        "blob": "9d44bf385a8cd3b896e66f4feb1186ba97e2ea68"
+      }
+    },
+    {
+      "id": "VAN-RENDER",
+      "historical": "V1 P05 PARTIAL_READ_ONLY; v1.2 limited backend use",
+      "scope": "Blender 13138/15284, BMR14589/15284, union14592/15284 input support only; no production slot accuracy",
+      "requirement": "11-E independent oracle; tint, translucency, degenerate faces, reversed coordinates, special models, unsupported HOLD/FAIL; no auto fallback",
+      "source": {
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "path": "project/research_scope/vanilla/VAN001/PREFLIGHT_11A_FINAL_REVIEW_V1_2.json",
+        "blob": "9d44bf385a8cd3b896e66f4feb1186ba97e2ea68"
+      }
+    },
+    {
+      "id": "VAN-RIGHTS",
+      "historical": "V1 P06 HOLD; v1.2 policy adopted with limits",
+      "scope": "unverified rights and current full collaborator roster; official JAR/original declarations/mixed DB/restricted PNG not transferred",
+      "requirement": "owner-confirmed access and item-specific rights before any transfer",
+      "source": {
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "path": "project/research_scope/vanilla/VAN001/PREFLIGHT_11A_FINAL_REVIEW_V1_2.json",
+        "blob": "9d44bf385a8cd3b896e66f4feb1186ba97e2ea68"
+      }
+    },
+    {
+      "id": "RQ-FORMAT",
+      "historical": "quality FAIL",
+      "scope": "TEX05-R004/SOURCE_LEDGER.csv and TEX05-R007/BLOCK_VS_TERRAIN_SHADER.csv format failures; original preserved",
+      "requirement": "exclude unattended import; classify ENC05/06",
+      "source": {
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "path": "project/research_scope/vanilla/VAN001/LEGACY_REUSE_REVIEW.md",
+        "blob": "dbfd1547786ae40e21d9280a17e8f07a96e2d5d1"
+      }
+    }
+  ],
+  "reuse_policy": {
+    "approved_now": "reuse fixed inventory, historical source references, documented claim scope and defects as research inputs",
+    "not_approved": "automatic promotion of historical evidence to verified knowledge, rights/asset transfer, renderer correctness, actual production, or bulk import",
+    "future": "D01 uses pinned references and only missing deltas; D02/D04 reads actual relevant sources, checks claims and applicability; D05 approves scope-specific knowledge; A03 rights/access and A04 latest VAN stop independently"
+  },
+  "remaining": [
+    "Current individual refs outside the three checked not re-enumerated; pinned sources on demand",
+    "Private archive bytes and rights A03",
+    "Actual VAN latest checkpoint A04; historical 0/275 not current count",
+    "Unverified report claims and original artifacts remain limited"
+  ],
+  "next": "A03"
+}
