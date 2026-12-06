@@ -12,6 +12,9 @@ root=a.input.resolve()
 m=json.loads((root/"assets/f03/models/block/medium_table.json").read_text())
 tex=root/"assets/f03/textures/block/medium_table.png"
 camera=r.setup()
+# TV001 main resets factory mesh before building each case; reuse that function.
+r.reset_scene()
+assert not [o for o in bpy.data.objects if o.type=='MESH'], 'factory mesh remains'
 inst={"x":0,"y":0,"uvlock":False}
 a.out.mkdir(parents=True,exist_ok=True)
 for i,e in enumerate(m["elements"]):
