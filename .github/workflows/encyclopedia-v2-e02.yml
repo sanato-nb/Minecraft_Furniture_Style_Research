@@ -31,6 +31,3 @@ jobs:
           name: e02-empty-encyclopedia
           path: ${{ runner.temp }}/encyclopedia.sqlite
           retention-days: 14
-      - name: Emit schema-only bytes for exact Git blob transfer
-        run: |
-          python -c 'import base64,sys; b=base64.b64encode(open(sys.argv[1],"rb").read()).decode(); print("E02_B64_BEGIN"); [print("E02_B64 "+b[i:i+4096]) for i in range(0,len(b),4096)]; print("E02_B64_END")' "$RUNNER_TEMP/encyclopedia.sqlite"

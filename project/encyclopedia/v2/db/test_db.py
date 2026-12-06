@@ -97,4 +97,60 @@ class DatabaseTest(unittest.TestCase):
         with self.assertRaises(Invalid):structured_field("render.render_settings",{})
         for rule in {f["rule"] for f in C["fields"]}:obligation(rule,{})
         with self.assertRaises(Invalid):obligation("unimplemented",{})
+    def test_T11_direct_sql_draft_guards_and_page(self):
+        self.write()
+        old="E02-SCRATCH-1"; new="draft-fixture"; sid=C["schema_id"]
+        with self.db:
+            self.db.execute("INSERT INTO revision(revision_id,scope_id,schema_id,approval_id,parent_revision,created_at,input_manifest_blob) VALUES(?,?,?,?,?,?,?)",(new,M["scope_id"],sid,A["id"],old,"2026-12-06",BLOB))
+            for tab in ("member_disposition","target","record","record_role","field_slot","claim_detail","field_claim","typed_link","case_context","case_asset","denominator","denominator_item"):
+                columns=[x[1] for x in self.db.execute("PRAGMA table_info("+tab+")")]
+                self.assertEqual(columns[0],"revision_id")
+                rest=",".join(columns[1:])
+                self.db.execute("INSERT INTO "+tab+" SELECT ?,"+rest+" FROM "+tab+" WHERE revision_id=?",(new,old))
+        def rejects(sql,args):
+            self.db.execute("SAVEPOINT neg")
+            try:
+                with self.assertRaises(sqlite3.IntegrityError):self.db.execute(sql,args)
+            finally:
+                self.db.execute("ROLLBACK TO neg");self.db.execute("RELEASE neg")
+        rejects("INSERT INTO typed_link(revision_id,schema_id,kind,from_id,to_id,from_kind,to_kind) SELECT revision_id,schema_id,kind,from_id,to_id,from_kind,to_kind FROM typed_link WHERE revision_id=? LIMIT 1",(new,))
+        rejects("INSERT INTO record_role VALUES(?,?,?,?,?)",(new,sid,"offset","method","vanilla"))
+        rejects("UPDATE field_slot SET value_json='[1,2]' WHERE revision_id=? AND record_id='s01-e0' AND field_id='geometry.local_size'",(new,))
+        rejects("INSERT INTO target VALUES(?,?,?,?)",("no-such-revision","missing","record",None))
+        # Check each seal gate independently against a previously valid draft.
+        for sql in (
+            "DELETE FROM field_slot WHERE revision_id=? AND record_id='s01-e0' AND field_id='geometry.raw_from'",
+            "UPDATE field_slot SET value_json='\"wrong\"' WHERE revision_id=? AND record_id='s01-e0' AND field_id='geometry.element_id'",
+            "DELETE FROM field_claim WHERE revision_id=? AND record_id='s01-e0' AND field_id='geometry.local_size'",
+            "UPDATE field_slot SET value_json='\"UNKNOWN\"' WHERE revision_id=? AND record_id='rights-report-derivatives' AND field_id='evidence.rights_status'"
+        ):
+            self.db.execute("SAVEPOINT neg")
+            try:
+                self.db.execute(sql,(new,))
+                with self.assertRaises(sqlite3.IntegrityError):self.db.execute("UPDATE revision SET state='SEALED' WHERE revision_id=?",(new,))
+            finally:
+                self.db.execute("ROLLBACK TO neg");self.db.execute("RELEASE neg")
+        # Explicit alternate endpoint role, not a duplicate record.
+        self.db.execute("INSERT INTO record_role VALUES(?,?,?,?,?)",(new,sid,"offset","method","method-record"))
+        self.db.execute("INSERT INTO page VALUES(?,?,?,?,?,?)",(new,sid,"fixture-page","vanilla","scratch page fixture","v02"))
+        with self.assertRaises(sqlite3.IntegrityError):self.db.execute("UPDATE revision SET state='SEALED' WHERE revision_id=?",(new,))
+        for (sec,) in self.db.execute("SELECT section_id FROM section_def WHERE schema_id=? AND page_kind='vanilla'",(sid,)).fetchall():
+            self.db.execute("INSERT INTO page_section VALUES(?,?,?,?,?,?,?)",(new,"fixture-page",sid,"vanilla",sec,"BOUNDED","synthetic section fixture only"))
+        self.db.execute("INSERT INTO page_record VALUES(?,?,?,?,?)",(new,"fixture-page","identity","v02",0))
+        self.db.execute("UPDATE revision SET state='SEALED' WHERE revision_id=?",(new,))
+        self.db.execute("INSERT INTO publication VALUES(?,?,?,?,?)",(M["scope_id"],1,new,"2026-12-06",'{"scratch_only":true}'))
+        self.db.commit()
+        self.assertEqual(self.db.execute("SELECT page_id FROM current_page").fetchall(),[("fixture-page",)])
+        self.assertEqual(self.db.execute("SELECT count(*) FROM record_role WHERE revision_id=? AND record_id='offset'",(new,)).fetchone()[0],2)
+        self.assertEqual(self.db.execute("PRAGMA foreign_key_check").fetchall(),[])
+    def test_T12_logical_type_shapes(self):
+        # Shape tests are synthetic, not semantic verification of new research.
+        valid={"id":"id","ref":"id","text":"text","enum":"a","enum_open":"a","safe_ref":"a/b.json","datetime":"2026-12-06T00:00:00Z","integer":0,"number":0.5,"boolean":False,"digest_ref":{"algorithm":"sha256","digest":"0"*64,"kind":"fixture"},"structured":{"x":0},"vector2":[0,0],"vector3":[0,0,0],"rect2":[0,0,0,0],"vector3_list":[[0,0,0]],"box_list":[{"min":[0,0,0],"max":[0,0,0],"frame":"f","context":"c"}],"axis_list":["x","z"],"ref_list":[],"text_list":[],"ordered_steps":[{"step_id":"1","action":"a","input_refs":[],"expected_output":"b","conditions":[],"check_refs":[]}],"condition_list":[{"condition":"a","scope":"s","claim_refs":[],"status":"BOUNDED","reason":"fixture"}],"parameter_list":[{"parameter_id":"p","type":"number","unit":"u","value_or_range":0,"basis_refs":[],"status":"KNOWN","scope":"s"}],"metric_list":[{"metric_id":"m","value":0,"unit":"u","definition":"d","subject_ref":"s","context_ref":"c","claim_refs":[],"status":"KNOWN"}],"typed_value":{"type":"number","value":0,"unit":"u","scope":"s","basis_refs":[],"status":"KNOWN"}}
+        self.assertEqual(set(valid),set(TYPES))
+        for k,x in valid.items():
+            with self.subTest(kind=k):self.assertTrue(TYPES[k](x));self.assertFalse(TYPES[k](None))
+        self.assertFalse(TYPES["number"](float("nan")))
+        self.assertFalse(TYPES["safe_ref"]("../private"))
+        self.assertFalse(TYPES["digest_ref"]({"algorithm":"sha256","digest":"bad","kind":"fixture"}))
+        self.assertFalse(TYPES["axis_list"](["x","x"]))
 if __name__=="__main__":unittest.main()
