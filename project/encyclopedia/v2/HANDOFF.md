@@ -10,3 +10,5 @@
 - 재개: HEAD → HANDOFF/STATUS → INDEX/현재 unit → CONTRACT/직접 입력. 작업 결과·진행·인계 같은 커밋. main/PR139/V1 원본 불변.
 
 - D05 PARTIAL: 기존 r1 보존. results/D05/candidate_mapping_FURNITURE-01_r2.json 후보 보완, 147레코드/1521슬롯/86연결, 7종합 설명·9근거 주장. 235 기존 누락 및 enum/참조 보완; 미확인 근거 유지. results/D05/APPROVAL_PROPOSAL.md의 제안 목적지·행위·후보 r2를 명시 승인받은 뒤 최종 gate. 정본 이관 0, E01 미착수, 전체 지식 범위 미측정. 원본 payload/비공개/신규 생산 제외.
+
+- D05 재개 전 점검: results/D05/preapproval_recheck.json 및 checkpoint.json의 r2_preflight 참조. 고정 근거 16개 blob 및 AF 10쌍/HC 13쌍 재계산, 후보 147레코드/1521슬롯/86링크 재검사. r1 보존. 승인 대기 유지; E01 미착수. 원본/현재 게임 미검증. 후보 내 버전·HC 요소 연결 등 최종 처분 필요.

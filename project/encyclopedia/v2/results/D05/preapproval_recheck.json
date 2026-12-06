@@ -1,0 +1,298 @@
+{
+  "unit_id": "D05",
+  "status": "PARTIAL",
+  "review_kind": "post_handoff_read_only_preapproval_recheck",
+  "date_kst": "2026-12-06",
+  "input_head": "4cad5cad80471da9321dec09b2831d3f1a1def50",
+  "candidate": {
+    "path": "project/encyclopedia/v2/results/D05/candidate_mapping_FURNITURE-01_r2.json",
+    "blob_sha1": "80b32e46d3adb40223d6a99ac7c7dea98f29f664",
+    "scope": "D03-FURNITURE-01",
+    "source_scope_revision": 1,
+    "candidate_revision": 2
+  },
+  "proposal": {
+    "path": "project/encyclopedia/v2/results/D05/APPROVAL_PROPOSAL.md",
+    "blob_sha1": "8984ffaf273de07690c88f2fedec5c4a3c5e6417",
+    "approval": "PENDING",
+    "destination": "project/encyclopedia/v2/data/encyclopedia.sqlite",
+    "derived_views": "project/encyclopedia/v2/data/views/"
+  },
+  "checks": {
+    "active": true,
+    "scope": true,
+    "unique_records": true,
+    "complete_slots": true,
+    "known_nonnull": true,
+    "unknown_reason": true,
+    "claims_resolve": true,
+    "links_resolve": true,
+    "link_types": false,
+    "links_unique": true,
+    "source_pins": true,
+    "proposal_exact_set": true,
+    "pending_approval": true,
+    "no_production": true
+  },
+  "typeErrors": [
+    {
+      "kind": "uses_method",
+      "from": "offset-on-legs",
+      "to": "offset",
+      "inverse": "method_applications"
+    },
+    {
+      "kind": "uses_method",
+      "from": "offset-on-seat",
+      "to": "offset",
+      "inverse": "method_applications"
+    },
+    {
+      "kind": "uses_method",
+      "from": "offset-on-back",
+      "to": "offset",
+      "inverse": "method_applications"
+    },
+    {
+      "kind": "uses_method",
+      "from": "offset-on-uprights",
+      "to": "offset",
+      "inverse": "method_applications"
+    },
+    {
+      "kind": "uses_method",
+      "from": "swap-on-cushion",
+      "to": "swap",
+      "inverse": "method_applications"
+    },
+    {
+      "kind": "uses_method",
+      "from": "plate-on-v02-plate",
+      "to": "plate",
+      "inverse": "method_applications"
+    },
+    {
+      "kind": "uses_method",
+      "from": "plate-on-s13-plate",
+      "to": "plate",
+      "inverse": "method_applications"
+    },
+    {
+      "kind": "claim_support",
+      "from": "offset",
+      "to": "AF-DELTA",
+      "inverse": "claim_used_by"
+    },
+    {
+      "kind": "claim_support",
+      "from": "offset",
+      "to": "AF-FACES",
+      "inverse": "claim_used_by"
+    },
+    {
+      "kind": "claim_support",
+      "from": "offset",
+      "to": "AF-VERSION",
+      "inverse": "claim_used_by"
+    },
+    {
+      "kind": "claim_support",
+      "from": "swap",
+      "to": "HC-CUSHION",
+      "inverse": "claim_used_by"
+    },
+    {
+      "kind": "claim_support",
+      "from": "plate",
+      "to": "V02-S13",
+      "inverse": "claim_used_by"
+    }
+  ],
+  "pinChecks": [
+    {
+      "path": "results/D05/candidate_mapping_FURNITURE-01.json",
+      "blob": "5545f7be59bae1434e65af8b5407581b16ca3851",
+      "match": true
+    },
+    {
+      "path": "results/D04/claims.json",
+      "blob": "985b279ca1682dd5529070b9a506c98d97f05aa6",
+      "match": true
+    },
+    {
+      "path": "results/D04/furniture_reading.md",
+      "blob": "25e3c88cf9d1940a931753a86c140fa2f7786a40",
+      "match": true
+    },
+    {
+      "path": "results/C04/templates.json",
+      "blob": "68bd8657f9ffd4f7db830963dcfbf1becb01ba49",
+      "match": true
+    }
+  ],
+  "counts": {
+    "records": 147,
+    "slots": 1521,
+    "known": 973,
+    "unknown": 548,
+    "links": 86,
+    "approved": 0
+  },
+  "source_recheck": {
+    "method": "This chat reread all 16 fixed source reports and compared Git blob SHAs, parsed historical CSV and recomputed element pairs; not a new independent external audit or byte SHA256 recalculation.",
+    "sources": [
+      {
+        "id": "cases",
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "blob": "aebf449326b1e015c91b40417dde6e3e2dddd4f3",
+        "matched": true
+      },
+      {
+        "id": "apps",
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "blob": "56e6f4c21c50714b97079ec61f7219bea845f179",
+        "matched": true
+      },
+      {
+        "id": "elements",
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "blob": "d33bae64c9ea3d3e4a491b4e8f531af3a0d037d3",
+        "matched": true
+      },
+      {
+        "id": "measure",
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "blob": "624bab732591721da098fef28966a148be34469c",
+        "matched": true
+      },
+      {
+        "id": "compare",
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "blob": "6c4964c64dc738fe89f859982c17308f2359e2b0",
+        "matched": true
+      },
+      {
+        "id": "cross",
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "blob": "70d8dc45834c8120079149b4e6ed90eb37913357",
+        "matched": true
+      },
+      {
+        "id": "runtime",
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "blob": "e52be567bd08324e4d9e0dcf893e3e59a5b970af",
+        "matched": true
+      },
+      {
+        "id": "uv",
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "blob": "b80e2fc0bbae365a3cfe90e9acbdf23333b88501",
+        "matched": true
+      },
+      {
+        "id": "experience",
+        "ref": "677a327895ae2cc325b95e212a374dc24a89c561",
+        "blob": "02440c961a1dc982db553291df40a27e8d2aa228",
+        "matched": true
+      },
+      {
+        "id": "1-2",
+        "ref": "176f7f34de2336eb7984c4734e97b6eb156c19f4",
+        "blob": "b8baa21ebeb0471fef0b78ce94aa1727baa89642",
+        "matched": true
+      },
+      {
+        "id": "1-4",
+        "ref": "176f7f34de2336eb7984c4734e97b6eb156c19f4",
+        "blob": "beb4a7f0954393666b7e32f9f353834cd0df6289",
+        "matched": true
+      },
+      {
+        "id": "1-5",
+        "ref": "176f7f34de2336eb7984c4734e97b6eb156c19f4",
+        "blob": "bfd62c668e1d4eac973071e1cec1185cac9ad958",
+        "matched": true
+      },
+      {
+        "id": "INT-2",
+        "ref": "98c29aa824d5192c786adc8255f9287958163db3",
+        "blob": "f2f870144bb99625ff40cdc62b9641e8c3b13764",
+        "matched": true
+      },
+      {
+        "id": "INT-4",
+        "ref": "83e310f58f55eb8bae91c1820a83635c800a8177",
+        "blob": "46c12d6068f1e4e7b31e58957c39fca0ea84333b",
+        "matched": true
+      },
+      {
+        "id": "INT-5",
+        "ref": "492a146bd2b70b9e6c0c7346088570f4a0378c29",
+        "blob": "ca2e0d75d1a3f3f9f54b289eee648bc4bd4e2ff9",
+        "matched": true
+      },
+      {
+        "id": "TV-001",
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "blob": "4e503a8cad455f2775d7f2da140b4ca8812a1a68",
+        "matched": true
+      }
+    ],
+    "reported_asset_path_digest_matches": "17/17 to historical APPLICATIONS.csv",
+    "claim_evidence_pin_matches": "9/9 to D03 scope",
+    "af_element_pairs": {
+      "total": 10,
+      "matching": 10,
+      "delta": [
+        0,
+        0,
+        -9,
+        0,
+        0,
+        -9
+      ]
+    },
+    "hc_element_pairs": {
+      "total": 13,
+      "matching": 13,
+      "delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "plate": {
+      "V02": [
+        16,
+        8,
+        16
+      ],
+      "S12_top": [
+        16,
+        2,
+        16
+      ],
+      "S12_support": [
+        4,
+        14,
+        4
+      ],
+      "S13": [
+        16,
+        2,
+        16
+      ]
+    },
+    "face_diffs": "Historical C02/C03 report: AF 0 changed local signatures; HC element 12 six changed resource/RGBA signatures and 0 changed UV. No original pixel revalidation."
+  },
+  "remaining": [
+    "Explicit user approval of exact candidate r2, destination and permitted derived action; general next-step instruction does not record that approval.",
+    "At final D05 gate resolve record-level rights and remaining required reference/type dispositions; keep raw payload prohibited.",
+    "No release/environment records instantiated in r2; exact source versions must remain traceable to pinned historical rows and be mapped with explicit scope before canonical import. HC cushion part has no structured element reference in r2 despite historical comparison; do not claim complete element coverage.",
+    "No physical SQLite schema/constraints or current Blockbench/game execution, no migration, no whole-research coverage assertion."
+  ],
+  "next": "D05_APPROVAL_DISPOSITION"
+}
