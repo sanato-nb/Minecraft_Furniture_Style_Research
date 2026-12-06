@@ -32,3 +32,5 @@
 - E04 RUNNING: results/E04/batch_plan.json, db/migrate_catalog.py. 16 remaining approved rows, immutable E03 parent; 6 total pages, no new topic. Actual execution and binary readback before PASS.
 
 - E04 PASS (first approved FURNITURE-01 only): results/E04/batch_plan.json, execution.json, commit_receipt.json; current E04-FURNITURE-01-CATALOG-1 162/162, 1664 slots/1070 known/594 unknown/88 links/7 contexts/6 pages, E03 immutable and idempotent. Actions 47655080914/job 146099551999, 12/12 regression. 5 catalog pages include Macaw 2 state cases; 1 existing method. S12 direct part/method application missing; query trial 5 PASS/5 PARTIAL retained. E05 next: approved synthesis and method dictionary, no new approval or raw data, no production.
+
+- E05 RUNNING: results/E05/dictionary_plan.json, db/build_dictionary.py. Same 162 approved rows, 9 new page mappings, 6 existing mappings retained, one combined dictionary MD/JSON, actual backup/restore pending.
