@@ -1,6 +1,6 @@
 {
   "page_id": "pilot:vanilla:v02",
-  "revision": "E03-FURNITURE-01-PILOT-1",
+  "revision": "E04-FURNITURE-01-CATALOG-1",
   "kind": "vanilla",
   "title": "참나무 하단 반 블록 — V02",
   "subject": "v02",
@@ -3046,5 +3046,297 @@
       ]
     }
   },
-  "quality": "Historical bounded; actual editor/game/user tests not executed."
+  "quality": "Historical bounded; actual editor/game/user tests not executed.",
+  "relations_bidirectional": [
+    [
+      "asset_reference",
+      "v02-model-edge",
+      "v02-model"
+    ],
+    [
+      "catalog_has_model",
+      "v02",
+      "v02-model"
+    ],
+    [
+      "catalog_has_part",
+      "v02",
+      "v02-plate"
+    ],
+    [
+      "catalog_has_state",
+      "v02",
+      "v02-state"
+    ],
+    [
+      "claim_support",
+      "knowledge-style",
+      "AF-PARTS"
+    ],
+    [
+      "claim_support",
+      "knowledge-style",
+      "STYLE-GUIDANCE"
+    ],
+    [
+      "claim_support",
+      "knowledge-style",
+      "V02-S13"
+    ],
+    [
+      "claim_support",
+      "knowledge-v02",
+      "V02-S13"
+    ],
+    [
+      "claim_support",
+      "plate",
+      "V02-S13"
+    ],
+    [
+      "claim_used_by",
+      "AF-PARTS",
+      "knowledge-style"
+    ],
+    [
+      "claim_used_by",
+      "STYLE-GUIDANCE",
+      "knowledge-style"
+    ],
+    [
+      "claim_used_by",
+      "V02-S13",
+      "knowledge-style"
+    ],
+    [
+      "claim_used_by",
+      "V02-S13",
+      "knowledge-v02"
+    ],
+    [
+      "claim_used_by",
+      "V02-S13",
+      "plate"
+    ],
+    [
+      "element_used_by",
+      "v02-e0",
+      "v02-plate"
+    ],
+    [
+      "method_applications",
+      "plate",
+      "plate-on-v02-plate"
+    ],
+    [
+      "method_on_subject",
+      "plate-on-v02-plate",
+      "v02-plate"
+    ],
+    [
+      "model_used_by",
+      "v02-model",
+      "v02"
+    ],
+    [
+      "part_has_element",
+      "v02-plate",
+      "v02-e0"
+    ],
+    [
+      "part_of",
+      "v02-plate",
+      "v02"
+    ],
+    [
+      "referenced_by",
+      "v02-model",
+      "v02-model-edge"
+    ],
+    [
+      "state_used_by",
+      "v02-state",
+      "v02"
+    ],
+    [
+      "subject_method_applications",
+      "v02-plate",
+      "plate-on-v02-plate"
+    ],
+    [
+      "uses_method",
+      "plate-on-v02-plate",
+      "plate"
+    ]
+  ],
+  "evidence_trace": {
+    "AF-DELTA": {
+      "statement": "All 10 paired element min/max endpoints move by (0,0,-9); local sizes, face counts and dimensions match. There are 16 model units per block.",
+      "kind": "RECOMPUTED_FROM_REPORT_ROWS",
+      "evidence": [
+        {
+          "location": "57–76",
+          "sha256": "aa4dc284d948912c7a991deb52261244cc2008668695625e2c2e22d3be9b25c2",
+          "source": "elements"
+        },
+        {
+          "location": "공통 단위와 비교 예시",
+          "sha256": "1e3dd9a260e6acbe7349aabc108788b6c1d26e7cd6164798cdbc20f3f1053b9c",
+          "source": "measure"
+        }
+      ]
+    },
+    "AF-PARTS": {
+      "statement": "Indices 0–3 are leg candidates, 4 seat candidate, 7 back plane candidate, 8–9 uprights. Indices 5 and 6 share assembly bounds; their semantic roles and possible merge remain UNKNOWN.",
+      "kind": "GEOMETRY_INFERENCE",
+      "evidence": [
+        {
+          "location": "57–66",
+          "sha256": "aa4dc284d948912c7a991deb52261244cc2008668695625e2c2e22d3be9b25c2",
+          "source": "elements"
+        },
+        {
+          "location": "B32/B33",
+          "sha256": "a4f586cd5b22a994d29d27e35b0c4eb22a023a81c3d47a0ceb4943cfab026d15",
+          "source": "INT-5"
+        }
+      ]
+    },
+    "STYLE-GUIDANCE": {
+      "statement": "Separate placement anchor from visual bounds. Preserve identifiable parts and validate silhouette, scale and contacts before treating a visual comparison as transfer guidance.",
+      "kind": "DERIVED_PRACTICE",
+      "evidence": [
+        {
+          "location": "B02-K02/03/04/06/07/09/11",
+          "sha256": "3b5dc14ab824b3dd3c4465a56958b1d41575002eff48c1cbf57d259cff08c677",
+          "source": "experience"
+        },
+        {
+          "location": "12–28",
+          "sha256": "deba1136ad5710049072085615e3d404db4aca08d760a54b6b6fcae8dadbf41d",
+          "source": "INT-4"
+        },
+        {
+          "location": "의자·스툴 및 반례",
+          "sha256": "3863994d906b021c27debef846fbc299a06e7f57c554e42e723b2245f8a80e26",
+          "source": "cross"
+        }
+      ]
+    },
+    "V02-S13": {
+      "statement": "V02 is one 16×8×16 element at Y=0–8. Macaw S13 is one 16×2×16 element at Y=14–16 while S12 adds a 4×14×4 support.",
+      "kind": "HISTORICAL_STATIC",
+      "evidence": [
+        {
+          "location": "3,28–29",
+          "sha256": "577758fa338906af64e62405232b858243fa608008fe87df57116ab0a5a796e8",
+          "source": "cases"
+        },
+        {
+          "location": "4,171–173",
+          "sha256": "aa4dc284d948912c7a991deb52261244cc2008668695625e2c2e22d3be9b25c2",
+          "source": "elements"
+        },
+        {
+          "location": "C04 / line 5",
+          "sha256": "1d2100d502d424bc8414594303221dd30eae4ff01bbd0f873d48abd430e287ab",
+          "source": "compare"
+        }
+      ]
+    }
+  },
+  "source_anchors": {
+    "D03:INT-4:12–28:sha256:deba1136ad5710049072085615e3d404db4aca08d760a54b6b6fcae8dadbf41d": {
+      "blob": "46c12d6068f1e4e7b31e58957c39fca0ea84333b",
+      "id": "D03:INT-4:12–28:sha256:deba1136ad5710049072085615e3d404db4aca08d760a54b6b6fcae8dadbf41d",
+      "kind": "report_location",
+      "location": "12–28",
+      "path": "project/integration/INT4_H03_H05_MODELING_SCOPED_EXIT_REPORT_V1.md",
+      "ref": "83e310f58f55eb8bae91c1820a83635c800a8177",
+      "verification": "exact_git_blob"
+    },
+    "D03:INT-5:B32/B33:sha256:a4f586cd5b22a994d29d27e35b0c4eb22a023a81c3d47a0ceb4943cfab026d15": {
+      "blob": "ca2e0d75d1a3f3f9f54b289eee648bc4bd4e2ff9",
+      "id": "D03:INT-5:B32/B33:sha256:a4f586cd5b22a994d29d27e35b0c4eb22a023a81c3d47a0ceb4943cfab026d15",
+      "kind": "report_location",
+      "location": "B32/B33",
+      "path": "project/integration/INT5_B31_B32_B33_THREE_PARALLEL_ORIGINAL_RESEARCH_REPORT_V1.md",
+      "ref": "492a146bd2b70b9e6c0c7346088570f4a0378c29",
+      "verification": "exact_git_blob"
+    },
+    "D03:cases:3,28–29:sha256:577758fa338906af64e62405232b858243fa608008fe87df57116ab0a5a796e8": {
+      "blob": "aebf449326b1e015c91b40417dde6e3e2dddd4f3",
+      "id": "D03:cases:3,28–29:sha256:577758fa338906af64e62405232b858243fa608008fe87df57116ab0a5a796e8",
+      "kind": "report_location",
+      "location": "3,28–29",
+      "path": "research/furniture_mods/phase_1-5/B/CASES.csv",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "verification": "exact_git_blob"
+    },
+    "D03:compare:C04 / line 5:sha256:1d2100d502d424bc8414594303221dd30eae4ff01bbd0f873d48abd430e287ab": {
+      "blob": "6c4964c64dc738fe89f859982c17308f2359e2b0",
+      "id": "D03:compare:C04 / line 5:sha256:1d2100d502d424bc8414594303221dd30eae4ff01bbd0f873d48abd430e287ab",
+      "kind": "report_location",
+      "location": "C04 / line 5",
+      "path": "research/furniture_mods/phase_1-5/C/CROSS_CATEGORY_FINDINGS.csv",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "verification": "exact_git_blob"
+    },
+    "D03:cross:의자·스툴 및 반례:sha256:3863994d906b021c27debef846fbc299a06e7f57c554e42e723b2245f8a80e26": {
+      "blob": "70d8dc45834c8120079149b4e6ed90eb37913357",
+      "id": "D03:cross:의자·스툴 및 반례:sha256:3863994d906b021c27debef846fbc299a06e7f57c554e42e723b2245f8a80e26",
+      "kind": "report_location",
+      "location": "의자·스툴 및 반례",
+      "path": "research/furniture_mods/phase_1-5/C/REPORT.md",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "verification": "exact_git_blob"
+    },
+    "D03:elements:4,171–173:sha256:aa4dc284d948912c7a991deb52261244cc2008668695625e2c2e22d3be9b25c2": {
+      "blob": "d33bae64c9ea3d3e4a491b4e8f531af3a0d037d3",
+      "id": "D03:elements:4,171–173:sha256:aa4dc284d948912c7a991deb52261244cc2008668695625e2c2e22d3be9b25c2",
+      "kind": "report_location",
+      "location": "4,171–173",
+      "path": "research/furniture_mods/phase_1-5/B/ELEMENTS.csv",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "verification": "exact_git_blob"
+    },
+    "D03:elements:57–66:sha256:aa4dc284d948912c7a991deb52261244cc2008668695625e2c2e22d3be9b25c2": {
+      "blob": "d33bae64c9ea3d3e4a491b4e8f531af3a0d037d3",
+      "id": "D03:elements:57–66:sha256:aa4dc284d948912c7a991deb52261244cc2008668695625e2c2e22d3be9b25c2",
+      "kind": "report_location",
+      "location": "57–66",
+      "path": "research/furniture_mods/phase_1-5/B/ELEMENTS.csv",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "verification": "exact_git_blob"
+    },
+    "D03:elements:57–76:sha256:aa4dc284d948912c7a991deb52261244cc2008668695625e2c2e22d3be9b25c2": {
+      "blob": "d33bae64c9ea3d3e4a491b4e8f531af3a0d037d3",
+      "id": "D03:elements:57–76:sha256:aa4dc284d948912c7a991deb52261244cc2008668695625e2c2e22d3be9b25c2",
+      "kind": "report_location",
+      "location": "57–76",
+      "path": "research/furniture_mods/phase_1-5/B/ELEMENTS.csv",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "verification": "exact_git_blob"
+    },
+    "D03:experience:B02-K02/03/04/06/07/09/11:sha256:3b5dc14ab824b3dd3c4465a56958b1d41575002eff48c1cbf57d259cff08c677": {
+      "blob": "02440c961a1dc982db553291df40a27e8d2aa228",
+      "id": "D03:experience:B02-K02/03/04/06/07/09/11:sha256:3b5dc14ab824b3dd3c4465a56958b1d41575002eff48c1cbf57d259cff08c677",
+      "kind": "report_location",
+      "location": "B02-K02/03/04/06/07/09/11",
+      "path": "project/encyclopedia/v2/results/B02/experience_requirements.json",
+      "ref": "677a327895ae2cc325b95e212a374dc24a89c561",
+      "verification": "exact_git_blob"
+    },
+    "D03:measure:공통 단위와 비교 예시:sha256:1e3dd9a260e6acbe7349aabc108788b6c1d26e7cd6164798cdbc20f3f1053b9c": {
+      "blob": "624bab732591721da098fef28966a148be34469c",
+      "id": "D03:measure:공통 단위와 비교 예시:sha256:1e3dd9a260e6acbe7349aabc108788b6c1d26e7cd6164798cdbc20f3f1053b9c",
+      "kind": "report_location",
+      "location": "공통 단위와 비교 예시",
+      "path": "research/furniture_mods/phase_1-5/B/REPORT.md",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "verification": "exact_git_blob"
+    }
+  },
+  "self_contained": true,
+  "unknown_slots": 87
 }
