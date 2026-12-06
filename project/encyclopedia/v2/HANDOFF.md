@@ -1,6 +1,6 @@
 # 연구 인수인계 — 현재 상태
 - 브랜치 work/enc-encyclopedia-20261206, PR #140. 최신 HEAD 조회 후 HANDOFF.md 및 STATUS.json을 같은 커밋에서 읽는다.
-- V2 ACTIVE. A01~A04, B01~B03 및 C01~C05 PASS. 핵심 16/29 PASS, 신규 연구 지원 0/3, 별도 VAN 생산 0/1 미승인. V1 역사 15 PASS/3 PARTIAL/150 NOT_STARTED 보존. 지식 확보율 미측정.
+- V2 ACTIVE. A01~A04, B01~B03 및 C01~C05 PASS. 핵심 19/29 PASS, 신규 연구 지원 0/3, 별도 VAN 생산 0/1 미승인. V1 역사 15 PASS/3 PARTIAL/150 NOT_STARTED 보존. 지식 확보율 미측정.
 - 결과: results/A01/approval.json, results/A02/preservation.json, results/A03/access_dispositions.json, results/A04/van_reconciliation.json, results/B01/requirements.json, results/B02/experience_requirements.json, results/B03/judgment_requirements.json, results/C01/field_catalog_1.json, results/C02/field_catalog_2.json, results/C03/toc_links.json, results/C04/templates.json, results/C05/DESIGN_LOCK.json. A02 고정 원장 147 ref, 140 PR, 12,187 runs 유지. A03 접근/권리 처분 완료, 원본 byte 복원 미검증.
 - A04 중요 업데이트: 비공개 저장소의 최신 원장 및 종료 심사에서 공식 SOURCE 41/41, 전체 공식 41/275 배치와 10,308/32,750 단위 확인. 11-C 3,600/3,600 receipt, 11-D 1,168/1,168 receipt, 11-E 15,284/15,284 후보 처리; 12,557 후보 통과, 2,721 HOLD(530 제외 포함), 6 FAIL. 11-C/D/E 공식 HOLD. 11-F 미착수. 공식 큐 MODEL-0001은 실제 후보 연구의 다음 분석 위치와 다름. 최신 실제 연구는 가구 잔여 정확성 HOLD. 원본 복원/권리/게임 정확성 새 승인 없음. H01에서 기존 원장 재사용 및 필요한 범위만 재검토; H02 별도 승인 전 실행 금지. 비공개 locator/자산 상세는 공개 저장 금지.
 - D01 PASS: results/D01/inventory.json 및 checkpoint.json. 147 ref/12,187 runs 재수집 없이 W01 원장 유지. 지정 경로 53개, Actions 2실행/2job/2artifact 메타데이터 대조. 제한·보류는 결과 원장 참조. C05 baseline과 overlay 적용, 대표 초안은 비정본.
@@ -20,3 +20,5 @@
 - E01 PASS (설계만): results/E01/schema.sql, field_mapping.json, schema_contract.json, summary.md. 342필드/36양식/23페이지/25관계 전수 대응; page/record endpoint 역할 M:N 명시. 실제 SQLite 구문/제약·writer/query·복원 시험 미수행, E02에서 scratch 실행/실제 증거 및 canonical empty DB 생성. E03 첫 정본 이관. 승인 162레코드, 실제 이관 0. 기존 DB/원본/신규 생산 불변.
 
 - E02 RUNNING: db/init_db.py, validate.py, writer.py, query.py, test_db.py 및 전용 read-only Actions workflow 추가. 실제 시험 결과 확인 전 PASS 금지. 정본 이관 없음.
+
+- E02 PASS (first approved scope): results/E02/execution.json 및 summary.md; 실행 HEAD abdea5e7543f3ad4dd47c13406787614adfad14e, Actions run 47651811204 / job 146089345065, SQLite 3.46.1, 12/12 실제 시험. 162레코드/1664슬롯/88링크 scratch 저장/재조회/백업복원. data/encyclopedia.sqlite 빈 정본 생성·해시 확인, 정본 데이터 0/162. 필수 미확인 3개 유지. 최초 범위의 5 structured subtype만 허용, 나머지 35 신규 known subtype fail closed. E03 다음: units/E03.json 및 D05 승인 세트/approval, E02 실행 증거를 읽고 정확한 source/manifest pin 및 의존 닫힌 vanilla/AF pilot 고정, 실제 canonical writer와 이관·멱등성/질의 시험, 미이관 분모 유지. 원본/신규 생산/main 금지.
