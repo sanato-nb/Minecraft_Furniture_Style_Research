@@ -51,6 +51,21 @@
     "pr139": "b1fdd65483eb23b2b881a800eb1466529d427c63",
     "production_authorized": false
   },
-  "note": "No V1 status change or V2 execution. Existing evidence reuse candidates A02-A04; review approval before activation. H02 separately authorized only. User confirmed existing knowledge consolidation is harness-independent; new analysis uses existing harness with targeted fixes. V2 remains draft pending activation.",
-  "new_research_support_total": 3
+  "note": "No V1 status change or V2 execution. Existing evidence reuse candidates A02-A04; review approval before activation. H02 separately authorized only. User confirmed existing knowledge consolidation is harness-independent; new analysis uses existing harness with targeted fixes. V2 remains draft pending activation. Final audit received; mandatory rule amended, explicit activation pending. No tasks executed.",
+  "new_research_support_total": 3,
+  "final_audit": {
+    "subject_sha": "3d390ed02bbdff1fcf91d7d621d9edd3b76d020e",
+    "verdict": "READY_WITH_CONDITIONS",
+    "activation_blocker": "V2-01",
+    "remediation": "CONTRACT.md and BLOCKED_PATH_CHECK.json; own scenario retest, not new independent audit",
+    "activation_approval": "PENDING",
+    "deferred_before_affected_task": [
+      "V2-02",
+      "V2-03",
+      "V2-04"
+    ],
+    "optional": [
+      "V2-05"
+    ]
+  }
 }

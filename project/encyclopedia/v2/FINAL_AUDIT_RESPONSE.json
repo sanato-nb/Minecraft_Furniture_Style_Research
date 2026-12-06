@@ -1,0 +1,71 @@
+{
+  "subject_sha": "3d390ed02bbdff1fcf91d7d621d9edd3b76d020e",
+  "verdict": "READY_WITH_CONDITIONS",
+  "reviewer": "user-supplied Codex independent audit",
+  "source_files": [
+    {
+      "name": "ENC_V2_FINAL_FINDINGS.json",
+      "sha256": "b0c825f12bbfb5336752d4e9436302af33a9ebe1c8825fb30e6c2cb88a393584",
+      "bytes": 25524
+    },
+    {
+      "name": "ENC_V2_FINAL_INDEPENDENT_AUDIT.md",
+      "sha256": "7467d37045c0fb4459a01f1a945f93804d1189dc0d8e7ad0c2e373ed3c585e9f",
+      "bytes": 20828
+    }
+  ],
+  "audit_counts": {
+    "units": 33,
+    "v1_ids": 168,
+    "scenarios": 18,
+    "edges": 55,
+    "pass_edges": 38,
+    "disposition_edges": 17,
+    "critical": 0,
+    "high": 3,
+    "medium": 1,
+    "low": 1
+  },
+  "findings": [
+    {
+      "id": "V2-01",
+      "timing": "BEFORE_ACTIVATION",
+      "status": "RULE_AMENDED_SELF_TESTED",
+      "evidence": [
+        "CONTRACT.md",
+        "units/A01.json",
+        "BLOCKED_PATH_CHECK.json"
+      ]
+    },
+    {
+      "id": "V2-02",
+      "timing": "BEFORE_AFFECTED_TASK",
+      "status": "OPEN_REQUIRED",
+      "before": "first D03/D05 scope lock / representative D-to-E publication",
+      "required": "Approved topic/batch subsets, C05 independent draft vs canonical record, E06 early pilot access, global coverage separate."
+    },
+    {
+      "id": "V2-03",
+      "timing": "BEFORE_AFFECTED_TASK",
+      "status": "OPEN_REQUIRED",
+      "before": "D02/D04 extraction and E03-E05 migration",
+      "required": "Actual source reading, individual catalog self-contained explanations or justified blanks, bidirectional part/method links; F01/F03 source-free judgment and evidence trace."
+    },
+    {
+      "id": "V2-04",
+      "timing": "BEFORE_AFFECTED_TASK",
+      "status": "OPEN_REQUIRED",
+      "before": "H01/H02 or other authorized new analysis preflight",
+      "required": "Verify only affected harness paths, unresolved defects, approved alternatives, production approval, rights and checkpoint."
+    },
+    {
+      "id": "V2-05",
+      "timing": "OPTIONAL",
+      "status": "NOT_REQUIRED_FOR_ACTIVATION",
+      "note": "DESIGN_CHECK initial 32 core/56 edges historical; audited 29 core/55 edges current."
+    }
+  ],
+  "activation": "PENDING_EXPLICIT_USER_APPROVAL",
+  "implementation_validation": "NOT_RUN",
+  "scope_limit": "Private archive bytes/rights/restore and actual implementation not independently verified. Raw audit files not copied to public repo."
+}
