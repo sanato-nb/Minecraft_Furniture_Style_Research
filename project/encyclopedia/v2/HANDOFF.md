@@ -16,3 +16,5 @@
 - 추가: C04 method-record↔method 명칭 불일치 12연결 발견. 좁은 대응안 적용 검사 86/86; 원래 검사 74/86. preapproval_recheck.json에 후보 대응안 기록, C05 lock 및 r2는 불변. 최종 gate 전 명시 처분.
 
 - D05 PASS (approved FURNITURE-01 scope): approval.json, approved_set_FURNITURE-01.json, final_checkpoint.json. 147 r2 + 15 necessary support records; explicit scoped rights; method-record alias; HC element 12 geometry linked, separate static version contexts. HC/Macaw static releases unknown. Actual import 0, E01 next; C05 lock and historical r2 unchanged; no production.
+
+- E01 PASS (설계만): results/E01/schema.sql, field_mapping.json, schema_contract.json, summary.md. 342필드/36양식/23페이지/25관계 전수 대응; page/record endpoint 역할 M:N 명시. 실제 SQLite 구문/제약·writer/query·복원 시험 미수행, E02에서 scratch 실행/실제 증거 및 canonical empty DB 생성. E03 첫 정본 이관. 승인 162레코드, 실제 이관 0. 기존 DB/원본/신규 생산 불변.
