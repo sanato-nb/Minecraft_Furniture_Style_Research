@@ -1,0 +1,30 @@
+{
+  "tests": [
+    {
+      "case": "supported_offset",
+      "field": "method.application_parameters",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT"
+    },
+    {
+      "case": "supported_plate",
+      "field": "method.application_parameters",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT"
+    },
+    {
+      "case": "new_uv_method",
+      "field": "method.application_parameters",
+      "expected": "REJECT",
+      "actual": "REJECT"
+    },
+    {
+      "case": "new_contact",
+      "field": "connection.contact_geometry",
+      "expected": "UNIMPLEMENTED",
+      "actual": "UNIMPLEMENTED"
+    }
+  ],
+  "structured_catalog_fields": 40,
+  "database_writes": 0
+}
