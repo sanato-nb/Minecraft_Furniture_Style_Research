@@ -69,6 +69,23 @@ def nested_refs(x):
                 yield from v
             elif k in {"subject_ref","context_ref","frame_ref"} and isinstance(v,str):yield v
             else:yield from nested_refs(v)
+def structured_field(key,x):
+    # Known shapes in the first approved research batch. Future subtypes are
+    # rejected until their field-specific contracts are versioned and tested.
+    if key=="geometry.axis_convention":
+        return fields(x,"order y") and x["order"]==["x","y","z"] and x["y"]=="height"
+    if key=="geometry.unit_scale":
+        return fields(x,"model_units_per_block") and number(x["model_units_per_block"]) and x["model_units_per_block"]>0
+    if key=="state.properties":
+        return isinstance(x,dict) and bool(x) and all(text(k) and (text(z) or type(z) in (int,bool)) for k,z in x.items())
+    if key=="reference.resolution_context":
+        return fields(x,"case model_path provider_path") and text(x["case"]) and safe_ref(x["model_path"]) and safe_ref(x["provider_path"])
+    if key=="method.application_parameters":
+        if fields(x,"delta unit"):return vector(x["delta"],3) and text(x["unit"])
+        if fields(x,"changed_faces uv_changed"):return type(x["changed_faces"]) is int and x["changed_faces"]>=0 and type(x["uv_changed"]) is bool
+        if fields(x,"unit width depth thickness y_start"):return text(x["unit"]) and all(number(x[k]) and x[k]>0 for k in ("width","depth","thickness")) and number(x["y_start"])
+        return False
+    raise Invalid("unimplemented structured subtype "+key)
 def roles_for(r):
     k=r["record_template_id"]
     if k=="furniture":return "vanilla" if r["record_id"]=="v02" else "mod-furniture"
@@ -110,6 +127,7 @@ def validate_package(catalog, manifest, approval):
                 if pred is not False:required_gaps.append({"id":rid,"field":key,"predicate":pred,"reason":f["reason"]})
                 continue
             require(x is not None and f["applicability"]=="APPLICABLE" and TYPES[d["type"]](x),"type "+rid+"/"+key)
+            if d["type"]=="structured":require(structured_field(key,x),"structured "+rid+"/"+key)
             enum=d["storage"]["enum_values"];require(enum is None or x in enum,"enum "+key)
             if d["rule"]=="nonnegative_nullable":require(x>=0,"negative "+key)
             if d["rule"]=="positive_nullable":require(x>0,"nonpositive "+key)

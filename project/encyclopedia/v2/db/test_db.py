@@ -2,7 +2,7 @@
 import copy, hashlib, json, sqlite3, tempfile, unittest, subprocess
 from pathlib import Path
 from init_db import ROOT,load,initialize,connect,encode
-from validate import validate_package, Invalid, TYPES, obligation
+from validate import validate_package, Invalid, TYPES, obligation, structured_field
 from writer import write_scratch
 from query import subject,links,search
 C=load(ROOT/"results/E01/field_mapping.json")
@@ -34,7 +34,8 @@ class DatabaseTest(unittest.TestCase):
             elif change=="vector":next(f for r in m["records"] for f in r["field_entries"] if f["field_id"]=="geometry.local_size" and f["value_status"]=="KNOWN")["value"]=[0,0]
             elif change=="claim":next(f for r in m["records"] for f in r["field_entries"] if f["field_id"]=="geometry.local_size" and f["value_status"]=="KNOWN")["claim_refs"]=[]
             else:next(f for r in m["records"] for f in r["field_entries"] if f["field_id"]=="method.steps")["value"]=[{"step_id":"bad"}]
-            with self.subTest(change=change),self.assertRaises((Invalid,KeyError)):write_scratch(self.db,C,m,A,BLOB)
+            with self.subTest(change=change),self.assertRaises((Invalid,KeyError)):validate_package(C,m,A)
+            with self.assertRaises(Invalid):write_scratch(self.db,C,m,A,BLOB)
         self.assertEqual(self.db.execute("SELECT count(*) FROM record").fetchone()[0],0)
     def test_T03_sql_guards(self):
         self.write()
@@ -67,6 +68,9 @@ class DatabaseTest(unittest.TestCase):
         self.write();self.assertEqual(search(self.db,"의자"),[])
         self.assertEqual(self.db.execute("SELECT numerator,denominator,ratio FROM coverage").fetchone(),(0,162,0.0))
         with self.assertRaises(Invalid):self.write(revision_id="partial",selected={"v02"})
+        self.write(revision_id="partial-ok",selected={"rights-report-derivatives"})
+        self.assertEqual(self.db.execute("SELECT count(*) FROM record WHERE revision_id='partial-ok'").fetchone()[0],1)
+        self.assertEqual(self.db.execute("SELECT count(*) FROM member_disposition WHERE revision_id='partial-ok' AND status='NOT_ATTEMPTED'").fetchone()[0],161)
         self.write(revision_id="published",publish=True);self.assertTrue(search(self.db,"의자"))
         self.assertTrue(subject(self.db,"published","af-chair"))
     def test_T08_roundtrip(self):
@@ -82,4 +86,15 @@ class DatabaseTest(unittest.TestCase):
         self.assertEqual(self.db.execute("SELECT count(DISTINCT endpoint_kind) FROM link_endpoint WHERE endpoint_kind NOT IN(SELECT endpoint_kind FROM template_endpoint)").fetchone()[0],0)
         self.write();self.assertEqual(self.db.execute("SELECT endpoint_kind FROM record_role WHERE record_id='offset'").fetchone()[0],"method")
         self.assertEqual(self.db.execute("SELECT count(*) FROM template_endpoint WHERE template_id='knowledge' AND endpoint_kind='method-category'").fetchone()[0],1)
+    def test_T10_approval_and_structured(self):
+        raw=(ROOT/"results/D05/approved_set_FURNITURE-01.json").read_bytes()
+        self.assertEqual(hashlib.sha1(("blob "+str(len(raw))+chr(0)).encode()+raw).hexdigest(),BLOB)
+        m=copy.deepcopy(M)
+        f=next(f for r in m["records"] for f in r["field_entries"] if f["field_id"]=="geometry.local_size" and f["value_status"]=="KNOWN")
+        f["value"]=[1,2,3]
+        with self.assertRaises(Invalid):write_scratch(self.db,C,m,A,BLOB)
+        self.assertFalse(structured_field("geometry.unit_scale",{"model_units_per_block":0}))
+        with self.assertRaises(Invalid):structured_field("render.render_settings",{})
+        for rule in {f["rule"] for f in C["fields"]}:obligation(rule,{})
+        with self.assertRaises(Invalid):obligation("unimplemented",{})
 if __name__=="__main__":unittest.main()
