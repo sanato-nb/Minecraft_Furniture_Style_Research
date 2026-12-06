@@ -1,0 +1,2517 @@
+{
+  "unit_id": "C01",
+  "status": "PASS",
+  "executed": true,
+  "date_kst": "2026-12-06",
+  "input_head": "7dbc9ac6007b8df1f598f5bbf1877eea2b75fa1b",
+  "scope": "Logical field catalog part 1, actual prior sample mapping and explicit C02 followup, not populated encyclopedia or implemented schema.",
+  "source_pins": [
+    {
+      "id": "P00",
+      "ref": "7dbc9ac6007b8df1f598f5bbf1877eea2b75fa1b",
+      "path": "project/encyclopedia/v2/results/B03/judgment_requirements.json",
+      "blob": "ce8cfd4f6028a6968cf447801dd9b086ed3a2ee8",
+      "read_scope": "all judgment input mappings and state policy"
+    },
+    {
+      "id": "P01",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "path": "docs/research_governance/DATA_SPEC_V0_2_RECONSTRUCTED.md",
+      "blob": "73d8f6a9b905c953a8d6d6928e58c3f9dbc7bbfe",
+      "read_scope": "full reconstructed 14-area spec, not original v0.2"
+    },
+    {
+      "id": "P02",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "path": "research/furniture_mods/phase_1-5/B/CASES.csv",
+      "blob": "aebf449326b1e015c91b40417dde6e3e2dddd4f3",
+      "read_scope": "header and first four rows"
+    },
+    {
+      "id": "P03",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "path": "research/furniture_mods/phase_1-5/B/APPLICATIONS.csv",
+      "blob": "56e6f4c21c50714b97079ec61f7219bea845f179",
+      "read_scope": "header and first four rows"
+    },
+    {
+      "id": "P04",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "path": "research/furniture_mods/phase_1-5/B/ELEMENTS.csv",
+      "blob": "d33bae64c9ea3d3e4a491b4e8f531af3a0d037d3",
+      "read_scope": "header and first four rows"
+    },
+    {
+      "id": "P05",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "path": "research/furniture_mods/phase_1-4/F/REPORT.md",
+      "blob": "beb4a7f0954393666b7e32f9f353834cd0df6289",
+      "read_scope": "full closure report"
+    },
+    {
+      "id": "P06",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "path": "research/furniture_mods/phase_1-5/runtime_followup/REPORT.md",
+      "blob": "e52be567bd08324e4d9e0dcf893e3e59a5b970af",
+      "read_scope": "full runtime followup report"
+    },
+    {
+      "id": "P07",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "path": "src/mcfr/research_db.py",
+      "blob": "abb538572540bcd93928f05615e879d6446a9e97",
+      "read_scope": "registration and catalog implementation"
+    },
+    {
+      "id": "P08",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "path": "research/furniture_mods/phase_1-4/entry04/1-5_TEXTURE_UV_HANDOFF.csv",
+      "blob": "b80e2fc0bbae365a3cfe90e9acbdf23333b88501",
+      "read_scope": "header and first four rows"
+    },
+    {
+      "id": "P09",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "path": "research/furniture_mods/phase_1-5/runtime_followup/WORLD_READBACK.csv",
+      "blob": "79fb3af417474b74d6d4c3476b557c61518b51d7",
+      "read_scope": "full measured row table"
+    },
+    {
+      "id": "P10",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "path": "src/mcfr/research_schema.sql",
+      "blob": "1ca11acb007dda3c0b73c6801f9dffa91ea818d7",
+      "read_scope": "full initial catalog DDL"
+    }
+  ],
+  "policy": {
+    "status": "C01 logical catalog, candidate until C05; no SQL DDL or DB mutation",
+    "identity": "Stable namespaced record IDs; source content digest separate from occurrence/release/context. Each group has a grain; repeated/list fields are logical, not mandatory JSON columns.",
+    "types": "id/ref stable string; digest_ref algorithm+digest+kind; number finite numeric, integer exact integer; structured typed concept expanded in C02/E01; vectors explicit axis/order/unit, rect2 includes origin and boundary convention, box_list contains frame-linked min/max. enum_open retains original literal and mapped code.",
+    "nulls": "Identity and applicability metadata required for a record. Unknown physical values remain null plus claim status/reason; N/A requires positive applicability rationale. 0, false, empty observed list, omitted source field and unknown are distinct. Never synthesize values to satisfy required field.",
+    "claims": "Every asserted value or explanation links to evidence claim and scope; historical report values separate from independently checked raw evidence. Rights assessed by asset/use/destination; non-public locators not exported. Claims with conflicting evidence coexist pending comparison.",
+    "ownership": "Raw geometry, texture, UV and state values stored once at appropriate grain. Derived dimensions, density and counts retain method/scope. Semantic parts link elements; placement links bounds; reference graph owns resolution; C02 owns style, technique, evaluation and revision not duplicate raw data.",
+    "locks": "C02 completes judgment-field trace and detailed types/conditions; C04 templates and C05 real representative pages/queries determine lock. E01 chooses physical schema and reuse. Actual measurements, rights, target environment and tool/game access remain unverified where absent."
+  },
+  "groups": [
+    {
+      "id": "source",
+      "label": "출처·원본 식별",
+      "legacy_areas": [
+        1,
+        2
+      ],
+      "grain": "원본 대상/배포/파일 occurrence 및 내용 식별; 환경과 별도",
+      "basis": [
+        "P01",
+        "P07",
+        "P10"
+      ],
+      "fields": [
+        {
+          "id": "source.release_id",
+          "type": "id",
+          "meaning": "출처 배포의 고유 ID",
+          "rule": "required_key",
+          "unit": null
+        },
+        {
+          "id": "source.target_id",
+          "type": "text",
+          "meaning": "게임·모드·원본 대상 ID",
+          "rule": "required",
+          "unit": null
+        },
+        {
+          "id": "source.source_kind",
+          "type": "enum_open",
+          "meaning": "vanilla/mod/PZ/report 등",
+          "rule": "required",
+          "unit": null
+        },
+        {
+          "id": "source.source_version",
+          "type": "text",
+          "meaning": "대상 자체 버전",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "source.minecraft_version",
+          "type": "text",
+          "meaning": "해당 배포의 MC 버전",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "source.loader",
+          "type": "text",
+          "meaning": "실제 배포 로더",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "source.release_pin",
+          "type": "digest_ref",
+          "meaning": "배포·커밋 고정 식별",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "source.asset_id",
+          "type": "id",
+          "meaning": "버전별 원본 occurrence ID",
+          "rule": "required_key",
+          "unit": null
+        },
+        {
+          "id": "source.resource_id",
+          "type": "text",
+          "meaning": "namespaced 원본 리소스 식별",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "source.source_path",
+          "type": "safe_ref",
+          "meaning": "배포 내부 상대 경로/안전한 참조",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "source.asset_kind",
+          "type": "enum_open",
+          "meaning": "model/state/texture/sidecar/report 등",
+          "rule": "required",
+          "unit": null
+        },
+        {
+          "id": "source.content_digest",
+          "type": "digest_ref",
+          "meaning": "실제 바이트 또는 provider digest; 종류 구분",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "source.byte_count",
+          "type": "integer",
+          "meaning": "원본 길이; 0과 null 구분",
+          "rule": "nonnegative_nullable",
+          "unit": "byte"
+        },
+        {
+          "id": "source.access_status",
+          "type": "enum_open",
+          "meaning": "메타데이터/원본 열람/복원 가능 상태",
+          "rule": "required",
+          "unit": null
+        },
+        {
+          "id": "source.rights_ref",
+          "type": "ref",
+          "meaning": "사용 행위 및 저장 목적지별 권리 판정 참조",
+          "rule": "required_ref",
+          "unit": null
+        },
+        {
+          "id": "source.occurrence_context",
+          "type": "text",
+          "meaning": "같은 바이트의 별도 버전/경로/용도",
+          "rule": "nullable",
+          "unit": null
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "label": "공통 근거·권리·미확인",
+      "legacy_areas": [
+        1,
+        2,
+        13
+      ],
+      "grain": "개별 주장/값 및 권리 판단; 모든 그룹에 연결",
+      "basis": [
+        "P01",
+        "P05",
+        "P06"
+      ],
+      "fields": [
+        {
+          "id": "evidence.claim_id",
+          "type": "id",
+          "meaning": "개별 값 또는 설명의 주장 ID",
+          "rule": "required_key",
+          "unit": null
+        },
+        {
+          "id": "evidence.subject_field_ref",
+          "type": "ref",
+          "meaning": "대상 레코드·필드 또는 설명 구절 참조",
+          "rule": "required_ref",
+          "unit": null
+        },
+        {
+          "id": "evidence.evidence_kind",
+          "type": "enum",
+          "meaning": "SOURCE/CALCULATED/OBSERVED/INFERRED/UNKNOWN/NOT_APPLICABLE",
+          "rule": "required",
+          "unit": null
+        },
+        {
+          "id": "evidence.evidence_refs",
+          "type": "ref_list",
+          "meaning": "근거 파일·구간·행·상태·검사 결과",
+          "rule": "required_if_known",
+          "unit": null
+        },
+        {
+          "id": "evidence.actor",
+          "type": "text",
+          "meaning": "관찰/계산/추론을 한 주체",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "evidence.observed_at",
+          "type": "datetime",
+          "meaning": "근거 관찰 시점",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "evidence.applicable_scope",
+          "type": "text",
+          "meaning": "버전·환경·부품·조건 범위",
+          "rule": "required",
+          "unit": null
+        },
+        {
+          "id": "evidence.method_ref",
+          "type": "ref",
+          "meaning": "계산/관찰 절차·코드·설정",
+          "rule": "required_if_calculated_or_observed",
+          "unit": null
+        },
+        {
+          "id": "evidence.certainty",
+          "type": "enum_open",
+          "meaning": "확정/추정/미확인 및 근거",
+          "rule": "required",
+          "unit": null
+        },
+        {
+          "id": "evidence.historical_status",
+          "type": "text",
+          "meaning": "과거 판정 원문 및 범위",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "evidence.rights_id",
+          "type": "id",
+          "meaning": "권리 판정 레코드 ID",
+          "rule": "required_key_for_rights",
+          "unit": null
+        },
+        {
+          "id": "evidence.allowed_action",
+          "type": "enum_open",
+          "meaning": "읽기/분석/이관/공개 등 행위",
+          "rule": "required_for_rights",
+          "unit": null
+        },
+        {
+          "id": "evidence.destination_scope",
+          "type": "text",
+          "meaning": "허용 목적지 및 자료 종류",
+          "rule": "required_for_rights",
+          "unit": null
+        },
+        {
+          "id": "evidence.rights_status",
+          "type": "enum",
+          "meaning": "ALLOWED/DENIED/UNKNOWN/NOT_APPLICABLE",
+          "rule": "required_for_rights",
+          "unit": null
+        },
+        {
+          "id": "evidence.rights_basis",
+          "type": "ref_list",
+          "meaning": "권리 근거 및 적용 범위",
+          "rule": "required_if_allowed_or_denied",
+          "unit": null
+        },
+        {
+          "id": "evidence.missing_reason",
+          "type": "text",
+          "meaning": "미확인·미적용의 구체적 이유",
+          "rule": "required_if_unknown_or_na",
+          "unit": null
+        },
+        {
+          "id": "evidence.resume_condition",
+          "type": "text",
+          "meaning": "해당 값/범위 확인 재개 조건",
+          "rule": "required_if_hold",
+          "unit": null
+        },
+        {
+          "id": "evidence.value_status",
+          "type": "enum",
+          "meaning": "KNOWN/UNKNOWN/NOT_APPLICABLE",
+          "rule": "required",
+          "unit": null
+        }
+      ]
+    },
+    {
+      "id": "environment",
+      "label": "실행·대상 환경",
+      "legacy_areas": [
+        1,
+        3,
+        7,
+        9
+      ],
+      "grain": "목표 환경 또는 실제 실행 환경 프로필; 출처 배포와 구분",
+      "basis": [
+        "P01",
+        "P06"
+      ],
+      "fields": [
+        {
+          "id": "environment.environment_id",
+          "type": "id",
+          "meaning": "환경 프로필 ID",
+          "rule": "required_key",
+          "unit": null
+        },
+        {
+          "id": "environment.purpose",
+          "type": "enum",
+          "meaning": "source_analysis/target_production/actual_test",
+          "rule": "required",
+          "unit": null
+        },
+        {
+          "id": "environment.game_edition",
+          "type": "text",
+          "meaning": "Java 등 실제 에디션",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "environment.game_version",
+          "type": "text",
+          "meaning": "해당 환경 게임 버전",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "environment.mod_release_refs",
+          "type": "ref_list",
+          "meaning": "실제로 적용된 모드 배포",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "environment.loader_version",
+          "type": "text",
+          "meaning": "로더와 버전",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "environment.resource_configuration",
+          "type": "structured",
+          "meaning": "리소스팩/설정/우선순위",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "environment.tool_versions",
+          "type": "structured",
+          "meaning": "Blockbench/renderer/codec/runtime 등 실제 버전",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "environment.environment_pin",
+          "type": "digest_ref",
+          "meaning": "실행 환경/설정 고정값",
+          "rule": "nullable",
+          "unit": null
+        }
+      ]
+    },
+    {
+      "id": "format",
+      "label": "모델 기본 구조·형식",
+      "legacy_areas": [
+        3,
+        8
+      ],
+      "grain": "모델 선언과 실제 해석·출력 형식",
+      "basis": [
+        "P01",
+        "P03",
+        "P06"
+      ],
+      "fields": [
+        {
+          "id": "format.model_id",
+          "type": "id",
+          "meaning": "버전별 모델 식별",
+          "rule": "required_key",
+          "unit": null
+        },
+        {
+          "id": "format.asset_ref",
+          "type": "ref",
+          "meaning": "원본 모델 occurrence",
+          "rule": "required_ref",
+          "unit": null
+        },
+        {
+          "id": "format.model_format",
+          "type": "text",
+          "meaning": "Java block/item, free, special 등",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "format.format_version",
+          "type": "text",
+          "meaning": "명시된 포맷 버전",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "format.parent_edge_ref",
+          "type": "ref",
+          "meaning": "부모 연결; reference가 정본",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "format.geometry_provider_ref",
+          "type": "ref",
+          "meaning": "실제 요소 공급 모델",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "format.geometry_kind",
+          "type": "enum_open",
+          "meaning": "static JSON/baked/special/dynamic/unknown",
+          "rule": "required",
+          "unit": null
+        },
+        {
+          "id": "format.declared_element_count",
+          "type": "integer",
+          "meaning": "원본 선언 요소 수",
+          "rule": "nonnegative_nullable",
+          "unit": "count"
+        },
+        {
+          "id": "format.resolved_element_count",
+          "type": "integer",
+          "meaning": "상속 해석 요소 수",
+          "rule": "nonnegative_nullable",
+          "unit": "count"
+        },
+        {
+          "id": "format.display_transforms",
+          "type": "structured",
+          "meaning": "원본 display 변환 및 문맥",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "format.rotation_support",
+          "type": "structured",
+          "meaning": "환경별 허용 표현/제약, 근거 참조",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "format.codec_profile_ref",
+          "type": "ref",
+          "meaning": "실제 출력 환경·코덱 프로필",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "format.special_renderer_ref",
+          "type": "ref",
+          "meaning": "전용 렌더 경로/모델 레이어",
+          "rule": "nullable",
+          "unit": null
+        }
+      ]
+    },
+    {
+      "id": "observation",
+      "label": "원본 관측·방향",
+      "legacy_areas": [
+        2,
+        9,
+        10,
+        11
+      ],
+      "grain": "관측 이미지/맵 위치/방향 사례별",
+      "basis": [
+        "P00",
+        "P06"
+      ],
+      "fields": [
+        {
+          "id": "observation.observation_id",
+          "type": "id",
+          "meaning": "관측 기록 ID",
+          "rule": "required_key",
+          "unit": null
+        },
+        {
+          "id": "observation.subject_ref",
+          "type": "ref",
+          "meaning": "타일/가구/부품/모델/상태 대상",
+          "rule": "required_ref",
+          "unit": null
+        },
+        {
+          "id": "observation.view_kind",
+          "type": "enum_open",
+          "meaning": "front/back/side/top/bottom/isometric 등",
+          "rule": "required",
+          "unit": null
+        },
+        {
+          "id": "observation.view_status",
+          "type": "enum",
+          "meaning": "CONFIRMED/INFERRED/UNKNOWN",
+          "rule": "required",
+          "unit": null
+        },
+        {
+          "id": "observation.source_image_ref",
+          "type": "ref",
+          "meaning": "이미지/캡처의 권리 확인된 참조",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "observation.projection",
+          "type": "text",
+          "meaning": "등각/직교/원근/미확인",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "observation.camera_frame",
+          "type": "structured",
+          "meaning": "카메라 방향·위치·투영·크롭",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "observation.scale_basis",
+          "type": "structured",
+          "meaning": "배율·단위·비교 기준",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "observation.occlusion",
+          "type": "structured",
+          "meaning": "가림·관측 불가 범위",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "observation.map_context",
+          "type": "structured",
+          "meaning": "맵 ID·층·좌표·레이어·sprite_grid_pos",
+          "rule": "nullable",
+          "unit": null
+        }
+      ]
+    },
+    {
+      "id": "assembly",
+      "label": "대상·변형·타일 조립",
+      "legacy_areas": [
+        3,
+        4,
+        7,
+        10
+      ],
+      "grain": "가구 후보/조합/변형, 단일 모델과 다대다 관계",
+      "basis": [
+        "P00",
+        "P03",
+        "P06"
+      ],
+      "fields": [
+        {
+          "id": "assembly.furniture_id",
+          "type": "id",
+          "meaning": "가구/블록 지식 대상 ID",
+          "rule": "required_key",
+          "unit": null
+        },
+        {
+          "id": "assembly.candidate_ref",
+          "type": "ref",
+          "meaning": "기존 PZ 후보 식별 참조",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "assembly.variant_id",
+          "type": "id",
+          "meaning": "색/형태/기능 변형 ID",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "assembly.base_furniture_ref",
+          "type": "ref",
+          "meaning": "공통 기본형 참조",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "assembly.category_ref",
+          "type": "ref",
+          "meaning": "가구 유형 분류 참조",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "assembly.member_ref",
+          "type": "ref",
+          "meaning": "구성 타일/모델/상태 참조",
+          "rule": "required_for_member",
+          "unit": null
+        },
+        {
+          "id": "assembly.member_offset",
+          "type": "vector3",
+          "meaning": "조립 원점 기준 구성원의 위치",
+          "rule": "nullable",
+          "unit": "declared_coordinate_unit"
+        },
+        {
+          "id": "assembly.member_role",
+          "type": "text",
+          "meaning": "머리/발치/좌우/부분 등",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "assembly.association_status",
+          "type": "enum",
+          "meaning": "CONFIRMED/INFERRED/UNKNOWN",
+          "rule": "required",
+          "unit": null
+        },
+        {
+          "id": "assembly.assembly_frame_ref",
+          "type": "ref",
+          "meaning": "조립 좌표계 정의",
+          "rule": "required_if_coordinates_known",
+          "unit": null
+        }
+      ]
+    },
+    {
+      "id": "geometry",
+      "label": "좌표·형상·계산 치수",
+      "legacy_areas": [
+        3,
+        4,
+        11
+      ],
+      "grain": "모델/요소/상태 적용/조립 수준별; frame 필수",
+      "basis": [
+        "P02",
+        "P03",
+        "P04",
+        "P06"
+      ],
+      "fields": [
+        {
+          "id": "geometry.frame_id",
+          "type": "id",
+          "meaning": "좌표계 ID",
+          "rule": "required_key",
+          "unit": null
+        },
+        {
+          "id": "geometry.axis_convention",
+          "type": "structured",
+          "meaning": "축·양의 방향·handedness",
+          "rule": "required_for_frame",
+          "unit": null
+        },
+        {
+          "id": "geometry.unit_scale",
+          "type": "structured",
+          "meaning": "모델 단위와 블록/월드 단위 관계",
+          "rule": "required_for_frame",
+          "unit": null
+        },
+        {
+          "id": "geometry.frame_origin",
+          "type": "vector3",
+          "meaning": "원점 정의",
+          "rule": "required_for_frame",
+          "unit": null
+        },
+        {
+          "id": "geometry.element_id",
+          "type": "id",
+          "meaning": "모델 제공 요소/인스턴스 식별",
+          "rule": "required_key",
+          "unit": null
+        },
+        {
+          "id": "geometry.provider_element_index",
+          "type": "integer",
+          "meaning": "원본 요소 index",
+          "rule": "nonnegative_nullable",
+          "unit": null
+        },
+        {
+          "id": "geometry.raw_from",
+          "type": "vector3",
+          "meaning": "원본 from; 정렬·수정하지 않음",
+          "rule": "nullable",
+          "unit": "source_model_unit"
+        },
+        {
+          "id": "geometry.raw_to",
+          "type": "vector3",
+          "meaning": "원본 to; 역방향도 보존",
+          "rule": "nullable",
+          "unit": "source_model_unit"
+        },
+        {
+          "id": "geometry.rotation_origin",
+          "type": "vector3",
+          "meaning": "요소 회전 중심",
+          "rule": "nullable",
+          "unit": "source_model_unit"
+        },
+        {
+          "id": "geometry.rotation_raw",
+          "type": "structured",
+          "meaning": "원본 축/각도/다축/rescale 표현",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "geometry.transform_ref",
+          "type": "ref",
+          "meaning": "적용 변환 및 계산 방법",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "geometry.local_size",
+          "type": "vector3",
+          "meaning": "회전 이전 축별 치수",
+          "rule": "nullable",
+          "unit": "declared_coordinate_unit"
+        },
+        {
+          "id": "geometry.zero_axes",
+          "type": "axis_list",
+          "meaning": "영두께 축; 결손으로 오인 금지",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "geometry.bounds_min",
+          "type": "vector3",
+          "meaning": "계산/관측 AABB 최소 좌표",
+          "rule": "nullable",
+          "unit": "declared_coordinate_unit"
+        },
+        {
+          "id": "geometry.bounds_max",
+          "type": "vector3",
+          "meaning": "계산/관측 AABB 최대 좌표",
+          "rule": "nullable",
+          "unit": "declared_coordinate_unit"
+        },
+        {
+          "id": "geometry.bounds_scope",
+          "type": "enum",
+          "meaning": "local_element/transformed_element/model/application/assembly/runtime",
+          "rule": "required_if_bounds_known",
+          "unit": null
+        },
+        {
+          "id": "geometry.bounds_frame_ref",
+          "type": "ref",
+          "meaning": "bounds의 좌표계",
+          "rule": "required_if_bounds_known",
+          "unit": null
+        },
+        {
+          "id": "geometry.width",
+          "type": "number",
+          "meaning": "정면 기준 폭",
+          "rule": "nullable",
+          "unit": "declared_coordinate_unit"
+        },
+        {
+          "id": "geometry.depth",
+          "type": "number",
+          "meaning": "정면 기준 깊이",
+          "rule": "nullable",
+          "unit": "declared_coordinate_unit"
+        },
+        {
+          "id": "geometry.height",
+          "type": "number",
+          "meaning": "수직 높이",
+          "rule": "nullable",
+          "unit": "declared_coordinate_unit"
+        },
+        {
+          "id": "geometry.face_count",
+          "type": "integer",
+          "meaning": "해당 scope의 face/quad 수; 종류 명시",
+          "rule": "nonnegative_nullable",
+          "unit": "count"
+        },
+        {
+          "id": "geometry.element_count",
+          "type": "integer",
+          "meaning": "해당 계산 scope의 요소 수",
+          "rule": "nonnegative_nullable",
+          "unit": "count"
+        },
+        {
+          "id": "geometry.count_kind",
+          "type": "text",
+          "meaning": "declared/resolved/applied/baked/renderer 등 집계 정의",
+          "rule": "required_if_count_known",
+          "unit": null
+        }
+      ]
+    },
+    {
+      "id": "part",
+      "label": "부품 의미·재질 연결",
+      "legacy_areas": [
+        4,
+        10
+      ],
+      "grain": "가구 내 부품 의미 및 실제 요소 참조",
+      "basis": [
+        "P00",
+        "P01",
+        "P04"
+      ],
+      "fields": [
+        {
+          "id": "part.part_id",
+          "type": "id",
+          "meaning": "부품 ID",
+          "rule": "required_key",
+          "unit": null
+        },
+        {
+          "id": "part.owner_ref",
+          "type": "ref",
+          "meaning": "소속 가구/변형/모델",
+          "rule": "required_ref",
+          "unit": null
+        },
+        {
+          "id": "part.role",
+          "type": "enum_open",
+          "meaning": "좌판/등받이/다리 등 확장 가능 의미",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "part.role_status",
+          "type": "enum",
+          "meaning": "CONFIRMED/INFERRED/UNKNOWN",
+          "rule": "required",
+          "unit": null
+        },
+        {
+          "id": "part.element_refs",
+          "type": "ref_list",
+          "meaning": "부품을 구성하는 요소/면 참조",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "part.material_assignment_refs",
+          "type": "ref_list",
+          "meaning": "부품 재질 연결",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "part.symmetry_group",
+          "type": "ref",
+          "meaning": "대칭/반복 그룹",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "part.protected_scope",
+          "type": "structured",
+          "meaning": "수정 금지 대상·승인된 범위",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "part.semantic_evidence_ref",
+          "type": "ref",
+          "meaning": "의미 해석 근거 주장",
+          "rule": "required_if_role_known",
+          "unit": null
+        }
+      ]
+    },
+    {
+      "id": "connection",
+      "label": "연결·지지·접합",
+      "legacy_areas": [
+        4,
+        10,
+        11
+      ],
+      "grain": "두 부품 또는 부품-지지면 사이 관계",
+      "basis": [
+        "P00",
+        "P06"
+      ],
+      "fields": [
+        {
+          "id": "connection.connection_id",
+          "type": "id",
+          "meaning": "관계 ID",
+          "rule": "required_key",
+          "unit": null
+        },
+        {
+          "id": "connection.from_part_ref",
+          "type": "ref",
+          "meaning": "출발 부품",
+          "rule": "required_ref",
+          "unit": null
+        },
+        {
+          "id": "connection.to_subject_ref",
+          "type": "ref",
+          "meaning": "연결 부품 또는 바닥/벽/기준면",
+          "rule": "required_ref",
+          "unit": null
+        },
+        {
+          "id": "connection.relation_kind",
+          "type": "enum_open",
+          "meaning": "contact/support/overlap/gap/attachment 등",
+          "rule": "required",
+          "unit": null
+        },
+        {
+          "id": "connection.contact_geometry",
+          "type": "structured",
+          "meaning": "접점·면·방향·단면 범위",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "connection.frame_ref",
+          "type": "ref",
+          "meaning": "접점 좌표계",
+          "rule": "required_if_coordinates_known",
+          "unit": null
+        },
+        {
+          "id": "connection.gap_distance",
+          "type": "number",
+          "meaning": "관찰/계산된 틈",
+          "rule": "nullable",
+          "unit": "declared_coordinate_unit"
+        },
+        {
+          "id": "connection.intent_status",
+          "type": "enum",
+          "meaning": "INTENTIONAL/UNINTENTIONAL/UNKNOWN",
+          "rule": "required",
+          "unit": null
+        },
+        {
+          "id": "connection.tolerance_ref",
+          "type": "ref",
+          "meaning": "해당 시험에 사전 고정한 오차 조건",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "connection.connection_evidence_ref",
+          "type": "ref",
+          "meaning": "계산·관찰·추론 근거",
+          "rule": "required_if_known",
+          "unit": null
+        }
+      ]
+    },
+    {
+      "id": "material",
+      "label": "재질·색·표면 표현",
+      "legacy_areas": [
+        6,
+        10,
+        11
+      ],
+      "grain": "재질 개념과 부품/면에 대한 적용 레코드",
+      "basis": [
+        "P00",
+        "P05"
+      ],
+      "fields": [
+        {
+          "id": "material.material_id",
+          "type": "id",
+          "meaning": "재질 개념 ID",
+          "rule": "required_key",
+          "unit": null
+        },
+        {
+          "id": "material.material_family",
+          "type": "enum_open",
+          "meaning": "목재/금속/천/유리 등",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "material.assignment_id",
+          "type": "id",
+          "meaning": "실제 재질 적용 ID",
+          "rule": "required_key",
+          "unit": null
+        },
+        {
+          "id": "material.subject_ref",
+          "type": "ref",
+          "meaning": "부품 또는 면",
+          "rule": "required_ref",
+          "unit": null
+        },
+        {
+          "id": "material.assignment_status",
+          "type": "enum",
+          "meaning": "CONFIRMED/INFERRED/UNKNOWN",
+          "rule": "required",
+          "unit": null
+        },
+        {
+          "id": "material.texture_refs",
+          "type": "ref_list",
+          "meaning": "실제 텍스처/프레임 참조",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "material.palette",
+          "type": "structured",
+          "meaning": "색상 집계/기준 색과 색공간/알파 조건",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "material.contrast",
+          "type": "structured",
+          "meaning": "대비 값·계산 정의·표본 영역",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "material.pattern_kind",
+          "type": "enum_open",
+          "meaning": "결/직조/얼룩 등",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "material.pattern_direction",
+          "type": "structured",
+          "meaning": "무늬 방향과 기준면",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "material.pattern_scale",
+          "type": "structured",
+          "meaning": "무늬 반복/덩어리의 크기와 단위",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "material.surface_treatment",
+          "type": "text",
+          "meaning": "도장/마모/광택 등 확인된 표현",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "material.alpha_mode",
+          "type": "enum_open",
+          "meaning": "opaque/cutout/blend/unknown 등",
+          "rule": "nullable",
+          "unit": null
+        }
+      ]
+    },
+    {
+      "id": "texture",
+      "label": "PNG·프레임·atlas",
+      "legacy_areas": [
+        5,
+        6,
+        8
+      ],
+      "grain": "원본 이미지, 애니메이션 프레임, 런타임 atlas 영역별",
+      "basis": [
+        "P05",
+        "P06",
+        "P08"
+      ],
+      "fields": [
+        {
+          "id": "texture.texture_id",
+          "type": "id",
+          "meaning": "텍스처 레코드 ID",
+          "rule": "required_key",
+          "unit": null
+        },
+        {
+          "id": "texture.asset_ref",
+          "type": "ref",
+          "meaning": "원본 이미지 occurrence",
+          "rule": "required_ref",
+          "unit": null
+        },
+        {
+          "id": "texture.decoded_width",
+          "type": "integer",
+          "meaning": "실제 decode PNG 폭",
+          "rule": "positive_nullable",
+          "unit": "px"
+        },
+        {
+          "id": "texture.decoded_height",
+          "type": "integer",
+          "meaning": "실제 decode PNG 높이",
+          "rule": "positive_nullable",
+          "unit": "px"
+        },
+        {
+          "id": "texture.decode_status",
+          "type": "enum_open",
+          "meaning": "정상/실패/미시도 등",
+          "rule": "required",
+          "unit": null
+        },
+        {
+          "id": "texture.declared_dimensions",
+          "type": "vector2",
+          "meaning": "선언된 크기; decode와 독립",
+          "rule": "nullable",
+          "unit": "px"
+        },
+        {
+          "id": "texture.alpha_counts",
+          "type": "structured",
+          "meaning": "0/부분/완전 불투명 픽셀 집계·분모",
+          "rule": "nullable",
+          "unit": "count"
+        },
+        {
+          "id": "texture.sidecar_ref",
+          "type": "ref",
+          "meaning": "애니메이션 선언/메타데이터",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "texture.frame_index",
+          "type": "integer",
+          "meaning": "실제 또는 선언 프레임 ID",
+          "rule": "nonnegative_nullable",
+          "unit": null
+        },
+        {
+          "id": "texture.frame_rect",
+          "type": "rect2",
+          "meaning": "원본 내 프레임 사각형",
+          "rule": "nullable",
+          "unit": "px"
+        },
+        {
+          "id": "texture.frame_timing",
+          "type": "structured",
+          "meaning": "시간/순서/보간·단위",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "texture.atlas_ref",
+          "type": "ref",
+          "meaning": "실제 관측 atlas 또는 제작용 atlas",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "texture.atlas_kind",
+          "type": "enum_open",
+          "meaning": "project_atlas/runtime_atlas/source_sheet",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "texture.atlas_dimensions",
+          "type": "vector2",
+          "meaning": "해당 atlas 이미지 크기",
+          "rule": "nullable",
+          "unit": "px"
+        },
+        {
+          "id": "texture.atlas_region",
+          "type": "rect2",
+          "meaning": "해당 텍스처 atlas 영역",
+          "rule": "nullable",
+          "unit": "px"
+        },
+        {
+          "id": "texture.fallback_status",
+          "type": "enum_open",
+          "meaning": "resolved/missing/fallback/unknown",
+          "rule": "required",
+          "unit": null
+        }
+      ]
+    },
+    {
+      "id": "uv",
+      "label": "면·UV·표면 밀도",
+      "legacy_areas": [
+        4,
+        5,
+        6,
+        8
+      ],
+      "grain": "선언 면 및 해석된 면 인스턴스/프레임별",
+      "basis": [
+        "P01",
+        "P05",
+        "P08"
+      ],
+      "fields": [
+        {
+          "id": "uv.face_id",
+          "type": "id",
+          "meaning": "면 인스턴스 ID",
+          "rule": "required_key",
+          "unit": null
+        },
+        {
+          "id": "uv.element_ref",
+          "type": "ref",
+          "meaning": "해당 요소 인스턴스",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "uv.face_direction",
+          "type": "text",
+          "meaning": "원본 면 방향 또는 실제 normal 참조",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "uv.texture_edge_ref",
+          "type": "ref",
+          "meaning": "텍스처 별칭/해석 참조 edge",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "uv.uv_declared",
+          "type": "structured",
+          "meaning": "원본 UV 값; 생략도 명시",
+          "rule": "nullable",
+          "unit": "declared_uv_unit"
+        },
+        {
+          "id": "uv.uv_origin_kind",
+          "type": "enum",
+          "meaning": "EXPLICIT/DEFAULT/INHERITED/UNKNOWN",
+          "rule": "required",
+          "unit": null
+        },
+        {
+          "id": "uv.uv_resolved",
+          "type": "structured",
+          "meaning": "해석된 사각형/정점 UV",
+          "rule": "nullable",
+          "unit": "declared_uv_unit"
+        },
+        {
+          "id": "uv.uv_space",
+          "type": "structured",
+          "meaning": "원점·축·canvas 크기·정규화 여부",
+          "rule": "required_if_uv_known",
+          "unit": null
+        },
+        {
+          "id": "uv.uv_rotation",
+          "type": "number",
+          "meaning": "면별 선언/해석 회전과 단계 명시",
+          "rule": "nullable",
+          "unit": "degree"
+        },
+        {
+          "id": "uv.cullface",
+          "type": "text",
+          "meaning": "선언 cullface; 관측 가림과 별개",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "uv.tint_index",
+          "type": "integer",
+          "meaning": "선언 tint index; -1 보존",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "uv.surface_dimensions",
+          "type": "structured",
+          "meaning": "대응 표면 두 축 길이 또는 메쉬 측정법",
+          "rule": "nullable",
+          "unit": "declared_coordinate_unit"
+        },
+        {
+          "id": "uv.sample_pixel_region",
+          "type": "structured",
+          "meaning": "실제 PNG/프레임상의 점·선·사각형·부분 영역",
+          "rule": "nullable",
+          "unit": "px"
+        },
+        {
+          "id": "uv.region_kind",
+          "type": "enum_open",
+          "meaning": "rect/line/point/partial/outside/unresolved",
+          "rule": "required",
+          "unit": null
+        },
+        {
+          "id": "uv.uvlock_application_ref",
+          "type": "ref",
+          "meaning": "실제 상태 적용/변환 참조; 선언 자체와 별도",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "uv.density_axes",
+          "type": "structured",
+          "meaning": "표면별 U/V 텍셀 밀도와 계산 분모",
+          "rule": "nullable",
+          "unit": "texel_per_declared_surface_unit"
+        },
+        {
+          "id": "uv.density_status",
+          "type": "enum_open",
+          "meaning": "measured/degenerate/unresolved/unknown",
+          "rule": "required",
+          "unit": null
+        },
+        {
+          "id": "uv.pattern_continuity",
+          "type": "structured",
+          "meaning": "인접 부품/면·패턴 위상·방향의 비교 결과",
+          "rule": "nullable",
+          "unit": null
+        }
+      ]
+    },
+    {
+      "id": "reference",
+      "label": "참조 및 해석 그래프",
+      "legacy_areas": [
+        2,
+        3,
+        5,
+        7,
+        8
+      ],
+      "grain": "원본 occurrence 사이의 선언 edge 및 해석 결과",
+      "basis": [
+        "P03",
+        "P05",
+        "P06"
+      ],
+      "fields": [
+        {
+          "id": "reference.edge_id",
+          "type": "id",
+          "meaning": "참조 edge ID",
+          "rule": "required_key",
+          "unit": null
+        },
+        {
+          "id": "reference.from_ref",
+          "type": "ref",
+          "meaning": "참조 출발 자산/모델/면/상태",
+          "rule": "required_ref",
+          "unit": null
+        },
+        {
+          "id": "reference.edge_kind",
+          "type": "enum_open",
+          "meaning": "parent/texture_alias/model_application/sidecar 등",
+          "rule": "required",
+          "unit": null
+        },
+        {
+          "id": "reference.literal_target",
+          "type": "text",
+          "meaning": "원본 참조 문자열",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "reference.resolved_target_ref",
+          "type": "ref",
+          "meaning": "해석된 실제 대상 occurrence",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "reference.provider_ref",
+          "type": "ref",
+          "meaning": "상속/별칭의 실제 제공자",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "reference.resolution_context",
+          "type": "structured",
+          "meaning": "namespace·버전·리소스 우선순위",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "reference.resolution_status",
+          "type": "enum_open",
+          "meaning": "resolved/missing/cycle/fallback/unknown",
+          "rule": "required",
+          "unit": null
+        },
+        {
+          "id": "reference.resolution_chain",
+          "type": "ref_list",
+          "meaning": "순서가 있는 해석 경로",
+          "rule": "nullable",
+          "unit": null
+        }
+      ]
+    },
+    {
+      "id": "state",
+      "label": "블록상태·모델 적용",
+      "legacy_areas": [
+        3,
+        7,
+        8
+      ],
+      "grain": "상태 정의/규칙/옵션 및 실제 상태별 적용 인스턴스",
+      "basis": [
+        "P03",
+        "P06",
+        "P08"
+      ],
+      "fields": [
+        {
+          "id": "state.state_id",
+          "type": "id",
+          "meaning": "상태 정의 또는 적용 상태 ID",
+          "rule": "required_key",
+          "unit": null
+        },
+        {
+          "id": "state.state_asset_ref",
+          "type": "ref",
+          "meaning": "blockstate 원본 occurrence",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "state.block_id",
+          "type": "text",
+          "meaning": "namespaced 블록 ID",
+          "rule": "required",
+          "unit": null
+        },
+        {
+          "id": "state.properties",
+          "type": "structured",
+          "meaning": "상태 속성 및 값; 연결 상태 포함",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "state.rule_kind",
+          "type": "enum_open",
+          "meaning": "variants/multipart/special 등",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "state.condition_raw",
+          "type": "structured",
+          "meaning": "원본 조건식",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "state.rule_index",
+          "type": "integer",
+          "meaning": "선언 규칙 index",
+          "rule": "nonnegative_nullable",
+          "unit": null
+        },
+        {
+          "id": "state.option_index",
+          "type": "integer",
+          "meaning": "선언 선택지 index",
+          "rule": "nonnegative_nullable",
+          "unit": null
+        },
+        {
+          "id": "state.application_id",
+          "type": "id",
+          "meaning": "상태별 모델 적용 인스턴스 ID",
+          "rule": "required_key",
+          "unit": null
+        },
+        {
+          "id": "state.model_edge_ref",
+          "type": "ref",
+          "meaning": "모델 참조 edge",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "state.weight",
+          "type": "integer",
+          "meaning": "선언 weight, 생략 여부 보존",
+          "rule": "positive_nullable",
+          "unit": null
+        },
+        {
+          "id": "state.state_rotation",
+          "type": "structured",
+          "meaning": "선언 x/y 등 상태 회전",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "state.uvlock_declared",
+          "type": "boolean",
+          "meaning": "선언 UV lock; 생략과 false 분리",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "state.applied_transform_ref",
+          "type": "ref",
+          "meaning": "실제 적용된 변환",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "state.registered_state_status",
+          "type": "enum_open",
+          "meaning": "등록/미등록/미확인; 선언과 별개",
+          "rule": "required",
+          "unit": null
+        }
+      ]
+    },
+    {
+      "id": "placement",
+      "label": "설치·점유·충돌·선택",
+      "legacy_areas": [
+        4,
+        7,
+        10
+      ],
+      "grain": "설치 대상/상태/환경/문맥별 공간 정보",
+      "basis": [
+        "P00",
+        "P06",
+        "P09"
+      ],
+      "fields": [
+        {
+          "id": "placement.placement_id",
+          "type": "id",
+          "meaning": "설치 사양/관측 ID",
+          "rule": "required_key",
+          "unit": null
+        },
+        {
+          "id": "placement.subject_ref",
+          "type": "ref",
+          "meaning": "가구·블록상태·조립 대상",
+          "rule": "required_ref",
+          "unit": null
+        },
+        {
+          "id": "placement.frame_ref",
+          "type": "ref",
+          "meaning": "설치/월드 좌표계",
+          "rule": "required_if_coordinates_known",
+          "unit": null
+        },
+        {
+          "id": "placement.anchor",
+          "type": "vector3",
+          "meaning": "설치 기준점",
+          "rule": "nullable",
+          "unit": "declared_coordinate_unit"
+        },
+        {
+          "id": "placement.pivot",
+          "type": "vector3",
+          "meaning": "가구/설치 회전 중심; 요소 pivot과 별도",
+          "rule": "nullable",
+          "unit": "declared_coordinate_unit"
+        },
+        {
+          "id": "placement.front_vector",
+          "type": "vector3",
+          "meaning": "정면 방향 벡터",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "placement.occupied_cells",
+          "type": "vector3_list",
+          "meaning": "실제/계획 점유 격자 셀",
+          "rule": "nullable",
+          "unit": "block_cell"
+        },
+        {
+          "id": "placement.bounds_ref",
+          "type": "ref",
+          "meaning": "외형 bounds는 geometry에서 참조",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "placement.support_faces",
+          "type": "structured",
+          "meaning": "바닥·벽·천장 지지 위치 및 법선",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "placement.placement_transform_ref",
+          "type": "ref",
+          "meaning": "모델에서 설치 좌표로 변환",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "placement.collision_boxes",
+          "type": "box_list",
+          "meaning": "충돌 형상; 관측 문맥 별도",
+          "rule": "nullable",
+          "unit": "declared_coordinate_unit"
+        },
+        {
+          "id": "placement.selection_boxes",
+          "type": "box_list",
+          "meaning": "선택 형상; 충돌과 별도",
+          "rule": "nullable",
+          "unit": "declared_coordinate_unit"
+        },
+        {
+          "id": "placement.world_context",
+          "type": "structured",
+          "meaning": "이웃 상태·위치·뷰·환경 참조",
+          "rule": "nullable",
+          "unit": null
+        }
+      ]
+    },
+    {
+      "id": "function",
+      "label": "게임 기능·실제 동작",
+      "legacy_areas": [
+        7,
+        9,
+        10
+      ],
+      "grain": "기능별 적용성/원본 선언/실제 런타임 관측",
+      "basis": [
+        "P00",
+        "P06",
+        "P09"
+      ],
+      "fields": [
+        {
+          "id": "function.function_id",
+          "type": "id",
+          "meaning": "기능 기록 ID",
+          "rule": "required_key",
+          "unit": null
+        },
+        {
+          "id": "function.subject_ref",
+          "type": "ref",
+          "meaning": "대상 가구/상태/변형",
+          "rule": "required_ref",
+          "unit": null
+        },
+        {
+          "id": "function.function_kind",
+          "type": "enum_open",
+          "meaning": "seat/storage/open/light/animation/interaction 등",
+          "rule": "required",
+          "unit": null
+        },
+        {
+          "id": "function.applicability",
+          "type": "enum",
+          "meaning": "APPLICABLE/NOT_APPLICABLE/UNKNOWN",
+          "rule": "required",
+          "unit": null
+        },
+        {
+          "id": "function.declared_parameters",
+          "type": "structured",
+          "meaning": "원본 명시 속성·단위",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "function.intended_behavior",
+          "type": "text",
+          "meaning": "목표 제작 기능; 실제 동작과 구분",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "function.interaction_anchor",
+          "type": "vector3",
+          "meaning": "착석/상호작용 위치",
+          "rule": "nullable",
+          "unit": "declared_coordinate_unit"
+        },
+        {
+          "id": "function.pose_ref",
+          "type": "ref",
+          "meaning": "실제 확인된 플레이어 포즈/환경",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "function.state_transition_refs",
+          "type": "ref_list",
+          "meaning": "기능 상태 변환 참조",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "function.observed_behavior",
+          "type": "structured",
+          "meaning": "실제 관측값/단위/환경; 판정은 C02 검증 레코드",
+          "rule": "nullable",
+          "unit": null
+        },
+        {
+          "id": "function.runtime_environment_ref",
+          "type": "ref",
+          "meaning": "실제 게임 환경",
+          "rule": "required_if_observed",
+          "unit": null
+        },
+        {
+          "id": "function.support_status",
+          "type": "enum_open",
+          "meaning": "지원/미지원/미확인",
+          "rule": "required",
+          "unit": null
+        }
+      ]
+    }
+  ],
+  "legacy_area_mapping": [
+    {
+      "area": 1,
+      "name": "연구 대상·버전·출처",
+      "defined_groups": [
+        "source",
+        "evidence",
+        "environment"
+      ],
+      "next_groups": [],
+      "status": "C01_DEFINED",
+      "note": "Logical scope mapping, not data coverage."
+    },
+    {
+      "area": 2,
+      "name": "원본 파일 색인",
+      "defined_groups": [
+        "source",
+        "evidence",
+        "observation",
+        "reference"
+      ],
+      "next_groups": [],
+      "status": "C01_DEFINED",
+      "note": "Logical scope mapping, not data coverage."
+    },
+    {
+      "area": 3,
+      "name": "모델 기본 구조",
+      "defined_groups": [
+        "environment",
+        "format",
+        "assembly",
+        "geometry",
+        "reference",
+        "state"
+      ],
+      "next_groups": [],
+      "status": "C01_DEFINED",
+      "note": "Logical scope mapping, not data coverage."
+    },
+    {
+      "area": 4,
+      "name": "3D 요소·형상",
+      "defined_groups": [
+        "assembly",
+        "geometry",
+        "part",
+        "connection",
+        "uv",
+        "placement"
+      ],
+      "next_groups": [],
+      "status": "C01_DEFINED",
+      "note": "Logical scope mapping, not data coverage."
+    },
+    {
+      "area": 5,
+      "name": "면별 UV",
+      "defined_groups": [
+        "texture",
+        "uv",
+        "reference"
+      ],
+      "next_groups": [],
+      "status": "C01_DEFINED",
+      "note": "Logical scope mapping, not data coverage."
+    },
+    {
+      "area": 6,
+      "name": "텍스처·픽셀 스타일",
+      "defined_groups": [
+        "material",
+        "texture",
+        "uv"
+      ],
+      "next_groups": [],
+      "status": "C01_DEFINED",
+      "note": "Logical scope mapping, not data coverage."
+    },
+    {
+      "area": 7,
+      "name": "블록상태",
+      "defined_groups": [
+        "environment",
+        "assembly",
+        "reference",
+        "state",
+        "placement",
+        "function"
+      ],
+      "next_groups": [],
+      "status": "C01_DEFINED",
+      "note": "Logical scope mapping, not data coverage."
+    },
+    {
+      "area": 8,
+      "name": "참조 그래프",
+      "defined_groups": [
+        "format",
+        "texture",
+        "uv",
+        "reference",
+        "state"
+      ],
+      "next_groups": [],
+      "status": "C01_DEFINED",
+      "note": "Logical scope mapping, not data coverage."
+    },
+    {
+      "area": 9,
+      "name": "오프라인 렌더링",
+      "defined_groups": [
+        "environment",
+        "observation",
+        "function"
+      ],
+      "next_groups": [
+        "render",
+        "validation"
+      ],
+      "status": "C02_REMAINS",
+      "note": "Logical scope mapping, not data coverage."
+    },
+    {
+      "area": 10,
+      "name": "가구 종류·부품 의미",
+      "defined_groups": [
+        "observation",
+        "assembly",
+        "part",
+        "connection",
+        "material",
+        "placement",
+        "function"
+      ],
+      "next_groups": [],
+      "status": "C01_DEFINED",
+      "note": "Logical scope mapping, not data coverage."
+    },
+    {
+      "area": 11,
+      "name": "형태·비율·스타일",
+      "defined_groups": [
+        "observation",
+        "geometry",
+        "connection",
+        "material"
+      ],
+      "next_groups": [
+        "style",
+        "method"
+      ],
+      "status": "C02_REMAINS",
+      "note": "Logical scope mapping, not data coverage."
+    },
+    {
+      "area": 12,
+      "name": "제작 기법",
+      "defined_groups": [],
+      "next_groups": [
+        "method"
+      ],
+      "status": "C02_REMAINS",
+      "note": "Logical scope mapping, not data coverage."
+    },
+    {
+      "area": 13,
+      "name": "검증·예외·완료",
+      "defined_groups": [
+        "evidence"
+      ],
+      "next_groups": [
+        "validation",
+        "revision"
+      ],
+      "status": "C02_REMAINS",
+      "note": "Logical scope mapping, not data coverage."
+    },
+    {
+      "area": 14,
+      "name": "AI 지식 검색",
+      "defined_groups": [],
+      "next_groups": [
+        "search"
+      ],
+      "status": "C02_REMAINS",
+      "note": "Logical scope mapping, not data coverage."
+    }
+  ],
+  "judgment_group_mapping": [
+    {
+      "judgment_id": "B03-J01",
+      "now": [
+        "source",
+        "environment",
+        "format",
+        "state"
+      ],
+      "next": [],
+      "unmapped": [],
+      "status": "C01_GROUPS_DEFINED",
+      "note": "Group-level trace only; C02 verifies individual input→field mapping, C05 page/query lock."
+    },
+    {
+      "judgment_id": "B03-J02",
+      "now": [
+        "source",
+        "observation",
+        "assembly",
+        "part"
+      ],
+      "next": [],
+      "unmapped": [],
+      "status": "C01_GROUPS_DEFINED",
+      "note": "Group-level trace only; C02 verifies individual input→field mapping, C05 page/query lock."
+    },
+    {
+      "judgment_id": "B03-J03",
+      "now": [
+        "part",
+        "material",
+        "connection",
+        "observation"
+      ],
+      "next": [],
+      "unmapped": [],
+      "status": "C01_GROUPS_DEFINED",
+      "note": "Group-level trace only; C02 verifies individual input→field mapping, C05 page/query lock."
+    },
+    {
+      "judgment_id": "B03-J04",
+      "now": [
+        "geometry",
+        "observation",
+        "part"
+      ],
+      "next": [
+        "style"
+      ],
+      "unmapped": [],
+      "status": "PARTIAL_DESIGN_C02_REQUIRED",
+      "note": "Group-level trace only; C02 verifies individual input→field mapping, C05 page/query lock."
+    },
+    {
+      "judgment_id": "B03-J05",
+      "now": [
+        "geometry",
+        "placement",
+        "state",
+        "environment"
+      ],
+      "next": [],
+      "unmapped": [],
+      "status": "C01_GROUPS_DEFINED",
+      "note": "Group-level trace only; C02 verifies individual input→field mapping, C05 page/query lock."
+    },
+    {
+      "judgment_id": "B03-J06",
+      "now": [
+        "geometry",
+        "format"
+      ],
+      "next": [
+        "method",
+        "style"
+      ],
+      "unmapped": [],
+      "status": "PARTIAL_DESIGN_C02_REQUIRED",
+      "note": "Group-level trace only; C02 verifies individual input→field mapping, C05 page/query lock."
+    },
+    {
+      "judgment_id": "B03-J07",
+      "now": [
+        "part",
+        "connection",
+        "geometry"
+      ],
+      "next": [
+        "method"
+      ],
+      "unmapped": [],
+      "status": "PARTIAL_DESIGN_C02_REQUIRED",
+      "note": "Group-level trace only; C02 verifies individual input→field mapping, C05 page/query lock."
+    },
+    {
+      "judgment_id": "B03-J08",
+      "now": [
+        "part",
+        "geometry",
+        "material"
+      ],
+      "next": [
+        "method",
+        "style"
+      ],
+      "unmapped": [],
+      "status": "PARTIAL_DESIGN_C02_REQUIRED",
+      "note": "Group-level trace only; C02 verifies individual input→field mapping, C05 page/query lock."
+    },
+    {
+      "judgment_id": "B03-J09",
+      "now": [
+        "material",
+        "texture",
+        "part"
+      ],
+      "next": [
+        "style"
+      ],
+      "unmapped": [],
+      "status": "PARTIAL_DESIGN_C02_REQUIRED",
+      "note": "Group-level trace only; C02 verifies individual input→field mapping, C05 page/query lock."
+    },
+    {
+      "judgment_id": "B03-J10",
+      "now": [
+        "texture",
+        "uv",
+        "geometry",
+        "material"
+      ],
+      "next": [],
+      "unmapped": [],
+      "status": "C01_GROUPS_DEFINED",
+      "note": "Group-level trace only; C02 verifies individual input→field mapping, C05 page/query lock."
+    },
+    {
+      "judgment_id": "B03-J11",
+      "now": [
+        "observation"
+      ],
+      "next": [
+        "style",
+        "method",
+        "validation"
+      ],
+      "unmapped": [],
+      "status": "PARTIAL_DESIGN_C02_REQUIRED",
+      "note": "Group-level trace only; C02 verifies individual input→field mapping, C05 page/query lock."
+    },
+    {
+      "judgment_id": "B03-J12",
+      "now": [
+        "environment",
+        "format",
+        "geometry",
+        "uv"
+      ],
+      "next": [
+        "validation"
+      ],
+      "unmapped": [],
+      "status": "PARTIAL_DESIGN_C02_REQUIRED",
+      "note": "Group-level trace only; C02 verifies individual input→field mapping, C05 page/query lock."
+    },
+    {
+      "judgment_id": "B03-J13",
+      "now": [
+        "source",
+        "part"
+      ],
+      "next": [
+        "revision",
+        "validation"
+      ],
+      "unmapped": [],
+      "status": "PARTIAL_DESIGN_C02_REQUIRED",
+      "note": "Group-level trace only; C02 verifies individual input→field mapping, C05 page/query lock."
+    },
+    {
+      "judgment_id": "B03-J14",
+      "now": [
+        "state",
+        "placement",
+        "environment"
+      ],
+      "next": [
+        "validation"
+      ],
+      "unmapped": [],
+      "status": "PARTIAL_DESIGN_C02_REQUIRED",
+      "note": "Group-level trace only; C02 verifies individual input→field mapping, C05 page/query lock."
+    },
+    {
+      "judgment_id": "B03-J15",
+      "now": [
+        "function",
+        "placement",
+        "state"
+      ],
+      "next": [
+        "validation"
+      ],
+      "unmapped": [],
+      "status": "PARTIAL_DESIGN_C02_REQUIRED",
+      "note": "Group-level trace only; C02 verifies individual input→field mapping, C05 page/query lock."
+    },
+    {
+      "judgment_id": "B03-J16",
+      "now": [
+        "material",
+        "texture",
+        "state"
+      ],
+      "next": [
+        "render",
+        "validation"
+      ],
+      "unmapped": [],
+      "status": "PARTIAL_DESIGN_C02_REQUIRED",
+      "note": "Group-level trace only; C02 verifies individual input→field mapping, C05 page/query lock."
+    },
+    {
+      "judgment_id": "B03-J17",
+      "now": [
+        "geometry",
+        "texture"
+      ],
+      "next": [
+        "method",
+        "performance",
+        "validation"
+      ],
+      "unmapped": [],
+      "status": "PARTIAL_DESIGN_C02_REQUIRED",
+      "note": "Group-level trace only; C02 verifies individual input→field mapping, C05 page/query lock."
+    },
+    {
+      "judgment_id": "B03-J18",
+      "now": [
+        "function",
+        "environment"
+      ],
+      "next": [
+        "validation"
+      ],
+      "unmapped": [],
+      "status": "PARTIAL_DESIGN_C02_REQUIRED",
+      "note": "Group-level trace only; C02 verifies individual input→field mapping, C05 page/query lock."
+    }
+  ],
+  "deferred_groups": [
+    {
+      "group": "render",
+      "owner": "C02",
+      "reason": "실제 렌더·정확성·카메라/결과 검증 레코드; 관측 좌표계/캡처 참조는 C01"
+    },
+    {
+      "group": "style",
+      "owner": "C02",
+      "reason": "형태/비율 비교 및 스타일 종합; 원시 치수/색은 C01"
+    },
+    {
+      "group": "method",
+      "owner": "C02",
+      "reason": "재사용 제작 기법·조건·반례·단계"
+    },
+    {
+      "group": "validation",
+      "owner": "C02",
+      "reason": "검증 실행·기대/관측/판정·분모; C01 근거 envelope와 구분"
+    },
+    {
+      "group": "revision",
+      "owner": "C02",
+      "reason": "개정·대표본·승인/거절 이력"
+    },
+    {
+      "group": "performance",
+      "owner": "C02",
+      "reason": "실측 성능·비교 조건; 요소 수는 geometry"
+    },
+    {
+      "group": "search",
+      "owner": "C02",
+      "reason": "검색 색인과 통합 설명 요구; C03/C04 이후 구조화"
+    }
+  ],
+  "sample_mappings": [
+    {
+      "id": "S01",
+      "basis": [
+        "P02",
+        "P03",
+        "P04"
+      ],
+      "case": "V02 oak_slab bottom, Minecraft 1.21.11",
+      "reported": "bbox 0|0|0|16|8|16; span 1|0.5|1; one element, six faces; provider slab.json; local_size 16|8|16.",
+      "mapping": {
+        "geometry.bounds_min": [
+          0,
+          0,
+          0
+        ],
+        "geometry.bounds_max": [
+          16,
+          8,
+          16
+        ],
+        "geometry.bounds_scope": "application",
+        "geometry.local_size": [
+          16,
+          8,
+          16
+        ],
+        "geometry.unit_scale": {
+          "model_units_per_block": 16,
+          "basis": "reported span/local size comparison"
+        },
+        "format.resolved_element_count": 1,
+        "state.properties": {
+          "type": "bottom"
+        },
+        "state.rule_index": 0,
+        "state.option_index": 0,
+        "reference.literal_target": "assets/minecraft/models/block/oak_slab.json",
+        "format.geometry_provider_ref": "sample:slab.json"
+      },
+      "limits": "Historical derived CSV values only; raw from/to, exact source frame orientation, actual runtime bounds and rights not inferred; sample references illustrative, not real FK rows."
+    },
+    {
+      "id": "S02",
+      "basis": [
+        "P03",
+        "P08"
+      ],
+      "case": "V03 oak_fence / S01 AF oak_chair",
+      "reported": "V03 has separate rule 0 post and rule 1 side applications; S01 handoff has 46 static faces and uvlock 0.",
+      "mapping": {
+        "state.rule_index": [
+          0,
+          1
+        ],
+        "state.uvlock_declared": false,
+        "geometry.count_kind": "face_instances",
+        "geometry.face_count": 46
+      },
+      "limits": "Rule indices refer to V03; face count and uvlock 0 to S01 only. No combined case record; do not copy count to fence or claim observed UV lock."
+    },
+    {
+      "id": "S03",
+      "basis": [
+        "P05"
+      ],
+      "case": "UV coverage closure exceptions",
+      "reported": "6,343 unsupported original-pixel faces: 6,202 slots unresolved, 139 PNG missing, 2 no overlap; zero-area support includes point/line.",
+      "mapping": {
+        "uv.region_kind": [
+          "point",
+          "line",
+          "outside",
+          "unresolved"
+        ],
+        "reference.resolution_status": [
+          "missing",
+          "unknown"
+        ],
+        "uv.density_status": "degenerate"
+      },
+      "limits": "Aggregate and categories from report; no per-face value inferred or automatic zero-area FAIL."
+    },
+    {
+      "id": "S04",
+      "basis": [
+        "P06"
+      ],
+      "case": "vanilla white bed north V11",
+      "reported": "Regular block JSON element count 0; special renderer 6 cuboids/36 quads; size 1×0.5625×2 blocks (width×height×depth); PNG 64×64.",
+      "mapping": {
+        "format.declared_element_count": null,
+        "format.geometry_kind": "special",
+        "geometry.count_kind": "renderer_quad",
+        "geometry.face_count": 36,
+        "geometry.width": 1,
+        "geometry.height": 0.5625,
+        "geometry.depth": 2,
+        "texture.decoded_width": 64,
+        "texture.decoded_height": 64
+      },
+      "limits": "Report says 0 for general JSON model path; whether declared/resolved not established in sample, retain reported 0 with scope rather than set declared count. PNG dimensions reported, not decoded now. Runtime history not rerun."
+    },
+    {
+      "id": "S05",
+      "basis": [
+        "P06",
+        "P09"
+      ],
+      "case": "Macaw drawer and AF lamp",
+      "reported": "Drawer render width 1.00625 vs collision width 0.875 blocks; lamp observed block light 0→3/8/13 at fixed observation location.",
+      "mapping": {
+        "geometry.width": 1.00625,
+        "placement.collision_boxes": null,
+        "function.observed_behavior": {
+          "lamp_observed_block_light": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              13
+            ]
+          ]
+        }
+      },
+      "limits": "Separate drawer and lamp records; only collision width reported, exact box coordinates unavailable. Light observation position is in WORLD_READBACK; no inference of light source level from observed light."
+    },
+    {
+      "id": "S06",
+      "basis": [
+        "P07",
+        "P10"
+      ],
+      "case": "existing schema v4 catalog code / initial DDL",
+      "reported": "release_key and (release_key,source_path) keys; distinct pin algorithm/digest; nullable byte_count; historical catalog schema upgrades to v4.",
+      "mapping": {
+        "source.release_id": "existing release_key",
+        "source.source_path": "existing source_path",
+        "source.content_digest": "algorithm + digest",
+        "source.byte_count": null
+      },
+      "limits": "Existing code/initial DDL read only. E01 determines exact reuse and migration; no existing DB opened or altered."
+    }
+  ],
+  "checks": {
+    "ready": true,
+    "contract": true,
+    "field_ids_unique": true,
+    "groups_unique": true,
+    "field_definitions_complete": true,
+    "legacy_14_accounted": true,
+    "judgment_groups_accounted": true,
+    "sample_mapping_valid": true,
+    "critical_distinctions": true,
+    "future_groups_explicit": true,
+    "source_scope_explicit": true,
+    "no_production": true
+  },
+  "limits": [
+    "Read selected representative CSV headers/rows, reports and existing catalog code/initial DDL. No full asset inventory, raw Minecraft assets, compressed face data, current runtime, or actual DB migration.",
+    "Sample values are historical source-derived illustrations, not new measurement or independently verified claims. Cross-case examples kept separate. Structured composite subfields, precise domains and individual judgment-field acceptance remain for C02/C04/E01.",
+    "C01 field IDs/groups are assistant design decisions based on B03 and existing spec; candidate until C05. No universal numerical modeling standard chosen."
+  ],
+  "next": "C02"
+}
