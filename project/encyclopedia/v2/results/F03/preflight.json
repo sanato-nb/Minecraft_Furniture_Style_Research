@@ -226,7 +226,7 @@
       "status": "HOLD",
       "record": "frame",
       "field": "geometry.unit_scale",
-      "page": "dict:type:tables",
+      "page": "dict:method:plate",
       "claim": "AF-DELTA"
     },
     {
@@ -456,5 +456,13 @@
     "No canonical write, original assets, actual game registration, new VAN or main merge.",
     "F03 output restricted to newly authored validation prototype only; no reuse in production absent approval.",
     "Real Blockbench and Minecraft not available in this workflow. Renderer evidence only offline; no style/user PASS from render generation."
-  ]
+  ],
+  "preflight_correction": {
+    "previous_head": "1fd783e39a7afe800f346a3997840b063a0bf0ea",
+    "previous_blob": "12fb358fa423da2e7729da2d4d2d7b61b22234c1",
+    "run": 47671291810,
+    "job": 146150777452,
+    "observed": "KeyError frame at read_and_trace, after generate and static checks, no final result or render",
+    "change": "B03-J01 page pointer only: dict:type:tables -> dict:method:plate; same field, claim, geometry, expected values and decisions unchanged"
+  }
 }
