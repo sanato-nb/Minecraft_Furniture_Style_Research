@@ -9,4 +9,4 @@
 - 목적: 좀보이드 가구 정체성을 보존하고 MC에 어울리는 Blockbench 제작 지식을 하나의 백과사전으로 통합. 기존 자료 정리는 하네스 비종속; 신규 분석 기존 하네스 우선, 실제 문제만 수정.
 - 재개: HEAD → HANDOFF/STATUS → INDEX/현재 unit → CONTRACT/직접 입력. 작업 결과·진행·인계 같은 커밋. main/PR139/V1 원본 불변.
 
-- D05 PARTIAL: results/D05/candidate_mapping_FURNITURE-01.json. 후보 75레코드·510필드 항목·43연결. 승인 대상과 정본 목적지의 확인을 기다리는 상태. 이관 0, D05 PASS 및 E01 미착수. 다음 D05 승인 처분 및 범위별 검증.
+- D05 PARTIAL: 기존 r1 보존. results/D05/candidate_mapping_FURNITURE-01_r2.json 후보 보완, 147레코드/1521슬롯/86연결, 7종합 설명·9근거 주장. 235 기존 누락 및 enum/참조 보완; 미확인 근거 유지. results/D05/APPROVAL_PROPOSAL.md의 제안 목적지·행위·후보 r2를 명시 승인받은 뒤 최종 gate. 정본 이관 0, E01 미착수, 전체 지식 범위 미측정. 원본 payload/비공개/신규 생산 제외.
