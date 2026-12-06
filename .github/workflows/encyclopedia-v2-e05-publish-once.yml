@@ -1,0 +1,64 @@
+name: E05 exact artifact publication (one use)
+on:
+  push:
+    branches: [work/enc-encyclopedia-20261206]
+    paths: ['.github/workflows/encyclopedia-v2-e05-publish-once.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    if: github.repository == 'sanato-nb/Minecraft_Furniture_Style_Research' && github.ref == 'refs/heads/work/enc-encyclopedia-20261206'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Confirm exact allowed base
+        run: |
+          test "$(git rev-parse HEAD^)" = "131ef910a28a19f4632052edc0105d0484387b4c"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin refs/heads/work/enc-encyclopedia-20261206 | cut -f1)" = "$GITHUB_SHA"
+      - uses: actions/download-artifact@v4
+        with:
+          name: e05-dictionary-output
+          run-id: 47657056590
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/e05-output
+      - name: Verify exact original run bytes and stage only approved outputs
+        env:
+          OUTPUT: ${{ runner.temp }}/e05-output
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,os,subprocess,shutil
+          source=pathlib.Path(os.environ['OUTPUT'])
+          root=pathlib.Path('project/encyclopedia/v2')
+          expected={
+              'data/encyclopedia.sqlite':(3874816,'a71e0be767e2af643a6823f1582a17634f24fcf8bfa6ff35810ce01e41e5c6bd','b6111c21e6c48f37473ababc4135ac2e7b39e7f2'),
+              'data/views/dictionary.md':(46327,'9b2626acb25b84f71d00f867026857de9f4d7e789790ab3e1abac3b82e762c0a','c353ef17b061c1ce6e1ae2aca374a7f35aadee90'),
+              'data/views/dictionary.json':(1390845,'e78ae358e63a058a227bbfa9b8aa61a2127af79ea225c0ef625011aa9d9b62b9','e50712a421aab39dd86c934f23e936bd5592053d'),
+              'results/E05/execution.json':(11853,'13cff4935c36579f4ecd2007e82c4b133ae7411461207b9c0fd5fa83c56836d8','fc0f181a408293c2abb7880def00cff96690f253')
+          }
+          for rel,(size,sha,blob) in expected.items():
+              paths=[p for p in source.rglob(pathlib.Path(rel).name) if p.is_file() and p.as_posix().endswith(rel)]
+              assert len(paths)==1,(rel,paths)
+              b=paths[0].read_bytes()
+              assert len(b)==size and hashlib.sha256(b).hexdigest()==sha
+              assert hashlib.sha1(('blob '+str(len(b))+chr(0)).encode()+b).hexdigest()==blob
+              dest=root/rel
+              dest.parent.mkdir(parents=True,exist_ok=True)
+              shutil.copyfile(paths[0],dest)
+              subprocess.check_call(['git','add','--',str(dest)])
+              assert subprocess.check_output(['git','rev-parse',':'+str(dest)]).decode().strip()==blob
+              print('E05_PUBLISHED_FILE',dest,blob,sha)
+          actual=set(subprocess.check_output(['git','diff','--cached','--name-only']).decode().splitlines())
+          assert actual=={str(root/x) for x in expected},actual
+          PY
+      - name: Publish only to existing work branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish exact E05 verified dictionary artifact"
+          git push origin HEAD:refs/heads/work/enc-encyclopedia-20261206
+          git rev-parse HEAD
