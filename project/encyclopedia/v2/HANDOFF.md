@@ -1,6 +1,6 @@
 # 연구 인수인계 — 현재 상태
 - 브랜치 work/enc-encyclopedia-20261206, PR #140. 최신 HEAD 조회 후 HANDOFF.md 및 STATUS.json을 같은 커밋에서 읽는다.
-- V2 ACTIVE. A01~A04, B01~B03 및 C01~C05 PASS. 핵심 19/29 PASS, 신규 연구 지원 0/3, 별도 VAN 생산 0/1 미승인. V1 역사 15 PASS/3 PARTIAL/150 NOT_STARTED 보존. 지식 확보율 미측정.
+- V2 ACTIVE. A01~A04, B01~B03 및 C01~C05 PASS. 핵심 20/29 PASS, 신규 연구 지원 0/3, 별도 VAN 생산 0/1 미승인. V1 역사 15 PASS/3 PARTIAL/150 NOT_STARTED 보존. 지식 확보율 미측정.
 - 결과: results/A01/approval.json, results/A02/preservation.json, results/A03/access_dispositions.json, results/A04/van_reconciliation.json, results/B01/requirements.json, results/B02/experience_requirements.json, results/B03/judgment_requirements.json, results/C01/field_catalog_1.json, results/C02/field_catalog_2.json, results/C03/toc_links.json, results/C04/templates.json, results/C05/DESIGN_LOCK.json. A02 고정 원장 147 ref, 140 PR, 12,187 runs 유지. A03 접근/권리 처분 완료, 원본 byte 복원 미검증.
 - A04 중요 업데이트: 비공개 저장소의 최신 원장 및 종료 심사에서 공식 SOURCE 41/41, 전체 공식 41/275 배치와 10,308/32,750 단위 확인. 11-C 3,600/3,600 receipt, 11-D 1,168/1,168 receipt, 11-E 15,284/15,284 후보 처리; 12,557 후보 통과, 2,721 HOLD(530 제외 포함), 6 FAIL. 11-C/D/E 공식 HOLD. 11-F 미착수. 공식 큐 MODEL-0001은 실제 후보 연구의 다음 분석 위치와 다름. 최신 실제 연구는 가구 잔여 정확성 HOLD. 원본 복원/권리/게임 정확성 새 승인 없음. H01에서 기존 원장 재사용 및 필요한 범위만 재검토; H02 별도 승인 전 실행 금지. 비공개 locator/자산 상세는 공개 저장 금지.
 - D01 PASS: results/D01/inventory.json 및 checkpoint.json. 147 ref/12,187 runs 재수집 없이 W01 원장 유지. 지정 경로 53개, Actions 2실행/2job/2artifact 메타데이터 대조. 제한·보류는 결과 원장 참조. C05 baseline과 overlay 적용, 대표 초안은 비정본.
@@ -26,3 +26,5 @@
 - E03 RUNNING: results/E03/pilot_plan.json의 승인·source pin·의존 닫힌 ID·3페이지·C05 원질의 고정. 실제 정본 이관/질의 전, 현재 정본 빈 DB. 비교 의존 레코드는 도감 승격 아님.
 
 - E03 실행 결과 저장: run 47654071600/job 146096371259, 146/162 레코드, 1486 슬롯, 81 연결, 3페이지. 정본 DB와 SQL readback/query_receipt.json을 실제 실행 바이너리/문서 blob으로 반영. E03 RUNNING, C05 동일 질의 답변·근거 추적 및 최종 판정 전.
+
+- E03 PASS (실제 승인 pilot 이관): results/E03/execution.json, query_receipt.json, query_trial.json, pilot_plan.json. 정본 146/162, 1486 슬롯/81링크/7 case context/3페이지, 미이관 16. run 47654071600/job 146096371259, exact pin 26, 멱등·무결성·재조회 통과. C05 동일 질의는 5 PASS/5 PARTIAL; 세부 지식 누락 및 추가 승인 필요 범위 query_trial.json. E03 실행 PASS≠질의 지식 충분성. E04 다음: 현재 승인 16 잔여 및 도감 자체 설명 우선, 필요한 추가 지식은 D02–D05 scope/승인 후 이관. E06 조기 pilot 열람 가능, 최종 E06 별도. 신규 VAN/원본/외부 감사/게임 시험 미실행.
