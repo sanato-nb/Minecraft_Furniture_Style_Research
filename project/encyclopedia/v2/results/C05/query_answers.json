@@ -1,0 +1,148 @@
+{
+  "unit_id": "C05",
+  "status": "ANSWERED_AWAITING_SOURCE_TRACE",
+  "input_head": "5ee6e6bbadea609e1186c305f1be49ebb80490a9",
+  "prereg_commit": "11f62445c0ac98f5bd743df4b179da55658790af",
+  "sample_blob": "562dc0864845ec110f8f265ed3fb11aaf3a5304a",
+  "method": "Same assistant answer composed from the readback of committed sample pages and structured page records; no original source fetched during this answer step. Not blinded or independent, not a DB/search program.",
+  "answers": [
+    {
+      "id": "B03-Q01",
+      "answer": "RW-389의 역사 사례에서는 목재 좌판과 하부 목재를 보호하고 색 있는 세로 등받이만 패딩으로 처리했다. 이 사례를 참고하되 AF 참나무 의자의 패딩이나 재질이 확인된 것으로 보지 않는다. AF S01의 좌판 후보 요소 4는 12×2×12, 등받이 판 후보 요소 7은 8×9×0, 등받이 기둥 후보 8/9는 각각 2×9×2 모델 단위다. 이는 위치·형상에 의한 부품 해석이며 재질 배정은 미확인이다. 목재/천은 결 방향·크기·대비를 따로 선택하고 보호 부위의 색·형상을 임의 수정하지 않는다. 접합은 부품 간 지지 관계, 접점·끝단 높이·폭·정렬, 의도적 틈을 대조한다. 역사 검사 허용오차를 범용값으로 쓰지 않는다. UV는 연속 UV 폭/높이를 실제 PNG 프레임 픽셀로 환산한 뒤 대응 로컬 면 길이로 나눈 축별 밀도를 사용하며 90/270도 회전의 축 대응과 인접 위치 기반 무늬 이어짐을 점검한다. AF S01의 46/46 면 1×1은 해당 정적 표본이지 권장 밀도는 아니다. 위치만 바꾸는 상태가 필요하면 기법 페이지의 요소 크기·로컬 면 서명 비교를 적용 후보로 참고한다. 정확한 부품별 팔레트, PNG 크기, 면 UV, 착석 anchor/pose는 UNKNOWN이며 실제 원본과 대상 환경에서의 편집/게임/사용자 검수를 별도로 해야 한다.",
+      "citations": [
+        {
+          "criteria": "Q1-1",
+          "pages": [
+            "sample:case:experience"
+          ],
+          "claims": [
+            "sample:claim:material-case",
+            "sample:claim:guidance-case"
+          ]
+        },
+        {
+          "criteria": "Q1-2",
+          "pages": [
+            "sample:mod:chair"
+          ],
+          "claims": [
+            "sample:claim:chair",
+            "sample:claim:part-roles"
+          ]
+        },
+        {
+          "criteria": "Q1-3",
+          "pages": [
+            "sample:case:experience"
+          ],
+          "claims": [
+            "sample:claim:contact-case",
+            "sample:claim:guidance-case"
+          ]
+        },
+        {
+          "criteria": "Q1-4",
+          "pages": [
+            "sample:case:experience",
+            "sample:mod:chair"
+          ],
+          "claims": [
+            "sample:claim:material-case",
+            "sample:claim:guidance-case",
+            "sample:claim:chair"
+          ]
+        },
+        {
+          "criteria": "Q1-5",
+          "pages": [
+            "sample:mod:chair",
+            "sample:method:shift",
+            "sample:case:experience"
+          ],
+          "claims": [
+            "sample:claim:shift",
+            "sample:claim:guidance",
+            "sample:claim:guidance-case"
+          ]
+        }
+      ],
+      "unknowns": [
+        "원본 대상별 팔레트/부품 재질",
+        "개별 PNG/면 UV",
+        "착석 anchor/pose",
+        "실제 편집·인게임·사용자 판정"
+      ]
+    },
+    {
+      "id": "B03-Q02",
+      "answer": "두 칸 설치는 점유 범위이고 실제 책상의 깊이는 외형 bounds의 해당 축 길이다. 점유 셀, 외형 min/max, 설치 anchor, pivot, 정면 벡터, 모델→설치 변환을 독립적으로 결정한다. V02 하단 반 블록은 16×8×16 모델 단위(폭×높이×깊이), 즉 폭 1·높이 0.5·깊이 1블록인 단일 판재 참고 사례일 뿐 책상 깊이나 두께를 결정하지 않는다. AF S01/S02는 Z min/max가 각각 2→-7 및 14→5로 9단위 감소하고 깊이 12단위가 유지되며 46개 면의 로컬 PNG·UV·RGBA가 그대로였다는 기존 비교 결과다. 이는 위치와 외형 크기를 분리할 수 있다는 실제 정적 예시이며 설치 anchor가 확인되었다는 뜻은 아니다. 목표 대상과 비교 사례를 같은 좌표계·단위·카메라·축척으로 비교하고, 같은 외형을 유지하는 위치 변환인지 확인한 후 실제 게임에서 배치/회전/표시를 별도 검증한다. 과거 시안의 책상 치수는 보편값이 아니다. 실제 대상 책상 치수·anchor·정면과 목표 게임/형식은 UNKNOWN, 실제 배치 시험도 미수행이다.",
+      "citations": [
+        {
+          "criteria": "Q2-1",
+          "pages": [
+            "sample:case:experience",
+            "sample:method:shift"
+          ],
+          "claims": [
+            "sample:claim:placement-case",
+            "sample:claim:guidance-case",
+            "sample:claim:guidance"
+          ]
+        },
+        {
+          "criteria": "Q2-2",
+          "pages": [
+            "sample:vanilla:slab"
+          ],
+          "claims": [
+            "sample:claim:slab",
+            "sample:claim:slab-guidance"
+          ]
+        },
+        {
+          "criteria": "Q2-3",
+          "pages": [
+            "sample:mod:chair",
+            "sample:method:shift"
+          ],
+          "claims": [
+            "sample:claim:shift",
+            "sample:claim:delta"
+          ]
+        },
+        {
+          "criteria": "Q2-4",
+          "pages": [
+            "sample:case:experience",
+            "sample:method:shift"
+          ],
+          "claims": [
+            "sample:claim:placement-case",
+            "sample:claim:guidance-case",
+            "sample:claim:guidance"
+          ]
+        },
+        {
+          "criteria": "Q2-5",
+          "pages": [
+            "sample:case:experience",
+            "sample:vanilla:slab",
+            "sample:mod:chair"
+          ],
+          "claims": [
+            "sample:claim:placement-case",
+            "sample:claim:slab-guidance",
+            "sample:claim:shift"
+          ]
+        }
+      ],
+      "unknowns": [
+        "실제 책상 폭/깊이/높이",
+        "설치 anchor/정면/변환",
+        "목표 게임/출력 형식",
+        "실제 배치 시험"
+      ]
+    }
+  ],
+  "limitations": "Unknown target-specific facts are explicit; positive result would prove only bounded page usability, not knowledge completeness or actual production success."
+}
