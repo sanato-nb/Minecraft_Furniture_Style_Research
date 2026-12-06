@@ -4,6 +4,9 @@ from init_db import encode, ROOT, load
 from validate import validate_package, require, nested_refs
 
 def write_scratch(db,catalog,manifest,approval,manifest_blob,revision_id="E02-SCRATCH-1",publish=False,selected=None):
+    return _write(db,catalog,manifest,approval,manifest_blob,revision_id,publish,selected)
+
+def _write(db,catalog,manifest,approval,manifest_blob,revision_id,publish,selected,canonical_plan=None,anchors=None,page_builder=None):
     require(manifest==load(ROOT/"results/D05/approved_set_FURNITURE-01.json") and approval==load(ROOT/"results/D05/approval.json"),"input differs from approved package")
     require(manifest_blob=="33539fa2f14357aae2f8fb5a0985e3a7258d4589","input manifest pin")
     result=validate_package(catalog,manifest,approval)
@@ -29,7 +32,10 @@ def write_scratch(db,catalog,manifest,approval,manifest_blob,revision_id="E02-SC
         return out & set(rs)
     require(all(dependencies(rs[x])<=included for x in included),"subset not dependency closed")
     path=db.execute("PRAGMA database_list").fetchone()[2]
-    require(not path or Path(path).resolve()!= (ROOT/"data/encyclopedia.sqlite").resolve(),"E02 scratch only")
+    if canonical_plan is None:
+        require(not path or Path(path).resolve()!= (ROOT/"data/encyclopedia.sqlite").resolve(),"E02 scratch only")
+    else:
+        require(Path(path).resolve()==(ROOT/"data/encyclopedia.sqlite").resolve() and rid==canonical_plan["revision"] and included==set(canonical_plan["selected_ids"]) and publish and anchors is not None and page_builder is not None,"canonical pilot gate")
     old=db.execute("SELECT input_manifest_blob,state FROM revision WHERE revision_id=?",(rid,)).fetchone()
     if old:
         require(old==(manifest_blob,"SEALED"),"revision identity conflict")
@@ -37,16 +43,16 @@ def write_scratch(db,catalog,manifest,approval,manifest_blob,revision_id="E02-SC
         return {"idempotent":True,**result}
     with db:
         if not db.execute("SELECT 1 FROM scope WHERE scope_id=?",(scope,)).fetchone():
-            db.execute("INSERT INTO scope VALUES(?,?)",(scope,"approved report-derived scope; scratch only"))
+            db.execute("INSERT INTO scope VALUES(?,?)",(scope,"approved report-derived scope; canonical pilot" if canonical_plan else "approved report-derived scope; scratch only"))
         if not db.execute("SELECT 1 FROM approval WHERE approval_id=?",(aid,)).fetchone():
             db.execute("INSERT INTO approval VALUES(?,?,?,?,?,?,?,?)",(aid,scope,approval["candidate_pin"]["blob"],manifest_blob,approval["destination"],approval["views"],approval["allowed_action"],encode(approval)))
             db.executemany("INSERT INTO approval_member VALUES(?,?,?)",[(aid,x,origin) for origin,k in (("approved_r2","approved_candidate_ids"),("necessary_support","necessary_support_ids")) for x in approval[k]])
         db.execute("INSERT INTO revision(revision_id,scope_id,schema_id,approval_id,created_at,input_manifest_blob) VALUES(?,?,?,?,?,?)",(rid,scope,sid,aid,"2026-12-06",manifest_blob))
         for r in manifest["records"]:
-            x=r["record_id"];db.execute("INSERT INTO member_disposition VALUES(?,?,?,?,?)",(rid,aid,x,"INCLUDED" if x in included else "NOT_ATTEMPTED",None if x in included else "outside scratch subset"))
+            x=r["record_id"];db.execute("INSERT INTO member_disposition VALUES(?,?,?,?,?)",(rid,aid,x,"INCLUDED" if x in included else "NOT_ATTEMPTED",None if x in included else "not attempted in frozen E03 pilot" if canonical_plan else "outside scratch subset"))
             if x in included:db.execute("INSERT INTO target VALUES(?,?,?,?)",(rid,x,"record",None))
         db.execute("INSERT INTO target VALUES(?,?,?,?)",(rid,scope,"scope",encode({"scope_id":scope})))
-        for e in manifest["external_refs"]:db.execute("INSERT INTO target VALUES(?,?,?,?)",(rid,e["id"],"external",encode(e)))
+        for e in (anchors if canonical_plan else manifest["external_refs"]):db.execute("INSERT INTO target VALUES(?,?,?,?)",(rid,e["id"],"external",encode(e)))
         for r in manifest["records"]:
             x=r["record_id"];t=r["record_template_id"];role=result["roles"][x]
             if x not in included:continue
@@ -68,11 +74,13 @@ def write_scratch(db,catalog,manifest,approval,manifest_blob,revision_id="E02-SC
             if c["subject"] not in included:continue
             db.execute("INSERT INTO case_context VALUES(?,?,?,?,?,?,?,?,?,?)",(rid,c["case_id"],c["subject"],c["state"],c["app"],c["model"],c["provider"],c["release_ref"],c["environment_ref"],encode(c["source_refs"])))
             db.executemany("INSERT INTO case_asset VALUES(?,?,?)",[(rid,c["case_id"],x) for x in c["asset_refs"]])
-        db.execute("INSERT INTO denominator VALUES(?,?,?)",(rid,"MIGRATION","E02 scratch; not canonical migration"))
-        db.executemany("INSERT INTO denominator_item VALUES(?,?,?,?,?,?,?)",[(rid,"MIGRATION",x,"NOT_ATTEMPTED",1,0,"E02 scratch only") for x in rs])
+        if canonical_plan:
+            page_builder(db,catalog,canonical_plan,rid)
+        db.execute("INSERT INTO denominator VALUES(?,?,?)",(rid,"MIGRATION","approved record denominator; canonical pilot" if canonical_plan else "E02 scratch; not canonical migration"))
+        db.executemany("INSERT INTO denominator_item VALUES(?,?,?,?,?,?,?)",[(rid,"MIGRATION",x,"INCLUDED" if canonical_plan and x in included else "NOT_ATTEMPTED",1,int(bool(canonical_plan and x in included)),None if canonical_plan and x in included else "outside pilot" if canonical_plan else "E02 scratch only") for x in rs])
         db.execute("UPDATE revision SET state='SEALED' WHERE revision_id=?",(rid,))
         require(not db.execute("PRAGMA foreign_key_check").fetchall(),"foreign key check")
         if publish:
             seq=db.execute("SELECT coalesce(max(sequence),0)+1 FROM publication WHERE scope_id=?",(scope,)).fetchone()[0]
-            db.execute("INSERT INTO publication VALUES(?,?,?,?,?)",(scope,seq,rid,"2026-12-06",encode({"scratch_only":True})))
+            db.execute("INSERT INTO publication VALUES(?,?,?,?,?)",(scope,seq,rid,"2026-12-06",encode({"scratch_only":not bool(canonical_plan),"pilot_plan":canonical_plan["revision"] if canonical_plan else None,"bounded":True})))
     return {"idempotent":False,**result}
