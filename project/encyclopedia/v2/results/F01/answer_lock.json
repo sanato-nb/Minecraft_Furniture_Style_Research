@@ -1,0 +1,193 @@
+{
+  "unit_id": "F01",
+  "phase": "ANSWER_LOCK_BEFORE_SOURCE_REOPEN",
+  "input_head": "2de470c186cb296c5606674671bf8b901054ce0e",
+  "question_blob": "bbc1df3b56f7a354862bdf35d41fe07f5d8f9f59",
+  "db_blob": "b6111c21e6c48f37473ababc4135ac2e7b39e7f2",
+  "mode": "Same assistant document-use trial, not blinded or external independent audit. Only committed derived E04 page JSON and E05 dictionary MD used for answers; E06 reader audit follows. Earlier project context available, but not used to fill gaps; no original report reopened in this trial before lock.",
+  "page_inputs": [
+    {
+      "path": "project/encyclopedia/v2/data/views/af-chair.json",
+      "blob": "e4ffda8f40cf1ee56884b9462daa7ada2c30d105",
+      "ref": "2de470c186cb296c5606674671bf8b901054ce0e"
+    },
+    {
+      "path": "project/encyclopedia/v2/data/views/v02.json",
+      "blob": "4f289c4c864782337d918dac562c1222bc70cb51",
+      "ref": "2de470c186cb296c5606674671bf8b901054ce0e"
+    },
+    {
+      "path": "project/encyclopedia/v2/data/views/offset.json",
+      "blob": "5bf12d34340a4822ad5e008d498ba8e11ce17095",
+      "ref": "2de470c186cb296c5606674671bf8b901054ce0e"
+    },
+    {
+      "path": "project/encyclopedia/v2/data/views/hc-chair.json",
+      "blob": "8d1096644e7024fd9cc5deb2e57b0cceaeefcf65",
+      "ref": "2de470c186cb296c5606674671bf8b901054ce0e"
+    },
+    {
+      "path": "project/encyclopedia/v2/data/views/dictionary.md",
+      "blob": "c353ef17b061c1ce6e1ae2aca374a7f35aadee90",
+      "ref": "2de470c186cb296c5606674671bf8b901054ce0e"
+    }
+  ],
+  "answers": [
+    {
+      "id": "B03-Q01",
+      "answer": "제작 목표의 목재 좌판과 하부 프레임은 보호 대상으로 제안하고, 패딩 등받이의 구체적인 보호 범위와 재질·색상은 미확인으로 남긴다. 이는 AF 모델에 패딩이 있다는 뜻이 아니다. AF 북향 variant 1의 좌판 후보는 요소 4(12×2×12), 등받이 면 후보는 요소 7(8×9×0), 다리 후보 0–3(2×5×2), 기둥 후보 8–9(2×9×2)다. 역할은 추론이며 실제 재질 확정이 아니다. 좌판 하단과 다리 상단의 Y=5 접점을 비교하고 동일 축척에서 실루엣과 접점을 확인한다. 의도적 간격·보편 허용오차는 미확인. 재질만 바꾸려면 HC S06/S07의 요소 12(10×2×12) 6면 텍스처 교체와 UV 유지 방식을 비교해 지정 부품 이외의 형상/면을 유지할 것을 제안한다. 실제 목재/천 패턴과 보호 영역은 사전에 추가 근거가 필요하다. UV 프레임 텍셀 수를 면 길이로 나누고 90/270도 회전 시 축을 교환한다. 12텍셀/12단위=1 예시는 범용 규격이 아니다. AF 46면 서명 불변과 46/46의 밀도 1:1은 다르며 후자는 정본 미확인. 개별 팔레트·면 UV·착석 자세·게임/사용자 검증은 미확인. offset/swap 기법은 각각 위치/표면 변경용으로 구분한다.",
+      "criteria": [
+        [
+          "Q1-1",
+          "PARTIAL",
+          [
+            "STYLE-GUIDANCE",
+            "AF-PARTS"
+          ],
+          [
+            "knowledge-style",
+            "seat",
+            "back"
+          ],
+          "B02 패딩 등받이 보호 사례 및 부품별 보호 필드 미확인"
+        ],
+        [
+          "Q1-2",
+          "PASS",
+          [
+            "AF-PARTS",
+            "AF-DELTA"
+          ],
+          [
+            "s01-e4",
+            "s01-e7",
+            "seat",
+            "back"
+          ],
+          "역할 추론과 실제 구조 수치 분리"
+        ],
+        [
+          "Q1-3",
+          "PARTIAL",
+          [
+            "AF-DELTA",
+            "STYLE-GUIDANCE"
+          ],
+          [
+            "knowledge-af",
+            "s01-e4-b"
+          ],
+          "Y=5 접점 확인 가능, 의도적 간격과 정렬 검증 절차 부족"
+        ],
+        [
+          "Q1-4",
+          "PARTIAL",
+          [
+            "UV-RULE",
+            "AF-FACES",
+            "HC-CUSHION"
+          ],
+          [
+            "knowledge-uv",
+            "knowledge-hc",
+            "swap"
+          ],
+          "목재/천 패턴·연속성·46/46 밀도 근거 누락"
+        ],
+        [
+          "Q1-5",
+          "PASS",
+          [
+            "AF-VERSION",
+            "STYLE-GUIDANCE",
+            "HC-CUSHION"
+          ],
+          [
+            "knowledge-style",
+            "knowledge-hc",
+            "offset",
+            "swap"
+          ],
+          "실제 개별값 및 게임/사용자 검증 미확인 명시"
+        ]
+      ]
+    },
+    {
+      "id": "B03-Q02",
+      "answer": "2칸 점유는 설치 격자에 대한 요구사항이며 책상의 실제 깊이를 확정하지 않는다. 시각적 외형 bounds와 설치 anchor를 분리하고, pivot/정면/변환은 각각 별도 입력으로 관리해야 한다. 구체적인 결정 절차와 실제 값은 정본에서 미확인이다. 바닐라 V02는 16×8×16 모델 단위, Y=0~8로 높이 0.5블록, 깊이 1블록인 판재 비교 기준일 뿐 책상의 치수가 아니다. S01/S02는 Z 범위 2~14에서 -7~5로 각각 -9 이동하며 깊이는 12단위, 10요소·46면을 유지한다. 이 역사 사례는 실제 설치 anchor와 게임 충돌을 증명하지 않는다. 16단위/블록, XYZ에서 Y는 높이라는 좌표계로 동일 축척의 형상과 접점을 비교한다. 공통 카메라·정면·pivot·변환의 구체 절차는 부족하며 실제 대상 책상의 깊이/anchor/버전/형식/런타임을 결정할 수 없다. 실제 설치와 게임 동작을 독립 검증해야 한다. 기존 치수는 범용 규격으로 사용하지 않는다.",
+      "criteria": [
+        [
+          "Q2-1",
+          "PARTIAL",
+          [
+            "STYLE-GUIDANCE",
+            "AF-DELTA"
+          ],
+          [
+            "knowledge-style",
+            "frame"
+          ],
+          "점유/외형/anchor 분리 가능, pivot/정면/변환 절차 부족"
+        ],
+        [
+          "Q2-2",
+          "PASS",
+          [
+            "V02-S13",
+            "AF-DELTA"
+          ],
+          [
+            "v02-b",
+            "frame",
+            "knowledge-v02"
+          ],
+          "16×8×16 및 블록 환산"
+        ],
+        [
+          "Q2-3",
+          "PASS",
+          [
+            "AF-STATE",
+            "AF-DELTA",
+            "AF-FACES"
+          ],
+          [
+            "s01-b",
+            "s02-b",
+            "offset"
+          ],
+          "Z 이동과 크기/면 서명, 실제 설치 미검증 구분"
+        ],
+        [
+          "Q2-4",
+          "PARTIAL",
+          [
+            "STYLE-GUIDANCE",
+            "AF-DELTA"
+          ],
+          [
+            "knowledge-style",
+            "frame"
+          ],
+          "동일 축척과 게임 시험 원칙, 구체 카메라/변환 절차 미확인"
+        ],
+        [
+          "Q2-5",
+          "PASS",
+          [
+            "STYLE-GUIDANCE",
+            "AF-VERSION",
+            "V02-S13"
+          ],
+          [
+            "knowledge-style",
+            "knowledge-v02",
+            "knowledge-af"
+          ],
+          "실제 대상 값 및 런타임 미확인 명시"
+        ]
+      ]
+    }
+  ],
+  "scoring": "Provisional 5 PASS, 5 PARTIAL for unchanged C05 criteria. Source trace may downgrade; no knowledge gaps silently filled. No canonical modification."
+}
