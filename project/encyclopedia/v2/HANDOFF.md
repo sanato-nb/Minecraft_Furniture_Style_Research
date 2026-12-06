@@ -28,3 +28,5 @@
 - E03 실행 결과 저장: run 47654071600/job 146096371259, 146/162 레코드, 1486 슬롯, 81 연결, 3페이지. 정본 DB와 SQL readback/query_receipt.json을 실제 실행 바이너리/문서 blob으로 반영. E03 RUNNING, C05 동일 질의 답변·근거 추적 및 최종 판정 전.
 
 - E03 PASS (실제 승인 pilot 이관): results/E03/execution.json, query_receipt.json, query_trial.json, pilot_plan.json. 정본 146/162, 1486 슬롯/81링크/7 case context/3페이지, 미이관 16. run 47654071600/job 146096371259, exact pin 26, 멱등·무결성·재조회 통과. C05 동일 질의는 5 PASS/5 PARTIAL; 세부 지식 누락 및 추가 승인 필요 범위 query_trial.json. E03 실행 PASS≠질의 지식 충분성. E04 다음: 현재 승인 16 잔여 및 도감 자체 설명 우선, 필요한 추가 지식은 D02–D05 scope/승인 후 이관. E06 조기 pilot 열람 가능, 최종 E06 별도. 신규 VAN/원본/외부 감사/게임 시험 미실행.
+
+- E04 RUNNING: results/E04/batch_plan.json, db/migrate_catalog.py. 16 remaining approved rows, immutable E03 parent; 6 total pages, no new topic. Actual execution and binary readback before PASS.

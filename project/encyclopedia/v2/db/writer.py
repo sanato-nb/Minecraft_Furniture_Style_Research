@@ -1,4 +1,4 @@
-"""Transactional E02 scratch round-trip; canonical import remains disabled until E03."""
+"""Transactional scoped writer: scratch, E03 pilot and E04 same-approval revision."""
 from pathlib import Path
 from init_db import encode, ROOT, load
 from validate import validate_package, require, nested_refs
@@ -47,7 +47,10 @@ def _write(db,catalog,manifest,approval,manifest_blob,revision_id,publish,select
         if not db.execute("SELECT 1 FROM approval WHERE approval_id=?",(aid,)).fetchone():
             db.execute("INSERT INTO approval VALUES(?,?,?,?,?,?,?,?)",(aid,scope,approval["candidate_pin"]["blob"],manifest_blob,approval["destination"],approval["views"],approval["allowed_action"],encode(approval)))
             db.executemany("INSERT INTO approval_member VALUES(?,?,?)",[(aid,x,origin) for origin,k in (("approved_r2","approved_candidate_ids"),("necessary_support","necessary_support_ids")) for x in approval[k]])
-        db.execute("INSERT INTO revision(revision_id,scope_id,schema_id,approval_id,created_at,input_manifest_blob) VALUES(?,?,?,?,?,?)",(rid,scope,sid,aid,"2026-12-06",manifest_blob))
+        parent=canonical_plan.get("parent_revision") if canonical_plan else None
+        if parent:
+            require(db.execute("SELECT revision_id FROM current_revision WHERE scope_id=?",(scope,)).fetchone()==(parent,),"parent must be current")
+        db.execute("INSERT INTO revision(revision_id,scope_id,schema_id,approval_id,parent_revision,created_at,input_manifest_blob) VALUES(?,?,?,?,?,?,?)",(rid,scope,sid,aid,parent,"2026-12-06",manifest_blob))
         for r in manifest["records"]:
             x=r["record_id"];db.execute("INSERT INTO member_disposition VALUES(?,?,?,?,?)",(rid,aid,x,"INCLUDED" if x in included else "NOT_ATTEMPTED",None if x in included else "not attempted in frozen E03 pilot" if canonical_plan else "outside scratch subset"))
             if x in included:db.execute("INSERT INTO target VALUES(?,?,?,?)",(rid,x,"record",None))
