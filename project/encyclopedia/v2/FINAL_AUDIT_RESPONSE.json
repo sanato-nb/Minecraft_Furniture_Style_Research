@@ -40,16 +40,36 @@
     {
       "id": "V2-02",
       "timing": "BEFORE_AFFECTED_TASK",
-      "status": "OPEN_REQUIRED",
+      "status": "RULE_AMENDED_SELF_TESTED",
       "before": "first D03/D05 scope lock / representative D-to-E publication",
-      "required": "Approved topic/batch subsets, C05 independent draft vs canonical record, E06 early pilot access, global coverage separate."
+      "required": "Approved topic/batch subsets, C05 independent draft vs canonical record, E06 early pilot access, global coverage separate.",
+      "validation": "results/D01/contract_scenario_check.json",
+      "evidence": [
+        "CONTRACT.md",
+        "PLAN.md",
+        "INDEX.json",
+        "units/D03.json",
+        "units/D05.json",
+        "units/E03.json",
+        "units/E06.json"
+      ]
     },
     {
       "id": "V2-03",
       "timing": "BEFORE_AFFECTED_TASK",
-      "status": "OPEN_REQUIRED",
+      "status": "RULE_AMENDED_SELF_TESTED",
       "before": "D02/D04 extraction and E03-E05 migration",
-      "required": "Actual source reading, individual catalog self-contained explanations or justified blanks, bidirectional part/method links; F01/F03 source-free judgment and evidence trace."
+      "required": "Actual source reading, individual catalog self-contained explanations or justified blanks, bidirectional part/method links; F01/F03 source-free judgment and evidence trace.",
+      "validation": "results/D01/contract_scenario_check.json",
+      "evidence": [
+        "CONTRACT.md",
+        "units/D02.json",
+        "units/D04.json",
+        "units/E04.json",
+        "units/E05.json",
+        "units/F01.json",
+        "units/F03.json"
+      ]
     },
     {
       "id": "V2-04",

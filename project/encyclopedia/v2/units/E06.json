@@ -23,10 +23,18 @@
   "requires_disposition": [
     "E05"
   ],
-  "inputs": "동일 DB와 고정 양식, 승인 데이터",
+  "inputs": "동일 DB·고정 양식과 승인 데이터. 조기 열람은 E02/E03 PASS 및 해당 승인 E03 pilot만 사용. 최종 E06은 E05 범위별 유효 처분을 추가 사용.",
   "output": "results/E06/",
   "deliverable": "간단 공통 열람/검색/JSON·MD 출력과 질의 테스트",
   "acceptance": "12부 접근, 버전·상태·출처·기법 링크·비교·분모·빈칸, SQL/출력 일치; 별도 UI 인프라 불필요",
-  "local_hold": "대량 이관 미완료면 실제 제공 범위만 표시",
-  "mode": "execution"
+  "local_hold": "E05 처분 전에는 EARLY_PILOT_READ 실행 증거만 별도 기록하고 전체 E06 PASS 부여 금지. 미이관 자료는 열람 제공 범위 밖으로 표시.",
+  "mode": "execution",
+  "early_pilot": {
+    "requires_pass": [
+      "E02",
+      "E03"
+    ],
+    "requires_disposition": [],
+    "acceptance": "E03과 동일한 승인 scope_id/revision, 승인 범위의 SQL↔검색/JSON·MD 건수와 값 대조, 출처/상태/빈칸 노출. E05 미처분 자료·C05 초안을 정본으로 표시하지 않음."
+  }
 }
