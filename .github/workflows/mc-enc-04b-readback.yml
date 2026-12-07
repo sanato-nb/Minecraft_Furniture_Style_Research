@@ -98,6 +98,26 @@ jobs:
                       out['pilot_asset_exact_path_digest']=[k for k,path,digest in assets if path and digest and con.execute('select 1 from asset a join asset_hash h using(asset_id) where a.path=? and h.digest=?',(path,digest)).fetchone()]
                   emit('db'+str(i+1),out)
                   con.close()
+          
+          import gzip
+          def zipped_rows(p):
+              op={'.xz':lzma.open,'.gz':gzip.open}.get(p.suffix,open)
+              with op(p,'rt',encoding='utf-8-sig',newline='') as fh:
+                  yield from csv.DictReader(fh)
+          def receipt(p, keynames=()):
+              rr=list(zipped_rows(p))
+              keys=[tuple(r[k] for k in keynames) for r in rr] if keynames else []
+              return {'path':str(p),'blob':blob(p),'rows':len(rr),'columns':list(rr[0]) if rr else [],'key':list(keynames),'unique_keys':len(set(keys)) if keynames else None}
+          V=R/'furniture_mods/phase_1-4'
+          texkeys={r['texture_id'] for r in rows(dbs[0].parent/'1-3_TEXTURE_UV_HANDOFF.csv')}
+          region_paths=sorted((V/'entry02').glob('UV_REGIONS_*.csv.xz'))
+          region_keys=[]; unknown_tex=0
+          for p in region_paths:
+              for x in zipped_rows(p):
+                  region_keys.append((x['texture_id'],x['uv'],x['frame']))
+                  unknown_tex+=x['texture_id'] not in texkeys
+          extra={'regions':{'files':[receipt(p,('texture_id','uv','frame')) for p in region_paths],'rows':len(region_keys),'unique_keys':len(set(region_keys)),'unknown_texture_ids':unknown_tex},'other':[receipt(V/'entry01/1-4_PNG_PIXEL_LEDGER.csv.gz'),receipt(V/'entry02/TEXTURE_UV_COUNTS.csv.xz',('texture_id',)),receipt(V/'entry02/UV_EXCEPTIONS.csv'),receipt(V/'C_followup/UV_SOURCE_SUPPORT.csv.xz'),receipt(V/'C_followup/SLOT_CHILD_CONTEXT.csv.xz'),receipt(dbs[0].parent/'MODEL_SOURCE_INDEX.csv.gz'),receipt(M/'phase_1-2-B/entry10/MODEL_GEOMETRY_ALL_2360.csv'),receipt(M/'phase_1-2-C/entry5/HEAVY_CORE_FACE_ERRATUM.csv',('model','element_index','direction')),receipt(M/'phase_1-2-E/entry4/E_RENDER_EXCEPTIONS_86.csv'),receipt(M/'phase_1-2-E/followup/E_RUNTIME_OUTCOMES_86.csv')]}
+          emit('supplement',extra)
           PY
       - name: Source files unchanged
         run: git diff --exit-code
