@@ -5,7 +5,7 @@
   "baseline_revision": "MC-ENC-06B-VANILLA-PRIMARY-1",
   "baseline_records": 56714,
   "approval": "PENDING_EXPLICIT_BATCH_APPROVAL",
-  "candidate_rows": 279,
+  "candidate_rows": 5968,
   "groups": [
     {
       "kind": "wood_seam",
@@ -41,11 +41,43 @@
       "blob": "12f627dc0a7a0557677980b59e805a65a5aa2038",
       "rows": 167,
       "omitted_exact_primary_fields": 0
+    },
+    {
+      "kind": "element",
+      "path": "research/vanilla_models/phase_1-2-B/entry10/ELEMENTS_P1_ALL.csv",
+      "blob": "ada5c3bfe8ba2790ec6556d7252f2b31d8f18b19",
+      "rows": 2113,
+      "output_files": [
+        "project/encyclopedia/v2/results/MC_ENC/06C/candidates/element_P1_1.jsonl",
+        "project/encyclopedia/v2/results/MC_ENC/06C/candidates/element_P1_2.jsonl",
+        "project/encyclopedia/v2/results/MC_ENC/06C/candidates/element_P1_3.jsonl"
+      ]
+    },
+    {
+      "kind": "element",
+      "path": "research/vanilla_models/phase_1-2-B/entry10/ELEMENTS_P2_ALL.csv",
+      "blob": "edb5a1ad9f52d7dc9756a2fed1dc1a381c59fe74",
+      "rows": 2134,
+      "output_files": [
+        "project/encyclopedia/v2/results/MC_ENC/06C/candidates/element_P2_1.jsonl",
+        "project/encyclopedia/v2/results/MC_ENC/06C/candidates/element_P2_2.jsonl",
+        "project/encyclopedia/v2/results/MC_ENC/06C/candidates/element_P2_3.jsonl"
+      ]
+    },
+    {
+      "kind": "element",
+      "path": "research/vanilla_models/phase_1-2-B/entry10/ELEMENTS_P3_ALL.csv",
+      "blob": "76982abc10d54a4f8f34106c791d2ee4059334c3",
+      "rows": 1442,
+      "output_files": [
+        "project/encyclopedia/v2/results/MC_ENC/06C/candidates/element_P3_1.jsonl",
+        "project/encyclopedia/v2/results/MC_ENC/06C/candidates/element_P3_2.jsonl"
+      ]
     }
   ],
   "limits": [
-    "06A manifest and source code were inspected; actual canonical SQLite was not restored and field-level reconciliation remains pending.",
-    "Source strings/null preserved. No raw original_apply, PNG/JAR/model files, PZ, private data, or runtime promotion.",
-    "Remaining material stages, D later entries, elements and sampled UV pixels pending persistence/reconciliation."
+    "Existing 06A manifest and staging code inspected; canonical SQLite not directly restored. Candidate keys and selected fields are not confirmed net-new canonical records.",
+    "Existing element-level coordinates may overlap face-level evidence; retain relations rather than counting as separate claims. Raw faces/original_apply not copied. Source strings and null preserved.",
+    "Remaining material stages and earlier detailed evidence, D entry2–6 and UV region pixel detail pending; final field-level reconciliation, schema mapping and approval pending. No new research, PZ/private inputs or raw assets."
   ]
 }
