@@ -1,0 +1,342 @@
+{
+  "unit": "F01",
+  "phase": "R08_RETEST_ANSWER_LOCK_BEFORE_SOURCE_REOPEN",
+  "input_head": "731d924d1978eea6b4699725dc2018275f8da264",
+  "revision": "F01-R08-DERIVED-01-1",
+  "db_blob": "c6d014bc13e50f9836f8910acb1eb3ca80095aad",
+  "question_blob": "bbc1df3b56f7a354862bdf35d41fe07f5d8f9f59",
+  "mode": "Same-assistant document-use trial. Only committed current R08 derived dictionary/index plus preserved E05 dictionary and approved historical page views used for answers. Earlier context and prior answer lock visible; not blind. No original report reopened before this lock. Actual SQLite read/search and source reverse trace follow.",
+  "page_inputs": [
+    {
+      "path": "project/encyclopedia/v2/data/views/r08_dictionary.json",
+      "ref": "731d924d1978eea6b4699725dc2018275f8da264",
+      "blob": "5da489c243ea6980ffcf7ed4774883ea3af717b8"
+    },
+    {
+      "path": "project/encyclopedia/v2/data/views/r08_index.md",
+      "ref": "731d924d1978eea6b4699725dc2018275f8da264",
+      "blob": "ed5c270c8784691f18aaa2458a4263fe7b60a749"
+    },
+    {
+      "path": "project/encyclopedia/v2/data/views/dictionary.json",
+      "ref": "731d924d1978eea6b4699725dc2018275f8da264",
+      "blob": "e50712a421aab39dd86c934f23e936bd5592053d"
+    },
+    {
+      "path": "project/encyclopedia/v2/data/views/af-chair.json",
+      "ref": "731d924d1978eea6b4699725dc2018275f8da264",
+      "blob": "e4ffda8f40cf1ee56884b9462daa7ada2c30d105"
+    },
+    {
+      "path": "project/encyclopedia/v2/data/views/v02.json",
+      "ref": "731d924d1978eea6b4699725dc2018275f8da264",
+      "blob": "4f289c4c864782337d918dac562c1222bc70cb51"
+    },
+    {
+      "path": "project/encyclopedia/v2/data/views/offset.json",
+      "ref": "731d924d1978eea6b4699725dc2018275f8da264",
+      "blob": "5bf12d34340a4822ad5e008d498ba8e11ce17095"
+    },
+    {
+      "path": "project/encyclopedia/v2/data/views/hc-chair.json",
+      "ref": "731d924d1978eea6b4699725dc2018275f8da264",
+      "blob": "8d1096644e7024fd9cc5deb2e57b0cceaeefcf65"
+    }
+  ],
+  "answers": [
+    {
+      "id": "B03-Q01",
+      "answer": "질문의 목재 좌판 및 하부 목재 프레임을 보호하고, 패딩 등받이만 별도 수정 대상으로 지정한다. RW-389/B02-K02는 목재 좌판을 쿠션으로 오해해 정정한 역사 사례이며 현재 AF 의자의 패딩/재질을 증명하지 않는다. AF S01 요소 0–3 다리 후보 2×5×2, 요소 4 좌판 후보 12×2×12, 요소 7 등받이 면 후보 8×9×0, 8–9 기둥 후보 2×9×2; 역할 추론, 5–6 미확인. 다리 Y=0~5, 좌판 Y=5~7이므로 Y=5 면 접촉을 검사하고 X/Z 접촉 범위와 정렬을 따로 확인한다. Y=7 좌판 상단과 기둥/등받이 시작도 비교한다. 의도된 틈·끼움·겹침과 오류를 구분하고 회전부는 변환 뒤 실제 면/끝점 및 지지 인상을 확인한다. 과거 0.025 허용값은 보편 규격 아님. 목재는 길이 축과 UV 결 방향을 맞추고 판재 색 덩어리·짧은 색 변화를 구분한다. 직물은 반복 무늬와 팔레트를 분리하고 목재 프레임의 UV/텍스처/기하를 고정한다. 양털은 비교군이지 해당 원본 직물 확인 아님. HC S06/S07의 13개 박스 유지 및 요소 12의 6면 PNG/RGBA만 변경, UV 유지라는 swap 사례를 참고한다. 실제 프레임 텍셀 폭/높이를 대응 로컬 면 길이로 나누며 90/270도는 축 교환. AF S01/S02는 각각 46/46면 양축 밀도 1:1인 역사 표본이고 면 서명 불변과 다른 측정이다. 연속 표면은 공통 UV 원점에서 부품 위치 차를 좌표 변환하며 방향/반전을 고려하고 의도된 이음은 유지한다. 대상별 팔레트·실제 면 UV·봉제·착석 위치·회전 접합 허용오차·게임 및 사용자 승인은 UNKNOWN. offset은 위치 변경, swap은 표면 변경으로 구분하고 기술 검사와 실제 기능/디자인 승인은 별개다.",
+      "criteria": [
+        {
+          "id": "Q1-1",
+          "before": "PARTIAL",
+          "provisional": "PASS",
+          "fields": [
+            [
+              "knowledge-r05-g01",
+              "synthesis.summary"
+            ],
+            [
+              "knowledge-r05-g01",
+              "synthesis.application_guidance"
+            ],
+            [
+              "knowledge-r04-m01",
+              "synthesis.application_guidance"
+            ]
+          ],
+          "claims": [
+            "claim-r05-g01-source",
+            "claim-r05-g01-guidance",
+            "claim-r04-m01-guidance"
+          ],
+          "reason": "역사 오판과 보호 대상 구분; AF 재질/패딩 단정 없음."
+        },
+        {
+          "id": "Q1-2",
+          "before": "PASS",
+          "provisional": "PASS",
+          "fields": [
+            [
+              "s01-e4",
+              "geometry.local_size"
+            ],
+            [
+              "s01-e7",
+              "geometry.local_size"
+            ],
+            [
+              "knowledge-r05-g01",
+              "synthesis.summary"
+            ]
+          ],
+          "claims": [
+            "AF-DELTA",
+            "AF-PARTS",
+            "claim-r05-g01-source"
+          ],
+          "reason": "실측 크기 및 의미 추론 분리."
+        },
+        {
+          "id": "Q1-3",
+          "before": "PARTIAL",
+          "provisional": "PASS",
+          "fields": [
+            [
+              "knowledge-r05-g09",
+              "synthesis.summary"
+            ],
+            [
+              "knowledge-r05-g09",
+              "synthesis.application_guidance"
+            ],
+            [
+              "knowledge-r05-g09",
+              "synthesis.limitations"
+            ]
+          ],
+          "claims": [
+            "claim-r05-g09-source",
+            "claim-r05-g09-guidance"
+          ],
+          "reason": "구체적 Y 접점/접촉 범위, 의도된 틈 및 회전 후 비교."
+        },
+        {
+          "id": "Q1-4",
+          "before": "PARTIAL",
+          "provisional": "PASS",
+          "fields": [
+            [
+              "knowledge-r04-m02",
+              "synthesis.application_guidance"
+            ],
+            [
+              "knowledge-r04-m07",
+              "synthesis.application_guidance"
+            ],
+            [
+              "knowledge-uv",
+              "synthesis.summary"
+            ],
+            [
+              "knowledge-uv",
+              "synthesis.application_guidance"
+            ],
+            [
+              "knowledge-r04-m11",
+              "synthesis.application_guidance"
+            ],
+            [
+              "knowledge-r04-m01",
+              "synthesis.summary"
+            ]
+          ],
+          "claims": [
+            "claim-r04-m02-guidance",
+            "claim-r04-m07-guidance",
+            "claim-r04-m10-source",
+            "claim-r04-m10-guidance",
+            "claim-r04-m11-guidance",
+            "claim-r04-m01-source",
+            "UV-RULE",
+            "AF-FACES",
+            "HC-CUSHION"
+          ],
+          "reason": "재질별 표현/밀도/연속성 및 보호 범위의 절차 답변."
+        },
+        {
+          "id": "Q1-5",
+          "before": "PASS",
+          "provisional": "PASS",
+          "fields": [
+            [
+              "knowledge-r04-m07",
+              "synthesis.open_questions"
+            ],
+            [
+              "knowledge-uv",
+              "synthesis.open_questions"
+            ],
+            [
+              "knowledge-r06-d12",
+              "synthesis.application_guidance"
+            ],
+            [
+              "knowledge-r05-g09",
+              "synthesis.open_questions"
+            ]
+          ],
+          "claims": [
+            "AF-VERSION",
+            "HC-CUSHION",
+            "claim-r04-m07-guidance",
+            "claim-r04-m10-guidance",
+            "claim-r05-g09-guidance",
+            "claim-r06-d12-guidance",
+            "STYLE-GUIDANCE"
+          ],
+          "reason": "실제 대상 값/게임/사용자 검증은 UNKNOWN; 기존 기법 참조."
+        }
+      ]
+    },
+    {
+      "id": "B03-Q02",
+      "answer": "2칸 점유는 설치 격자이며 실제 깊이를 정하는 수치가 아니다. 대상 원본에서 앞 방향, 바닥 접촉면, 로컬 좌표 원점, 설치 anchor, 회전 pivot, 점유 칸, 시각 bounds와 충돌을 독립 기록한다. 조립 좌표로 변환 후 외형 min/max와 설치 기준 변화량을 분리해 비교하고, 위치 이동과 형상 변경 및 요소 회전/블록 전체 회전을 구별한다. V02 참나무 반 블록 16×8×16은 16단위/블록 기준 0.5블록 높이·1블록 깊이의 판재 비교 예시일 뿐 책상 규격이 아니다. S01/S02는 Z=2~14→−7~5, 양 끝 −9단위 이동, 깊이 12 유지, 10요소/46면 및 면 서명 유지라는 offset 사례로 실제 설치 anchor는 증명하지 않는다. 공통 XYZ(Y 높이)·16단위/블록 기준에서 같은 방향과 축척, 카메라·조명·배경을 고정한다. 원본 스프라이트 투영 차이는 한계로 명시한다. 정면/피벗과 설치 원점의 변환을 분리하며 방향별 점유/정면/인접 연결, 실제 월드 배치와 UV/충돌을 독립 확인한다. 정확한 대상 책상의 폭·깊이·높이·anchor·pivot·정면·회전/카메라 수치 및 목표 버전/형식·실제 게임 배치는 UNKNOWN. 과거 비교 치수를 그대로 대입하지 않는다.",
+      "criteria": [
+        {
+          "id": "Q2-1",
+          "before": "PARTIAL",
+          "provisional": "PASS",
+          "fields": [
+            [
+              "knowledge-style",
+              "synthesis.application_guidance"
+            ],
+            [
+              "knowledge-style",
+              "synthesis.open_questions"
+            ]
+          ],
+          "claims": [
+            "claim-r05-g05-guidance",
+            "claim-r05-g05-source",
+            "STYLE-GUIDANCE"
+          ],
+          "reason": "bounds·점유·anchor·pivot·정면·변환 분리."
+        },
+        {
+          "id": "Q2-2",
+          "before": "PASS",
+          "provisional": "PASS",
+          "fields": [
+            [
+              "v02-b",
+              "geometry.bounds_min"
+            ],
+            [
+              "v02-b",
+              "geometry.bounds_max"
+            ]
+          ],
+          "claims": [
+            "V02-S13",
+            "AF-DELTA"
+          ],
+          "reason": "16단위/블록 환산, 비교 기준만."
+        },
+        {
+          "id": "Q2-3",
+          "before": "PASS",
+          "provisional": "PASS",
+          "fields": [
+            [
+              "s01-b",
+              "geometry.bounds_min"
+            ],
+            [
+              "s01-b",
+              "geometry.bounds_max"
+            ],
+            [
+              "s02-b",
+              "geometry.bounds_min"
+            ],
+            [
+              "s02-b",
+              "geometry.bounds_max"
+            ],
+            [
+              "knowledge-style",
+              "synthesis.summary"
+            ]
+          ],
+          "claims": [
+            "AF-STATE",
+            "AF-DELTA",
+            "AF-FACES",
+            "claim-r05-g05-source"
+          ],
+          "reason": "−9 이동, 동일 깊이와 면; 실제 배치 미검증."
+        },
+        {
+          "id": "Q2-4",
+          "before": "PARTIAL",
+          "provisional": "PASS",
+          "fields": [
+            [
+              "knowledge-r06-d12",
+              "synthesis.application_guidance"
+            ],
+            [
+              "knowledge-style",
+              "synthesis.application_guidance"
+            ],
+            [
+              "knowledge-r06-d10",
+              "synthesis.application_guidance"
+            ]
+          ],
+          "claims": [
+            "claim-r06-d12-guidance",
+            "claim-r05-g05-guidance",
+            "claim-r06-d10-guidance",
+            "AF-DELTA"
+          ],
+          "reason": "공통 좌표·축척·카메라·변환과 게임 확인 절차 구체화."
+        },
+        {
+          "id": "Q2-5",
+          "before": "PASS",
+          "provisional": "PASS",
+          "fields": [
+            [
+              "knowledge-style",
+              "synthesis.open_questions"
+            ],
+            [
+              "knowledge-r06-d10",
+              "synthesis.open_questions"
+            ],
+            [
+              "knowledge-r06-d12",
+              "synthesis.open_questions"
+            ]
+          ],
+          "claims": [
+            "claim-r05-g05-guidance",
+            "claim-r06-d10-guidance",
+            "claim-r06-d12-guidance",
+            "AF-VERSION"
+          ],
+          "reason": "대상 치수/기준/환경 미확인 유지."
+        }
+      ]
+    }
+  ],
+  "provisional_counts": {
+    "PASS": 10,
+    "PARTIAL": 0
+  },
+  "official_change": false
+}
