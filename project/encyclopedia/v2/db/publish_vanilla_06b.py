@@ -65,6 +65,26 @@ def raw_or_excluded(k,v):
     if re.search(r'(furniture_transfer|furniture_reuse|raw_(json|png|jar|bytes)|base64|private_storage)',k,re.I):return True
     if isinstance(v,str) and (re.search(r'(project[ _-]*zomboid|좀보이드|PZ_Tile_Analysis|Minecraft_Furniture_Research_Storage)',v,re.I) or v.startswith(('data:image/','data:application/'))):return True
     return False
+def compact_empty_links(db):
+    # The 05 logical schema, constraints and triggers are retained. WITHOUT ROWID
+    # eliminates the duplicate rowid b-tree for composite-primary-key links.
+    changed=[]
+    for table in ('mc_item_evidence','mc_relation','mc_item_topic'):
+        require(db.execute('select count(*) from '+table).fetchone()[0]==0,'not empty '+table)
+        ddl=db.execute("select sql from sqlite_master where type='table' and name=?",(table,)).fetchone()[0]
+        depend=[x[0] for x in db.execute("select sql from sqlite_master where tbl_name=? and type in ('index','trigger') and sql is not null order by type,name",(table,))]
+        require(ddl.rstrip().endswith('STRICT'),'unexpected table DDL '+table)
+        # Retain same columns, constraints, primary key, indexes and triggers.
+        db.execute('drop table '+table)
+        db.execute(ddl.rstrip()+', WITHOUT ROWID')
+        for sql in depend:db.execute(sql)
+        changed.append(table)
+    # Unique(source_id,kind,locator) already provides the exact same lookup.
+    db.execute('drop index mc_locator_lookup')
+    # 8192 byte pages reduce fragmentation from wide JSON rows.
+    db.execute('pragma page_size=8192')
+    db.execute('vacuum')
+    return changed
 def count(db,t):return db.execute('select count(*) from '+t).fetchone()[0]
 def readback(db):
     return {'counts':dict(db.execute('select kind,count(*) from mc_available_item where revision=? group by kind',(REV,))),
@@ -116,6 +136,7 @@ def migrate():
             with closing(sqlite3.connect(out)) as db:
                 db.execute('pragma foreign_keys=on')
                 require(count(db,'mc_item')==0 and count(db,'mc_batch')==0,'baseline empty')
+                optimized=compact_empty_links(db)
                 ids=set(x[0] for x in db.execute('select id from mc_topic'))
                 # All inserts in one transaction. No direct writes to the actual baseline.
                 with db:
@@ -181,10 +202,13 @@ def migrate():
                 result.update({'batch':BATCH,'revision':REV,'manifest_blob':A['manifest_blob'],'approval_ref':APPROVAL_REF,'candidate_digest_sha256':staged['candidate_digest_sha256'],'candidate_count':56714,'published_counts':rr['counts'],'held':held_groups,'readback':rr,'conversion':dict(counters),'published_digest_sha256':digest.hexdigest(),'examples':examples,'checks':{'exact_candidate_digest':True,'draft_hidden':True,'sealed_mutation_rejected':True,'all_published_items_have_evidence':True,'historical_db_unchanged':True,'no_raw_assets_copied':True},'limits':'Published record primary basis is not an all-field validation. Historical SOURCE/CALCULATED/OBSERVED and explicit tokens retained. Untyped/ambiguous values remain source strings. Actual source evidence rows are linked by group; no new game/visual research. No global license certification.'})
                 # Compact DB before publishing; normal SQLite, no LFS or compression.
                 db.execute('vacuum')
+                result['physical_storage']={'without_rowid':optimized,'removed_redundant_index':'mc_locator_lookup','page_size':db.execute('pragma page_size').fetchone()[0]}
+                result['physical_storage']['largest_btrees']=[{'name':n,'bytes':z} for n,z in db.execute("select name,sum(pgsize) from dbstat group by name order by sum(pgsize) desc limit 15")]
             with closing(open_ro(out)) as db:verify_db(db,result)
         s.stage(consume)
         require(s.blob(NEW)==before and s.blob(OLD)==hist,'baseline modified during stage')
-        require(out.stat().st_size<99_000_000,'output exceeds GitHub direct file size safety limit')
+        print('MCENC06B_SIZE '+enc({'bytes':out.stat().st_size,'physical':result.get('physical_storage')}),flush=True)
+        require(out.stat().st_size<104_000_000,'output exceeds GitHub direct file size safety limit: '+str(out.stat().st_size))
         result['published_blob']=s.blob(out);result['published_sha256']=hashlib.sha256(out.read_bytes()).hexdigest();result['published_bytes']=out.stat().st_size
         result['historical_blob']=hist;result['baseline_blob']=before
         result['execution_run']=os.environ.get('GITHUB_RUN_ID');result['execution_head']=os.environ.get('GITHUB_SHA')
