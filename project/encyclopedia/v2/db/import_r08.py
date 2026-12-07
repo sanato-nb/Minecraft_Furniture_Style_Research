@@ -96,6 +96,13 @@ def apply(db, selected, held, inject=False):
         def target(id,data):
             db.execute("INSERT OR IGNORE INTO target VALUES(?,?,'external',?)",(R,id,encode(data)))
         target(AID,{"source":"results/F01/R08/approval.json","blob":blob(DIR/"approval.json"),"scope":A["proposal_id"]})
+        # Expand only the existing B03 decision anchor set, from the exact pinned public source.
+        decision_path=ROOT/"results/B03/judgment_requirements.json"
+        require(blob(decision_path)=="ce8cfd4f6028a6968cf447801dd9b086ed3a2ee8","B03 decision source pin")
+        decisions={x["id"]:x for x in load(decision_path)["decisions"]}
+        for decision in sorted({z for c in selected for z in c["field_draft"]["synthesis.decision_refs"]}):
+            require(decision in decisions,"unknown B03 decision")
+            target(decision,{"source":"results/B03/judgment_requirements.json","ref":"3c5cf2bfa70cd1998e2dd46a4ecd2e6523c169da","blob":blob(decision_path),"locator":decision,"question":decisions[decision]["question"]})
         anchors={}
         for c in selected:
             for a in [c["source_candidate"]]+c["evidence_anchors"]:
