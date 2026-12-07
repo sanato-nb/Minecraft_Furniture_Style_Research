@@ -1,0 +1,103 @@
+name: MC-ENC-04B one-time research readback
+on:
+  push:
+    branches: [work/enc-encyclopedia-20261206]
+    paths: ['.github/workflows/mc-enc-04b-readback.yml']
+permissions:
+  contents: read
+jobs:
+  readback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read existing ledgers and SQLite snapshots
+        run: |
+          python - <<'PY'
+          import csv,json,sqlite3,lzma,tempfile,pathlib,hashlib,subprocess,collections
+          P=pathlib.Path
+          R=P('research'); B=P('project/encyclopedia/v2')
+          def rows(p):
+              with open(p,encoding='utf-8-sig',newline='') as f:return list(csv.DictReader(f))
+          def blob(p):return subprocess.check_output(['git','rev-parse','HEAD:'+str(p)],text=True).strip()
+          def load(p):return json.loads(P(p).read_text(encoding='utf-8-sig'))
+          def emit(k,v): print('MCENC04B '+json.dumps({k:v},ensure_ascii=True,separators=(',',':')),flush=True)
+          def read_group(paths,key,source_keys=None):
+              out=[]; keys=[]; bad=0
+              for p in paths:
+                  rr=rows(p)
+                  kk=[key(r) for r in rr]
+                  keys.extend(kk)
+                  bad+=sum(None in r or any(v is None for v in r.values()) for r in rr)
+                  out.append({'path':str(p),'blob':blob(p),'rows':len(rr),'columns':list(rr[0]) if rr else [],'unique_keys':len(set(kk))})
+              return {'files':out,'rows':len(keys),'unique_keys':len(set(keys)),'malformed':bad,'outside_source':len(set(keys)-source_keys) if source_keys is not None else None,'missing_source':len(source_keys-set(keys)) if source_keys is not None else None}
+          V=R/'vanilla_textures'
+          v=V/'integrations/v42_INT-1-1-11steps_150_SOURCE_COMPLETE/TEXTURE_150_SCOPE_LEDGER.csv'
+          m=V/'v4_150/01_누적150종_픽셀측정.csv'
+          rr=rows(v); mm=rows(m)
+          mk={(x['texture_id'],x['family'],x['sha256']):i for i,x in enumerate(mm,2)}
+          joined=[(x['item_id'],mk.get((x['texture_id'],x['material_family'],x['v4_historical_sha256']))) for x in rr]
+          emit('texture',{'scope_rows':len(rr),'metric_rows':len(mm),'matched':sum(i is not None for _,i in joined),'unique_metric_keys':len(mk),'scope_blob':blob(v),'metric_blob':blob(m),'metric_path':str(m),'metric_columns':list(mm[0]),'source_pin_matches':all(x['original_v4_measurement_blob_sha']==blob(m) for x in rr),'row_map':joined})
+          M=R/'vanilla_models'
+          g=M/'phase_1-2-G/final/G_FINAL_SOURCE_SHA_4669.csv'; gg=rows(g)
+          model_keys={x['path'] for x in gg if '/models/block/' in x['path']}
+          state_keys={x['path'] for x in gg if '/blockstates/' in x['path']}
+          bp=M/'phase_1-2-B/entry10/B_SCOPE_2390_STATUS.csv'
+          emit('B',read_group([bp],lambda r:r['full_source_path'],model_keys))
+          emit('C',read_group(sorted((M/'phase_1-2-C').glob('entry*/FACE_UV_EVIDENCE.csv')),lambda r:(r['leaf_path'],r['element_index'],r['direction'])))
+          ds=sorted((M/'phase_1-2-D').glob('entry*/D*STATE_MODEL_BC_LINKS.csv'))
+          def dkey(r):return (r.get('blockstate_source_path') or r.get('block') or r.get('source_path') or '',r.get('state_id') or r.get('property_combination') or '',r.get('source_rule_index',r.get('rule_index','')),r.get('alternative_index',r.get('choice_index',r.get('option_index',''))))
+          emit('D',read_group(ds,dkey))
+          fs=sorted((M/'phase_1-2-F').glob('entry*/F_MODEL_SOURCE_STATUS.csv'))
+          def fp(r):return r.get('source_path') or r.get('model_path') or r.get('full_source_path')
+          emit('F',read_group(fs,fp,model_keys))
+          st=sorted((M/'phase_1-2-F').glob('entry*/STYLE_OBSERVATIONS.csv'))
+          st=[p for p in st if p.parent.name!='entry6']+[M/'phase_1-2-F/entry6/STYLE_OBSERVATIONS_F3_ACCEPTED_378.csv']
+          emit('F_style',read_group(st,lambda r:r.get('model_path') or r.get('source_path'),model_keys))
+          dbs=[R/'furniture_mods/phase_1-3/F/furniture_research.sqlite.xz',R/'furniture_mods/phase_1-4/E_followup/research_texture_uv_runtime.sqlite.xz',R/'furniture_mods/phase_1-5/E/comparison.sqlite.xz']
+          e=load(B/'data/views/dictionary.json'); ri=load(B/'data/views/r08_index.json')
+          cases=rows(R/'furniture_mods/phase_1-5/B/CASES.csv'); findings=rows(R/'furniture_mods/phase_1-5/C/CROSS_CATEGORY_FINDINGS.csv')
+          assets=[]
+          for k,v in e['record_index'].items():
+              if v['template']!='asset':continue
+              f=v['fields']; a=lambda key:f.get(key,{}).get('value')
+              digest=a('source.content_digest') or {}
+              assets.append((k,a('source.source_path'),digest.get('digest')))
+          emit('pilot',{'revision':ri['revision'],'catalog_pages':[p['page_id'] for c in ri['chapters'] for p in c['pages'] if p['kind'] in ('vanilla','mod-furniture')],'case_ids_in_pilot':[x for x in ['V02','S01','S02','S06','S07','S12','S13'] if any(k.startswith(x.lower()+'-') for k in e['record_index'])],'case_total':len(cases),'historical_asset_records':len(assets),'coverage':ri['coverage']})
+          with tempfile.TemporaryDirectory() as tmp:
+              for i,p in enumerate(dbs):
+                  db=P(tmp)/f'{i}.sqlite'
+                  with lzma.open(p,'rb') as src,db.open('wb') as dst:
+                      import shutil
+                      shutil.copyfileobj(src,dst)
+                  con=sqlite3.connect(db.as_uri()+'?mode=ro',uri=True)
+                  con.execute('PRAGMA query_only=ON')
+                  tables={}
+                  for name,typ in con.execute("select name,type from sqlite_master where type in ('table','view') and name not like 'sqlite_%' order by name"):
+                      q='"'+name.replace('"','""')+'"'
+                      info=con.execute('PRAGMA table_info('+q+')').fetchall()
+                      tables[name]={'type':typ,'rows':con.execute('select count(*) from '+q).fetchone()[0],'columns':[x[1] for x in info],'pk':[x[1] for x in sorted((x for x in info if x[5]),key=lambda x:x[5])]}
+                  out={'path':str(p),'blob':blob(p),'compressed_sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'sqlite_sha256':hashlib.sha256(db.read_bytes()).hexdigest(),'integrity':con.execute('pragma integrity_check').fetchone()[0],'fk_violations':len(con.execute('pragma foreign_key_check').fetchall()),'tables':tables}
+                  if i==0:
+                      h=rows(p.parent/'1-3_TEXTURE_UV_HANDOFF.csv')
+                      tex=set(con.execute('select id,resource_id,minecraft from texture'))
+                      out['handoff_texture_matches']=sum((int(x['texture_id']),x['resource_id'],x['minecraft']) in tex for x in h)
+                      out['handoff_texture_rows']=len(h)
+                      out['pilot_model_exact_path_digest']=[k for k,path,digest in assets if path and digest and con.execute('select 1 from model where path=? and sha=?',(path,digest)).fetchone()]
+                      out['source_texture_keys']=[len(tex)]
+                  elif i==1:
+                      h=rows(dbs[0].parent/'1-3_TEXTURE_UV_HANDOFF.csv')
+                      tex=set(con.execute('select id,resource_id,minecraft from texture'))
+                      out['phase_1_3_texture_matches']=sum((int(x['texture_id']),x['resource_id'],x['minecraft']) in tex for x in h)
+                      out['phase_1_3_texture_rows']=len(h)
+                  else:
+                      ids={x[0] for x in con.execute('select case_id from study_case')}
+                      fids={x[0] for x in con.execute('select finding_id from finding')}
+                      out['case_csv_match']=len(ids & {x['case'] for x in cases})
+                      out['finding_csv_match']=len(fids & {x['finding_id'] for x in findings})
+                      out['pilot_asset_exact_path_digest']=[k for k,path,digest in assets if path and digest and con.execute('select 1 from asset a join asset_hash h using(asset_id) where a.path=? and h.digest=?',(path,digest)).fetchone()]
+                  emit('db'+str(i+1),out)
+                  con.close()
+                    PY
+      - name: Source files unchanged
+        run: git diff --exit-code
