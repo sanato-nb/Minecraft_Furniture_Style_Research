@@ -76,3 +76,5 @@
 - F01-R05 후보 작성 PASS (11개 담당 요구사항, 13개 형상·부품·비율/조립 종합 후보). results/F01/R05/geometry_part_knowledge.json 및 geometry_part_dictionary.md. 기존 실측 원장/보고서 11개 재사용, 46개 미확인 필드 키는 null/UNKNOWN 비차단; 기존 R04 29개 보존. Work 세탁기 4요소 시안 수치와 실제 PZ 목표 치수 구분. R06 디자인·정체성 다음. 정본/공식 STATUS/main 변경, 신규 제작·검증 도구 없음. F01 PARTIAL/core 24/29 유지.
 
 - F01-R06 후보 작성 PASS (8개 담당 요구사항, 13개 디자인/정체성·유형·편집/게임 적용 및 품질 종합 후보). results/F01/R06/design_identity_knowledge.json 및 design_identity_dictionary.md. 기존 9유형/62구성/21판정 및 고정 런타임 사례 재사용, 가전은 R02 오븐 추가 사례. 43개 미확인 키 null/UNKNOWN 비차단. R04/R05 보존. 다음 R07 검색 및 지식 연결(K26/K29/K30). 정본·공식 STATUS/main 변경, 신규 생산/도구 개발 없음. F01 PARTIAL/core 24/29 유지. 승인 전 이관 금지.
+
+- F01-R07 후보 색인·제작 절차 PASS: results/F01/R07/knowledge_links.json 및 knowledge_index.md. 기존 39+신규 절차 3=42 후보, 30 요구사항, 34 주제, 198 별칭. 직접/보조/정본 페이지 참조 분리. 정확 별칭 자체 확인 17/17 (정본 검색 재시험 아님). 7개 추가 UNKNOWN 비차단; R04~R06 보존. R08 승인 범위/권리/기존 ID 중복 검토 후 기존 이관 경로 적용. 승인 전 정본 쓰기 금지. F01 PARTIAL/core 24/29, reader/STATUS/main 불변.
