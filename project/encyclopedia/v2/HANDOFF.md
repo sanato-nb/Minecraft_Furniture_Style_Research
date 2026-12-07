@@ -62,3 +62,5 @@
 - Work F01-W/F02-W/F03-W/F04-W each PARTIAL. The historical F02 fixed-fixture PASS remains in effect. Read `results/WORK_REVALIDATION/final_report.md` and `final_verdict.json` for Work dispositions and evidence. Official core PASS remains 24/29.
 - Two authored single-cell visual prototypes (Medium Table and Washing Machine) passed static face checks and six-direction offline rendering each. Blockbench WebGL initialization, actual game, and user acceptance remain HOLD.
 - Resume at the bounded F01 integration candidate and F03 actual editor/game checks already identified in the Work F04 record. No approved SQLite revision change followed this audit.
+
+- 2026-12-07 F01 보완 재개(사용자 합의): 기존 공식 STATUS 및 단계 계약 유지, G01 추천 커서는 신규 연구용 역사 상태이며 현재 우선 작업은 F01-R01. results/F01/R01/requirements.json 및 summary.md에 기존 B03 18개 판단을 30개 제작 질문으로 구체화. R01 PARTIAL: 필요 지식 정의 초안 완료, Work 61개 상세 ZIP 미접근으로 후보별 대응 미완료. R01 상세 대조 후 R02~R08 순서 유지. 기존 자료 재사용 우선, 새 검증 도구/정본 변경/신규 생산 금지. 공식 core 24/29 및 F01 PARTIAL 불변.
