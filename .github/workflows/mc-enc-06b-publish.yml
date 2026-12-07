@@ -25,9 +25,10 @@ jobs:
           python project/encyclopedia/v2/db/mc_encyclopedia.py lookup oak_planks.png > /tmp/planks.json
           python - <<'PY'
           import json
-          for p in ('/tmp/slab.json','/tmp/planks.json'):
+          for p,expected in [('/tmp/slab.json',{'model','asset'}),('/tmp/planks.json',{'texture'})]:
               d=json.load(open(p))
-              assert len(d['results'])==1 and d['results'][0]['evidence']
+              assert {r['kind'] for r in d['results']}==expected and all(r['evidence'] for r in d['results']), [(r['kind'],r['natural_key']) for r in d['results']]
+              print('LOOKUP_KINDS',p,sorted(expected))
           print('MCENC06B_LOOKUP_OK')
           PY
       - name: Lossless transport and restore verification
