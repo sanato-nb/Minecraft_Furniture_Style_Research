@@ -5,7 +5,7 @@
   "baseline_revision": "MC-ENC-06B-VANILLA-PRIMARY-1",
   "baseline_records": 56714,
   "approval": "PENDING_EXPLICIT_BATCH_APPROVAL",
-  "candidate_rows": 14521,
+  "candidate_rows": 14674,
   "groups": [
     {
       "kind": "wood_seam",
@@ -331,43 +331,19 @@
       "kind": "functional_lit_comparison",
       "path": "research/vanilla_textures/by_stage/1-1-08/TEX08-R008/LIT_STATE_VS_FRAME.csv",
       "blob": "6d0a14297d4a81ad2bf63ae76f554801792c4ca8",
-      "rows": 4,
+      "rows": 6,
       "source_rows": 6,
-      "held": [
-        {
-          "ordinal": 4,
-          "key": [
-            "blast_furnace_front_on",
-            "blast_furnace",
-            "0"
-          ],
-          "reason": "ASSET_IDENTITY_UNRESOLVED",
-          "bad": [
-            [
-              "1.21.11/assets/minecraft/textures/block/blast_furnace.png"
-            ]
-          ]
-        },
-        {
-          "ordinal": 5,
-          "key": [
-            "blast_furnace_front_on",
-            "blast_furnace",
-            "1"
-          ],
-          "reason": "ASSET_IDENTITY_UNRESOLVED",
-          "bad": [
-            [
-              "1.21.11/assets/minecraft/textures/block/blast_furnace.png"
-            ]
-          ]
-        }
-      ],
+      "held": [],
       "basis": "HISTORICAL_CALCULATION",
       "limitations": "Static unlit versus source lit frame; not runtime",
       "output_files": [
         "project/encyclopedia/v2/results/MC_ENC/06C/material_detail_batch3.json"
-      ]
+      ],
+      "resolution_receipt": {
+        "resolved": 2,
+        "previous_hold": "ASSET_IDENTITY_UNRESOLVED",
+        "audit_blob": "cdf31efc7f31285bd98504a09de25d5b38657c58"
+      }
     },
     {
       "kind": "uv_explicit_v54",
@@ -472,6 +448,45 @@
       "output_files": [
         "project/encyclopedia/v2/results/MC_ENC/06C/uv_detail_batch1.json"
       ]
+    },
+    {
+      "kind": "functional_slot_atlas",
+      "path": "research/vanilla_textures/by_stage/1-1-08/TEX08-R006/ATLAS_64_COMBINATIONS.csv",
+      "blob": "6995cd21c72ce2555d9d4412ca9e84d246f8eb02",
+      "rows": 64,
+      "source_rows": 64,
+      "held": [],
+      "basis": "HISTORICAL_CALCULATION",
+      "limitations": "Historical static atlas difference; no actual atlas bytes or runtime image copied.",
+      "output_files": [
+        "project/encyclopedia/v2/results/MC_ENC/06C/material_uv_detail_batch4.json"
+      ]
+    },
+    {
+      "kind": "uv_functional_face_texels",
+      "path": "research/vanilla_textures/by_stage/1-1-08/TEX08-R002/UV_62_FACE_TEXEL_AUDIT.csv",
+      "blob": "84d1c6271d11617831e79a0abfb920edcd30b863",
+      "rows": 62,
+      "source_rows": 62,
+      "held": [],
+      "basis": "HISTORICAL_CALCULATION",
+      "limitations": "Historical source face-region texel counts, no runtime certification.",
+      "output_files": [
+        "project/encyclopedia/v2/results/MC_ENC/06C/material_uv_detail_batch4.json"
+      ]
+    },
+    {
+      "kind": "uv_shelf_overlay_region",
+      "path": "research/vanilla_textures/by_stage/1-1-11/TEX11-R001/SHELF_UV_REGIONS_D2.csv",
+      "blob": "8c2478cf35b8db842377010cd7734aebaf39e679",
+      "rows": 25,
+      "source_rows": 25,
+      "held": [],
+      "basis": "HISTORICAL_CALCULATION",
+      "limitations": "Historical sampled overlay region with original PNG resolution; not runtime.",
+      "output_files": [
+        "project/encyclopedia/v2/results/MC_ENC/06C/material_uv_detail_batch4.json"
+      ]
     }
   ],
   "limits": [
@@ -479,7 +494,8 @@
     "Material batch2 selected detailed historical calculated fields; excluded potentially overlapping basic metrics (not independently confirmed identical); source references retained. Final field and method reconciliation needed.",
     "Remaining material detail (including metal, functional surfaces and other revisions), sampled UV pixels, schema mapping and approval pending. No raw assets, private or PZ, new research or runtime promotion.",
     "Batch3 source-path and supplied Git SHA checks; cross-source semantic duplication and direct canonical field reconciliation pending. No full material coverage claimed.",
-    "UV batch1 selected historical UV pixel sample ledgers; source SHA checked against final inventory when provided. No complete UV coverage; no new raw asset or runtime verification; semantic overlap with primary face fields remains subject to direct canonical reconciliation."
+    "UV batch1 selected historical UV pixel sample ledgers; source SHA checked against final inventory when provided. No complete UV coverage; no new raw asset or runtime verification; semantic overlap with primary face fields remains subject to direct canonical reconciliation.",
+    "Batch4 uses historical source identity inventory; alias correction explicitly preserves original token and binary-audit link. No actual canonical restore, all semantic duplicate reconciliation pending. No exhaustive material/UV coverage claim."
   ],
   "rule_declaration_coverage": {
     "rows": 7592,
@@ -505,8 +521,8 @@
     "source_count": 8
   },
   "material_detail_batch3": {
-    "rows": 93,
-    "held": 2,
+    "rows": 95,
+    "held": 0,
     "source_count": 6,
     "input_head": "ce4ef493555322ba603424ac6476c205ebe3c0ad"
   },
@@ -515,5 +531,12 @@
     "held": 0,
     "source_count": 8,
     "input_head": "254b9f9331245ed3f1a9fa13bda515ab600ca08f"
+  },
+  "material_uv_detail_batch4": {
+    "rows": 151,
+    "held": 0,
+    "resolved_prior_rows": 2,
+    "source_count": 3,
+    "input_head": "b4eded689abfb3110bba7b73a7be28b2f0f6bc99"
   }
 }
