@@ -74,7 +74,7 @@ def stage():
             inventory[path]=(kind,x['sha'])
             add(kind,[path],'inventory',no_raw(x),f,x,i,{'path':path})
         for f,x,i in load_rows('png'):
-            p=x['source_path'];require(inventory.get(p)==('texture',x['expected_git_blob_sha']),'PNG identity '+p)
+            p=first(x,'source_path','path');require(inventory.get(p)==('texture',first(x,'expected_git_blob_sha','git_blob_sha')),'PNG identity '+str(p))
             add('texture',[p],'png_audit',no_raw(x),f,x,i,{'source_path':p})
         for f,x,i in load_rows('mcmeta'):
             p=x['png_path'];require(known('texture',[p]),'mcmeta texture '+p)

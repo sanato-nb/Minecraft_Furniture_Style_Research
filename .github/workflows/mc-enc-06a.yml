@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Stage public research-derived candidates without canonical write
+      - name: Stage with historical PNG header variants
         run: |
           python project/encyclopedia/v2/db/stage_vanilla_06a.py > /tmp/mc06a.json
           python -c "import json; print('MC06A '+json.dumps(json.load(open('/tmp/mc06a.json')),ensure_ascii=True,separators=(',',':')))"
