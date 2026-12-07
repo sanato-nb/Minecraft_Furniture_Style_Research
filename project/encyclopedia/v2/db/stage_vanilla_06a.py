@@ -59,6 +59,7 @@ def stage(consume=None):
     global receipts,group_counts,missing,db,inventory
     receipts=[];group_counts=collections.Counter();missing=collections.Counter();inventory={}
     target=ROOT/'data/minecraft_encyclopedia.sqlite';history=ROOT/'data/encyclopedia.sqlite'
+    if not target.exists():target=ROOT/'data/minecraft_encyclopedia.structure.sqlite'
     before=[blob(target),blob(history)]
     require(before==[M['baseline_blob'],'c6d014bc13e50f9836f8910acb1eb3ca80095aad'],'baseline')
     with tempfile.TemporaryDirectory() as td:

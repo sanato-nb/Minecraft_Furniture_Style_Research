@@ -30,6 +30,19 @@ jobs:
               assert len(d['results'])==1 and d['results'][0]['evidence']
           print('MCENC06B_LOOKUP_OK')
           PY
+      - name: Lossless transport and restore verification
+        run: |
+          set -euo pipefail
+          python project/encyclopedia/v2/db/publish_vanilla_06b.py --pack
+          git restore -- project/encyclopedia/v2/data/minecraft_encyclopedia.sqlite
+          git mv project/encyclopedia/v2/data/minecraft_encyclopedia.sqlite project/encyclopedia/v2/data/minecraft_encyclopedia.structure.sqlite
+          python project/encyclopedia/v2/db/publish_vanilla_06b.py
+          python project/encyclopedia/v2/db/mc_encyclopedia.py lookup oak_slab.json > /tmp/packed-slab.json
+          python - <<'PY'
+          import json
+          assert json.load(open('/tmp/slab.json')) == json.load(open('/tmp/packed-slab.json'))
+          print('MCENC06B_PACKED_LOOKUP_OK')
+          PY
       - name: Publish verified SQLite and receipt to existing work branch only
         run: |
           set -euo pipefail
@@ -39,8 +52,8 @@ jobs:
           git diff --exit-code -- research project/encyclopedia/v2/data/encyclopedia.sqlite project/encyclopedia/v2/STATUS.json
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add project/encyclopedia/v2/data/minecraft_encyclopedia.sqlite project/encyclopedia/v2/results/MC_ENC/06B/execution.json
-          git commit -m 'Publish exact approved Minecraft vanilla research batch'
+          git add project/encyclopedia/v2/data/minecraft_encyclopedia.sqlite.xz project/encyclopedia/v2/data/minecraft_encyclopedia.structure.sqlite project/encyclopedia/v2/results/MC_ENC/06B/execution.json
+          git commit -m 'Publish exact approved Minecraft vanilla research batch as lossless SQLite snapshot'
           git push origin HEAD:refs/heads/work/enc-encyclopedia-20261206
           echo "MCENC06B_PUBLISH_COMMIT $(git rev-parse HEAD)"
 

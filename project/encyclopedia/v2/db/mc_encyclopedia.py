@@ -1,8 +1,8 @@
 """Initialize independent MC book; read current navigation; historical R08 corrected routes.
 No research data migration and no mutation of historical sealed DB."""
-import argparse, hashlib, json, re, sqlite3, subprocess, tempfile
+import argparse, hashlib, json, lzma, re, shutil, sqlite3, subprocess, tempfile
 from pathlib import Path
-from contextlib import closing
+from contextlib import closing, contextmanager
 from init_db import ROOT, initialize, load, encode
 from read_encyclopedia import Reader
 HERE=ROOT/'results/MC_ENC/05'
@@ -23,6 +23,17 @@ def blob(path):
     return hashlib.sha1(('blob '+str(len(x))+'\0').encode()+x).hexdigest()
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 def open_ro(path):return sqlite3.connect(Path(path).resolve().as_uri()+'?mode=ro',uri=True)
+@contextmanager
+def open_book(path):
+    path=Path(path)
+    packed=path if path.suffix=='.xz' else path.with_suffix(path.suffix+'.xz')
+    if packed.exists() and (path==NEW or path.suffix=='.xz' or not path.exists()):
+        with tempfile.TemporaryDirectory() as td:
+            dest=Path(td)/'minecraft_encyclopedia.sqlite'
+            with lzma.open(packed,'rb') as src,dest.open('wb') as dst:shutil.copyfileobj(src,dst)
+            with closing(open_ro(dest)) as db:yield db
+    else:
+        with closing(open_ro(path)) as db:yield db
 def init(path):
     if Path(path).resolve()==OLD.resolve():raise ValueError('historical DB protected')
     db=initialize(path)
@@ -149,6 +160,6 @@ def main():
         with closing(open_ro(OLD)) as db:
             out=history_routes(db,a.value) if a.command=='history-search' else next(x for x in expected_claims(db) if x['claim_id']==a.value)
     else:
-        with closing(open_ro(a.db)) as db:out=index(db) if a.command=='index' else lookup(db,a.value) if a.command=='lookup' else search(db,a.value)
+        with open_book(a.db) as db:out=index(db) if a.command=='index' else lookup(db,a.value) if a.command=='lookup' else search(db,a.value)
     print(json.dumps(out,ensure_ascii=False,indent=2))
 if __name__=='__main__':main()

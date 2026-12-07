@@ -1,5 +1,5 @@
 """Publish only the exact approved 06A derived batch on a disposable copy; seal then atomic replace."""
-import argparse, collections, hashlib, json, math, os, re, shutil, sqlite3, tempfile
+import argparse, collections, hashlib, json, lzma, math, os, re, shutil, sqlite3, tempfile
 from pathlib import Path
 from contextlib import closing
 import stage_vanilla_06a as s
@@ -114,6 +114,19 @@ def migrate():
     require(s.blob(s.DIR/'manifest.json')==A['manifest_blob'] and len(M['groups'])==33,'manifest pin')
     require(s.blob(OLD)==A['historical_blob'],'historical pin')
     receipt_path=D/'execution.json'
+    # Existing packed publication: verify exact SQLite bytes and semantic digest without changing the repo.
+    packed=NEW.with_suffix('.sqlite.xz')
+    if packed.exists() and not NEW.exists():
+        require(receipt_path.exists(),'packed receipt missing')
+        old=json.loads(receipt_path.read_text())
+        require(hashlib.sha256(packed.read_bytes()).hexdigest()==old['packed_sha256'],'packed hash')
+        with tempfile.TemporaryDirectory() as td:
+            restored=Path(td)/NEW.name
+            with lzma.open(packed,'rb') as src, restored.open('wb') as dst:shutil.copyfileobj(src,dst)
+            require(s.blob(restored)==old['published_blob'],'restored blob')
+            with closing(open_ro(restored)) as db:verify_db(db,old)
+        print('MCENC06B_PACKED_IDEMPOTENT '+enc({'items':old['readback']['items'],'blob':old['published_blob']}))
+        return old
     # Idempotent re-run of sealed publication; never insert again.
     if s.blob(NEW)!=A['baseline_blob']:
         require(receipt_path.exists(),'unexpected baseline')
@@ -208,7 +221,7 @@ def migrate():
         s.stage(consume)
         require(s.blob(NEW)==before and s.blob(OLD)==hist,'baseline modified during stage')
         print('MCENC06B_SIZE '+enc({'bytes':out.stat().st_size,'physical':result.get('physical_storage')}),flush=True)
-        require(out.stat().st_size<104_000_000,'output exceeds GitHub direct file size safety limit: '+str(out.stat().st_size))
+        # Actual named SQLite is materialized in the worktree; Git transport is losslessly packed below.
         result['published_blob']=s.blob(out);result['published_sha256']=hashlib.sha256(out.read_bytes()).hexdigest();result['published_bytes']=out.stat().st_size
         result['historical_blob']=hist;result['baseline_blob']=before
         result['execution_run']=os.environ.get('GITHUB_RUN_ID');result['execution_head']=os.environ.get('GITHUB_SHA')
@@ -219,4 +232,24 @@ def migrate():
     with closing(open_ro(NEW)) as db:verify_db(db,result)
     print('MCENC06B_RESULT '+enc(result))
     return result
-if __name__=='__main__':migrate()
+def pack():
+    # Lossless repository transport; the canonical logical SQLite filename and contents do not change.
+    receipt_path=D/'execution.json'
+    rr=json.loads(receipt_path.read_text())
+    require(s.blob(NEW)==rr['published_blob'],'pack source')
+    out=NEW.with_suffix('.sqlite.xz')
+    with NEW.open('rb') as src,lzma.open(out,'wb',preset=6) as dst:shutil.copyfileobj(src,dst)
+    require(out.stat().st_size<99_000_000,'packed file too large')
+    with tempfile.TemporaryDirectory() as td:
+        restored=Path(td)/NEW.name
+        with lzma.open(out,'rb') as src,restored.open('wb') as dst:shutil.copyfileobj(src,dst)
+        require(s.blob(restored)==rr['published_blob'] and hashlib.sha256(restored.read_bytes()).hexdigest()==rr['published_sha256'],'lossless restoration')
+        with closing(open_ro(restored)) as db:verify_db(db,rr)
+    rr.update({'repository_transport':str(out.relative_to(ROOT)),'logical_database':str(NEW.relative_to(ROOT)),'packed_blob':s.blob(out),'packed_sha256':hashlib.sha256(out.read_bytes()).hexdigest(),'packed_bytes':out.stat().st_size,'lossless_restore_verified':True,'prior_failed_runs':[47828809141,47829084157]})
+    receipt_path.write_text(json.dumps(rr,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    print('MCENC06B_PACKED '+enc({'bytes':rr['packed_bytes'],'blob':rr['packed_blob'],'restored_bytes':rr['published_bytes'],'restored_blob':rr['published_blob'],'restored_sha256':rr['published_sha256']}))
+if __name__=='__main__':
+    import sys
+    if sys.argv[1:]==['--pack']:pack()
+    elif not sys.argv[1:]:migrate()
+    else:raise SystemExit('usage: publish_vanilla_06b.py [--pack]')
