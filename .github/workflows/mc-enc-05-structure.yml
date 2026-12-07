@@ -1,0 +1,30 @@
+name: MC-ENC-05 initialize independent structure
+on:
+  push:
+    branches: [work/enc-encyclopedia-20261206]
+    paths: ['.github/workflows/mc-enc-05-structure.yml']
+permissions:
+  contents: write
+jobs:
+  structure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Initialize and test new book
+        run: |
+          set -eu
+          B=project/encyclopedia/v2
+          python "$B/db/mc_encyclopedia.py" init
+          python "$B/db/mc_encyclopedia.py" check > "$B/results/MC_ENC/05/execution.json"
+          python -m unittest discover -s "$B/db" -p 'test_*.py' -v
+          git diff --exit-code
+      - name: Publish prepared empty database and receipt on same branch
+        run: |
+          set -eu
+          B=project/encyclopedia/v2
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "$B/data/minecraft_encyclopedia.sqlite" "$B/results/MC_ENC/05/execution.json"
+          git commit -m "Initialize independent Minecraft encyclopedia structure only"
+          git push origin HEAD:work/enc-encyclopedia-20261206
