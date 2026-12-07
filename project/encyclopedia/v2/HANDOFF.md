@@ -94,3 +94,5 @@
 - MC-ENC-03 논리 저장 양식 확정 완료: results/MC_ENC/03/storage_formats.json 및 summary.md. 기존 C04 36종 양식 재사용, 12분류 대응, 실제 기존 자료 6개 사례의 수용성 확인. 원본/등록/모델/상태/적용 ID 구분, 정확한 행 locator, 실제 연구 이미지 권리·조건, UNKNOWN 및 근거 분리. 다음 **MC-ENC-04 기존 연구 자료 전수 대조**. 물리 DB·원본·공식 STATUS/main 변경 없음. 실제 이관 승인 아님.
 
 - MC-ENC-04A PARTIAL: results/MC_ENC/04/{inventory.json,research_file_inventory.csv,summary.md}. 공개 Git tree 전수 목록 2911 연구 파일, 4,669 원본 path/blob/size 대조 0 불일치, 12 주요 원장 키·행수 확인 및 5 추가 본문 조회, 3 압축 DB는 역사 schema/audit만 확인. 별도 비공개 저장소의 상세 내용 복제 금지. 다음 **MC-ENC-04B** 남은 주요 원장/DB 키-필드 연결과 pilot 커버리지 확인 후 05. 원본/정본/STATUS/main 불변, 신규 연구·생산·검증 하네스 없음.
+
+- MC-ENC-04B 주요 최종 원장/DB 상세 연결 기준 완료: results/MC_ENC/04B/{readback.json,summary.md}. 실제 Actions 47820481592 및 47820798341 성공(첫 실행 heredoc 오류 수정), 압축 DB 3/3 열람 무결성 OK/FK 0, 150/150 측정행 join, B/F 2390/2390, C 23090면, D 19440 적용, 1-3/1-4 텍스처 2256/2256, UV 영역·프레임 29957 고유, 비교 62/62·21/21. pilot 사례 ID 7/62, 전체 지식 통합율 UNKNOWN. 04 주요 출처 연결 범위 완료, 실제 모든 필드/권리/이미지 이관은 별도. 다음 MC-ENC-05 SQLite 구조 정비(좀보이드 종속 정보, locator, 검색). 일회성 workflow 제거, 정본/원본/STATUS/main 불변. 신규 연구·생산 없음.
