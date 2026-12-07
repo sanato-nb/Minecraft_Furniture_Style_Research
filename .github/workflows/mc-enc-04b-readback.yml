@@ -98,6 +98,6 @@ jobs:
                       out['pilot_asset_exact_path_digest']=[k for k,path,digest in assets if path and digest and con.execute('select 1 from asset a join asset_hash h using(asset_id) where a.path=? and h.digest=?',(path,digest)).fetchone()]
                   emit('db'+str(i+1),out)
                   con.close()
-                    PY
+          PY
       - name: Source files unchanged
         run: git diff --exit-code
