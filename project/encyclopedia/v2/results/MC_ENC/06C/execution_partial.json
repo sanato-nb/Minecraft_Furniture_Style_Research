@@ -5,7 +5,7 @@
   "baseline_revision": "MC-ENC-06B-VANILLA-PRIMARY-1",
   "baseline_records": 56714,
   "approval": "PENDING_EXPLICIT_BATCH_APPROVAL",
-  "candidate_rows": 5968,
+  "candidate_rows": 13393,
   "groups": [
     {
       "kind": "wood_seam",
@@ -73,11 +73,94 @@
         "project/encyclopedia/v2/results/MC_ENC/06C/candidates/element_P3_1.jsonl",
         "project/encyclopedia/v2/results/MC_ENC/06C/candidates/element_P3_2.jsonl"
       ]
+    },
+    {
+      "kind": "rule_declaration",
+      "path": "research/vanilla_models/phase_1-2-D/entry2/D_SOURCE_RULES.csv",
+      "blob": "7cb1917de705ae66753f9cf718eb0ac0ed6fb9aa",
+      "rows": 809,
+      "source_rows": 809,
+      "distinct_blocks": 96,
+      "output_files": [
+        "project/encyclopedia/v2/results/MC_ENC/06C/candidates/rules_2.jsonl"
+      ]
+    },
+    {
+      "kind": "rule_declaration",
+      "path": "research/vanilla_models/phase_1-2-D/entry3/D_ENTRY3_SUBBATCH1_48_RULES.csv",
+      "blob": "445d02d237fca76d6c134f31d6182bffce2eb032",
+      "rows": 213,
+      "source_rows": 213,
+      "distinct_blocks": 48,
+      "output_files": [
+        "project/encyclopedia/v2/results/MC_ENC/06C/candidates/rules_3.jsonl"
+      ]
+    },
+    {
+      "kind": "rule_declaration",
+      "path": "research/vanilla_models/phase_1-2-D/entry3/D_ENTRY3_REMAINING_217_RULES.csv",
+      "blob": "83e917399b14ce4c60fd36caa1c76c6c808f1be8",
+      "rows": 1360,
+      "source_rows": 1360,
+      "distinct_blocks": 217,
+      "output_files": [
+        "project/encyclopedia/v2/results/MC_ENC/06C/candidates/rules_4.jsonl"
+      ]
+    },
+    {
+      "kind": "rule_declaration",
+      "path": "research/vanilla_models/phase_1-2-D/entry4/D_ENTRY4_265_RULES.csv",
+      "blob": "1ccef9ad4e66c91c38b1aedce45f7fa234cb30a6",
+      "rows": 1496,
+      "source_rows": 1496,
+      "distinct_blocks": 265,
+      "output_files": [
+        "project/encyclopedia/v2/results/MC_ENC/06C/candidates/rules_5.jsonl"
+      ]
+    },
+    {
+      "kind": "rule_declaration",
+      "path": "research/vanilla_models/phase_1-2-D/entry5/D_ENTRY5_265_RULES.csv",
+      "blob": "156a0a63f518c0aa0941397776ba6ce2439b8be9",
+      "rows": 1711,
+      "source_rows": 1711,
+      "distinct_blocks": 265,
+      "output_files": [
+        "project/encyclopedia/v2/results/MC_ENC/06C/candidates/rules_6.jsonl"
+      ]
+    },
+    {
+      "kind": "rule_declaration",
+      "path": "research/vanilla_models/phase_1-2-D/entry6/D_ENTRY6_265_RULES.csv",
+      "blob": "23f0210bc386e1cf165fb43fe170417c8ebad165",
+      "rows": 1836,
+      "source_rows": 1836,
+      "distinct_blocks": 265,
+      "output_files": [
+        "project/encyclopedia/v2/results/MC_ENC/06C/candidates/rules_7.jsonl"
+      ]
     }
   ],
   "limits": [
-    "Existing 06A manifest and staging code inspected; canonical SQLite not directly restored. Candidate keys and selected fields are not confirmed net-new canonical records.",
-    "Existing element-level coordinates may overlap face-level evidence; retain relations rather than counting as separate claims. Raw faces/original_apply not copied. Source strings and null preserved.",
-    "Remaining material stages and earlier detailed evidence, D entry2–6 and UV region pixel detail pending; final field-level reconciliation, schema mapping and approval pending. No new research, PZ/private inputs or raw assets."
-  ]
+    "Existing 06A manifest and staging code inspected; canonical SQLite not directly restored. Candidate keys and fields are not confirmed net-new canonical records.",
+    "Element coordinates and state model applications may overlap primary evidence. Reconcile fields/relations before approval; raw faces/original_apply excluded.",
+    "Remaining material stages and other wood detailed evidence, UV region pixel detail pending; schema mapping, direct canonical reconciliation and approval pending. No new research, raw assets, private or PZ data."
+  ],
+  "rule_declaration_coverage": {
+    "rows": 7592,
+    "expected_rows": 7592,
+    "blockstates": 1168,
+    "expected_blockstates": 1168,
+    "closure_path": "research/vanilla_models/phase_1-2-D/entry6/D_FINAL_CLOSURE.json",
+    "closure_blob": "bd2849ba5eae286b6f8189dbce17ac5641be2a18",
+    "additional_counts": {
+      "variants": 6377,
+      "multipart": 1048,
+      "weightExplicit": 6,
+      "uvlockExplicit": 2645
+    },
+    "duplicate_keys": 0,
+    "identity_mismatch": 0,
+    "scope": "source declarations only, not runtime"
+  }
 }
