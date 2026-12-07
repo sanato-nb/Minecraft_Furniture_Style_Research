@@ -5,7 +5,7 @@
   "baseline_revision": "MC-ENC-06B-VANILLA-PRIMARY-1",
   "baseline_records": 56714,
   "approval": "PENDING_EXPLICIT_BATCH_APPROVAL",
-  "candidate_rows": 13393,
+  "candidate_rows": 13723,
   "groups": [
     {
       "kind": "wood_seam",
@@ -139,12 +139,134 @@
       "output_files": [
         "project/encyclopedia/v2/results/MC_ENC/06C/candidates/rules_7.jsonl"
       ]
+    },
+    {
+      "kind": "stone_projected_seam",
+      "path": "research/vanilla_textures/by_stage/1-1-02/TEX02-R012/R007_NORTH_SEAMS_RECALCULATED_64.csv",
+      "blob": "c4c60c4e3f32487a43cc40d5b8f03744c22e472b",
+      "rows": 64,
+      "source_rows": 64,
+      "basis": "HISTORICAL_CALCULATION",
+      "limitations": "Source redecoded; projected north face, not in-game; R012 values retained, R007 values omitted as prior revision.",
+      "excluded_fields": [
+        "R007_rgb_diff_sum",
+        "R007_mean_abs_rgb",
+        "R007_edge_pixels_mismatched"
+      ],
+      "output_files": [
+        "project/encyclopedia/v2/results/MC_ENC/06C/material_detail_batch2.json"
+      ]
+    },
+    {
+      "kind": "wool_colour_pair",
+      "path": "research/vanilla_textures/by_stage/1-1-04/TEX04-R008/DUAL_METRIC_36_COLOUR_PAIRS.csv",
+      "blob": "feddc3932605ff7d25e8513e076f0bde911aad61",
+      "rows": 36,
+      "source_rows": 36,
+      "basis": "HISTORICAL_CALCULATION",
+      "limitations": "Encoded versus linear comparison statistics; historical calculations.",
+      "excluded_fields": [],
+      "output_files": [
+        "project/encyclopedia/v2/results/MC_ENC/06C/material_detail_batch2.json"
+      ]
+    },
+    {
+      "kind": "glass_alpha_proxy",
+      "path": "research/vanilla_textures/by_stage/1-1-05/TEX05-R006/PROXY_COMPARISON_6.csv",
+      "blob": "f2664b1ccc39b8a6d3693a85578bf6baa12b8f34",
+      "rows": 6,
+      "source_rows": 6,
+      "basis": "HISTORICAL_CALCULATION",
+      "limitations": "2x2 proxy calculation, not actual game mipmap; base metrics overlap subject to reconciliation.",
+      "excluded_fields": [
+        "unique_rgb",
+        "mean_alpha"
+      ],
+      "output_files": [
+        "project/encyclopedia/v2/results/MC_ENC/06C/material_detail_batch2.json"
+      ]
+    },
+    {
+      "kind": "terracotta_panel",
+      "path": "research/vanilla_textures/by_stage/1-1-06/TEX06-R005/PANEL_PIXEL_METRICS.csv",
+      "blob": "c0e0348a2edd28576ebd1edc05e25cd5dafd8182",
+      "rows": 4,
+      "source_rows": 4,
+      "basis": "HISTORICAL_CALCULATION",
+      "limitations": "Source-derived projected panel comparison, not in-game.",
+      "excluded_fields": [],
+      "output_files": [
+        "project/encyclopedia/v2/results/MC_ENC/06C/material_detail_batch2.json"
+      ]
+    },
+    {
+      "kind": "concrete_seam",
+      "path": "research/vanilla_textures/by_stage/1-1-07/TEX07-R002/03_7_TILE_SEAM_AUDIT.csv",
+      "blob": "6d9ebf04ef130dcc32279124ce29d0f213869002",
+      "rows": 7,
+      "source_rows": 7,
+      "basis": "HISTORICAL_CALCULATION",
+      "limitations": "Texture boundary statistics; omit base v4-style dimensions, mean/std and basic adjacent metrics, retain detailed ratios and extremes.",
+      "excluded_fields": [
+        "width",
+        "height",
+        "unique_rgb",
+        "all_opaque",
+        "mean_luma_bt709",
+        "std_luma_bt709",
+        "internal_horiz_delta_mae",
+        "internal_vert_delta_mae",
+        "seam_left_right_mae",
+        "seam_top_bottom_mae"
+      ],
+      "output_files": [
+        "project/encyclopedia/v2/results/MC_ENC/06C/material_detail_batch2.json"
+      ]
+    },
+    {
+      "kind": "ground_rotated_seam",
+      "path": "research/vanilla_textures/by_stage/1-1-09/TEX09-R002/ROTATION_SEAM_PAIRS.csv",
+      "blob": "fb3c9087c917ca2ba4ac893a20c896c5b70ff097",
+      "rows": 69,
+      "source_rows": 69,
+      "basis": "HISTORICAL_CALCULATION",
+      "limitations": "Source PNG rotated top-face simulation, not in-game.",
+      "excluded_fields": [],
+      "output_files": [
+        "project/encyclopedia/v2/results/MC_ENC/06C/material_detail_batch2.json"
+      ]
+    },
+    {
+      "kind": "leaves_mip_alpha",
+      "path": "research/vanilla_textures/by_stage/1-1-10/TEX10-R011/MIP_ALPHA_METRICS_32.csv",
+      "blob": "a191a8f2b5498e9d3f862dd34be39a453b510a94",
+      "rows": 32,
+      "source_rows": 32,
+      "basis": "HISTORICAL_CALCULATION",
+      "limitations": "Historical strategy-specific alpha calculation; no actual runtime certification.",
+      "excluded_fields": [],
+      "output_files": [
+        "project/encyclopedia/v2/results/MC_ENC/06C/material_detail_batch2.json"
+      ]
+    },
+    {
+      "kind": "door_side_pattern",
+      "path": "research/vanilla_textures/by_stage/1-1-11/TEX11-R011/DOOR_UNIQUE_SIDE_SEAM_PATTERNS.csv",
+      "blob": "eb155de135bbb5b1fd6c0eb7da02d2a8a6abc358",
+      "rows": 112,
+      "source_rows": 112,
+      "basis": "HISTORICAL_CALCULATION",
+      "limitations": "Unique static source-side patterns; not the full state-instance population, no game observation.",
+      "excluded_fields": [],
+      "output_files": [
+        "project/encyclopedia/v2/results/MC_ENC/06C/material_detail_batch2.json"
+      ]
     }
   ],
   "limits": [
-    "Existing 06A manifest and staging code inspected; canonical SQLite not directly restored. Candidate keys and fields are not confirmed net-new canonical records.",
-    "Element coordinates and state model applications may overlap primary evidence. Reconcile fields/relations before approval; raw faces/original_apply excluded.",
-    "Remaining material stages and other wood detailed evidence, UV region pixel detail pending; schema mapping, direct canonical reconciliation and approval pending. No new research, raw assets, private or PZ data."
+    "Existing 06A manifest and staging code inspected; canonical SQLite not directly restored. Candidate keys and fields not confirmed net-new records.",
+    "Material batch2 selected detailed historical calculated fields; excluded potentially overlapping basic metrics (not independently confirmed identical); source references retained. Final field and method reconciliation needed.",
+    "Remaining material detail (including metal, functional surfaces and other revisions), sampled UV pixels, schema mapping and approval pending. No raw assets, private or PZ, new research or runtime promotion."
   ],
   "rule_declaration_coverage": {
     "rows": 7592,
@@ -162,5 +284,11 @@
     "duplicate_keys": 0,
     "identity_mismatch": 0,
     "scope": "source declarations only, not runtime"
+  },
+  "material_detail_batch2": {
+    "rows": 330,
+    "source_rows": 330,
+    "held": [],
+    "source_count": 8
   }
 }
