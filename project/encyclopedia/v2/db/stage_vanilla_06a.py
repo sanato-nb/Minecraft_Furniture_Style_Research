@@ -55,7 +55,7 @@ def known(kind,key):
 def src_model(path,digest):
     require(path in inventory and inventory[path][0]=='model','unknown model '+str(path))
     if digest:require(inventory[path][1]==digest,'model SHA '+path)
-def stage():
+def stage(consume=None):
     global receipts,group_counts,missing,db,inventory
     receipts=[];group_counts=collections.Counter();missing=collections.Counter();inventory={}
     target=ROOT/'data/minecraft_encyclopedia.sqlite';history=ROOT/'data/encyclopedia.sqlite'
@@ -149,6 +149,7 @@ def stage():
             if row:
                 data=json.loads(row[0]);examples[name]={'groups':list(data),'selected':{g:{k:v for k,v in x.items() if k in ('width','height','mean_luma','luma_std','direction_ratio_vertical_over_horizontal','raw_bbox_min','raw_bbox_max','effective_element_instances','effective_face_declaration_refs','runtime_verified','actual_ingame_verified')} for g,x in data.items()}}
         result={'status':'SCRATCH_CANDIDATES_READY_PENDING_APPROVAL','manifest_blob':blob(DIR/'manifest.json'),'counts':counts,'group_counts':dict(group_counts),'candidate_total':sum(counts.values()),'evidence_rows':db.execute('select count(*) from evidence').fetchone()[0],'relation_rows':db.execute('select count(*) from relation').fetchone()[0],'unresolved_optional_relations':dict(missing),'source_receipts':receipts,'candidate_digest_sha256':digest.hexdigest(),'examples':examples,'scratch_integrity':'ok','scratch_fk_violations':0,'canonical_rows_written':0,'limits':'CSV source strings preserved, empty values null; no new pixel/render analysis; explicit field conversion and approval publication still separate; source observations remain historical. No raw assets or candidate DB committed.'}
+        if consume is not None:consume(db,result)
         db.close()
     require(before==[blob(target),blob(history)],'canonical mutation')
     return result

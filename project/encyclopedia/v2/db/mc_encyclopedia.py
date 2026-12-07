@@ -43,11 +43,23 @@ def init(path):
     except Exception:
         db.close();Path(path).unlink(missing_ok=True);raise
 def index(db):
-    return {'scope':'MINECRAFT_ONLY_PREPARED','chapters':[{'id':i,'title':t,'subtopics':[s for s, in db.execute('SELECT title FROM mc_subtopic WHERE chapter_id=? ORDER BY ordinal',(i,))]} for i,t in db.execute('SELECT id,title FROM mc_chapter ORDER BY id')],'published_bulk_rows':db.execute('SELECT count(*) FROM mc_available_item').fetchone()[0],'published_synthesis_revisions':db.execute('SELECT count(*) FROM publication').fetchone()[0]}
+    return {'scope':'MINECRAFT_ONLY' if db.execute('select count(*) from mc_available_item').fetchone()[0] else 'MINECRAFT_ONLY_PREPARED','chapters':[{'id':i,'title':t,'subtopics':[s for s, in db.execute('SELECT title FROM mc_subtopic WHERE chapter_id=? ORDER BY ordinal',(i,))]} for i,t in db.execute('SELECT id,title FROM mc_chapter ORDER BY id')],'published_bulk_rows':db.execute('SELECT count(*) FROM mc_available_item').fetchone()[0],'published_synthesis_revisions':db.execute('SELECT count(*) FROM publication').fetchone()[0]}
 def search(db,phrase):
     topics=[dict(id=i,chapter=c,title=t) for i,c,t in db.execute('SELECT DISTINCT t.id,t.chapter_id,t.title FROM mc_alias a JOIN mc_topic t ON t.id=a.topic_id WHERE a.normalized=? ORDER BY t.id',(norm(phrase),))]
     hits=[dict(revision=r,item_id=i,relation=k,topic=t) for r,i,k,t in db.execute('SELECT DISTINCT m.revision,m.item_id,m.relation,m.topic_id FROM mc_item_topic m JOIN mc_available_item i USING(revision,item_id) JOIN mc_alias a ON a.topic_id=m.topic_id WHERE a.normalized=? ORDER BY CASE m.relation WHEN \'DIRECT\' THEN 0 ELSE 1 END,m.item_id',(norm(phrase),))]
     return {'scope':'MINECRAFT_ONLY','query':phrase,'navigation_topics':topics,'results':hits,'note':'Navigation alias is not evidence. No unpublished batch is returned.'}
+def lookup(db,value):
+    # Exact source path or resource basename, independent of navigation aliases.
+    if not value:raise ValueError('lookup needs source path or basename')
+    rows=db.execute("""select revision,item_id,kind,natural_key,payload,status from mc_available_item
+      where kind in ('model','texture','asset') and
+      (json_extract(natural_key,'$[0]')=? or json_extract(natural_key,'$[0]') like ? escape '!') order by kind,natural_key""",
+      (value,'%/'+value.replace('!','!!').replace('%','!%').replace('_','!_'))).fetchall()
+    out=[]
+    for r,i,k,key,p,st in rows:
+        ev=[dict(group=g,path=f,blob=b,locator=json.loads(l)) for g,f,b,l in db.execute("""select e.field_path,s.path,s.blob,l.locator from mc_item_evidence e join mc_source_locator l on l.id=e.locator_id join mc_source_file s on s.id=l.source_id where e.revision=? and e.item_id=? order by e.field_path,s.path,l.locator""",(r,i))]
+        out.append(dict(revision=r,item_id=i,kind=k,natural_key=json.loads(key),payload=json.loads(p),status=st,evidence=ev))
+    return {'scope':'MINECRAFT_ONLY','query':value,'results':out}
 def history_routes(db,phrase):
     reader=Reader(db)
     if reader.revision!='F01-R08-DERIVED-01-1':raise ValueError('only fixed R08 history')
@@ -129,7 +141,7 @@ def check(path):
     result={'status':'STRUCTURE_READY_NO_MIGRATION','stats':stats,'new_db_sha256':sha(path),'old_db_sha256':before,'old_db_unchanged':True,'claim_count':len(fixes),'claims_with_locator_changes':sum(any(a['locator_changed'] for a in x['anchors']) for x in fixes),'changed_locator_occurrences':sum(a['locator_changed'] for x in fixes for a in x['anchors']),'historical_corrections':fixes,'historical_route_probes':routes,'checks':{'integrity':'ok','foreign_keys':0,'unapproved_row_rejected':True,'draft_hidden':True,'same_file_distinct_row_locators':True,'sealed_fixture_visible':True,'scope_navigation_separated':True},'limits':'Corrected historical claim lookup uses approved proposal locators; external report locator content is not newly certified. Historical SQLite remains sealed, no canonical claim rewrites. New book has no transferred knowledge.'}
     return result
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--db',type=Path,default=NEW);p.add_argument('command',choices=['init','index','search','history-search','history-claim','check']);p.add_argument('value',nargs='?');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--db',type=Path,default=NEW);p.add_argument('command',choices=['init','index','search','history-search','history-claim','check','lookup']);p.add_argument('value',nargs='?');a=p.parse_args()
     if a.command=='init':
         with closing(init(a.db)) as db:out=index(db)
     elif a.command=='check':out=check(a.db)
@@ -137,6 +149,6 @@ def main():
         with closing(open_ro(OLD)) as db:
             out=history_routes(db,a.value) if a.command=='history-search' else next(x for x in expected_claims(db) if x['claim_id']==a.value)
     else:
-        with closing(open_ro(a.db)) as db:out=index(db) if a.command=='index' else search(db,a.value)
+        with closing(open_ro(a.db)) as db:out=index(db) if a.command=='index' else lookup(db,a.value) if a.command=='lookup' else search(db,a.value)
     print(json.dumps(out,ensure_ascii=False,indent=2))
 if __name__=='__main__':main()

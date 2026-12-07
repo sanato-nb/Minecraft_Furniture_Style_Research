@@ -1,0 +1,45 @@
+name: MC-ENC-06B approved vanilla publication
+on:
+  push:
+    branches: [work/enc-encyclopedia-20261206]
+    paths: ['.github/workflows/mc-enc-06b-publish.yml']
+permissions:
+  contents: write
+concurrency:
+  group: mc-enc-06b-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Exact approved batch, atomic publication, readback
+        run: |
+          set -euo pipefail
+          python project/encyclopedia/v2/db/publish_vanilla_06b.py
+          python project/encyclopedia/v2/db/publish_vanilla_06b.py
+          python project/encyclopedia/v2/db/mc_encyclopedia.py lookup oak_slab.json > /tmp/slab.json
+          python project/encyclopedia/v2/db/mc_encyclopedia.py lookup oak_planks.png > /tmp/planks.json
+          python - <<'PY'
+          import json
+          for p in ('/tmp/slab.json','/tmp/planks.json'):
+              d=json.load(open(p))
+              assert len(d['results'])==1 and d['results'][0]['evidence']
+          print('MCENC06B_LOOKUP_OK')
+          PY
+      - name: Publish verified SQLite and receipt to existing work branch only
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/work/enc-encyclopedia-20261206
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git hash-object project/encyclopedia/v2/data/encyclopedia.sqlite)" = c6d014bc13e50f9836f8910acb1eb3ca80095aad
+          git diff --exit-code -- research project/encyclopedia/v2/data/encyclopedia.sqlite project/encyclopedia/v2/STATUS.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add project/encyclopedia/v2/data/minecraft_encyclopedia.sqlite project/encyclopedia/v2/results/MC_ENC/06B/execution.json
+          git commit -m 'Publish exact approved Minecraft vanilla research batch'
+          git push origin HEAD:refs/heads/work/enc-encyclopedia-20261206
+          echo "MCENC06B_PUBLISH_COMMIT $(git rev-parse HEAD)"
