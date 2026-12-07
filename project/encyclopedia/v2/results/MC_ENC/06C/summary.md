@@ -1,14 +1,16 @@
 # MC-ENC-06C — 부분 체크포인트
 
-누적 후보 13816행 (이번 추가 93, 보류 2). 정본 56,714개 불변. 06C PARTIAL. 금속 반전·기능면 프레임 등 기존 원장 6개 판독.
+누적 후보 14521행 (이번 UV 추가 705, 보류 0). 정본 56,714개 불변. 06C PARTIAL.
 
 | 그룹 | 원장 행 | 후보 | 보류 |
 |---|---:|---:|---:|
-| metal_texture_mirror | 3 | 3 | 0 |
-| metal_state_face_mirror | 70 | 70 | 0 |
-| functional_slot_rgba | 6 | 6 | 0 |
-| functional_animation_frame | 5 | 5 | 0 |
-| functional_animation_transition | 5 | 5 | 0 |
-| functional_lit_comparison | 6 | 4 | 2 |
+| uv_explicit_v54 | 226 | 226 | 0 |
+| uv_shelf_v38 | 38 | 38 | 0 |
+| uv_derived_cauldron_hopper_v33 | 122 | 122 | 0 |
+| uv_derived_composter_v33 | 26 | 26 | 0 |
+| uv_lectern_grindstone_v30 | 42 | 42 | 0 |
+| uv_pot_enchant_anvil_v30 | 51 | 51 | 0 |
+| uv_fence_gate_v29 | 160 | 160 | 0 |
+| uv_oak_door_v28 | 40 | 40 | 0 |
 
-정본 직접 복원·필드별 대조 및 잔여 재질/UV 추출, 배치 승인 대기. 원본 및 런타임 재연구 없음.
+정본 직접 복원·필드별 대조, 잔여 재질/UV 원장 및 배치 승인 대기. 원본·런타임 재연구 없음.

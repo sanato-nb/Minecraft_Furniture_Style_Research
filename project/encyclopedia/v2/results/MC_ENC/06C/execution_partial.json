@@ -5,7 +5,7 @@
   "baseline_revision": "MC-ENC-06B-VANILLA-PRIMARY-1",
   "baseline_records": 56714,
   "approval": "PENDING_EXPLICIT_BATCH_APPROVAL",
-  "candidate_rows": 13816,
+  "candidate_rows": 14521,
   "groups": [
     {
       "kind": "wood_seam",
@@ -368,13 +368,118 @@
       "output_files": [
         "project/encyclopedia/v2/results/MC_ENC/06C/material_detail_batch3.json"
       ]
+    },
+    {
+      "kind": "uv_explicit_v54",
+      "path": "research/vanilla_models/v54/09_SOURCE_PNG_FACE_UV_PIXELS_226.csv",
+      "blob": "236c9a034ed39a4571d8d1428238b1602c471fe5",
+      "rows": 226,
+      "source_rows": 226,
+      "held": [],
+      "basis": "HISTORICAL_CALCULATION",
+      "limitations": "Original explicit UV rectangle measurement; no game renderer verification.",
+      "output_files": [
+        "project/encyclopedia/v2/results/MC_ENC/06C/uv_detail_batch1.json"
+      ]
+    },
+    {
+      "kind": "uv_shelf_v38",
+      "path": "research/vanilla_models/v38/06_oak_shelf_38_face_original_png_uv_rgba_regions.csv",
+      "blob": "1005f80da713ff46066ecfba632b1d2cc19180ef",
+      "rows": 38,
+      "source_rows": 38,
+      "held": [],
+      "basis": "HISTORICAL_CALCULATION",
+      "limitations": "Historical original PNG sampling; 32x32 to 16 UV reference, no renderer verification.",
+      "output_files": [
+        "project/encyclopedia/v2/results/MC_ENC/06C/uv_detail_batch1.json"
+      ]
+    },
+    {
+      "kind": "uv_derived_cauldron_hopper_v33",
+      "path": "research/vanilla_models/v33/05_cauldron_hopper_122_faces_derived_uv_png_pixels.csv",
+      "blob": "da9f7c7251cff7e0158039b33e63d70bed16d895",
+      "rows": 122,
+      "source_rows": 122,
+      "held": [],
+      "basis": "HISTORICAL_CALCULATION",
+      "limitations": "Geometrically derived UV (not explicit source UV), runtime not validated.",
+      "output_files": [
+        "project/encyclopedia/v2/results/MC_ENC/06C/uv_detail_batch1.json"
+      ]
+    },
+    {
+      "kind": "uv_derived_composter_v33",
+      "path": "research/vanilla_models/v33/07_composter_26_faces_derived_uv_png_pixels.csv",
+      "blob": "1b7dc395670fd5e38cf30e6b41ad47f0b357c57f",
+      "rows": 26,
+      "source_rows": 26,
+      "held": [],
+      "basis": "HISTORICAL_CALCULATION",
+      "limitations": "Geometrically derived UV, historical static sample; earlier v27 not duplicated.",
+      "output_files": [
+        "project/encyclopedia/v2/results/MC_ENC/06C/uv_detail_batch1.json"
+      ]
+    },
+    {
+      "kind": "uv_lectern_grindstone_v30",
+      "path": "research/vanilla_models/v30/02_lectern_grindstone_42_source_face_uv_pixels.csv",
+      "blob": "e091f21180fe7bf4c6576d5fb79a13dbd8603da9",
+      "rows": 42,
+      "source_rows": 42,
+      "held": [],
+      "basis": "HISTORICAL_CALCULATION",
+      "limitations": "Historical explicit UV sample; context not new geometry.",
+      "output_files": [
+        "project/encyclopedia/v2/results/MC_ENC/06C/uv_detail_batch1.json"
+      ]
+    },
+    {
+      "kind": "uv_pot_enchant_anvil_v30",
+      "path": "research/vanilla_models/v30/05_pot_enchant_anvil_51_material_face_uv_rgba.csv",
+      "blob": "805bab025145393a2bc6dca59a4e0ab10d23f635",
+      "rows": 51,
+      "source_rows": 51,
+      "held": [],
+      "basis": "HISTORICAL_CALCULATION",
+      "limitations": "Historical explicit UV sample; anvil variant kept distinct.",
+      "output_files": [
+        "project/encyclopedia/v2/results/MC_ENC/06C/uv_detail_batch1.json"
+      ]
+    },
+    {
+      "kind": "uv_fence_gate_v29",
+      "path": "research/vanilla_models/v29/01_fence_gate_160_source_face_uv_rgba.csv",
+      "blob": "f0e3d0647e4aefd3c7d779bdc2424fb6843385dc",
+      "rows": 160,
+      "source_rows": 160,
+      "held": [],
+      "basis": "HISTORICAL_CALCULATION",
+      "limitations": "Historical template face sampled against oak texture; not all leaf variants.",
+      "output_files": [
+        "project/encyclopedia/v2/results/MC_ENC/06C/uv_detail_batch1.json"
+      ]
+    },
+    {
+      "kind": "uv_oak_door_v28",
+      "path": "research/vanilla_models/v28/03_oak_door_eight_templates_40_faces_uv_rgba.csv",
+      "blob": "a2c7638b27ed7549c077aa03a9d67621b309fb08",
+      "rows": 40,
+      "source_rows": 40,
+      "held": [],
+      "basis": "HISTORICAL_CALCULATION",
+      "limitations": "Historical template and oak texture sample.",
+      "output_files": [
+        "project/encyclopedia/v2/results/MC_ENC/06C/uv_detail_batch1.json"
+      ]
     }
   ],
   "limits": [
     "Existing 06A manifest and staging code inspected; canonical SQLite not directly restored. Candidate keys and fields not confirmed net-new records.",
     "Material batch2 selected detailed historical calculated fields; excluded potentially overlapping basic metrics (not independently confirmed identical); source references retained. Final field and method reconciliation needed.",
     "Remaining material detail (including metal, functional surfaces and other revisions), sampled UV pixels, schema mapping and approval pending. No raw assets, private or PZ, new research or runtime promotion.",
-    "Batch3 source-path and supplied Git SHA checks; cross-source semantic duplication and direct canonical field reconciliation pending. No full material coverage claimed."
+    "Batch3 source-path and supplied Git SHA checks; cross-source semantic duplication and direct canonical field reconciliation pending. No full material coverage claimed.",
+    "UV batch1 selected historical UV pixel sample ledgers; source SHA checked against final inventory when provided. No complete UV coverage; no new raw asset or runtime verification; semantic overlap with primary face fields remains subject to direct canonical reconciliation."
   ],
   "rule_declaration_coverage": {
     "rows": 7592,
@@ -404,5 +509,11 @@
     "held": 2,
     "source_count": 6,
     "input_head": "ce4ef493555322ba603424ac6476c205ebe3c0ad"
+  },
+  "uv_detail_batch1": {
+    "rows": 705,
+    "held": 0,
+    "source_count": 8,
+    "input_head": "254b9f9331245ed3f1a9fa13bda515ab600ca08f"
   }
 }
