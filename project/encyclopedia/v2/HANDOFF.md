@@ -80,3 +80,5 @@
 - F01-R07 후보 색인·제작 절차 PASS: results/F01/R07/knowledge_links.json 및 knowledge_index.md. 기존 39+신규 절차 3=42 후보, 30 요구사항, 34 주제, 198 별칭. 직접/보조/정본 페이지 참조 분리. 정확 별칭 자체 확인 17/17 (정본 검색 재시험 아님). 7개 추가 UNKNOWN 비차단; R04~R06 보존. R08 승인 범위/권리/기존 ID 중복 검토 후 기존 이관 경로 적용. 승인 전 정본 쓰기 금지. F01 PARTIAL/core 24/29, reader/STATUS/main 불변.
 
 - F01-R08 PARTIAL (42개 후보 정본 대조·이관안 작성 완료, 별도 배치 승인 대기). results/F01/R08/integration_candidates.json, integration_preview.md, APPROVAL_PROPOSAL.md. 39 신규 종합 후보, 3 확장 후보(2 기존 ID), 125 단계별 UNKNOWN 비차단, 신규 페이지 9 제안. 기존 D05 승인 및 writer 고정 범위는 신규 배치 미포함; 명시 승인 후 실제 기존 schema/검증 경로 최소 적응 및 새 sealed revision 게시. 원본·비공개·로컬 권리 미확정 상세 제외. 이관 0, 정본/STATUS/main 불변. F01 PARTIAL/core 24/29 유지.
+
+- F01-R08 user explicitly approved F01-R08-DERIVED-01-r1 (42 candidate IDs, verified public derived knowledge only). approval.json / preflight.json; scoped scratch migration path db/import_r08.py, actual publication pending execution receipt. No main merge or raw/private assets. F01 PARTIAL/core 24/29 unchanged.
