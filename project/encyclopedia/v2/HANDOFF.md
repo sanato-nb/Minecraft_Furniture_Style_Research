@@ -92,3 +92,5 @@
 사용자 지시에 따라 Minecraft 바닐라·가구 모드 연구 지식과 PZ 원본 지식/개별 제작을 분리한다. 기존 시험용 F01-R08-DERIVED-01-1 및 F단계 이력/공식 상태는 그대로 보존한다. 현재 새 작업 순서 MC-ENC-01 범위 논의 → MC-ENC-02 목차 검토 완료 → **MC-ENC-03 분류별 저장 양식 확정** → 04 기존 연구 전수 대조 → 05 SQLite 구조 정비(기존 locator/검색 오류 포함) → 06 바닐라 → 07 모드 → 08 종합 제작 지식 → 09 시각 자료 → 10 정식 백과 확인 → 11 지속 확장. 설계 문서 results/MC_ENC/02/summary.md 및 taxonomy.json. 12분류/5영역, 기존 C03 대응, 1-1~1-5 종료 근거 대조; 모든 데이터 이관이나 새 실행 승인 아님. 실제 원본과 정본 변경 없음. 기존 단계 진행률을 전체 지식 이관율로 표시 금지.
 
 - MC-ENC-03 논리 저장 양식 확정 완료: results/MC_ENC/03/storage_formats.json 및 summary.md. 기존 C04 36종 양식 재사용, 12분류 대응, 실제 기존 자료 6개 사례의 수용성 확인. 원본/등록/모델/상태/적용 ID 구분, 정확한 행 locator, 실제 연구 이미지 권리·조건, UNKNOWN 및 근거 분리. 다음 **MC-ENC-04 기존 연구 자료 전수 대조**. 물리 DB·원본·공식 STATUS/main 변경 없음. 실제 이관 승인 아님.
+
+- MC-ENC-04A PARTIAL: results/MC_ENC/04/{inventory.json,research_file_inventory.csv,summary.md}. 공개 Git tree 전수 목록 2911 연구 파일, 4,669 원본 path/blob/size 대조 0 불일치, 12 주요 원장 키·행수 확인 및 5 추가 본문 조회, 3 압축 DB는 역사 schema/audit만 확인. 별도 비공개 저장소의 상세 내용 복제 금지. 다음 **MC-ENC-04B** 남은 주요 원장/DB 키-필드 연결과 pilot 커버리지 확인 후 05. 원본/정본/STATUS/main 불변, 신규 연구·생산·검증 하네스 없음.
