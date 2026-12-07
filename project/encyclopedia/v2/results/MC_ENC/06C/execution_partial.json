@@ -5,7 +5,7 @@
   "baseline_revision": "MC-ENC-06B-VANILLA-PRIMARY-1",
   "baseline_records": 56714,
   "approval": "PENDING_EXPLICIT_BATCH_APPROVAL",
-  "candidate_rows": 13723,
+  "candidate_rows": 13816,
   "groups": [
     {
       "kind": "wood_seam",
@@ -261,12 +261,120 @@
       "output_files": [
         "project/encyclopedia/v2/results/MC_ENC/06C/material_detail_batch2.json"
       ]
+    },
+    {
+      "kind": "metal_texture_mirror",
+      "path": "research/vanilla_textures/by_stage/1-1-03/TEX03-R006/SOURCE_MIRROR_RGB_ALPHA.csv",
+      "blob": "3910cbb8d5e77387aa1daddb29d160757bad037f",
+      "rows": 3,
+      "source_rows": 3,
+      "held": [],
+      "basis": "HISTORICAL_CALCULATION",
+      "limitations": "Historical source PNG comparison, RGB counts only both alpha=255",
+      "output_files": [
+        "project/encyclopedia/v2/results/MC_ENC/06C/material_detail_batch3.json"
+      ]
+    },
+    {
+      "kind": "metal_state_face_mirror",
+      "path": "research/vanilla_textures/by_stage/1-1-03/TEX03-R006/ALPHA_FACE_UV_MIRROR_CENSUS.csv",
+      "blob": "2992cdbebce9afb48f7e81bc393f5bec2758b30a",
+      "rows": 70,
+      "source_rows": 70,
+      "held": [],
+      "basis": "HISTORICAL_CALCULATION",
+      "limitations": "Static face projection, not in-game; existing state-face references, new mirror attributes",
+      "output_files": [
+        "project/encyclopedia/v2/results/MC_ENC/06C/material_detail_batch3.json"
+      ]
+    },
+    {
+      "kind": "functional_slot_rgba",
+      "path": "research/vanilla_textures/by_stage/1-1-08/TEX08-R006/SLOT_RGBA_AUDIT.csv",
+      "blob": "a98fcbaf361b00177938d05fb821d885fb68b624",
+      "rows": 6,
+      "source_rows": 6,
+      "held": [],
+      "basis": "HISTORICAL_CALCULATION",
+      "limitations": "Historical empty/occupied source slot comparison",
+      "output_files": [
+        "project/encyclopedia/v2/results/MC_ENC/06C/material_detail_batch3.json"
+      ]
+    },
+    {
+      "kind": "functional_animation_frame",
+      "path": "research/vanilla_textures/by_stage/1-1-08/TEX08-R008/ANIMATION_FRAME_AUDIT.csv",
+      "blob": "f0bf72d1e81bd92ab28c5b220ab4b43bf5af528b",
+      "rows": 5,
+      "source_rows": 5,
+      "held": [],
+      "basis": "HISTORICAL_CALCULATION",
+      "limitations": "Source frame metrics, no runtime interpolation verification",
+      "output_files": [
+        "project/encyclopedia/v2/results/MC_ENC/06C/material_detail_batch3.json"
+      ]
+    },
+    {
+      "kind": "functional_animation_transition",
+      "path": "research/vanilla_textures/by_stage/1-1-08/TEX08-R008/ANIMATION_FRAME_TRANSITIONS.csv",
+      "blob": "8c3549b61215ac6027279c93cbbdd19c97543d5d",
+      "rows": 5,
+      "source_rows": 5,
+      "held": [],
+      "basis": "HISTORICAL_CALCULATION",
+      "limitations": "Source frame comparisons, not runtime",
+      "output_files": [
+        "project/encyclopedia/v2/results/MC_ENC/06C/material_detail_batch3.json"
+      ]
+    },
+    {
+      "kind": "functional_lit_comparison",
+      "path": "research/vanilla_textures/by_stage/1-1-08/TEX08-R008/LIT_STATE_VS_FRAME.csv",
+      "blob": "6d0a14297d4a81ad2bf63ae76f554801792c4ca8",
+      "rows": 4,
+      "source_rows": 6,
+      "held": [
+        {
+          "ordinal": 4,
+          "key": [
+            "blast_furnace_front_on",
+            "blast_furnace",
+            "0"
+          ],
+          "reason": "ASSET_IDENTITY_UNRESOLVED",
+          "bad": [
+            [
+              "1.21.11/assets/minecraft/textures/block/blast_furnace.png"
+            ]
+          ]
+        },
+        {
+          "ordinal": 5,
+          "key": [
+            "blast_furnace_front_on",
+            "blast_furnace",
+            "1"
+          ],
+          "reason": "ASSET_IDENTITY_UNRESOLVED",
+          "bad": [
+            [
+              "1.21.11/assets/minecraft/textures/block/blast_furnace.png"
+            ]
+          ]
+        }
+      ],
+      "basis": "HISTORICAL_CALCULATION",
+      "limitations": "Static unlit versus source lit frame; not runtime",
+      "output_files": [
+        "project/encyclopedia/v2/results/MC_ENC/06C/material_detail_batch3.json"
+      ]
     }
   ],
   "limits": [
     "Existing 06A manifest and staging code inspected; canonical SQLite not directly restored. Candidate keys and fields not confirmed net-new records.",
     "Material batch2 selected detailed historical calculated fields; excluded potentially overlapping basic metrics (not independently confirmed identical); source references retained. Final field and method reconciliation needed.",
-    "Remaining material detail (including metal, functional surfaces and other revisions), sampled UV pixels, schema mapping and approval pending. No raw assets, private or PZ, new research or runtime promotion."
+    "Remaining material detail (including metal, functional surfaces and other revisions), sampled UV pixels, schema mapping and approval pending. No raw assets, private or PZ, new research or runtime promotion.",
+    "Batch3 source-path and supplied Git SHA checks; cross-source semantic duplication and direct canonical field reconciliation pending. No full material coverage claimed."
   ],
   "rule_declaration_coverage": {
     "rows": 7592,
@@ -290,5 +398,11 @@
     "source_rows": 330,
     "held": [],
     "source_count": 8
+  },
+  "material_detail_batch3": {
+    "rows": 93,
+    "held": 2,
+    "source_count": 6,
+    "input_head": "ce4ef493555322ba603424ac6476c205ebe3c0ad"
   }
 }
