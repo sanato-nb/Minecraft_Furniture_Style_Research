@@ -105,7 +105,7 @@ def apply(db, selected, held, inject=False):
             db.execute("INSERT INTO member_disposition VALUES(?,?,?,'INCLUDED',NULL)",(R,AID,x))
             db.execute("INSERT INTO target VALUES(?,?,'record',NULL)",(R,x))
         def add_record(i,t,subject,prov):
-            role=one(db,"SELECT field_record_kind FROM template_def WHERE schema_id=? AND template_id=?",(sid,t))[0]
+            role=one(db,"SELECT field_kind FROM template_def WHERE schema_id=? AND template_id=?",(sid,t))[0]
             db.execute("INSERT INTO record(revision_id,schema_id,record_id,template_id,endpoint_kind,subject_ref,rights_ref,provenance_json) VALUES(?,?,?,?,?,?,?,?)",(R,sid,i,t,role,subject,RIGHT,encode(prov)))
             db.execute("INSERT INTO record_role VALUES(?,?,?,?,?)",(R,sid,i,t,role))
         def slot(i,t,k,v,claims,update=False):
