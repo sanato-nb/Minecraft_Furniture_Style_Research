@@ -15,6 +15,7 @@ from read_encyclopedia import Reader
 DB = ROOT / "data/encyclopedia.sqlite"
 SCRIPT = Path(__file__).with_name("read_encyclopedia.py")
 E04 = "E04-FURNITURE-01-CATALOG-1"
+E05 = "E05-FURNITURE-01-DICTIONARY-1"
 
 
 class ReadAcceptance(unittest.TestCase):
@@ -36,8 +37,8 @@ class ReadAcceptance(unittest.TestCase):
         return closing(sqlite3.connect(DB.as_uri() + "?mode=ro", uri=True))
 
     def test_input_integrity_and_index(self):
-        expected = load(ROOT / "results/E05/commit_receipt.json")["verified_files"][0]
-        self.assertEqual(self.digest, expected["sha256"])
+        receipt = load(ROOT / "results/F01/R08/execution.json")
+        self.assertEqual(self.digest, receipt["output_db_sha256"])
         run = self.cli("index")
         self.assertEqual(run.returncode, 0, run.stderr)
         index = json.loads(run.stdout)
@@ -51,10 +52,10 @@ class ReadAcceptance(unittest.TestCase):
             self.assertEqual(sql.execute("PRAGMA foreign_key_check").fetchall(), [])
             expected_pages = sql.execute("SELECT page_id FROM current_page").fetchall()
             unknown = sql.execute("SELECT count(*) FROM current_field WHERE value_status='UNKNOWN'").fetchone()[0]
-            self.assertEqual(unknown, self.fixture["unknown_fields"])
+            self.assertEqual(unknown, receipt["after"]["UNKNOWN"])
         pages = [p["page_id"] for c in index["chapters"] for p in c["pages"]]
         self.assertCountEqual(pages, [p[0] for p in expected_pages])
-        self.assertEqual(len(pages), self.fixture["current_pages"])
+        self.assertEqual(len(pages), receipt["after"]["page"])
         for chapter in index["chapters"]:
             run = self.cli("index", "--chapter", chapter["id"])
             self.assertEqual(json.loads(run.stdout)["chapters"], [chapter])
@@ -71,7 +72,7 @@ class ReadAcceptance(unittest.TestCase):
         with self.source() as sql:
             ids = [i for (i,) in sql.execute("SELECT page_id FROM page WHERE revision_id=?", (E04,))]
             self.assertEqual(len(ids), self.fixture["equivalent_e04_pages"])
-            reader = Reader(sql)
+            reader = Reader(sql, revision=E05)
             for page_id in ids:
                 with self.subTest(page=page_id):
                     previous = self.check_page(sql, E04, page_id, ("--revision", E04))

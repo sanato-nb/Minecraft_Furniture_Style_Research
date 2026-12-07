@@ -20,3 +20,23 @@ CREATE INDEX mc_locator_lookup ON mc_source_locator(source_id,kind,locator);
 CREATE INDEX mc_relation_reverse ON mc_relation(revision,to_id,kind);
 -- Bulk publication is separate from E01's synthesis publication. Only sealed batches are visible.
 CREATE VIEW mc_available_item AS SELECT i.* FROM mc_item i JOIN mc_batch b USING(batch_id,revision) WHERE b.status='SEALED';
+
+-- A batch cannot be sealed without evidence for each stored item.
+CREATE TRIGGER mc_batch_initial BEFORE INSERT ON mc_batch WHEN NEW.status<>'APPROVED' BEGIN SELECT RAISE(ABORT,'initial batch must be approved'); END;
+CREATE TRIGGER mc_batch_seal BEFORE UPDATE ON mc_batch WHEN OLD.status<>'APPROVED' OR NEW.status<>'SEALED' OR NEW.batch_id<>OLD.batch_id OR NEW.revision<>OLD.revision OR NEW.approval_ref<>OLD.approval_ref OR NEW.manifest_blob<>OLD.manifest_blob OR NOT EXISTS(SELECT 1 FROM mc_item WHERE batch_id=OLD.batch_id) OR EXISTS(SELECT 1 FROM mc_item i WHERE i.batch_id=OLD.batch_id AND NOT EXISTS(SELECT 1 FROM mc_item_evidence e JOIN mc_source_locator l ON l.id=e.locator_id JOIN mc_source_file s ON s.id=l.source_id WHERE e.revision=i.revision AND e.item_id=i.item_id AND s.rights='APPROVED_DERIVED')) BEGIN SELECT RAISE(ABORT,'seal requires approved evidence and immutable identity'); END;
+CREATE TRIGGER mc_batch_no_delete BEFORE DELETE ON mc_batch BEGIN SELECT RAISE(ABORT,'batch history immutable'); END;
+CREATE TRIGGER mc_item_no_update BEFORE UPDATE ON mc_item BEGIN SELECT RAISE(ABORT,'item immutable'); END;
+CREATE TRIGGER mc_item_no_delete BEFORE DELETE ON mc_item BEGIN SELECT RAISE(ABORT,'item immutable'); END;
+CREATE TRIGGER mc_item_evidence_draft_only BEFORE INSERT ON mc_item_evidence WHEN NOT EXISTS(SELECT 1 FROM mc_item i JOIN mc_batch b USING(batch_id,revision) WHERE i.revision=NEW.revision AND i.item_id=NEW.item_id AND b.status='APPROVED') BEGIN SELECT RAISE(ABORT,'sealed item immutable'); END;
+CREATE TRIGGER mc_item_evidence_no_update BEFORE UPDATE ON mc_item_evidence BEGIN SELECT RAISE(ABORT,'link immutable'); END;
+CREATE TRIGGER mc_item_evidence_no_delete BEFORE DELETE ON mc_item_evidence BEGIN SELECT RAISE(ABORT,'link immutable'); END;
+CREATE TRIGGER mc_item_topic_draft_only BEFORE INSERT ON mc_item_topic WHEN NOT EXISTS(SELECT 1 FROM mc_item i JOIN mc_batch b USING(batch_id,revision) WHERE i.revision=NEW.revision AND i.item_id=NEW.item_id AND b.status='APPROVED') BEGIN SELECT RAISE(ABORT,'sealed item immutable'); END;
+CREATE TRIGGER mc_item_topic_no_update BEFORE UPDATE ON mc_item_topic BEGIN SELECT RAISE(ABORT,'link immutable'); END;
+CREATE TRIGGER mc_item_topic_no_delete BEFORE DELETE ON mc_item_topic BEGIN SELECT RAISE(ABORT,'link immutable'); END;
+CREATE TRIGGER mc_relation_draft_only BEFORE INSERT ON mc_relation WHEN NOT EXISTS(SELECT 1 FROM mc_item i JOIN mc_batch b USING(batch_id,revision) WHERE i.revision=NEW.revision AND i.item_id=NEW.from_id AND b.status='APPROVED') BEGIN SELECT RAISE(ABORT,'sealed item immutable'); END;
+CREATE TRIGGER mc_relation_no_update BEFORE UPDATE ON mc_relation BEGIN SELECT RAISE(ABORT,'link immutable'); END;
+CREATE TRIGGER mc_relation_no_delete BEFORE DELETE ON mc_relation BEGIN SELECT RAISE(ABORT,'link immutable'); END;
+CREATE TRIGGER mc_source_file_no_update BEFORE UPDATE ON mc_source_file BEGIN SELECT RAISE(ABORT,'source identity immutable'); END;
+CREATE TRIGGER mc_source_file_no_delete BEFORE DELETE ON mc_source_file BEGIN SELECT RAISE(ABORT,'source identity immutable'); END;
+CREATE TRIGGER mc_source_locator_no_update BEFORE UPDATE ON mc_source_locator BEGIN SELECT RAISE(ABORT,'source identity immutable'); END;
+CREATE TRIGGER mc_source_locator_no_delete BEFORE DELETE ON mc_source_locator BEGIN SELECT RAISE(ABORT,'source identity immutable'); END;

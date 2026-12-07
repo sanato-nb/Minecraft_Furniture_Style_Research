@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Initialize and test new book
+      - name: Initialize and test new book against pinned historical and current revisions
         run: |
           set -eu
           B=project/encyclopedia/v2
