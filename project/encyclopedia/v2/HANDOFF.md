@@ -74,3 +74,5 @@
 - F01-R04 후보 작성 PASS (8개 요구사항, 13개 재질/텍스처/UV 종합 후보). results/F01/R04/material_texture_knowledge.json 및 material_texture_dictionary.md. 사용자 지시: 근거 부족 필드는 null/UNKNOWN으로 유지하고 다음 단계 진행; 29개 고유 미확인 필드 키, 비차단. 도장 금속/플라스틱/가죽 레시피 미확인; 기존 비교 근거만 활용. R05 형상·부품 비율 다음. 신규 실험/검증 도구/정본 변경 없음. F01 PARTIAL/core 24/29 유지.
 
 - F01-R05 후보 작성 PASS (11개 담당 요구사항, 13개 형상·부품·비율/조립 종합 후보). results/F01/R05/geometry_part_knowledge.json 및 geometry_part_dictionary.md. 기존 실측 원장/보고서 11개 재사용, 46개 미확인 필드 키는 null/UNKNOWN 비차단; 기존 R04 29개 보존. Work 세탁기 4요소 시안 수치와 실제 PZ 목표 치수 구분. R06 디자인·정체성 다음. 정본/공식 STATUS/main 변경, 신규 제작·검증 도구 없음. F01 PARTIAL/core 24/29 유지.
+
+- F01-R06 후보 작성 PASS (8개 담당 요구사항, 13개 디자인/정체성·유형·편집/게임 적용 및 품질 종합 후보). results/F01/R06/design_identity_knowledge.json 및 design_identity_dictionary.md. 기존 9유형/62구성/21판정 및 고정 런타임 사례 재사용, 가전은 R02 오븐 추가 사례. 43개 미확인 키 null/UNKNOWN 비차단. R04/R05 보존. 다음 R07 검색 및 지식 연결(K26/K29/K30). 정본·공식 STATUS/main 변경, 신규 생산/도구 개발 없음. F01 PARTIAL/core 24/29 유지. 승인 전 이관 금지.
