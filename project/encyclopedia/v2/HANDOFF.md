@@ -68,3 +68,5 @@
 - F01-R01 정의 및 후보 비교 범위 완료: 사용자 제공 Work ZIP 실제 61개 판독, 30개 요구사항 의미 대응. results/F01/R01/comparison_index.json, comparison_summary.md; 제한 5개 상세는 공개하지 않음. 25 종합 우선, 3 부분, 1 대상 정보, 1 추가 연구 후보; 충분성 및 승인 이관은 미확정. 공식 F01 PARTIAL/core 24/29 유지. 다음 F01-R02 기존 자료의 필요 범위 확인; 기존 합의 순서 유지. 신규 도구/생산/정본 변경 없음.
 
 - F01-R02 선별 기존 자료 조사 PASS: results/F01/R02/source_findings.json 및 summary.md. Work 후보 재사용, 17 직접 판독 근거 핀(기존 연구 보고·원장 및 HC 실제 모델/상태 선언), 10 제작 근거 묶음. HC oven 4.0.3/MC1.21.1 모델 2개/상태 8개에서 표면 슬롯 분리 발견. 가전 표면 재질/원본 비율 미확인 유지. R03 부족 원인 및 충분성 분류 다음. 비공개 파생 자료/원본 자산/정본 변경/신규 생산 없음. 공식 F01 PARTIAL/core 24/29 유지.
+
+- F01-R03 원인 분석 PASS(30개 요구사항 분류 범위): results/F01/R03/gap_causes.json, summary.md. 주원인 {"TARGET":1,"TRANSFER":8,"SYNTHESIS":16,"KNOWLEDGE_GAP":1,"CONDITIONAL":3,"RETRIEVAL":1}. 기존 이관/종합 우선, 대상 원본/직접 재질/검색/조건부 문제 분리. 충분성 및 인과 확정 아님. R04 재질·텍스처 다음, R01~R08 순서 유지. 원본/비공개 자료/정본/공식 STATUS/main 변경 없음; F01 PARTIAL/core 24/29 유지.

@@ -1,0 +1,983 @@
+{
+  "unit": "F01-R03",
+  "status": "PASS_SCOPED_CAUSE_ANALYSIS",
+  "official_F01": "PARTIAL",
+  "date_kst": "2026-12-07",
+  "input_head": "33fd7461f012d44f76e3228f7ae1c96002aa47d6",
+  "scope": "R01 30 requirements and prior Work survey 61 candidates (56 source-referenced, 5 restricted) plus R02 targeted findings. The primary cause is the leading next action, not proof of sole causation or completeness; secondary gaps retained. Work original ZIP public candidate records read in local session, restricted details not published.",
+  "inputs": [
+    {
+      "path": "results/F01/R01/requirements.json",
+      "blob": "090628d350d62082cdfe5eb189e1da41b2254fd5"
+    },
+    {
+      "path": "results/F01/R01/comparison_index.json",
+      "blob": "5802f19e2e2726e6e24ad56f298bb63ed4ea1a16"
+    },
+    {
+      "path": "results/F01/R02/source_findings.json",
+      "blob": "eff5e8358c5346d3061f9d5962f25e774888f075"
+    },
+    {
+      "path": "results/F01/gaps.json",
+      "blob": "d7731c843773df8b83407cfd4ec0ced0ad524f7b"
+    },
+    {
+      "path": "results/WORK_REVALIDATION/final_report.md",
+      "blob": "c7239ae51b0e25c9d428ae5af18ddf14c94f5f9f"
+    },
+    {
+      "path": "results/F04/summary.md",
+      "blob": "245d92caa8dad7f320869d71a6b3f3d04e041537"
+    }
+  ],
+  "counts": {
+    "TARGET": 1,
+    "TRANSFER": 8,
+    "SYNTHESIS": 16,
+    "KNOWLEDGE_GAP": 1,
+    "CONDITIONAL": 3,
+    "RETRIEVAL": 1
+  },
+  "labels": {
+    "TARGET": "대상 원본 부족",
+    "TRANSFER": "기존 지식 미이관/부분 이관",
+    "SYNTHESIS": "기존 지식 종합·제작 판단 연결 부족",
+    "KNOWLEDGE_GAP": "직접 근거 미확립",
+    "CONDITIONAL": "조건부 정보/환경",
+    "RETRIEVAL": "검색·활용 경로 부족"
+  },
+  "stage_primary_assignments": {
+    "F01-R06": 8,
+    "F01-R05": 11,
+    "F01-R04": 8,
+    "F01-R07": 3
+  },
+  "requirements": [
+    {
+      "id": "R01-K01",
+      "title": "원본 식별·방향",
+      "priority": "공통",
+      "primary_cause": "TARGET",
+      "why": "원본 대상·정면·변형·가려진 면의 식별 정보 부족. 일반 식별 절차 자체는 기존에 존재.",
+      "planned_stage": "F01-R06",
+      "action": "PZ 원본 ID와 확인된 방향·조립만 전달. 미관측 깊이·후면은 UNKNOWN.",
+      "environment": "PZ 백과사전/필요시 Codex",
+      "additional_research_trigger": "대상 원본의 식별 근거가 실제 필요할 때만",
+      "prior_disposition": "TARGET",
+      "public_candidate_ids": [
+        "LK-002",
+        "LK-035",
+        "LK-045",
+        "LK-048"
+      ],
+      "r02_evidence": [],
+      "secondary_gaps": {
+        "target_specific": true,
+        "runtime_or_acceptance_deferred": false,
+        "rights_review_before_import": true
+      },
+      "sufficiency": "NOT_YET_CERTIFIED",
+      "canonical_change": false
+    },
+    {
+      "id": "R01-K02",
+      "title": "부품 역할 및 보호 범위",
+      "priority": "최우선",
+      "primary_cause": "TRANSFER",
+      "why": "RW-389 역할 오판 및 보호 범위 교훈(LK-004)과 R02-P09가 있으나 정본에 부품별 보호 절차 부족.",
+      "planned_stage": "F01-R05",
+      "action": "부품 ID/역할/재질/보호/변경 표와 오판 반례를 종합. 대상별 역할은 PZ 입력.",
+      "environment": "GPT",
+      "additional_research_trigger": "실제 원본의 역할이 불명확한 경우만",
+      "prior_disposition": "SYNTHESIS",
+      "public_candidate_ids": [
+        "LK-002",
+        "LK-004",
+        "LK-016",
+        "LK-045"
+      ],
+      "r02_evidence": [
+        "R02-P09"
+      ],
+      "secondary_gaps": {
+        "target_specific": true,
+        "runtime_or_acceptance_deferred": false,
+        "rights_review_before_import": true
+      },
+      "sufficiency": "NOT_YET_CERTIFIED",
+      "canonical_change": false
+    },
+    {
+      "id": "R01-K03",
+      "title": "전체 비율",
+      "priority": "공통",
+      "primary_cause": "SYNTHESIS",
+      "why": "의자 높이·침대·설치 외형 사례는 있지만 대상별 비례 선택 설명이 부족.",
+      "planned_stage": "F01-R05",
+      "action": "외형/점유/플레이어 비례 비교 절차; 고정 수치 강제 금지.",
+      "environment": "GPT",
+      "additional_research_trigger": "실제 대상 깊이/착석 기준 필요 시 PZ 또는 게임",
+      "prior_disposition": "SYNTHESIS",
+      "public_candidate_ids": [
+        "LK-001",
+        "LK-003",
+        "LK-009",
+        "LK-035",
+        "LK-038"
+      ],
+      "r02_evidence": [],
+      "secondary_gaps": {
+        "target_specific": true,
+        "runtime_or_acceptance_deferred": false,
+        "rights_review_before_import": true
+      },
+      "sufficiency": "NOT_YET_CERTIFIED",
+      "canonical_change": false
+    },
+    {
+      "id": "R01-K04",
+      "title": "상대 두께·돌출·높이",
+      "priority": "최우선",
+      "primary_cause": "SYNTHESIS",
+      "why": "판재·돌출 사례는 존재하나 몸체 대비 부품 비율 선택에 미연결. 세탁기 뚜껑의 실제 치수 미확인.",
+      "planned_stage": "F01-R05",
+      "action": "본체·상단 띠·뚜껑·조작판을 분리하고 상대 높이/두께/돌출을 별도로 기록.",
+      "environment": "GPT + PZ 입력",
+      "additional_research_trigger": "정확한 원본 치수가 요구될 때만 추가 방향 자료",
+      "prior_disposition": "SYNTHESIS",
+      "public_candidate_ids": [
+        "LK-003",
+        "LK-005",
+        "LK-010",
+        "LK-014",
+        "LK-017",
+        "LK-019",
+        "LK-048",
+        "LK-060"
+      ],
+      "r02_evidence": [
+        "R02-P08"
+      ],
+      "secondary_gaps": {
+        "target_specific": true,
+        "runtime_or_acceptance_deferred": false,
+        "rights_review_before_import": true
+      },
+      "sufficiency": "NOT_YET_CERTIFIED",
+      "canonical_change": false
+    },
+    {
+      "id": "R01-K05",
+      "title": "설치 기준과 외형 분리",
+      "priority": "공통",
+      "primary_cause": "SYNTHESIS",
+      "why": "설치와 외형 구분은 이미 반영(LK-001); anchor/pivot/정면/지지면 기록이 미완성(LK-035).",
+      "planned_stage": "F01-R05",
+      "action": "좌표계·시각 bounds·점유·설치 원점의 판단표. 배치 자체는 별도 시험.",
+      "environment": "GPT",
+      "additional_research_trigger": "대상 게임 실제 배치 요구 시",
+      "prior_disposition": "SYNTHESIS",
+      "public_candidate_ids": [
+        "LK-001",
+        "LK-035",
+        "LK-036",
+        "LK-038"
+      ],
+      "r02_evidence": [],
+      "secondary_gaps": {
+        "target_specific": true,
+        "runtime_or_acceptance_deferred": true,
+        "rights_review_before_import": true
+      },
+      "sufficiency": "NOT_YET_CERTIFIED",
+      "canonical_change": false
+    },
+    {
+      "id": "R01-K06",
+      "title": "형상 구성과 분할",
+      "priority": "공통",
+      "primary_cause": "TRANSFER",
+      "why": "판재/영두께/책장/소파/손잡이 구현 근거가 있으나 도감과 기법 연결이 적음.",
+      "planned_stage": "F01-R05",
+      "action": "각 구조의 조건과 반례를 기술; 보이는 형상과 UV/alpha 별개.",
+      "environment": "GPT",
+      "additional_research_trigger": "기존 형식에서 지원되지 않는 새 형상일 때",
+      "prior_disposition": "SYNTHESIS",
+      "public_candidate_ids": [
+        "LK-007",
+        "LK-008",
+        "LK-011",
+        "LK-013",
+        "LK-014",
+        "LK-018",
+        "LK-019",
+        "LK-033",
+        "LK-044",
+        "LK-049",
+        "LK-060"
+      ],
+      "r02_evidence": [
+        "R02-P08",
+        "R02-P10"
+      ],
+      "secondary_gaps": {
+        "target_specific": false,
+        "runtime_or_acceptance_deferred": false,
+        "rights_review_before_import": true
+      },
+      "sufficiency": "NOT_YET_CERTIFIED",
+      "canonical_change": false
+    },
+    {
+      "id": "R01-K07",
+      "title": "곡면·경사·둥근 모서리",
+      "priority": "공통",
+      "primary_cause": "SYNTHESIS",
+      "why": "계단형·분절·회전·층별 대안 및 거절 사례(LK-049) 존재. 선택 기준 미완.",
+      "planned_stage": "F01-R05",
+      "action": "같은 실루엣/크기에서 대안 비교 및 버전별 회전 한계; 최적 분할 수 미확인.",
+      "environment": "GPT",
+      "additional_research_trigger": "대상에서 기존 대안으로 부족할 때만 BB 비교",
+      "prior_disposition": "SYNTHESIS",
+      "public_candidate_ids": [
+        "LK-017",
+        "LK-018",
+        "LK-048",
+        "LK-049"
+      ],
+      "r02_evidence": [],
+      "secondary_gaps": {
+        "target_specific": false,
+        "runtime_or_acceptance_deferred": false,
+        "rights_review_before_import": true
+      },
+      "sufficiency": "NOT_YET_CERTIFIED",
+      "canonical_change": false
+    },
+    {
+      "id": "R01-K08",
+      "title": "방석·직물 볼륨",
+      "priority": "최우선",
+      "primary_cause": "SYNTHESIS",
+      "why": "HC 재질 교체 사례와 역사 층별 방석 시도 존재. 볼록함을 정하는 절차/목표 외형이 미확정.",
+      "planned_stage": "F01-R05",
+      "action": "프레임 보호, 하·중·상 윤곽/높이/모서리와 직물 명암을 분리; R04 직물 지식 연결.",
+      "environment": "GPT",
+      "additional_research_trigger": "실제 원본 윤곽 확보 후 필요 시 BB 비교",
+      "prior_disposition": "SYNTHESIS",
+      "public_candidate_ids": [
+        "LK-016",
+        "LK-017",
+        "LK-025",
+        "LK-049"
+      ],
+      "r02_evidence": [
+        "R02-P07"
+      ],
+      "secondary_gaps": {
+        "target_specific": true,
+        "runtime_or_acceptance_deferred": true,
+        "rights_review_before_import": true
+      },
+      "sufficiency": "NOT_YET_CERTIFIED",
+      "canonical_change": false
+    },
+    {
+      "id": "R01-K09",
+      "title": "부품 접합·지지·끼움",
+      "priority": "최우선",
+      "primary_cause": "SYNTHESIS",
+      "why": "기존 접점과 SAT·의도된 틈 기록이 있으나 접합 종류·선택 절차 미이관.",
+      "planned_stage": "F01-R05",
+      "action": "접촉/끼움/틈/지지/겹침 사유와 시각 정렬. 역사 허용오차 일반화 금지.",
+      "environment": "GPT",
+      "additional_research_trigger": "회전 접합의 실제 실패가 발생할 때만 검사",
+      "prior_disposition": "SYNTHESIS",
+      "public_candidate_ids": [
+        "LK-005",
+        "LK-008",
+        "LK-015",
+        "LK-019",
+        "LK-037",
+        "LK-060"
+      ],
+      "r02_evidence": [
+        "R02-P06",
+        "R02-P08",
+        "R02-P09"
+      ],
+      "secondary_gaps": {
+        "target_specific": false,
+        "runtime_or_acceptance_deferred": false,
+        "rights_review_before_import": true
+      },
+      "sufficiency": "NOT_YET_CERTIFIED",
+      "canonical_change": false
+    },
+    {
+      "id": "R01-K10",
+      "title": "형상과 텍스처 역할",
+      "priority": "최우선",
+      "primary_cause": "SYNTHESIS",
+      "why": "서랍 앞면·손잡이·냉장고 선반 반례 및 용접선 사례가 분산.",
+      "planned_stage": "F01-R05",
+      "action": "실루엣·가림·깊이·빈 공간은 기하 후보, 얕은 표면은 픽셀 후보; 반례 포함.",
+      "environment": "GPT",
+      "additional_research_trigger": "기존 사례로 선택하기 어려운 특정 부품만 비교",
+      "prior_disposition": "SYNTHESIS",
+      "public_candidate_ids": [
+        "LK-006",
+        "LK-007",
+        "LK-010",
+        "LK-014",
+        "LK-018",
+        "LK-019",
+        "LK-023",
+        "LK-027",
+        "LK-033",
+        "LK-044",
+        "LK-061"
+      ],
+      "r02_evidence": [
+        "R02-P01",
+        "R02-P02",
+        "R02-P08",
+        "R02-P10"
+      ],
+      "secondary_gaps": {
+        "target_specific": false,
+        "runtime_or_acceptance_deferred": false,
+        "rights_review_before_import": true
+      },
+      "sufficiency": "NOT_YET_CERTIFIED",
+      "canonical_change": false
+    },
+    {
+      "id": "R01-K11",
+      "title": "재질 구분과 보호",
+      "priority": "최우선",
+      "primary_cause": "TRANSFER",
+      "why": "재질 교체의 구조 보호 사례는 일부 반영, 실제 부품 역할 및 보호 절차 미이관.",
+      "planned_stage": "F01-R04",
+      "action": "재질별 관측/추론/보호 영역과 독립 수정 절차.",
+      "environment": "GPT",
+      "additional_research_trigger": "대상 재질 정체 미확인 시 PZ 자료",
+      "prior_disposition": "SYNTHESIS",
+      "public_candidate_ids": [
+        "LK-004",
+        "LK-010",
+        "LK-016",
+        "LK-023",
+        "LK-024",
+        "LK-025",
+        "LK-045",
+        "LK-061"
+      ],
+      "r02_evidence": [
+        "R02-P07",
+        "R02-P09"
+      ],
+      "secondary_gaps": {
+        "target_specific": true,
+        "runtime_or_acceptance_deferred": false,
+        "rights_review_before_import": true
+      },
+      "sufficiency": "NOT_YET_CERTIFIED",
+      "canonical_change": false
+    },
+    {
+      "id": "R01-K12",
+      "title": "목재 결·판재·거칠기",
+      "priority": "최우선",
+      "primary_cause": "SYNTHESIS",
+      "why": "원목/판자 방향·단면·경계 통계와 로컬 수정 사례 확보. 거칠기 표현의 변수별 효과/목표 수준 미확정.",
+      "planned_stage": "F01-R04",
+      "action": "판재별 색·결 규모·끝면·이음 명암·연속 UV를 선택하는 절차. 원본 없는 임의 마모 금지.",
+      "environment": "GPT",
+      "additional_research_trigger": "종합 후 결과가 여전히 매끄러울 때만 제한 비교",
+      "prior_disposition": "SYNTHESIS",
+      "public_candidate_ids": [
+        "LK-020",
+        "LK-021",
+        "LK-022",
+        "LK-031"
+      ],
+      "r02_evidence": [
+        "R02-P04",
+        "R02-P05",
+        "R02-P06"
+      ],
+      "secondary_gaps": {
+        "target_specific": true,
+        "runtime_or_acceptance_deferred": false,
+        "rights_review_before_import": true
+      },
+      "sufficiency": "NOT_YET_CERTIFIED",
+      "canonical_change": false
+    },
+    {
+      "id": "R01-K13",
+      "title": "금속·도장·플라스틱",
+      "priority": "최우선",
+      "primary_cause": "KNOWLEDGE_GAP",
+      "why": "일반 금속·콘크리트·도기 비교와 HC 오븐 슬롯은 확인했으나 도장 금속/플라스틱 실제 표현 근거 부족(LK-024 L1).",
+      "planned_stage": "F01-R04",
+      "action": "기존 비교 대상의 픽셀 및 실제 재질 근거가 있는 사례 먼저 조회. 간접 대조군과 실제 재질 레시피 분리.",
+      "environment": "GPT 우선; 필요시 Work/Codex+BB",
+      "additional_research_trigger": "기존 자료에서 실제 해당 재질 근거를 못 찾고 제작 판단에 필요할 때만 제한 추가 연구",
+      "prior_disposition": "RESEARCH",
+      "public_candidate_ids": [
+        "LK-023",
+        "LK-024",
+        "LK-026",
+        "LK-028",
+        "LK-048"
+      ],
+      "r02_evidence": [
+        "R02-P01",
+        "R02-P02",
+        "R02-P03"
+      ],
+      "secondary_gaps": {
+        "target_specific": true,
+        "runtime_or_acceptance_deferred": false,
+        "rights_review_before_import": true
+      },
+      "sufficiency": "NOT_YET_CERTIFIED",
+      "canonical_change": false
+    },
+    {
+      "id": "R01-K14",
+      "title": "직물·가죽·복합 재질",
+      "priority": "최우선",
+      "primary_cause": "SYNTHESIS",
+      "why": "HC 쿠션, 양털 미세 패턴, 재질 보호의 근거 확보. 가죽 표현은 LK-024의 별도 하위 공백.",
+      "planned_stage": "F01-R04",
+      "action": "직물 패턴·색·대비와 볼륨 분리, 복합 재질 경계. 가죽 UNKNOWN 유지.",
+      "environment": "GPT",
+      "additional_research_trigger": "가죽 대상 제작 요청이 있는 경우만 조사",
+      "prior_disposition": "SYNTHESIS",
+      "public_candidate_ids": [
+        "LK-016",
+        "LK-024",
+        "LK-025",
+        "LK-061"
+      ],
+      "r02_evidence": [
+        "R02-P07"
+      ],
+      "secondary_gaps": {
+        "target_specific": true,
+        "runtime_or_acceptance_deferred": false,
+        "rights_review_before_import": true
+      },
+      "sufficiency": "NOT_YET_CERTIFIED",
+      "canonical_change": false
+    },
+    {
+      "id": "R01-K15",
+      "title": "기타 표면과 색상",
+      "priority": "조건부",
+      "primary_cause": "TRANSFER",
+      "why": "테라코타/유리/콘크리트/석재 비교가 존재하지만 재질 사전에 미이관.",
+      "planned_stage": "F01-R04",
+      "action": "실제 표면 특성과 비교군, 알파와 물성 분리. 필요한 재질만 사용.",
+      "environment": "GPT",
+      "additional_research_trigger": "특정 재질의 표현 근거가 부족할 때",
+      "prior_disposition": "SYNTHESIS",
+      "public_candidate_ids": [
+        "LK-026",
+        "LK-027",
+        "LK-028",
+        "LK-050"
+      ],
+      "r02_evidence": [
+        "R02-P03"
+      ],
+      "secondary_gaps": {
+        "target_specific": true,
+        "runtime_or_acceptance_deferred": false,
+        "rights_review_before_import": true
+      },
+      "sufficiency": "NOT_YET_CERTIFIED",
+      "canonical_change": false
+    },
+    {
+      "id": "R01-K16",
+      "title": "UV 좌표와 텍셀 밀도",
+      "priority": "공통",
+      "primary_cause": "SYNTHESIS",
+      "why": "밀도 계산 자체는 반영(LK-029). 실제 1:1 범위·축별 예외와 얇은 면 조건 부족.",
+      "planned_stage": "F01-R04",
+      "action": "로컬 길이/실제 프레임/회전/밀도 환산, 얇은 면·영면적·투명 예외 구분.",
+      "environment": "GPT",
+      "additional_research_trigger": "새 포맷 또는 실제 UV 실패 발생 시",
+      "prior_disposition": "SYNTHESIS",
+      "public_candidate_ids": [
+        "LK-013",
+        "LK-029",
+        "LK-030",
+        "LK-031",
+        "LK-032",
+        "LK-033",
+        "LK-034",
+        "LK-043"
+      ],
+      "r02_evidence": [
+        "R02-P06",
+        "R02-P10"
+      ],
+      "secondary_gaps": {
+        "target_specific": false,
+        "runtime_or_acceptance_deferred": false,
+        "rights_review_before_import": true
+      },
+      "sufficiency": "NOT_YET_CERTIFIED",
+      "canonical_change": false
+    },
+    {
+      "id": "R01-K17",
+      "title": "무늬 방향·연속성",
+      "priority": "최우선",
+      "primary_cause": "SYNTHESIS",
+      "why": "결 방향과 가상 경계 측정은 존재하지만 부품 간 패턴 위상/연속성 결정 절차 부족.",
+      "planned_stage": "F01-R04",
+      "action": "연속 표면 공통 원점/오프셋, 별도 판재 의도된 경계, 면별 방향 구분.",
+      "environment": "GPT",
+      "additional_research_trigger": "정적 계산만으로 보이는 이음의 합격 여부 판단 불가 시",
+      "prior_disposition": "SYNTHESIS",
+      "public_candidate_ids": [
+        "LK-020",
+        "LK-021",
+        "LK-022",
+        "LK-029",
+        "LK-030",
+        "LK-031",
+        "LK-032",
+        "LK-043"
+      ],
+      "r02_evidence": [
+        "R02-P04",
+        "R02-P05",
+        "R02-P06",
+        "R02-P10"
+      ],
+      "secondary_gaps": {
+        "target_specific": false,
+        "runtime_or_acceptance_deferred": false,
+        "rights_review_before_import": true
+      },
+      "sufficiency": "NOT_YET_CERTIFIED",
+      "canonical_change": false
+    },
+    {
+      "id": "R01-K18",
+      "title": "원본 정체성·MC 스타일",
+      "priority": "최우선",
+      "primary_cause": "SYNTHESIS",
+      "why": "정체성과 스타일 구분은 이미 일부 반영. 구체적 보호 특징과 스타일 선택 기준, 사용자 수용이 부족.",
+      "planned_stage": "F01-R06",
+      "action": "원본 특징 우선순위·MC 대안·허용 손실을 개별 판단, 동일 조건 비교. 합격 규격 강제 금지.",
+      "environment": "GPT + PZ 입력",
+      "additional_research_trigger": "실제 디자인 승인/거절은 F03",
+      "prior_disposition": "SYNTHESIS",
+      "public_candidate_ids": [
+        "LK-001",
+        "LK-002",
+        "LK-003",
+        "LK-045",
+        "LK-049"
+      ],
+      "r02_evidence": [],
+      "secondary_gaps": {
+        "target_specific": true,
+        "runtime_or_acceptance_deferred": true,
+        "rights_review_before_import": true
+      },
+      "sufficiency": "NOT_YET_CERTIFIED",
+      "canonical_change": false
+    },
+    {
+      "id": "R01-K19",
+      "title": "유형별 대표 사례",
+      "priority": "공통",
+      "primary_cause": "TRANSFER",
+      "why": "9유형 사례가 기존에 있음. 대표 범위 밖 HC 오븐을 R02에서 발견; 전체 유형 미조사.",
+      "planned_stage": "F01-R06",
+      "action": "유형별 부품과 방법 사례, 상태/예외 연결; 없는 유형은 미확인 표시.",
+      "environment": "GPT",
+      "additional_research_trigger": "새 가구 유형에 직접 도움이 될 때만 조사",
+      "prior_disposition": "SYNTHESIS",
+      "public_candidate_ids": [
+        "LK-003",
+        "LK-005",
+        "LK-006",
+        "LK-007",
+        "LK-008",
+        "LK-009",
+        "LK-010",
+        "LK-011",
+        "LK-012",
+        "LK-013",
+        "LK-014",
+        "LK-037",
+        "LK-052"
+      ],
+      "r02_evidence": [
+        "R02-P01",
+        "R02-P08"
+      ],
+      "secondary_gaps": {
+        "target_specific": false,
+        "runtime_or_acceptance_deferred": false,
+        "rights_review_before_import": true
+      },
+      "sufficiency": "NOT_YET_CERTIFIED",
+      "canonical_change": false
+    },
+    {
+      "id": "R01-K20",
+      "title": "다중 타일·다중 블록 조립",
+      "priority": "조건부",
+      "primary_cause": "SYNTHESIS",
+      "why": "소파/침대/탁자 연결과 상태별 조립 근거 존재; 원본 다중 타일 및 실제 설치 대응 미확인.",
+      "planned_stage": "F01-R05",
+      "action": "상태별 부품/점유/anchor/인접 관계 표, PZ 조립 및 MC 런타임 구분.",
+      "environment": "GPT",
+      "additional_research_trigger": "다중 칸 제작 요구 및 실제 배치 검증 시",
+      "prior_disposition": "SYNTHESIS",
+      "public_candidate_ids": [
+        "LK-005",
+        "LK-007",
+        "LK-008",
+        "LK-009",
+        "LK-011",
+        "LK-035",
+        "LK-036",
+        "LK-037",
+        "LK-039"
+      ],
+      "r02_evidence": [],
+      "secondary_gaps": {
+        "target_specific": true,
+        "runtime_or_acceptance_deferred": true,
+        "rights_review_before_import": true
+      },
+      "sufficiency": "NOT_YET_CERTIFIED",
+      "canonical_change": false
+    },
+    {
+      "id": "R01-K21",
+      "title": "목표 형식·편집·출력",
+      "priority": "공통",
+      "primary_cause": "SYNTHESIS",
+      "why": "부모/참조/출력 근거와 로컬 BB 재열기 성공 기록은 있지만 목표 버전별 적용 안내 미정리.",
+      "planned_stage": "F01-R06",
+      "action": "지원 형식/편집/내보내기와 실제 게임 적용 근거를 분리해 기록. 환경별 결과 일반화 금지.",
+      "environment": "GPT",
+      "additional_research_trigger": "대상 버전/포맷 변경 시 실제 편집 시험",
+      "prior_disposition": "SYNTHESIS",
+      "public_candidate_ids": [
+        "LK-032",
+        "LK-034",
+        "LK-039",
+        "LK-040",
+        "LK-041",
+        "LK-042",
+        "LK-046",
+        "LK-050",
+        "LK-051"
+      ],
+      "r02_evidence": [],
+      "secondary_gaps": {
+        "target_specific": false,
+        "runtime_or_acceptance_deferred": true,
+        "rights_review_before_import": true
+      },
+      "sufficiency": "NOT_YET_CERTIFIED",
+      "canonical_change": false
+    },
+    {
+      "id": "R01-K22",
+      "title": "블록상태·표시·실제 배치",
+      "priority": "공통",
+      "primary_cause": "TRANSFER",
+      "why": "variant/multipart·회전·상태 연결 사례는 연구되어 있으나 정본 범위 제한.",
+      "planned_stage": "F01-R06",
+      "action": "선언·정적 변환과 실제 렌더/설치를 구별해 사례 연결. uvlock 런타임 미확인 유지.",
+      "environment": "GPT",
+      "additional_research_trigger": "실제 게임 배치가 요구되는 경우",
+      "prior_disposition": "SYNTHESIS",
+      "public_candidate_ids": [
+        "LK-006",
+        "LK-008",
+        "LK-009",
+        "LK-011",
+        "LK-012",
+        "LK-032",
+        "LK-034",
+        "LK-036",
+        "LK-037",
+        "LK-039",
+        "LK-040",
+        "LK-041",
+        "LK-042",
+        "LK-043",
+        "LK-046",
+        "LK-050",
+        "LK-051"
+      ],
+      "r02_evidence": [
+        "R02-P01"
+      ],
+      "secondary_gaps": {
+        "target_specific": false,
+        "runtime_or_acceptance_deferred": true,
+        "rights_review_before_import": true
+      },
+      "sufficiency": "NOT_YET_CERTIFIED",
+      "canonical_change": false
+    },
+    {
+      "id": "R01-K23",
+      "title": "가구 기능·물리",
+      "priority": "조건부",
+      "primary_cause": "TRANSFER",
+      "why": "침대 렌더 높이/충돌/착석, 수납 등의 기존 비교 자료 존재. 기능 구현은 별도.",
+      "planned_stage": "F01-R06",
+      "action": "외형·충돌·선택·기능 선언 분리, 대상에서 실제 필요한 기능만 추가.",
+      "environment": "GPT",
+      "additional_research_trigger": "기능 요구가 명확한 경우만 게임 시험",
+      "prior_disposition": "SYNTHESIS",
+      "public_candidate_ids": [
+        "LK-006",
+        "LK-009",
+        "LK-012",
+        "LK-014",
+        "LK-038"
+      ],
+      "r02_evidence": [],
+      "secondary_gaps": {
+        "target_specific": true,
+        "runtime_or_acceptance_deferred": true,
+        "rights_review_before_import": true
+      },
+      "sufficiency": "NOT_YET_CERTIFIED",
+      "canonical_change": false
+    },
+    {
+      "id": "R01-K24",
+      "title": "특수 표면·렌더",
+      "priority": "조건부",
+      "primary_cause": "TRANSFER",
+      "why": "투명 면·애니메이션·램프·유리 근거는 존재, 실제 렌더 결과 및 지원은 제한.",
+      "planned_stage": "F01-R04",
+      "action": "알파·프레임·UV·발광 선언/관측을 분리, 특수 기능은 대상별 조건부.",
+      "environment": "GPT",
+      "additional_research_trigger": "실제 특수 렌더 필요 시에만 런타임 확인",
+      "prior_disposition": "SYNTHESIS",
+      "public_candidate_ids": [
+        "LK-011",
+        "LK-012",
+        "LK-016",
+        "LK-023",
+        "LK-027",
+        "LK-033",
+        "LK-041",
+        "LK-050"
+      ],
+      "r02_evidence": [
+        "R02-P01",
+        "R02-P02",
+        "R02-P10"
+      ],
+      "secondary_gaps": {
+        "target_specific": false,
+        "runtime_or_acceptance_deferred": true,
+        "rights_review_before_import": true
+      },
+      "sufficiency": "NOT_YET_CERTIFIED",
+      "canonical_change": false
+    },
+    {
+      "id": "R01-K25",
+      "title": "시각 품질 판단·개선",
+      "priority": "공통",
+      "primary_cause": "SYNTHESIS",
+      "why": "기술 PASS와 시각 품질 PARTIAL이 분리됨. 비교 판단 절차와 실제 승인 사례 연결 부족.",
+      "planned_stage": "F01-R06",
+      "action": "원본 식별성·MC 스타일·기술·편집·게임·사용자 평가를 각각 기록; 수정 전후 동일 조건.",
+      "environment": "GPT",
+      "additional_research_trigger": "실제 시각/사용자 판단은 F03",
+      "prior_disposition": "SYNTHESIS",
+      "public_candidate_ids": [
+        "LK-002",
+        "LK-004",
+        "LK-015",
+        "LK-017",
+        "LK-022",
+        "LK-043",
+        "LK-044",
+        "LK-051",
+        "LK-058",
+        "LK-061"
+      ],
+      "r02_evidence": [],
+      "secondary_gaps": {
+        "target_specific": true,
+        "runtime_or_acceptance_deferred": true,
+        "rights_review_before_import": true
+      },
+      "sufficiency": "NOT_YET_CERTIFIED",
+      "canonical_change": false
+    },
+    {
+      "id": "R01-K26",
+      "title": "개정과 사용자 승인",
+      "priority": "공통",
+      "primary_cause": "CONDITIONAL",
+      "why": "기존 개정판과 F03 환경별 기록은 있으나 범용 개정·승인 이력 활용 절차 미확정; LK-059 권리 범위 미확인.",
+      "planned_stage": "F01-R07",
+      "action": "현재 DB 개정판·기존 원장 재사용. 새로운 writer나 승인 시스템 개발하지 않음.",
+      "environment": "GPT",
+      "additional_research_trigger": "실제 새 개정 등록이나 권리 범위 변경 필요 시",
+      "prior_disposition": "PARTIAL",
+      "public_candidate_ids": [
+        "LK-051",
+        "LK-059"
+      ],
+      "r02_evidence": [],
+      "secondary_gaps": {
+        "target_specific": false,
+        "runtime_or_acceptance_deferred": false,
+        "rights_review_before_import": true
+      },
+      "sufficiency": "NOT_YET_CERTIFIED",
+      "canonical_change": false
+    },
+    {
+      "id": "R01-K27",
+      "title": "복잡도와 성능",
+      "priority": "조건부",
+      "primary_cause": "CONDITIONAL",
+      "why": "가림 반례(LK-044)는 있으나 실제 반복 배치 성능 수치 없음.",
+      "planned_stage": "F01-R05",
+      "action": "불필요한 요소 제거 전 외형/가림 비교; 성능은 실측 없는 값 금지.",
+      "environment": "GPT",
+      "additional_research_trigger": "대규모 배치 성능 문제가 실제 발생하거나 목표가 명시될 때",
+      "prior_disposition": "PARTIAL",
+      "public_candidate_ids": [
+        "LK-044"
+      ],
+      "r02_evidence": [],
+      "secondary_gaps": {
+        "target_specific": false,
+        "runtime_or_acceptance_deferred": true,
+        "rights_review_before_import": true
+      },
+      "sufficiency": "NOT_YET_CERTIFIED",
+      "canonical_change": false
+    },
+    {
+      "id": "R01-K28",
+      "title": "부가 기능과 표현",
+      "priority": "조건부",
+      "primary_cause": "CONDITIONAL",
+      "why": "아이템/파티클/GUI/조건부 자산 사례는 있으나 모든 부가 기능 근거 미확인.",
+      "planned_stage": "F01-R06",
+      "action": "대상 요구에 포함된 부가 기능만 기존 근거에서 선택.",
+      "environment": "GPT",
+      "additional_research_trigger": "구체 기능 구현 요구 시에만",
+      "prior_disposition": "PARTIAL",
+      "public_candidate_ids": [
+        "LK-040",
+        "LK-046"
+      ],
+      "r02_evidence": [],
+      "secondary_gaps": {
+        "target_specific": false,
+        "runtime_or_acceptance_deferred": true,
+        "rights_review_before_import": true
+      },
+      "sufficiency": "NOT_YET_CERTIFIED",
+      "canonical_change": false
+    },
+    {
+      "id": "R01-K29",
+      "title": "관련 지식 탐색과 적용",
+      "priority": "공통",
+      "primary_cause": "RETRIEVAL",
+      "why": "F01-G05/LK-047: 의자 및 offset 검색 각각 15/15 페이지 적중. 제목·직접 주제와 공유 근거 구분 미흡.",
+      "planned_stage": "F01-R07",
+      "action": "기존 reader를 사용하며 유형/부품/재질/기법/반례 링크, 정확한 출처 경로, 관련성 우선. 실제 필요할 때만 최소 수정.",
+      "environment": "GPT",
+      "additional_research_trigger": "정확한 지식이 정본에 존재하는데 실제 질의에서 못 찾는 경우",
+      "prior_disposition": "SYNTHESIS",
+      "public_candidate_ids": [
+        "LK-047",
+        "LK-052",
+        "LK-058",
+        "LK-059"
+      ],
+      "r02_evidence": [],
+      "secondary_gaps": {
+        "target_specific": false,
+        "runtime_or_acceptance_deferred": false,
+        "rights_review_before_import": true
+      },
+      "sufficiency": "NOT_YET_CERTIFIED",
+      "canonical_change": false
+    },
+    {
+      "id": "R01-K30",
+      "title": "제작 순서와 보호 계획",
+      "priority": "최우선",
+      "primary_cause": "SYNTHESIS",
+      "why": "기법·실패 기록이 분산, 제작 시 적용할 순서와 보호 계획 연결 부족.",
+      "planned_stage": "F01-R07",
+      "action": "대상 파악→부품/재질 보호→기하/표면→비율·접합→UV→비교를 기존 지식 링크로 제공.",
+      "environment": "GPT",
+      "additional_research_trigger": "F03에서 실제 활용 실패 시 해당 절차만 수정",
+      "prior_disposition": "SYNTHESIS",
+      "public_candidate_ids": [
+        "LK-002",
+        "LK-004",
+        "LK-015",
+        "LK-018",
+        "LK-035"
+      ],
+      "r02_evidence": [
+        "R02-P09"
+      ],
+      "secondary_gaps": {
+        "target_specific": false,
+        "runtime_or_acceptance_deferred": false,
+        "rights_review_before_import": true
+      },
+      "sufficiency": "NOT_YET_CERTIFIED",
+      "canonical_change": false
+    }
+  ],
+  "production_case_causes": [
+    {
+      "case": "Medium Table",
+      "cause": "기존 목재·UV 지식의 미이관/종합 부족; 원본의 거칠기 목표와 변수별 효과 미확정",
+      "action": "R04에서 색·결·이음·UV 연속성 먼저 정리; 필요 시 F03 비교"
+    },
+    {
+      "case": "Washing Machine",
+      "cause": "부품 비율 및 기하/표면 판단 종합 부족 + K13 직접 재질 근거 공백 + 원본 뚜껑/테두리 실제 비율 미확인",
+      "action": "R04 재질 근거, R05 비율·접합, R06 원본 특징 연계; 오븐 슬롯 근거를 도장 물성으로 쓰지 않음"
+    },
+    {
+      "case": "Green Dinner Chair",
+      "cause": "기존 재질 보호·방석 형상 대안의 종합 부족 + 목표 볼록함/색 미확인",
+      "action": "R04 직물/목재, R05 방석 윤곽, R06 원본 특징 비교; 기존 10×2×12를 강제하지 않음"
+    }
+  ],
+  "next": "F01-R04: reuse LK-020–031 relevant candidates and R02-P01–P07/P10, produce bounded material/texture decision knowledge including UV continuity; K13 direct gap first search existing relevant asset/measurement only. No new broad survey or tool development; R05–R08 unchanged.",
+  "canonical_change": false,
+  "production": false,
+  "global_coverage": "UNKNOWN"
+}
