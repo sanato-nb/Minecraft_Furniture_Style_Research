@@ -1,0 +1,44 @@
+{
+  "revision": "MC-ENC-MIGRATION-QUEUE-02A-T5B1",
+  "baseline_commit": "51c369953ca4797de1102f9f0ac65616ccb1a429",
+  "method": "Independent Git blob SHA-1 + byte size, full CSV schema and exact cell strings, multiset multiplicity. Full source row subset only.",
+  "attempted_files": 10,
+  "verified_files": 10,
+  "compared_parts": 8,
+  "results_by_status": {
+    "FULL_ROW_MULTISET_SUBSET": 5,
+    "SCHEMA_DIFFERENCE": 3
+  },
+  "new_aliases": 5,
+  "alias_rows": 804,
+  "groups": [
+    {
+      "group": "F19_RGBA",
+      "target": "research/furniture_mods/v19/another_804_face_actual_rgba.csv",
+      "target_rows": 804,
+      "parts": 5,
+      "same_schema_parts": 5,
+      "combined_rows": 804,
+      "combined_extra_rows": 0,
+      "combined_target_missing_rows": 0,
+      "combined_exact_partition": true
+    },
+    {
+      "group": "F19_PNG",
+      "target": "research/furniture_mods/v19/another_texture_53_png_source_manifest.csv",
+      "target_rows": 53,
+      "parts": 3,
+      "same_schema_parts": 0,
+      "combined_rows": 0,
+      "combined_extra_rows": 0,
+      "combined_target_missing_rows": 53,
+      "combined_exact_partition": false
+    }
+  ],
+  "failures": [],
+  "limitations": [
+    "v19 only; v22 next",
+    "Aliases reduce reads, not migration approval; source paths preserved",
+    "No deletion or canonical change"
+  ]
+}
