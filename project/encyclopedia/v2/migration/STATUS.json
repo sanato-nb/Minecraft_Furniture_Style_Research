@@ -1,5 +1,5 @@
 {
-  "revision": "MC-ENC-MIGRATION-QUEUE-02A",
+  "revision": "MC-ENC-MIGRATION-QUEUE-02A-T1",
   "source_commit": "6c1bafb67af2038d579595e4cb8a33c38200ecad",
   "backup_branch": "archive/encyclopedia-pre-migration-cleanup-20261212",
   "canonical_revision": "MC-ENC-06B-VANILLA-PRIMARY-1",
@@ -21,7 +21,7 @@
   "private_checkpoint_reverified": false,
   "canonical_modified": false,
   "progress_metric": "file classification, not field migration rate",
-  "next": "Audit F entries 3–6 and other G unresolved ledgers, then compare only residual fields; recover latest private checkpoint and exact canonical DB readback.",
+  "next": "Use triage/README.md and research_data.csv; prioritize held rows and unresolved research fields; consult reference groups on demand. 02A unreviewed lists are historical snapshots. No deletion without whole-file verification.",
   "projection_audit": {
     "source_files": 4,
     "source_rows": 888,
@@ -29,5 +29,21 @@
     "row_report": "audits/02A_projection_rows.csv",
     "canonical_readback": false,
     "full_files_excluded": 0
+  },
+  "triage": {
+    "report": "triage/STATUS.json",
+    "source_files": 2808,
+    "primary_review_files": 2575,
+    "reference_files": 233,
+    "counts": {
+      "operations_reference": 32,
+      "research_documents": 413,
+      "research_data": 2150,
+      "code_schema": 131,
+      "other_evidence": 7,
+      "visual_evidence": 70,
+      "historical_databases": 5
+    },
+    "primary_unique_content_reads": 2572
   }
 }
