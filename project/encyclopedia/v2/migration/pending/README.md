@@ -13,3 +13,6 @@
 
 ## T5B1 추가
 [v19 RGBA·PNG 비교](../triage/content_dedup_02A_T5B1/README.md), [신규 읽기 별칭](../triage/content_dedup_02A_T5B1/read_aliases.csv): 5개. 비교 차이는 [비교 결과](../triage/content_dedup_02A_T5B1/comparison.csv) 참조. 다음 v22. 정본 승인 없음.
+
+## T5B2A 추가
+[v22 leaf/RGBA 비교](../triage/content_dedup_02A_T5B2A/README.md), [신규 읽기 별칭](../triage/content_dedup_02A_T5B2A/read_aliases.csv): 5개. 다음 v22 PNG. 정본 승인 없음.
