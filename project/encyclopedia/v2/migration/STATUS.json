@@ -1,5 +1,5 @@
 {
-  "revision": "MC-ENC-MIGRATION-QUEUE-02A-T4",
+  "revision": "MC-ENC-MIGRATION-QUEUE-02A-T5A",
   "source_commit": "6c1bafb67af2038d579595e4cb8a33c38200ecad",
   "backup_branch": "archive/encyclopedia-pre-migration-cleanup-20261212",
   "canonical_revision": "MC-ENC-06B-VANILLA-PRIMARY-1",
@@ -21,7 +21,7 @@
   "private_checkpoint_reverified": false,
   "canonical_modified": false,
   "progress_metric": "file classification, not field migration rate",
-  "next": "Apply T1 + T2/T3 + T4 overlays; continue content dedup v12, v19, v22 and historical vanilla ledgers.",
+  "next": "Continue T5B v19 RGBA and PNG, v22 split ledger comparison; apply T1-T5A overlays.",
   "projection_audit": {
     "source_files": 4,
     "source_rows": 888,
@@ -93,5 +93,11 @@
     "aliases": "triage/content_dedup_02A_T4/read_aliases.csv",
     "new_read_aliases": 9,
     "alias_rows": 981
+  },
+  "content_dedup_T5A": {
+    "report": "triage/content_dedup_02A_T5A/audit.json",
+    "aliases": "triage/content_dedup_02A_T5A/read_aliases.csv",
+    "new_read_aliases": 11,
+    "alias_rows": 927
   }
 }

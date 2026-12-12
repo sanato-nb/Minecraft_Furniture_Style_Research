@@ -7,3 +7,6 @@
 
 ## T4 추가
 [가구 모드 분할 원장 실제 행 비교](../triage/content_dedup_02A_T4/README.md), [신규 읽기 별칭](../triage/content_dedup_02A_T4/read_aliases.csv): 9개. 기존 T1·T2·T3 목록 유지 및 함께 적용. 다음은 v12/v19/v22 분할 원장 대조. 정본 승인과 별개.
+
+## T5A 추가
+[v12 authored/v19 UV 대조](../triage/content_dedup_02A_T5A/README.md), [신규 읽기 별칭](../triage/content_dedup_02A_T5A/read_aliases.csv): 11개. 나머지 v19/v22는 후속 대조. 정본 승인 없음.
