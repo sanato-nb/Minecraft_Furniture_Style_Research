@@ -1,5 +1,5 @@
 {
-  "revision": "MC-ENC-MIGRATION-QUEUE-01",
+  "revision": "MC-ENC-MIGRATION-QUEUE-02A",
   "source_commit": "6c1bafb67af2038d579595e4cb8a33c38200ecad",
   "backup_branch": "archive/encyclopedia-pre-migration-cleanup-20261212",
   "canonical_revision": "MC-ENC-06B-VANILLA-PRIMARY-1",
@@ -8,11 +8,12 @@
   "scope": "research/ tree files only; supplemental paths indexed separately",
   "research_files": 2911,
   "counts": {
-    "UNREVIEWED": 2812,
+    "UNREVIEWED": 2808,
     "PRIVATE_AUDIT_REPORTED": 23,
     "PRIMARY_SCOPE_MIGRATED": 33,
     "PARTIAL_CANDIDATE": 39,
-    "PRIVATE_RESIDUAL_REPORTED": 4
+    "PRIVATE_RESIDUAL_REPORTED": 4,
+    "PARTIAL_PROJECTION_REVIEWED": 4
   },
   "fully_migrated_entire_files_certified": 0,
   "physical_deletions": 0,
@@ -20,5 +21,13 @@
   "private_checkpoint_reverified": false,
   "canonical_modified": false,
   "progress_metric": "file classification, not field migration rate",
-  "next": "audit unreviewed, compare remaining fields of primary sources, recover latest private checkpoint; update rows only with evidence"
+  "next": "Audit F entries 3–6 and other G unresolved ledgers, then compare only residual fields; recover latest private checkpoint and exact canonical DB readback.",
+  "projection_audit": {
+    "source_files": 4,
+    "source_rows": 888,
+    "report": "audits/02A_projection_audit.json",
+    "row_report": "audits/02A_projection_rows.csv",
+    "canonical_readback": false,
+    "full_files_excluded": 0
+  }
 }
