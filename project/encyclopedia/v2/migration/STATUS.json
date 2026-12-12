@@ -1,5 +1,5 @@
 {
-  "revision": "MC-ENC-MIGRATION-QUEUE-02A-T1",
+  "revision": "MC-ENC-MIGRATION-QUEUE-02A-T2",
   "source_commit": "6c1bafb67af2038d579595e4cb8a33c38200ecad",
   "backup_branch": "archive/encyclopedia-pre-migration-cleanup-20261212",
   "canonical_revision": "MC-ENC-06B-VANILLA-PRIMARY-1",
@@ -21,7 +21,7 @@
   "private_checkpoint_reverified": false,
   "canonical_modified": false,
   "progress_metric": "file classification, not field migration rate",
-  "next": "Use triage/README.md and research_data.csv; prioritize held rows and unresolved research fields; consult reference groups on demand. 02A unreviewed lists are historical snapshots. No deletion without whole-file verification.",
+  "next": "Use T1 triage with T2 historical manifest overlay: reuse matched source fields, inspect residual fields only; keep target sources in queue. Continue historical review ledgers v64–v68 and batch aggregates; no physical deletion.",
   "projection_audit": {
     "source_files": 4,
     "source_rows": 888,
@@ -45,5 +45,20 @@
       "historical_databases": 5
     },
     "primary_unique_content_reads": 2572
+  },
+  "historical_projection": {
+    "report": "audits/T2_historical_projection.json",
+    "manifest": "triage/T2_historical_projection_manifest.csv",
+    "residual": "partial/T2_residual_fields.csv",
+    "sources": 4,
+    "source_rows": 757,
+    "exact_rows": 644,
+    "residual_rows": 113,
+    "equal_cells": 16384,
+    "different_cells": 247,
+    "absent_cells": 0,
+    "unmatched_cells": 0,
+    "full_source_projections": 2,
+    "canonical_readback": false
   }
 }

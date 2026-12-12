@@ -1,9 +1,8 @@
 # 잔여 연구 작업 안내
 
-현재 기준: [02A-T1 유형별 작업 목록](../triage/README.md), [현황](../STATUS.json).
+현재 기준: [T1 자료 유형별 목록](../triage/README.md), [T2 개정판 중복 대조](../audits/T2_historical_projection.json), [T2 잔여 필드](../partial/T2_residual_fields.csv), [현황](../STATUS.json).
 
-- 우선 검토: research_data, research_documents, historical_databases, other_evidence (2575개).
-- 필요한 경우만 참조: code_schema, visual_evidence, operations_reference (233개). 연구 근거가 필요한 경우 확인한다.
-- 기존 unreviewed/ 목록은 02A 당시 상태를 보존한 스냅샷이며 이제 active queue는 triage/ 목록이다.
-- partial/ 및 hold/의 기존 부분 이관과 개인판 보고는 그대로 유지한다. migrated/의 승인 범위만 재이관에서 제외한다.
-- 원본 삭제, 정본 변경, 비공개 데이터 공개 없음. 전체 필드 이관율은 아직 미산정.
+- T1 우선 검토 2,575개, 참조 233개. 기존 유형 목록은 보존한다.
+- T2 대조 원장 4개에서 원본 757행, 동일 비키 필드 16384개, 잔여 행 113개. [대조 목록](../triage/T2_historical_projection_manifest.csv)의 파일은 전체를 재대조하지 말고 잔여 필드만 확인한다. 동일 필드는 보존된 대상 원장에서 읽는다. 대상 원장 자체의 정본 이관 승인은 별도 확인한다.
+- 02A 원장 및 개인판 보고, 승인된 06B 필드 범위를 유지한다.
+- 원본 삭제/정본 변경/비공개 데이터 공개 없음. 전체 이관율은 미산정.
