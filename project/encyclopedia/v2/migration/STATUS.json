@@ -1,5 +1,5 @@
 {
-  "revision": "MC-ENC-MIGRATION-QUEUE-02A-T2",
+  "revision": "MC-ENC-MIGRATION-QUEUE-02A-T3",
   "source_commit": "6c1bafb67af2038d579595e4cb8a33c38200ecad",
   "backup_branch": "archive/encyclopedia-pre-migration-cleanup-20261212",
   "canonical_revision": "MC-ENC-06B-VANILLA-PRIMARY-1",
@@ -21,7 +21,7 @@
   "private_checkpoint_reverified": false,
   "canonical_modified": false,
   "progress_metric": "file classification, not field migration rate",
-  "next": "Use T1 triage with T2 historical manifest overlay: reuse matched source fields, inspect residual fields only; keep target sources in queue. Continue historical review ledgers v64–v68 and batch aggregates; no physical deletion.",
+  "next": "T1 queue + T2/T3 overlays; reuse full source projections, check residual fields, retain target and provenance. Next compare P1 evidence ledger family and split/aggregate files. Retry failed revisions if any.",
   "projection_audit": {
     "source_files": 4,
     "source_rows": 888,
@@ -60,5 +60,32 @@
     "unmatched_cells": 0,
     "full_source_projections": 2,
     "canonical_readback": false
+  },
+  "historical_projection_T3": {
+    "report": "audits/T3_historical_projection.json",
+    "manifest": "triage/T3_historical_projection_manifest.csv",
+    "residual": "partial/T3_residual_fields.csv",
+    "sources": 5,
+    "source_rows": 2720,
+    "exact_rows": 2720,
+    "residual_rows": 0,
+    "equal_cells": 118592,
+    "different_cells": 0,
+    "absent_cells": 0,
+    "unmatched_cells": 0,
+    "full_source_projections": 5,
+    "failed": [],
+    "canonical_readback": false
+  },
+  "historical_projection_cumulative": {
+    "sources": 9,
+    "source_rows": 3477,
+    "exact_rows": 3364,
+    "residual_rows": 113,
+    "equal_cells": 134976,
+    "different_cells": 247,
+    "absent_cells": 0,
+    "unmatched_cells": 0,
+    "full_source_projections": 7
   }
 }

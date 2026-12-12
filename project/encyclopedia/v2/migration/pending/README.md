@@ -1,8 +1,6 @@
 # 잔여 연구 작업 안내
 
-현재 기준: [T1 자료 유형별 목록](../triage/README.md), [T2 개정판 중복 대조](../audits/T2_historical_projection.json), [T2 잔여 필드](../partial/T2_residual_fields.csv), [현황](../STATUS.json).
-
-- T1 우선 검토 2,575개, 참조 233개. 기존 유형 목록은 보존한다.
-- T2 대조 원장 4개에서 원본 757행, 동일 비키 필드 16384개, 잔여 행 113개. [대조 목록](../triage/T2_historical_projection_manifest.csv)의 파일은 전체를 재대조하지 말고 잔여 필드만 확인한다. 동일 필드는 보존된 대상 원장에서 읽는다. 대상 원장 자체의 정본 이관 승인은 별도 확인한다.
-- 02A 원장 및 개인판 보고, 승인된 06B 필드 범위를 유지한다.
-- 원본 삭제/정본 변경/비공개 데이터 공개 없음. 전체 이관율은 미산정.
+- [T1 유형별 분류](../triage/README.md): 우선 검토 2,575개, 참조 233개. 기존 목록 보존.
+- [T2 대조 목록](../triage/T2_historical_projection_manifest.csv), [T3 대조 목록](../triage/T3_historical_projection_manifest.csv): 9개 원장 중 7개 전체 필드 투영 확인. 최신 대상 원장을 재사용하며 출처 유지. 부분 투영은 [T2 잔여 필드](../partial/T2_residual_fields.csv), [T3 잔여 필드](../partial/T3_residual_fields.csv)의 총 113행만 확인. 정본 이관 승인과 별개.
+- 비교 실패 0개. 실패한 원장은 계속 검토 대상으로 둔다.
+- 다음: P1 근거 원장 및 분할/통합 파일 중복 대조. 원본 삭제, 정본 변경, 비공개 자료 공개 없음.
