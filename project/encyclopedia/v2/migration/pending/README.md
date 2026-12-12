@@ -16,3 +16,6 @@
 
 ## T5B2A 추가
 [v22 leaf/RGBA 비교](../triage/content_dedup_02A_T5B2A/README.md), [신규 읽기 별칭](../triage/content_dedup_02A_T5B2A/read_aliases.csv): 5개. 다음 v22 PNG. 정본 승인 없음.
+
+## T5B2B 추가
+[v22 PNG 비교](../triage/content_dedup_02A_T5B2B/README.md), [신규 읽기 별칭](../triage/content_dedup_02A_T5B2B/read_aliases.csv): 5개. 다음 v19/v22 필드 차이 대조. 정본 승인 없음.

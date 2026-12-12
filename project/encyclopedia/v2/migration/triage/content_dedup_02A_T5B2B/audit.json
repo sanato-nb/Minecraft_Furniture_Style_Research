@@ -1,0 +1,31 @@
+{
+  "revision": "MC-ENC-MIGRATION-QUEUE-02A-T5B2B",
+  "baseline_commit": "9235ea9035cbbf3cb16d9f063df8c70054400410",
+  "method": "Independent Git blob SHA-1 + byte size, full CSV schema and exact cell strings, multiset multiplicity.",
+  "attempted_files": 6,
+  "verified_files": 6,
+  "compared_parts": 5,
+  "results_by_status": {
+    "FULL_ROW_MULTISET_SUBSET": 5
+  },
+  "new_aliases": 5,
+  "alias_rows": 43,
+  "groups": [
+    {
+      "group": "F22_PNG",
+      "target": "research/furniture_mods/v22/shutter_43_png_original_source_manifest.csv",
+      "target_rows": 43,
+      "parts": 5,
+      "same_schema_parts": 5,
+      "combined_rows": 43,
+      "combined_extra_rows": 0,
+      "combined_target_missing_rows": 0,
+      "combined_exact_partition": true
+    }
+  ],
+  "failures": [],
+  "limitations": [
+    "Schema differences retained; aliases reduce reads, not migration approval",
+    "No deletion or canonical change"
+  ]
+}
