@@ -1,5 +1,5 @@
 {
-  "revision": "MC-ENC-MIGRATION-QUEUE-02A-T3",
+  "revision": "MC-ENC-MIGRATION-QUEUE-02A-T4",
   "source_commit": "6c1bafb67af2038d579595e4cb8a33c38200ecad",
   "backup_branch": "archive/encyclopedia-pre-migration-cleanup-20261212",
   "canonical_revision": "MC-ENC-06B-VANILLA-PRIMARY-1",
@@ -21,7 +21,7 @@
   "private_checkpoint_reverified": false,
   "canonical_modified": false,
   "progress_metric": "file classification, not field migration rate",
-  "next": "T1 queue + T2/T3 overlays; reuse full source projections, check residual fields, retain target and provenance. Next compare P1 evidence ledger family and split/aggregate files. Retry failed revisions if any.",
+  "next": "Apply T1 + T2/T3 + T4 overlays; continue content dedup v12, v19, v22 and historical vanilla ledgers.",
   "projection_audit": {
     "source_files": 4,
     "source_rows": 888,
@@ -87,5 +87,11 @@
     "absent_cells": 0,
     "unmatched_cells": 0,
     "full_source_projections": 7
+  },
+  "content_dedup_T4": {
+    "report": "triage/content_dedup_02A_T4/audit.json",
+    "aliases": "triage/content_dedup_02A_T4/read_aliases.csv",
+    "new_read_aliases": 9,
+    "alias_rows": 981
   }
 }
