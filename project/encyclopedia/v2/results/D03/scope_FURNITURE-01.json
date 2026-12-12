@@ -1,0 +1,256 @@
+{
+  "unit_id": "D03",
+  "batch_id": "D03-FURNITURE-01",
+  "scope_id": "D03-FURNITURE-01",
+  "revision": 1,
+  "status": "PASS",
+  "input_head": "9d69f729b6e023ac9d0ef4d20691ccb7971cb5a9",
+  "date_kst": "2026-12-06",
+  "approval_ref": {
+    "activation": "results/A01/approval.json",
+    "instruction": "Current user D-stage request for existing approved topic/batch research",
+    "disposition": "results/A03/access_dispositions.json A03-PINNED-REPORTS",
+    "approved_actions": [
+      "read existing public research evidence",
+      "compare and synthesize",
+      "draft field mapping and document dispositions"
+    ],
+    "canonical_migration_approval": null,
+    "asset_transfer_approval": null
+  },
+  "scope": "의자 상태·부품·UV, 바닐라 판재 기준, 기법과 부품 연결, 역사 위험 반례의 첫 판독 배치",
+  "inputs": {
+    "D02_01": {
+      "D02-01.json": "7b6b7320372f02f2965c96115382f6c1cda464c56529a00c864781f500c7f393",
+      "inspect_sources.py": "5852cc560bff815ca98473315bb4ea9277b763686d087a94b96a010218fab44a"
+    },
+    "D02_02": {
+      "D02-02.json": "ef6909a33ea21edddc98888b6492f45a252cda73ba169328deadc38647107aec"
+    },
+    "C05": "f10257e371731333a1391cf8dbfcc633167c30d3"
+  },
+  "selection": [
+    {
+      "id": "cases",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "path": "research/furniture_mods/phase_1-5/B/CASES.csv",
+      "git_blob_sha1": "aebf449326b1e015c91b40417dde6e3e2dddd4f3",
+      "sha256": "577758fa338906af64e62405232b858243fa608008fe87df57116ab0a5a796e8",
+      "kind": "PRIMARY_READ"
+    },
+    {
+      "id": "apps",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "path": "research/furniture_mods/phase_1-5/B/APPLICATIONS.csv",
+      "git_blob_sha1": "56e6f4c21c50714b97079ec61f7219bea845f179",
+      "sha256": "da2a2c907dfe1fde0a9c5118feaa74efcdb1f91e33533147c9e6c237cb72581e",
+      "kind": "PRIMARY_READ"
+    },
+    {
+      "id": "elements",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "path": "research/furniture_mods/phase_1-5/B/ELEMENTS.csv",
+      "git_blob_sha1": "d33bae64c9ea3d3e4a491b4e8f531af3a0d037d3",
+      "sha256": "aa4dc284d948912c7a991deb52261244cc2008668695625e2c2e22d3be9b25c2",
+      "kind": "PRIMARY_READ"
+    },
+    {
+      "id": "measure",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "path": "research/furniture_mods/phase_1-5/B/REPORT.md",
+      "git_blob_sha1": "624bab732591721da098fef28966a148be34469c",
+      "sha256": "1e3dd9a260e6acbe7349aabc108788b6c1d26e7cd6164798cdbc20f3f1053b9c",
+      "kind": "PRIMARY_READ"
+    },
+    {
+      "id": "compare",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "path": "research/furniture_mods/phase_1-5/C/CROSS_CATEGORY_FINDINGS.csv",
+      "git_blob_sha1": "6c4964c64dc738fe89f859982c17308f2359e2b0",
+      "sha256": "1d2100d502d424bc8414594303221dd30eae4ff01bbd0f873d48abd430e287ab",
+      "kind": "PRIMARY_READ"
+    },
+    {
+      "id": "cross",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "path": "research/furniture_mods/phase_1-5/C/REPORT.md",
+      "git_blob_sha1": "70d8dc45834c8120079149b4e6ed90eb37913357",
+      "sha256": "3863994d906b021c27debef846fbc299a06e7f57c554e42e723b2245f8a80e26",
+      "kind": "PRIMARY_READ"
+    },
+    {
+      "id": "runtime",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "path": "research/furniture_mods/phase_1-5/runtime_followup/REPORT.md",
+      "git_blob_sha1": "e52be567bd08324e4d9e0dcf893e3e59a5b970af",
+      "sha256": "2dc29a593ae2c2aa9abbc02d07768bd4aa3cf36482875cf22b771d897b3d57e9",
+      "kind": "PRIMARY_READ"
+    },
+    {
+      "id": "uv",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "path": "research/furniture_mods/phase_1-4/entry04/1-5_TEXTURE_UV_HANDOFF.csv",
+      "git_blob_sha1": "b80e2fc0bbae365a3cfe90e9acbdf23333b88501",
+      "sha256": "985a546916e20d1fec87e0854376aceff46365c91c4d75fbeb91ff12f14c3353",
+      "kind": "PRIMARY_READ"
+    },
+    {
+      "id": "experience",
+      "ref": "677a327895ae2cc325b95e212a374dc24a89c561",
+      "path": "project/encyclopedia/v2/results/B02/experience_requirements.json",
+      "git_blob_sha1": "02440c961a1dc982db553291df40a27e8d2aa228",
+      "sha256": "3b5dc14ab824b3dd3c4465a56958b1d41575002eff48c1cbf57d259cff08c677",
+      "kind": "PRIMARY_READ"
+    },
+    {
+      "id": "1-2",
+      "ref": "176f7f34de2336eb7984c4734e97b6eb156c19f4",
+      "path": "research/vanilla_models/phase_1-2-review/REPORT.md",
+      "git_blob_sha1": "b8baa21ebeb0471fef0b78ce94aa1727baa89642",
+      "sha256": "65f0f5e015de19768454e23430575fd2eed8d1fbef075512c03b66edbd8ec3c4",
+      "kind": "SCOPE_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "1-4",
+      "ref": "176f7f34de2336eb7984c4734e97b6eb156c19f4",
+      "path": "research/furniture_mods/phase_1-4/F/REPORT.md",
+      "git_blob_sha1": "beb4a7f0954393666b7e32f9f353834cd0df6289",
+      "sha256": "c5d9fa9a67e9929ad6bd4d566ab5d48391cf8d250ed61d38bfcaa99a9af810bd",
+      "kind": "SCOPE_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "1-5",
+      "ref": "176f7f34de2336eb7984c4734e97b6eb156c19f4",
+      "path": "research/furniture_mods/phase_1-5/F/REPORT.md",
+      "git_blob_sha1": "bfd62c668e1d4eac973071e1cec1185cac9ad958",
+      "sha256": "b6dc781d873704de117a1845bc5a4abab3e68af56199547d50e75741627b6009",
+      "kind": "SCOPE_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "INT-2",
+      "ref": "98c29aa824d5192c786adc8255f9287958163db3",
+      "path": "project/integration/INT2_1_4_FULL_LINKS_REPORT.md",
+      "git_blob_sha1": "f2f870144bb99625ff40cdc62b9641e8c3b13764",
+      "sha256": "6f5697219bc47f61d2788a26ed1113ef9081488f98a8a50a73bbc50f7a880ca2",
+      "kind": "SCOPE_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "INT-4",
+      "ref": "83e310f58f55eb8bae91c1820a83635c800a8177",
+      "path": "project/integration/INT4_H03_H05_MODELING_SCOPED_EXIT_REPORT_V1.md",
+      "git_blob_sha1": "46c12d6068f1e4e7b31e58957c39fca0ea84333b",
+      "sha256": "deba1136ad5710049072085615e3d404db4aca08d760a54b6b6fcae8dadbf41d",
+      "kind": "SCOPE_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "INT-5",
+      "ref": "492a146bd2b70b9e6c0c7346088570f4a0378c29",
+      "path": "project/integration/INT5_B31_B32_B33_THREE_PARALLEL_ORIGINAL_RESEARCH_REPORT_V1.md",
+      "git_blob_sha1": "ca2e0d75d1a3f3f9f54b289eee648bc4bd4e2ff9",
+      "sha256": "a4f586cd5b22a994d29d27e35b0c4eb22a023a81c3d47a0ceb4943cfab026d15",
+      "kind": "SCOPE_OR_COUNTEREXAMPLE"
+    },
+    {
+      "id": "TV-001",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "path": "project/audits/tv001/TV001_T4_T8_CLOSURE_2026-11-28.md",
+      "git_blob_sha1": "4e503a8cad455f2775d7f2da140b4ca8812a1a68",
+      "sha256": "c77e97b497a80932bd7657923f6dacdd62b494d12c9da5d202ce466d8812be97",
+      "kind": "SCOPE_OR_COUNTEREXAMPLE"
+    }
+  ],
+  "source_dedupe": {
+    "basis": "exact SHA-256 of report bytes; untouched references and versions",
+    "reference_rows": 20,
+    "unique_contents": 20,
+    "duplicate_byte_groups": [],
+    "embedded_reference_equivalence": {
+      "state_digest": "3aad124c91f0a0f987c281026758469233d971ea",
+      "evidence": "apps CSV rows 24–25",
+      "policy": "same reported source state reference; retain S01/S02 contexts and different geometry provider keys; no raw-source equivalence beyond the reported digest."
+    }
+  },
+  "denominators": {
+    "selected_source_refs": 16,
+    "selected_unique_source_contents": 16,
+    "available_reviewed_outside_pilot": [
+      "1-1",
+      "1-3",
+      "RQ-001",
+      "INT-0/1"
+    ],
+    "pilot_subjects": [
+      "AF oak chair S01/S02",
+      "vanilla oak slab V02",
+      "HC seat cushion S06/S07 cross-check",
+      "Macaw table C04 counterexample"
+    ],
+    "global_inventory": {
+      "w01_refs": 147,
+      "w01_runs": 12187,
+      "content_coverage": "UNKNOWN",
+      "knowledge_coverage": "UNMEASURED",
+      "canonical_rows_approved": 0
+    }
+  },
+  "dispositions": {
+    "quarantine": {
+      "id": "RQ-CSV-2",
+      "reason": "Two inherited format failures; skip automatic import; original intact."
+    },
+    "hold": [
+      "PZ exact source furniture identity and measurements",
+      "Original model/PNG/archive payload and SQLite restoration",
+      "Literal tuck trigger and source-only declarations"
+    ],
+    "remaining": [
+      "unselected direct reports",
+      "further rows in shared source files",
+      "other legacy topics and formats"
+    ]
+  },
+  "environment": {
+    "runtime": "ChatGPT Work JavaScript",
+    "method": "Group D02 physically verified UTF-8 texts by SHA-256, retain refs, verify S01/S02 reported state digest and programmatically check membership counts.",
+    "config": {
+      "dedupe": "sha256",
+      "identity": [
+        "scope_id",
+        "revision",
+        "source_ref",
+        "path",
+        "git_blob_sha1"
+      ],
+      "selected_primary": [
+        "cases",
+        "apps",
+        "elements",
+        "measure",
+        "compare",
+        "cross",
+        "runtime",
+        "uv",
+        "experience"
+      ],
+      "selected_corroboration": [
+        "1-2",
+        "1-4",
+        "1-5",
+        "INT-2",
+        "INT-4",
+        "INT-5",
+        "TV-001"
+      ]
+    }
+  },
+  "cursor": {
+    "completed": [
+      "D03-FURNITURE-01/revision-1"
+    ],
+    "held": [
+      "payload/rights",
+      "canonical approval"
+    ],
+    "next": "D04"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "version": "2.0",
+  "state": "ACTIVE",
+  "core_total": 29,
+  "optional_production_total": 1,
+  "states": {
+    "A01": "PASS",
+    "A02": "PASS",
+    "A03": "PASS",
+    "A04": "PASS",
+    "B01": "PASS",
+    "B02": "PASS",
+    "B03": "PASS",
+    "C01": "PASS",
+    "C02": "PASS",
+    "C03": "PASS",
+    "C04": "PASS",
+    "C05": "PASS",
+    "D01": "PASS",
+    "D02": "PASS",
+    "D03": "PASS",
+    "D04": "PASS",
+    "D05": "PASS",
+    "E01": "PASS",
+    "E02": "PASS",
+    "E03": "PASS",
+    "E04": "PASS",
+    "E05": "PASS",
+    "E06": "PASS",
+    "F01": "PARTIAL",
+    "F02": "PASS",
+    "F03": "PARTIAL",
+    "F04": "PARTIAL",
+    "G01": "NOT_STARTED",
+    "G02": "NOT_STARTED",
+    "G03": "NOT_STARTED",
+    "H01": "NOT_STARTED",
+    "H02": "NOT_STARTED",
+    "H03": "NOT_STARTED"
+  },
+  "v1_active": {
+    "commit": "a5b1827b5e6779c066f714c595877a8d390fc17d",
+    "pass": 15,
+    "partial": 3,
+    "not_started": 150
+  },
+  "audit_original": "PARTIAL",
+  "legacy": {
+    "main": "176f7f34de2336eb7984c4734e97b6eb156c19f4",
+    "pr139": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+    "production_authorized": false
+  },
+  "note": "F04 executed PARTIAL: independent read-only implementation 10/10 actual checks, 4 historical source spot checks, no external/blind verifier; F01/F03 PARTIAL, F02 scoped PASS. F04 gap dispositions recorded; core 24/29 PASS, 3 PARTIAL, 2 NOT_STARTED. G01 next for new research support; H01 independently eligible. No canonical change, new production or main merge.",
+  "new_research_support_total": 3,
+  "final_audit": {
+    "subject_sha": "3d390ed02bbdff1fcf91d7d621d9edd3b76d020e",
+    "verdict": "READY_WITH_CONDITIONS",
+    "activation_blocker": "V2-01",
+    "remediation": "CONTRACT.md and BLOCKED_PATH_CHECK.json; own scenario retest, not new independent audit",
+    "activation_approval": "APPROVED",
+    "deferred_before_affected_task": [
+      "V2-04"
+    ],
+    "optional": [
+      "V2-05"
+    ],
+    "contract_scenarios": "results/D01/contract_scenario_check.json"
+  },
+  "next": "G01",
+  "activation": {
+    "record": "results/A01/approval.json",
+    "approved_baseline": "208f9793bbcd55abd6487ce5958500079704ce40",
+    "date_kst": "2026-12-06",
+    "production_authorized": false
+  },
+  "historical_note": "No V1 status change or V2 execution. Existing evidence reuse candidates A02-A04; review approval before activation. H02 separately authorized only. User confirmed existing knowledge consolidation is harness-independent; new analysis uses existing harness with targeted fixes. V2 remains draft pending activation. Final audit received; mandatory rule amended, explicit activation pending. No tasks executed."
+}

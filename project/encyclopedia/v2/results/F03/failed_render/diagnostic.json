@@ -1,0 +1,149 @@
+{
+  "unit_id": "F03",
+  "run": 47671661908,
+  "job": 146152025928,
+  "status": "FAIL",
+  "generated_images": 6,
+  "transparent_background_pass": 0,
+  "diagnostics": [
+    {
+      "view": "east",
+      "sha256": "59535d71ee74a76d58ec429e879650096a313d85ac9b54bdb4c5970b03fde55d",
+      "size": [
+        256,
+        256
+      ],
+      "alpha_extrema": [
+        255,
+        255
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "opaque_pixels": 65536,
+      "distinct_opaque_rgb": 97,
+      "strict_alpha_255": false,
+      "nonempty": false
+    },
+    {
+      "view": "iso",
+      "sha256": "2d124cadbb5570b3cceae6717e334aae06c4bcc66b49e625d4150a56efa3bce5",
+      "size": [
+        256,
+        256
+      ],
+      "alpha_extrema": [
+        255,
+        255
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "opaque_pixels": 65536,
+      "distinct_opaque_rgb": 114,
+      "strict_alpha_255": false,
+      "nonempty": false
+    },
+    {
+      "view": "north",
+      "sha256": "5d32a8f19f184deb35383a5050e019fd3d107e128034e9acffdaac49bc85ade1",
+      "size": [
+        256,
+        256
+      ],
+      "alpha_extrema": [
+        255,
+        255
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "opaque_pixels": 65536,
+      "distinct_opaque_rgb": 61,
+      "strict_alpha_255": false,
+      "nonempty": false
+    },
+    {
+      "view": "south",
+      "sha256": "63176a1c6c89d889d11f79e5ae64de8d113afbd3c64bde792610252191891389",
+      "size": [
+        256,
+        256
+      ],
+      "alpha_extrema": [
+        255,
+        255
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "opaque_pixels": 65536,
+      "distinct_opaque_rgb": 119,
+      "strict_alpha_255": false,
+      "nonempty": false
+    },
+    {
+      "view": "up",
+      "sha256": "4031e5182c0cd001161487f41eed59c285598db3cd202920c0729cad7aae1b04",
+      "size": [
+        256,
+        256
+      ],
+      "alpha_extrema": [
+        255,
+        255
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "opaque_pixels": 65536,
+      "distinct_opaque_rgb": 52,
+      "strict_alpha_255": false,
+      "nonempty": false
+    },
+    {
+      "view": "west",
+      "sha256": "171b6434ec70364d6100c93c25bbdaebb66a9d4d1ec9fe6c0a0fa41b16238926",
+      "size": [
+        256,
+        256
+      ],
+      "alpha_extrema": [
+        255,
+        255
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "opaque_pixels": 65536,
+      "distinct_opaque_rgb": 27,
+      "strict_alpha_255": false,
+      "nonempty": false
+    }
+  ],
+  "observed": "iso image shows grey default cube; no valid visual comparison. Adapter omitted TV001 main's reset_scene before constructing model. All views alpha=255.",
+  "failed_image": {
+    "path": "results/F03/failed_render/iso.png",
+    "blob": "b2d04c4a6baaa38b92b98f41c66928be3006855b",
+    "sha256": "2d124cadbb5570b3cceae6717e334aae06c4bcc66b49e625d4150a56efa3bce5"
+  },
+  "repair": "Call unchanged pinned renderer reset_scene and assert no existing mesh before model; preserve locked geometry and UV and existing postcheck."
+}

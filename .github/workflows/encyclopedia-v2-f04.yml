@@ -1,0 +1,21 @@
+name: Encyclopedia V2 F04 read-only closure cross-check
+on:
+  push:
+    branches: [work/enc-encyclopedia-20261206]
+    paths:
+      - 'project/encyclopedia/v2/db/audit_f04.py'
+      - 'project/encyclopedia/v2/results/F04/preflight.json'
+      - '.github/workflows/encyclopedia-v2-f04.yml'
+permissions:
+  contents: read
+jobs:
+  cross-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python project/encyclopedia/v2/db/audit_f04.py
+      - run: git diff --exit-code

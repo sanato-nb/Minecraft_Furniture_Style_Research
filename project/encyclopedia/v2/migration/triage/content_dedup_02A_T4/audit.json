@@ -1,0 +1,52 @@
+{
+  "revision": "MC-ENC-MIGRATION-QUEUE-02A-T4",
+  "baseline_commit": "5ab92f55eed1b568792e17b544bc3c1b27fc8b6e",
+  "method": "Complete UTF-8 CSV responses checked against reported Git blob SHA and tree byte size; exact cell strings, full column set, multiset of rows including multiplicity. No normalization of values.",
+  "attempted_files": 12,
+  "compared_parts": 9,
+  "results_by_status": {
+    "FULL_ROW_MULTISET_SUBSET": 9
+  },
+  "new_aliases": 9,
+  "alias_rows": 981,
+  "groups": [
+    {
+      "group": "F17_PIXELS",
+      "target": "research/furniture_mods/v17/face_pixel_samples_784.csv",
+      "target_sha": "5066f644bcdfd65670b56fd208485fa80a4ca972",
+      "target_rows": 784,
+      "comparable_source_rows": 784,
+      "combined_extra_rows": 0,
+      "combined_target_missing_rows": 0,
+      "combined_exact_partition": true
+    },
+    {
+      "group": "F18_SLOTS",
+      "target": "research/furniture_mods/v18/another_leaf_slots_93.csv",
+      "target_sha": "566dc438f4e14738a03c57c16fb2790ab8699fc9",
+      "target_rows": 93,
+      "comparable_source_rows": 93,
+      "combined_extra_rows": 0,
+      "combined_target_missing_rows": 0,
+      "combined_exact_partition": true
+    },
+    {
+      "group": "F18_FACE_REFS",
+      "target": "research/furniture_mods/v18/another_template_face_refs_all.csv",
+      "target_sha": "4d9e2f8a34b87cb179cb07fea60462dbdbb275d0",
+      "target_rows": 104,
+      "comparable_source_rows": 104,
+      "combined_extra_rows": 0,
+      "combined_target_missing_rows": 0,
+      "combined_exact_partition": true
+    }
+  ],
+  "limitations": [
+    "Selected families only; not encyclopedia migration approval",
+    "Keep all original paths, SHA, provenance and sequence; original consulted if order or context matters",
+    "Different schema or values retained",
+    "Only active queue representatives can become new aliases; exact-blob exclusions not counted twice",
+    "T2/T3 overlays remain separate and must also be applied",
+    "No source/canonical/private/main change"
+  ]
+}

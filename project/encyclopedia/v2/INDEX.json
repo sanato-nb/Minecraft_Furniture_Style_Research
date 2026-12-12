@@ -1,0 +1,375 @@
+{
+  "version": "2.0",
+  "policy": "CONTRACT.md",
+  "units": [
+    {
+      "id": "A01",
+      "name": "V2 실행 기준 승인",
+      "pass": [],
+      "disposition": [],
+      "mode": "governance",
+      "contract": "units/A01.json"
+    },
+    {
+      "id": "A02",
+      "name": "기존 연구 보존 원장 재사용",
+      "pass": [
+        "A01"
+      ],
+      "disposition": [],
+      "mode": "research",
+      "contract": "units/A02.json"
+    },
+    {
+      "id": "A03",
+      "name": "보존 출처 접근·권리 처분",
+      "pass": [
+        "A01"
+      ],
+      "disposition": [],
+      "mode": "research",
+      "contract": "units/A03.json"
+    },
+    {
+      "id": "A04",
+      "name": "VAN 실제 중단점 및 보존 인계",
+      "pass": [
+        "A02"
+      ],
+      "disposition": [
+        "A03"
+      ],
+      "mode": "research",
+      "contract": "units/A04.json"
+    },
+    {
+      "id": "B01",
+      "name": "제작 목표·도구·연구 경계",
+      "pass": [
+        "A01"
+      ],
+      "disposition": [],
+      "mode": "research",
+      "contract": "units/B01.json"
+    },
+    {
+      "id": "B02",
+      "name": "기존 제작 경험·실패 분석",
+      "pass": [
+        "A01"
+      ],
+      "disposition": [],
+      "mode": "research",
+      "contract": "units/B02.json"
+    },
+    {
+      "id": "B03",
+      "name": "제작 판단·입력·품질 요구사항",
+      "pass": [
+        "B01"
+      ],
+      "disposition": [
+        "B02"
+      ],
+      "mode": "research",
+      "contract": "units/B03.json"
+    },
+    {
+      "id": "C01",
+      "name": "기초·형상·부품·재질·UV·게임 필드",
+      "pass": [
+        "B03"
+      ],
+      "disposition": [],
+      "mode": "research",
+      "contract": "units/C01.json"
+    },
+    {
+      "id": "C02",
+      "name": "기법·스타일·품질·종합 및 필드 정합",
+      "pass": [
+        "C01"
+      ],
+      "disposition": [],
+      "mode": "research",
+      "contract": "units/C02.json"
+    },
+    {
+      "id": "C03",
+      "name": "12부 목차 및 교차 연결",
+      "pass": [
+        "C02"
+      ],
+      "disposition": [],
+      "mode": "research",
+      "contract": "units/C03.json"
+    },
+    {
+      "id": "C04",
+      "name": "고정 양식 및 상태·분모 정의",
+      "pass": [
+        "C03"
+      ],
+      "disposition": [],
+      "mode": "research",
+      "contract": "units/C04.json"
+    },
+    {
+      "id": "C05",
+      "name": "대표 양식·제작 질문 조기 시험",
+      "pass": [
+        "C04"
+      ],
+      "disposition": [],
+      "mode": "research",
+      "contract": "units/C05.json"
+    },
+    {
+      "id": "D01",
+      "name": "고정 참조·파일·아티팩트 목록",
+      "pass": [
+        "A02"
+      ],
+      "disposition": [
+        "A03"
+      ],
+      "mode": "research",
+      "contract": "units/D01.json"
+    },
+    {
+      "id": "D02",
+      "name": "자료 형식·Codex·보존 자료 목록",
+      "pass": [
+        "D01"
+      ],
+      "disposition": [
+        "B02"
+      ],
+      "mode": "research",
+      "contract": "units/D02.json"
+    },
+    {
+      "id": "D03",
+      "name": "중복·대표본·누락 및 분모 고정",
+      "pass": [
+        "D02"
+      ],
+      "disposition": [],
+      "mode": "research",
+      "contract": "units/D03.json"
+    },
+    {
+      "id": "D04",
+      "name": "기존 지식 비교·종합 및 품질 판정",
+      "pass": [
+        "D03"
+      ],
+      "disposition": [],
+      "mode": "research",
+      "contract": "units/D04.json"
+    },
+    {
+      "id": "D05",
+      "name": "신규 필드 매핑·승인 이관 세트",
+      "pass": [
+        "D04",
+        "C05"
+      ],
+      "disposition": [],
+      "mode": "research",
+      "contract": "units/D05.json"
+    },
+    {
+      "id": "E01",
+      "name": "SQLite 설계 및 기존 DB 재사용",
+      "pass": [
+        "C05",
+        "D05"
+      ],
+      "disposition": [],
+      "mode": "design",
+      "contract": "units/E01.json"
+    },
+    {
+      "id": "E02",
+      "name": "DB 구현·무결성·복원 시험",
+      "pass": [
+        "E01"
+      ],
+      "disposition": [],
+      "mode": "execution",
+      "contract": "units/E02.json"
+    },
+    {
+      "id": "E03",
+      "name": "변환 구현·대표 소규모 이관",
+      "pass": [
+        "E02",
+        "D05"
+      ],
+      "disposition": [],
+      "mode": "execution",
+      "contract": "units/E03.json"
+    },
+    {
+      "id": "E04",
+      "name": "바닐라·모드·UV·상태 근거 이관",
+      "pass": [
+        "E03"
+      ],
+      "disposition": [],
+      "mode": "execution",
+      "contract": "units/E04.json"
+    },
+    {
+      "id": "E05",
+      "name": "종합 지식·제작 방식 사전 작성 및 대조",
+      "pass": [
+        "E03"
+      ],
+      "disposition": [
+        "E04"
+      ],
+      "mode": "execution",
+      "contract": "units/E05.json"
+    },
+    {
+      "id": "E06",
+      "name": "공통 열람·AI 검색·출력",
+      "pass": [
+        "E02",
+        "E03"
+      ],
+      "disposition": [
+        "E05"
+      ],
+      "mode": "execution",
+      "contract": "units/E06.json",
+      "early_pilot": {
+        "pass": [
+          "E02",
+          "E03"
+        ],
+        "disposition": [],
+        "scope": "same_approved_E03_pilot",
+        "satisfies_final_e06": false
+      }
+    },
+    {
+      "id": "F01",
+      "name": "보존·데이터·검색 통합 검증",
+      "pass": [
+        "E02",
+        "E06"
+      ],
+      "disposition": [
+        "E04",
+        "E05"
+      ],
+      "mode": "execution",
+      "contract": "units/F01.json"
+    },
+    {
+      "id": "F02",
+      "name": "등록·개정·새 기법·상태·복구 통합 시험",
+      "pass": [
+        "E02",
+        "E06"
+      ],
+      "disposition": [],
+      "mode": "execution",
+      "contract": "units/F02.json"
+    },
+    {
+      "id": "F03",
+      "name": "실제 가구 제작 활용 시험",
+      "pass": [
+        "E06",
+        "B03"
+      ],
+      "disposition": [],
+      "mode": "execution",
+      "contract": "units/F03.json"
+    },
+    {
+      "id": "F04",
+      "name": "개편 종료 품질 심사",
+      "pass": [],
+      "disposition": [
+        "F01",
+        "F02",
+        "F03"
+      ],
+      "mode": "research",
+      "contract": "units/F04.json"
+    },
+    {
+      "id": "G01",
+      "name": "신규 연구용 기존 하네스 적합성 확인",
+      "pass": [
+        "E02",
+        "E03"
+      ],
+      "disposition": [],
+      "mode": "new_research_support",
+      "contract": "units/G01.json"
+    },
+    {
+      "id": "G02",
+      "name": "신규 발견의 백과사전 갱신 연동",
+      "pass": [
+        "E06"
+      ],
+      "disposition": [
+        "G01"
+      ],
+      "mode": "new_research_support",
+      "contract": "units/G02.json"
+    },
+    {
+      "id": "G03",
+      "name": "신규 연구 모드·재개·변경 추적",
+      "pass": [],
+      "disposition": [
+        "G02"
+      ],
+      "mode": "new_research_support",
+      "contract": "units/G03.json"
+    },
+    {
+      "id": "H01",
+      "name": "기존 연구 복귀 조건·지식 연결",
+      "pass": [
+        "C05",
+        "D05"
+      ],
+      "disposition": [
+        "A04",
+        "F04"
+      ],
+      "mode": "research",
+      "contract": "units/H01.json"
+    },
+    {
+      "id": "H02",
+      "name": "별도 승인된 VAN 실행 및 반영",
+      "pass": [
+        "H01"
+      ],
+      "disposition": [],
+      "mode": "optional_production",
+      "contract": "units/H02.json"
+    },
+    {
+      "id": "H03",
+      "name": "지속 연구 운영 및 조건부 인계",
+      "pass": [],
+      "disposition": [
+        "F04",
+        "H01"
+      ],
+      "mode": "research",
+      "contract": "units/H03.json"
+    }
+  ]
+}

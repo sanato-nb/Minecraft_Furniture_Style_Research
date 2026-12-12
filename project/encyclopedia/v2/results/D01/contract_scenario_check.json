@@ -1,0 +1,30 @@
+{
+  "input_head": "863b9f75ab2025566b76d58d088555c4941681dd",
+  "status": "PASS",
+  "actor": "Work assistant self-test",
+  "audit_subject": "3d390ed02bbdff1fcf91d7d621d9edd3b76d020e",
+  "audit_source": {
+    "name": "ENC_V2_FINAL_INDEPENDENT_AUDIT.md",
+    "sha256": "7467d37045c0fb4459a01f1a945f93804d1189dc0d8e7ad0c2e373ed3c585e9f",
+    "bytes": 20828
+  },
+  "method": "Checked changed unit fields and INDEX dependency agreement; simulated eligibility with exact approved scope/revision and distinct pilot/final gates. Runtime DB, migration and independent re-audit not executed.",
+  "checks": {
+    "early_pass_before_E05": true,
+    "no_early_before_E03": true,
+    "final_requires_E05": true,
+    "final_when_E05_disposed": true,
+    "early_not_final": true,
+    "approved_same_batch_allowed": true,
+    "unapproved_batch_denied": true,
+    "revision_drift_denied": true,
+    "draft_not_migration": true,
+    "approval_destination_missing_denied": true,
+    "d02_d04_roles": true,
+    "catalog_bidirectional": true,
+    "source_closed_then_trace": true,
+    "index_units_agree": true,
+    "v204_still_open": true
+  },
+  "next": "D02"
+}

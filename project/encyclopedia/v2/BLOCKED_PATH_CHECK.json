@@ -1,0 +1,1426 @@
+{
+  "basis": "3d390ed02bbdff1fcf91d7d621d9edd3b76d020e",
+  "method": "Synthetic fixed-point traversal of actual INDEX with confirmed terminal dispositions. PASS in fixture is simulated, not execution evidence. No activation or production.",
+  "checks": {
+    "units": 33,
+    "pass_edges": 38,
+    "disposition_edges": 17,
+    "passed": 10,
+    "total": 10
+  },
+  "results": [
+    {
+      "name": "baseline",
+      "forced": {},
+      "activated": true,
+      "production_assumed": false,
+      "passed": true,
+      "F04": "PASS",
+      "H01": "PASS",
+      "H03": "PASS",
+      "H02": "HOLD",
+      "unreached": [],
+      "blocked": {
+        "H02": {
+          "reason": "PRODUCTION_GATE",
+          "executed": false
+        }
+      },
+      "failed_roots": []
+    },
+    {
+      "name": "E03_FAIL",
+      "forced": {
+        "E03": "FAIL"
+      },
+      "activated": true,
+      "production_assumed": false,
+      "passed": true,
+      "F04": "PARTIAL",
+      "H01": "PARTIAL",
+      "H03": "PARTIAL",
+      "H02": "HOLD",
+      "unreached": [],
+      "blocked": {
+        "E03": {
+          "reason": "FIXTURE_DISPOSITION",
+          "executed": true,
+          "root_ids": [
+            "E03"
+          ]
+        },
+        "E04": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "E03",
+              "status": "FAIL"
+            }
+          ],
+          "root_ids": [
+            "E03"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "E05": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "E03",
+              "status": "FAIL"
+            }
+          ],
+          "root_ids": [
+            "E03"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "E06": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "E03",
+              "status": "FAIL"
+            }
+          ],
+          "root_ids": [
+            "E03"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "F01": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "E06",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "E03"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "F02": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "E06",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "E03"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "F03": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "E06",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "E03"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "G01": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "E03",
+              "status": "FAIL"
+            }
+          ],
+          "root_ids": [
+            "E03"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "G02": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "E06",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "E03"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "H02": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "H01",
+              "status": "PARTIAL"
+            }
+          ],
+          "root_ids": [
+            "H01"
+          ],
+          "resume": "required PASS with evidence"
+        }
+      },
+      "failed_roots": [
+        "E03"
+      ]
+    },
+    {
+      "name": "D05_FAIL",
+      "forced": {
+        "D05": "FAIL"
+      },
+      "activated": true,
+      "production_assumed": false,
+      "passed": true,
+      "F04": "PARTIAL",
+      "H01": "HOLD",
+      "H03": "PARTIAL",
+      "H02": "HOLD",
+      "unreached": [],
+      "blocked": {
+        "D05": {
+          "reason": "FIXTURE_DISPOSITION",
+          "executed": true,
+          "root_ids": [
+            "D05"
+          ]
+        },
+        "E01": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "D05",
+              "status": "FAIL"
+            }
+          ],
+          "root_ids": [
+            "D05"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "E02": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "E01",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "D05"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "E03": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "E02",
+              "status": "HOLD"
+            },
+            {
+              "id": "D05",
+              "status": "FAIL"
+            }
+          ],
+          "root_ids": [
+            "D05"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "E04": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "E03",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "D05"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "E05": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "E03",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "D05"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "E06": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "E02",
+              "status": "HOLD"
+            },
+            {
+              "id": "E03",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "D05"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "F01": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "E02",
+              "status": "HOLD"
+            },
+            {
+              "id": "E06",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "D05"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "F02": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "E02",
+              "status": "HOLD"
+            },
+            {
+              "id": "E06",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "D05"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "F03": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "E06",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "D05"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "G01": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "E02",
+              "status": "HOLD"
+            },
+            {
+              "id": "E03",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "D05"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "G02": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "E06",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "D05"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "H01": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "D05",
+              "status": "FAIL"
+            }
+          ],
+          "root_ids": [
+            "D05"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "H02": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "H01",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "D05"
+          ],
+          "resume": "required PASS with evidence"
+        }
+      },
+      "failed_roots": [
+        "D05"
+      ]
+    },
+    {
+      "name": "D01_HOLD",
+      "forced": {
+        "D01": "HOLD"
+      },
+      "activated": true,
+      "production_assumed": false,
+      "passed": true,
+      "F04": "PARTIAL",
+      "H01": "HOLD",
+      "H03": "PARTIAL",
+      "H02": "HOLD",
+      "unreached": [],
+      "blocked": {
+        "D01": {
+          "reason": "FIXTURE_DISPOSITION",
+          "executed": false,
+          "root_ids": [
+            "D01"
+          ]
+        },
+        "D02": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "D01",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "D01"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "D03": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "D02",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "D01"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "D04": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "D03",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "D01"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "D05": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "D04",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "D01"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "E01": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "D05",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "D01"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "E02": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "E01",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "D01"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "E03": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "E02",
+              "status": "HOLD"
+            },
+            {
+              "id": "D05",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "D01"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "E04": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "E03",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "D01"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "E05": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "E03",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "D01"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "E06": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "E02",
+              "status": "HOLD"
+            },
+            {
+              "id": "E03",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "D01"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "F01": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "E02",
+              "status": "HOLD"
+            },
+            {
+              "id": "E06",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "D01"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "F02": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "E02",
+              "status": "HOLD"
+            },
+            {
+              "id": "E06",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "D01"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "F03": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "E06",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "D01"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "G01": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "E02",
+              "status": "HOLD"
+            },
+            {
+              "id": "E03",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "D01"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "G02": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "E06",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "D01"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "H01": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "D05",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "D01"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "H02": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "H01",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "D01"
+          ],
+          "resume": "required PASS with evidence"
+        }
+      },
+      "failed_roots": [
+        "D01"
+      ]
+    },
+    {
+      "name": "D03_PARTIAL",
+      "forced": {
+        "D03": "PARTIAL"
+      },
+      "activated": true,
+      "production_assumed": false,
+      "passed": true,
+      "F04": "PARTIAL",
+      "H01": "HOLD",
+      "H03": "PARTIAL",
+      "H02": "HOLD",
+      "unreached": [],
+      "blocked": {
+        "D03": {
+          "reason": "FIXTURE_DISPOSITION",
+          "executed": false,
+          "root_ids": [
+            "D03"
+          ]
+        },
+        "D04": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "D03",
+              "status": "PARTIAL"
+            }
+          ],
+          "root_ids": [
+            "D03"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "D05": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "D04",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "D03"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "E01": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "D05",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "D03"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "E02": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "E01",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "D03"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "E03": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "E02",
+              "status": "HOLD"
+            },
+            {
+              "id": "D05",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "D03"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "E04": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "E03",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "D03"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "E05": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "E03",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "D03"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "E06": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "E02",
+              "status": "HOLD"
+            },
+            {
+              "id": "E03",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "D03"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "F01": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "E02",
+              "status": "HOLD"
+            },
+            {
+              "id": "E06",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "D03"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "F02": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "E02",
+              "status": "HOLD"
+            },
+            {
+              "id": "E06",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "D03"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "F03": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "E06",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "D03"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "G01": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "E02",
+              "status": "HOLD"
+            },
+            {
+              "id": "E03",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "D03"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "G02": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "E06",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "D03"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "H01": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "D05",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "D03"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "H02": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "H01",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "D03"
+          ],
+          "resume": "required PASS with evidence"
+        }
+      },
+      "failed_roots": [
+        "D03"
+      ]
+    },
+    {
+      "name": "A02_FAIL",
+      "forced": {
+        "A02": "FAIL"
+      },
+      "activated": true,
+      "production_assumed": false,
+      "passed": true,
+      "F04": "PARTIAL",
+      "H01": "HOLD",
+      "H03": "PARTIAL",
+      "H02": "HOLD",
+      "unreached": [],
+      "blocked": {
+        "A02": {
+          "reason": "FIXTURE_DISPOSITION",
+          "executed": true,
+          "root_ids": [
+            "A02"
+          ]
+        },
+        "A04": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "A02",
+              "status": "FAIL"
+            }
+          ],
+          "root_ids": [
+            "A02"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "D01": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "A02",
+              "status": "FAIL"
+            }
+          ],
+          "root_ids": [
+            "A02"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "D02": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "D01",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "A02"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "D03": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "D02",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "A02"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "D04": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "D03",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "A02"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "D05": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "D04",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "A02"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "E01": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "D05",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "A02"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "E02": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "E01",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "A02"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "E03": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "E02",
+              "status": "HOLD"
+            },
+            {
+              "id": "D05",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "A02"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "E04": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "E03",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "A02"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "E05": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "E03",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "A02"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "E06": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "E02",
+              "status": "HOLD"
+            },
+            {
+              "id": "E03",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "A02"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "F01": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "E02",
+              "status": "HOLD"
+            },
+            {
+              "id": "E06",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "A02"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "F02": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "E02",
+              "status": "HOLD"
+            },
+            {
+              "id": "E06",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "A02"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "F03": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "E06",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "A02"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "G01": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "E02",
+              "status": "HOLD"
+            },
+            {
+              "id": "E03",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "A02"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "G02": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "E06",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "A02"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "H01": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "D05",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "A02"
+          ],
+          "resume": "required PASS with evidence"
+        },
+        "H02": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "H01",
+              "status": "HOLD"
+            }
+          ],
+          "root_ids": [
+            "A02"
+          ],
+          "resume": "required PASS with evidence"
+        }
+      },
+      "failed_roots": [
+        "A02"
+      ]
+    },
+    {
+      "name": "G01_HOLD",
+      "forced": {
+        "G01": "HOLD"
+      },
+      "activated": true,
+      "production_assumed": false,
+      "passed": true,
+      "F04": "PASS",
+      "H01": "PASS",
+      "H03": "PASS",
+      "H02": "HOLD",
+      "unreached": [],
+      "blocked": {
+        "G01": {
+          "reason": "FIXTURE_DISPOSITION",
+          "executed": false,
+          "root_ids": [
+            "G01"
+          ]
+        },
+        "H02": {
+          "reason": "PRODUCTION_GATE",
+          "executed": false
+        }
+      },
+      "failed_roots": [
+        "G01"
+      ]
+    },
+    {
+      "name": "F03_HOLD",
+      "forced": {
+        "F03": "HOLD"
+      },
+      "activated": true,
+      "production_assumed": false,
+      "passed": true,
+      "F04": "PARTIAL",
+      "H01": "PARTIAL",
+      "H03": "PARTIAL",
+      "H02": "HOLD",
+      "unreached": [],
+      "blocked": {
+        "F03": {
+          "reason": "FIXTURE_DISPOSITION",
+          "executed": false,
+          "root_ids": [
+            "F03"
+          ]
+        },
+        "H02": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "H01",
+              "status": "PARTIAL"
+            }
+          ],
+          "root_ids": [
+            "H01"
+          ],
+          "resume": "required PASS with evidence"
+        }
+      },
+      "failed_roots": [
+        "F03"
+      ]
+    },
+    {
+      "name": "no_activation",
+      "forced": {},
+      "activated": false,
+      "production_assumed": false,
+      "passed": true,
+      "F04": null,
+      "H01": null,
+      "H03": null,
+      "H02": null,
+      "unreached": [
+        "A02",
+        "A03",
+        "A04",
+        "B01",
+        "B02",
+        "B03",
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "G01",
+        "G02",
+        "G03",
+        "H01",
+        "H02",
+        "H03"
+      ],
+      "blocked": {
+        "A01": {
+          "reason": "ACTIVATION_NOT_APPROVED",
+          "executed": false
+        }
+      },
+      "failed_roots": []
+    },
+    {
+      "name": "A04_HOLD",
+      "forced": {
+        "A04": "HOLD"
+      },
+      "activated": true,
+      "production_assumed": true,
+      "passed": true,
+      "F04": "PASS",
+      "H01": "PARTIAL",
+      "H03": "PARTIAL",
+      "H02": "HOLD",
+      "unreached": [],
+      "blocked": {
+        "A04": {
+          "reason": "FIXTURE_DISPOSITION",
+          "executed": false,
+          "root_ids": [
+            "A04"
+          ]
+        },
+        "H02": {
+          "reason": "BLOCKED_BY_PREREQUISITE",
+          "executed": false,
+          "blocked": [
+            {
+              "id": "H01",
+              "status": "PARTIAL"
+            }
+          ],
+          "root_ids": [
+            "H01"
+          ],
+          "resume": "required PASS with evidence"
+        }
+      },
+      "failed_roots": [
+        "A04"
+      ]
+    }
+  ]
+}

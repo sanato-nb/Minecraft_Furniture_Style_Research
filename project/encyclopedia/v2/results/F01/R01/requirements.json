@@ -1,0 +1,527 @@
+{
+  "unit": "F01-R01",
+  "kind": "requirements_refinement_not_canonical_migration",
+  "status": "PARTIAL",
+  "date_kst": "2026-12-07",
+  "input_head": "fb7682dbfd43f1e2af8879cfd6cfdb305199ec93",
+  "baseline": "B03-J01..J18 retained; 30 actionable questions, not exhaustive global knowledge denominator",
+  "coverage_basis": "published dictionary and selected catalog principles, B03/B02 requirements, F01 gaps, Work F-stage report; not complete canonical field-by-field audit",
+  "coverage_labels": {
+    "PARTIAL": "현재 열람 자료에 관련 원리/사례가 있으나 요구 전체 충족 미확정",
+    "NOT_ESTABLISHED": "확인한 현재 열람 자료에서 충분한 답을 확립하지 못함; 기존 연구 전체에 없다는 뜻 아님"
+  },
+  "source_paths": [
+    "results/B01/requirements.json",
+    "results/B02/experience_requirements.json",
+    "results/B03/judgment_requirements.json",
+    "results/F01/gaps.json",
+    "data/views/dictionary.md",
+    "results/WORK_REVALIDATION/final_report.md"
+  ],
+  "local_inputs": {
+    "codex": "사용자 제공 F03 보고 및 최종 판정, 사용자 시각 지적; 원본 자산 복제 없음",
+    "legacy_survey": "사용자가 보고한 61/34/9/6 집계 및 예시만 확인. ZIP 미접근. 개별 후보 ID/원문/권리 미확정. 비공개 파생 자료 미복제."
+  },
+  "counts": {
+    "PARTIAL": 22,
+    "NOT_ESTABLISHED": 8
+  },
+  "requirements": [
+    {
+      "id": "R01-K01",
+      "b03": [
+        "B03-J02"
+      ],
+      "title": "원본 식별·방향",
+      "question": "정확한 타일/가구/변형, 확인 방향과 가려진 영역을 구별하는 방법",
+      "required_information": "PZ 원본 ID·복수 이미지·조립 근거",
+      "usable_answer": "대상별 식별표와 추론 범위",
+      "current_view_coverage": "PARTIAL",
+      "current_evidence": "knowledge-style; F01-G04",
+      "legacy_search_route": "PZ 가구 백과사전/기존 타일 연구",
+      "knowledge_owner": "PZ",
+      "priority": "공통",
+      "legacy_candidate_match": "PENDING_SURVEY_DETAIL"
+    },
+    {
+      "id": "R01-K02",
+      "b03": [
+        "B03-J03"
+      ],
+      "title": "부품 역할 및 보호 범위",
+      "question": "가구의 핵심 부품과 부품별 재질을 정하고 수정 시 유지할 범위",
+      "required_information": "부품 트리, 원본 관찰, RW-389 사례",
+      "usable_answer": "보호/변경 부품·재질 표",
+      "current_view_coverage": "PARTIAL",
+      "current_evidence": "AF-PARTS; HC-CUSHION; F01-G01; B02-K02",
+      "legacy_search_route": "기존 B02 및 1-5-B/C",
+      "knowledge_owner": "BOTH",
+      "priority": "최우선",
+      "legacy_candidate_match": "PENDING_SURVEY_DETAIL"
+    },
+    {
+      "id": "R01-K03",
+      "b03": [
+        "B03-J04"
+      ],
+      "title": "전체 비율",
+      "question": "블록·플레이어와 비교하여 폭/높이/깊이를 결정하는 방법",
+      "required_information": "원본 실루엣, 같은 축척 모델과 플레이어",
+      "usable_answer": "외형 bounds 및 근거별 비율",
+      "current_view_coverage": "PARTIAL",
+      "current_evidence": "knowledge-style; F01-G04",
+      "legacy_search_route": "1-3, 1-5, B02-K04",
+      "knowledge_owner": "BOTH",
+      "priority": "공통",
+      "legacy_candidate_match": "PENDING_SURVEY_DETAIL"
+    },
+    {
+      "id": "R01-K04",
+      "b03": [
+        "B03-J04"
+      ],
+      "title": "상대 두께·돌출·높이",
+      "question": "본체 대비 덮개/상판/테두리/다리/방석 등의 두께와 위치를 정하는 방법",
+      "required_information": "부품별 좌표와 상대 비율, 원본 관측 범위",
+      "usable_answer": "부품별 비율 및 설계값; 원본 실측 미확인 표시",
+      "current_view_coverage": "PARTIAL",
+      "current_evidence": "plate; V02-S13",
+      "legacy_search_route": "1-5-B ELEMENTS, 1-5-C C06; PZ 방향별 관측",
+      "knowledge_owner": "BOTH",
+      "priority": "최우선",
+      "legacy_candidate_match": "PENDING_SURVEY_DETAIL"
+    },
+    {
+      "id": "R01-K05",
+      "b03": [
+        "B03-J05"
+      ],
+      "title": "설치 기준과 외형 분리",
+      "question": "점유 칸, 원점, pivot, 정면, 지지면, 외형을 독립 결정",
+      "required_information": "게임 좌표/회전 사례, 가구 설치 위치",
+      "usable_answer": "배치 기준표와 변환식",
+      "current_view_coverage": "PARTIAL",
+      "current_evidence": "knowledge-style; F01-G04",
+      "legacy_search_route": "B02-K03, 1-2, 1-3, 1-5 runtime",
+      "knowledge_owner": "BOTH",
+      "priority": "공통",
+      "legacy_candidate_match": "PENDING_SURVEY_DETAIL"
+    },
+    {
+      "id": "R01-K06",
+      "b03": [
+        "B03-J06"
+      ],
+      "title": "형상 구성과 분할",
+      "question": "직육면체·얇은 판재·영두께 표면·회전 요소를 어떤 경우 선택하는가",
+      "required_information": "대표 모델의 실제 요소 및 실루엣 비교",
+      "usable_answer": "기법별 조건, 대안과 한계",
+      "current_view_coverage": "PARTIAL",
+      "current_evidence": "plate; AF 0두께 등받이 사례",
+      "legacy_search_route": "1-3 모델, 1-5-B/C",
+      "knowledge_owner": "MC",
+      "priority": "공통",
+      "legacy_candidate_match": "PENDING_SURVEY_DETAIL"
+    },
+    {
+      "id": "R01-K07",
+      "b03": [
+        "B03-J06"
+      ],
+      "title": "곡면·경사·둥근 모서리",
+      "question": "부품 크기와 실루엣에 맞는 계단형/회전/단순화 선택",
+      "required_information": "서로 다른 기법 모델 및 동일 축척 시각 비교",
+      "usable_answer": "선택 조건과 반례, 지원 형식",
+      "current_view_coverage": "NOT_ESTABLISHED",
+      "current_evidence": "B02-K05 요구; 현재 공통 사전 직접 기법 미확인",
+      "legacy_search_route": "1-3, INT-3~5, 필요시 로컬 모델 비교",
+      "knowledge_owner": "MC",
+      "priority": "공통",
+      "legacy_candidate_match": "PENDING_SURVEY_DETAIL"
+    },
+    {
+      "id": "R01-K08",
+      "b03": [
+        "B03-J06"
+      ],
+      "title": "방석·직물 볼륨",
+      "question": "부드러운 윤곽을 두께·모서리·단면과 명암으로 표현",
+      "required_information": "쿠션·소파 모델 형상/텍스처 및 원본 윤곽",
+      "usable_answer": "형상 대안, 표면 표현 분담, 대상별 적용값",
+      "current_view_coverage": "PARTIAL",
+      "current_evidence": "HC-CUSHION 10×2×12, swap; 볼록함 절차 미확인",
+      "legacy_search_route": "1-3 HC/Macaw, 1-5-C C13-C14",
+      "knowledge_owner": "BOTH",
+      "priority": "최우선",
+      "legacy_candidate_match": "PENDING_SURVEY_DETAIL"
+    },
+    {
+      "id": "R01-K09",
+      "b03": [
+        "B03-J07"
+      ],
+      "title": "부품 접합·지지·끼움",
+      "question": "접촉면/회전/정렬·지지 관계·의도된 틈과 겹침을 선택",
+      "required_information": "요소 경계, 실제 접합 사례 및 시각 결과",
+      "usable_answer": "접합별 관계/허용조건, 틈·끼움 사유",
+      "current_view_coverage": "PARTIAL",
+      "current_evidence": "knowledge-af; F01-G02",
+      "legacy_search_route": "B02-K06, 1-5-B ELEMENTS, INT-3~5",
+      "knowledge_owner": "MC",
+      "priority": "최우선",
+      "legacy_candidate_match": "PENDING_SURVEY_DETAIL"
+    },
+    {
+      "id": "R01-K10",
+      "b03": [
+        "B03-J08"
+      ],
+      "title": "형상과 텍스처 역할",
+      "question": "실루엣·빈 공간·깊이와 얕은 무늬/이음/마모를 어떻게 분담할지",
+      "required_information": "기하가 다른 비교쌍과 표면만 다른 비교쌍",
+      "usable_answer": "각 부품의 표현 방식·대안·보호 특징",
+      "current_view_coverage": "PARTIAL",
+      "current_evidence": "swap/plate는 개별 사례; B02-K07",
+      "legacy_search_route": "1-5-C C08-C12, INT-3~5",
+      "knowledge_owner": "MC",
+      "priority": "최우선",
+      "legacy_candidate_match": "PENDING_SURVEY_DETAIL"
+    },
+    {
+      "id": "R01-K11",
+      "b03": [
+        "B03-J09"
+      ],
+      "title": "재질 구분과 보호",
+      "question": "목재·직물·금속·플라스틱 등 부품별 표현과 변경 범위 지정",
+      "required_information": "재질별 관찰/모델 PNG 근거, 보호 사례",
+      "usable_answer": "부품-재질 매핑과 독립 수정 범위",
+      "current_view_coverage": "PARTIAL",
+      "current_evidence": "HC-CUSHION; F01-G01",
+      "legacy_search_route": "1-1, 1-4, B02-K02/K08",
+      "knowledge_owner": "BOTH",
+      "priority": "최우선",
+      "legacy_candidate_match": "PENDING_SURVEY_DETAIL"
+    },
+    {
+      "id": "R01-K12",
+      "b03": [
+        "B03-J09"
+      ],
+      "title": "목재 결·판재·거칠기",
+      "question": "결 방향/크기/대비, 판재 색 변화와 접합 명암을 어떻게 설계하는가",
+      "required_information": "원본 목재 인상, 실제 MC 목재 표본과 픽셀/시각 비교",
+      "usable_answer": "거친/매끄러운 표현 대안과 적용 조건; 임의 마모 금지",
+      "current_view_coverage": "NOT_ESTABLISHED",
+      "current_evidence": "재질 사전에서 목재 패턴 표준 미확인; F01-G03",
+      "legacy_search_route": "1-1 텍스처, 1-4 면 자료, B02-K08/K09",
+      "knowledge_owner": "BOTH",
+      "priority": "최우선",
+      "legacy_candidate_match": "PENDING_SURVEY_DETAIL"
+    },
+    {
+      "id": "R01-K13",
+      "b03": [
+        "B03-J09"
+      ],
+      "title": "금속·도장·플라스틱",
+      "question": "외장·모서리·하단 음영과 광택 인상을 픽셀로 구분",
+      "required_information": "원본 외장과 MC 금속/도장/플라스틱 사례; 색공간·조명 조건",
+      "usable_answer": "재질별 팔레트/대비/형상-표면 선택",
+      "current_view_coverage": "NOT_ESTABLISHED",
+      "current_evidence": "현재 재질 사전은 표면 교체 사례 중심",
+      "legacy_search_route": "1-1, 1-4, 1-5 주방, 필요시 기존 로컬 사례",
+      "knowledge_owner": "BOTH",
+      "priority": "최우선",
+      "legacy_candidate_match": "PENDING_SURVEY_DETAIL"
+    },
+    {
+      "id": "R01-K14",
+      "b03": [
+        "B03-J09"
+      ],
+      "title": "직물·가죽·복합 재질",
+      "question": "패턴 크기·방향·색·재질 경계를 부품과 함께 표현",
+      "required_information": "HC 쿠션·소파 등 텍스처와 원본 관찰",
+      "usable_answer": "목재와 천의 표현 분리, 팔레트·무늬 선택",
+      "current_view_coverage": "PARTIAL",
+      "current_evidence": "swap/HC-CUSHION; 실제 색/패턴 미확인",
+      "legacy_search_route": "1-1, 1-4, 1-5-C C03/C13",
+      "knowledge_owner": "BOTH",
+      "priority": "최우선",
+      "legacy_candidate_match": "PENDING_SURVEY_DETAIL"
+    },
+    {
+      "id": "R01-K15",
+      "b03": [
+        "B03-J09"
+      ],
+      "title": "기타 표면과 색상",
+      "question": "돌·세라믹·유리 등 필요한 재질의 색·명암·무늬 선택; 광택 인상과 실제 물성 구분",
+      "required_information": "재질별 비교 이미지와 원본 PNG 특성",
+      "usable_answer": "재질별 표현 레시피 및 범위",
+      "current_view_coverage": "NOT_ESTABLISHED",
+      "current_evidence": "일반 재질별 제작 절차 미확인",
+      "legacy_search_route": "1-1 재질군, 1-4, 필요한 경우 Storage 제한 근거",
+      "knowledge_owner": "BOTH",
+      "priority": "조건부",
+      "legacy_candidate_match": "PENDING_SURVEY_DETAIL"
+    },
+    {
+      "id": "R01-K16",
+      "b03": [
+        "B03-J10"
+      ],
+      "title": "UV 좌표와 텍셀 밀도",
+      "question": "면 길이·PNG 프레임·회전으로 밀도를 환산하고 비정수/얇은 면을 처리",
+      "required_information": "실제 면 UV/PNG/형상 및 얇은 면 사례",
+      "usable_answer": "축별 밀도, 최소 텍셀/왜곡 선택, 조건별 예외",
+      "current_view_coverage": "PARTIAL",
+      "current_evidence": "UV-RULE 계산 원리; F01-G03",
+      "legacy_search_route": "1-4, 1-5-B FACES/CASES; B02-K09",
+      "knowledge_owner": "MC",
+      "priority": "공통",
+      "legacy_candidate_match": "PENDING_SURVEY_DETAIL"
+    },
+    {
+      "id": "R01-K17",
+      "b03": [
+        "B03-J10"
+      ],
+      "title": "무늬 방향·연속성",
+      "question": "결 방향·면 회전·인접 부품 UV 위상·아틀라스 경계를 유지",
+      "required_information": "실제 인접 면/부품 UV와 PNG 시각 비교",
+      "usable_answer": "방향·오프셋·경계 및 이음 확인법",
+      "current_view_coverage": "PARTIAL",
+      "current_evidence": "UV-RULE; F01-G03; 구체 연속성 부족",
+      "legacy_search_route": "1-4, 1-5-B, B02-K09",
+      "knowledge_owner": "MC",
+      "priority": "최우선",
+      "legacy_candidate_match": "PENDING_SURVEY_DETAIL"
+    },
+    {
+      "id": "R01-K18",
+      "b03": [
+        "B03-J11"
+      ],
+      "title": "원본 정체성·MC 스타일",
+      "question": "원본에서 유지할 실루엣/재질/비율과 MC의 단순화·디테일 수준 선택",
+      "required_information": "원본 관측과 바닐라/모드 비교, 같은 축척의 사례",
+      "usable_answer": "보호 특징, 스타일 대안, 허용 손실",
+      "current_view_coverage": "PARTIAL",
+      "current_evidence": "knowledge-style 일반 원리",
+      "legacy_search_route": "1-5-C, INT-3~5, F03 비교 사례",
+      "knowledge_owner": "BOTH",
+      "priority": "최우선",
+      "legacy_candidate_match": "PENDING_SURVEY_DETAIL"
+    },
+    {
+      "id": "R01-K19",
+      "b03": [
+        "B03-J11"
+      ],
+      "title": "유형별 대표 사례",
+      "question": "의자·탁자·수납장·선반·소파·침대·주방·조명 등에서 참고할 구조와 예외",
+      "required_information": "가구 유형별 모델, 요소/재질/기능 비교",
+      "usable_answer": "유형별 부품 및 기법 선택표; 표본 한계",
+      "current_view_coverage": "PARTIAL",
+      "current_evidence": "AF/HC 의자, Macaw 커피 테이블, V02",
+      "legacy_search_route": "1-5-C 9유형, 1-3 모델",
+      "knowledge_owner": "MC",
+      "priority": "공통",
+      "legacy_candidate_match": "PENDING_SURVEY_DETAIL"
+    },
+    {
+      "id": "R01-K20",
+      "b03": [
+        "B03-J05",
+        "B03-J14"
+      ],
+      "title": "다중 타일·다중 블록 조립",
+      "question": "방향별 연결 부품·인접 상태·다중 블록 외형과 설치 관계 결정",
+      "required_information": "PZ 실제 조립 및 MC 상태/경계 사례",
+      "usable_answer": "구성표와 anchor, 상태별 연결 관계",
+      "current_view_coverage": "PARTIAL",
+      "current_evidence": "offset/plate 제한 상태 사례",
+      "legacy_search_route": "PZ 그룹/TMX, 1-3, 1-5-C C06/C12/C13/C16",
+      "knowledge_owner": "BOTH",
+      "priority": "조건부",
+      "legacy_candidate_match": "PENDING_SURVEY_DETAIL"
+    },
+    {
+      "id": "R01-K21",
+      "b03": [
+        "B03-J01",
+        "B03-J12"
+      ],
+      "title": "목표 형식·편집·출력",
+      "question": "Java 모델 형식, texture/parent, Blockbench 편집·내보내기 지원 선택",
+      "required_information": "버전별 지원, 실제 프로젝트/출력 비교",
+      "usable_answer": "형식 프로필·제약·편집 저장 절차",
+      "current_view_coverage": "PARTIAL",
+      "current_evidence": "기존 목표 원리, F03 Codex 보고 편집 성공; 재사용 절차 확인 필요",
+      "legacy_search_route": "1-2/1-3, B02-K10, F03 로컬 기록",
+      "knowledge_owner": "MC",
+      "priority": "공통",
+      "legacy_candidate_match": "PENDING_SURVEY_DETAIL"
+    },
+    {
+      "id": "R01-K22",
+      "b03": [
+        "B03-J14"
+      ],
+      "title": "블록상태·표시·실제 배치",
+      "question": "variant/multipart, 회전, UV lock, 렌더/배치 차이 처리",
+      "required_information": "상태 선언과 실제 게임 비교 사례",
+      "usable_answer": "상태별 모델/변환/배치 선택, 미확인 분리",
+      "current_view_coverage": "PARTIAL",
+      "current_evidence": "AF 상태, Macaw S12/S13 제한 사례",
+      "legacy_search_route": "1-2/1-3/1-5 runtime, TV-001",
+      "knowledge_owner": "MC",
+      "priority": "공통",
+      "legacy_candidate_match": "PENDING_SURVEY_DETAIL"
+    },
+    {
+      "id": "R01-K23",
+      "b03": [
+        "B03-J15"
+      ],
+      "title": "가구 기능·물리",
+      "question": "착석·수납·문/서랍·충돌·선택 영역과 렌더 외형 구분",
+      "required_information": "PZ 기능과 MC 구현 사례, collision/pose/anchor",
+      "usable_answer": "기능 필요 여부 및 구현/미지원 범위",
+      "current_view_coverage": "NOT_ESTABLISHED",
+      "current_evidence": "정본 실제 게임 기능 절차 미확인",
+      "legacy_search_route": "1-3 runtime, 1-5 runtime, PZ 속성",
+      "knowledge_owner": "BOTH",
+      "priority": "조건부",
+      "legacy_candidate_match": "PENDING_SURVEY_DETAIL"
+    },
+    {
+      "id": "R01-K24",
+      "b03": [
+        "B03-J16"
+      ],
+      "title": "특수 표면·렌더",
+      "question": "alpha/cutout/반투명/tint/발광/애니메이션의 조건과 한계",
+      "required_information": "원본 선언 및 실제 표시 근거",
+      "usable_answer": "특수 렌더 방식 선택, 미지원 시 대안",
+      "current_view_coverage": "NOT_ESTABLISHED",
+      "current_evidence": "현재 표면 사전의 해당 실제 기법 미확인",
+      "legacy_search_route": "1-1 애니메이션, 1-4, 1-5-C C17-C20; Storage 제한",
+      "knowledge_owner": "MC",
+      "priority": "조건부",
+      "legacy_candidate_match": "PENDING_SURVEY_DETAIL"
+    },
+    {
+      "id": "R01-K25",
+      "b03": [
+        "B03-J11",
+        "B03-J12",
+        "B03-J13"
+      ],
+      "title": "시각 품질 판단·개선",
+      "question": "기술 통과와 재질/비율/정체성/스타일을 구별하며 수정 전후 비교",
+      "required_information": "동일 카메라/스케일/조명, 원본 및 수정판",
+      "usable_answer": "항목별 판단·수정 이유·보호 영역",
+      "current_view_coverage": "PARTIAL",
+      "current_evidence": "knowledge-style; B02-K11; F03 사례",
+      "legacy_search_route": "기존 F03/Work/Codex 결과, B02-K11",
+      "knowledge_owner": "BOTH",
+      "priority": "공통",
+      "legacy_candidate_match": "PENDING_SURVEY_DETAIL"
+    },
+    {
+      "id": "R01-K26",
+      "b03": [
+        "B03-J13"
+      ],
+      "title": "개정과 사용자 승인",
+      "question": "기본판·변형·수정판·승인 범위를 분리하고 변경 영향을 판단",
+      "required_information": "모델과 비교 결과·승인/거절 대상",
+      "usable_answer": "개정 기록과 승인 범위; 재제작 시 보존 대상",
+      "current_view_coverage": "PARTIAL",
+      "current_evidence": "B02-K12 요구; F03 실제 비교",
+      "legacy_search_route": "기존 F03 및 B02",
+      "knowledge_owner": "MC",
+      "priority": "공통",
+      "legacy_candidate_match": "PENDING_SURVEY_DETAIL"
+    },
+    {
+      "id": "R01-K27",
+      "b03": [
+        "B03-J17"
+      ],
+      "title": "복잡도와 성능",
+      "question": "필요한 표현과 요소/면/텍스처 비용을 비교; 무조건 요소 수 제한 금지",
+      "required_information": "모델 통계·실제 반복 배치 성능 근거",
+      "usable_answer": "최적화 필요성 및 손실 판단",
+      "current_view_coverage": "NOT_ESTABLISHED",
+      "current_evidence": "실제 성능 기준 미확인",
+      "legacy_search_route": "1-3/INT 기존 측정, 필요시 실제 게임 시험",
+      "knowledge_owner": "MC",
+      "priority": "조건부",
+      "legacy_candidate_match": "PENDING_SURVEY_DETAIL"
+    },
+    {
+      "id": "R01-K28",
+      "b03": [
+        "B03-J18"
+      ],
+      "title": "부가 기능과 표현",
+      "question": "GUI·아이템·레시피·사운드는 실제 요구에 따라 범위를 결정",
+      "required_information": "대상 기능 및 게임 환경",
+      "usable_answer": "필요/불필요/미확인 및 지원 경로",
+      "current_view_coverage": "NOT_ESTABLISHED",
+      "current_evidence": "현재 승인 범위에서 제작 절차 미확인",
+      "legacy_search_route": "기존 게임 적용 연구, 필요 시 신규 조사",
+      "knowledge_owner": "MC",
+      "priority": "조건부",
+      "legacy_candidate_match": "PENDING_SURVEY_DETAIL"
+    },
+    {
+      "id": "R01-K29",
+      "b03": [
+        "B03-J03",
+        "B03-J09",
+        "B03-J11"
+      ],
+      "title": "관련 지식 탐색과 적용",
+      "question": "가구명·부품·재질·기법·반례로 질문하고 실제 필요한 설명에 연결",
+      "required_information": "페이지/레코드/근거 연결 및 실패 검색 사례",
+      "usable_answer": "제작 단계별 지식 링크와 동의어; 기존 reader 재사용",
+      "current_view_coverage": "PARTIAL",
+      "current_evidence": "F01-G05: 15/15 broad hits",
+      "legacy_search_route": "E06 reader, F01 검색 결과",
+      "knowledge_owner": "MC",
+      "priority": "공통",
+      "legacy_candidate_match": "PENDING_SURVEY_DETAIL"
+    },
+    {
+      "id": "R01-K30",
+      "b03": [
+        "B03-J03",
+        "B03-J08",
+        "B03-J09",
+        "B03-J13"
+      ],
+      "title": "제작 순서와 보호 계획",
+      "question": "원본 분석→보호 부품/재질→형상/표면 분담→비율·접합→UV→수정 비교 순으로 판단",
+      "required_information": "B03 질문 및 F03 사례의 실제 작업 흐름",
+      "usable_answer": "가구별 제작 판단표와 미확인 기록; 기법별 근거",
+      "current_view_coverage": "PARTIAL",
+      "current_evidence": "B03 요구; 3개 기법과 F03 시험은 부분 근거",
+      "legacy_search_route": "B02/B03, F01 gaps, 기존 F03/Work/Codex",
+      "knowledge_owner": "MC",
+      "priority": "최우선",
+      "legacy_candidate_match": "PENDING_SURVEY_DETAIL"
+    }
+  ],
+  "completion": {
+    "definition": "DONE initial 30 questions",
+    "individual_candidate_mapping": "PENDING missing LEGACY_KNOWLEDGE_SURVEY.zip",
+    "new_research": "NOT_AUTHORIZED_OR_NEEDED_YET",
+    "canonical": "UNCHANGED",
+    "next": "F01-R01 detail reconciliation then F01-R02; reuse survey, no wholesale re-audit"
+  }
+}

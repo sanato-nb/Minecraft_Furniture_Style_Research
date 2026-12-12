@@ -1,0 +1,4063 @@
+{
+  "unit": "F01-R07",
+  "status": "PASS_SCOPED_INDEX_AUTHORING",
+  "date_kst": "2026-12-07",
+  "input_head": "0551e7f8910fd0534636a3c29da94b4a31264c4e",
+  "scope": "후보 색인과 제작 절차 작성; 기존 reader 미변경. 별칭 검사는 동일 작성자의 정확 일치 경로 확인이며 실제 DB 검색 시험이 아님.",
+  "approval": "PENDING_R08",
+  "official_F01": "PARTIAL",
+  "canonical_change": false,
+  "requirements": [
+    {
+      "id": "R01-K26",
+      "title": "개정과 사용자 승인",
+      "record_ids": [
+        "R07-L01"
+      ],
+      "disposition": "CANDIDATE_WRITTEN_WITH_UNKNOWN_FIELDS"
+    },
+    {
+      "id": "R01-K29",
+      "title": "관련 지식 탐색과 적용",
+      "record_ids": [
+        "R07-L02"
+      ],
+      "disposition": "CANDIDATE_WRITTEN_WITH_UNKNOWN_FIELDS"
+    },
+    {
+      "id": "R01-K30",
+      "title": "제작 순서와 보호 계획",
+      "record_ids": [
+        "R07-L03"
+      ],
+      "disposition": "CANDIDATE_WRITTEN_WITH_UNKNOWN_FIELDS"
+    }
+  ],
+  "procedures": [
+    {
+      "id": "R07-L01",
+      "title": "개정·승인·권리 범위 활용",
+      "requirement_ids": [
+        "R01-K26"
+      ],
+      "source_fact": "E06은 현재 E05 정본과 E04 보존판의 sealed lineage 조회를 지원한다. V2 계약은 승인된 이관 범위만 허용한다.",
+      "procedure": [
+        "STATUS/HANDOFF로 기준 개정·작업 범위 확인",
+        "변경 대상 ID, 유지 대상, 근거 pin, 권리 및 승인 기록",
+        "같은 주제는 기존 ID와 연결; 새 주장에 근거·조건·반례·빈칸 부여",
+        "R08에서 권리·명시 승인 범위를 확인한 행만 실제 이관; 과거 개정·판정 보존"
+      ],
+      "source_refs": [
+        "results/E06/execution.json",
+        "db/read_encyclopedia.py",
+        "CONTRACT.md",
+        "results/F01/gaps.json"
+      ],
+      "unknown_fields": [
+        "future_revision_id",
+        "approved_candidate_scope",
+        "candidate_rights_disposition"
+      ],
+      "limits": "후보 종합 절차; 실제 정본 검색·이관·제작 성공 증거 아님. 승인·권리·환경 조건 유지.",
+      "approval": "PENDING_R08",
+      "production_validated": false,
+      "knowledge_kind": "DERIVED_PRODUCTION_GUIDANCE_CANDIDATE"
+    },
+    {
+      "id": "R07-L02",
+      "title": "직접 주제 우선 검색과 근거 역추적",
+      "requirement_ids": [
+        "R01-K29"
+      ],
+      "source_fact": "F01/Work 의자 및 offset 검색 15/15; wood grain, texel density 등은 무적중. 기존 reader는 메타데이터와 KNOWN 필드 문자열 검색 및 matched_fields를 제공한다.",
+      "procedure": [
+        "질문에서 가구 유형·부품·재질·기법·실패 사례를 구분",
+        "별칭 색인에서 직접 지식 우선, 보조 관련 지식은 필요한 경우만 조회",
+        "정본은 기존 reader page ID로, 후보는 해당 JSON 레코드 ID로 조회",
+        "원문 경로·ref·blob·locator는 후보의 source_ids/evidence 및 원장 pin을 따라 확인",
+        "UNKNOWN은 필드 상태로 조회; 문자열 적중을 실제 빈칸으로 해석하지 않음"
+      ],
+      "source_refs": [
+        "results/F01/gaps.json",
+        "results/WORK_REVALIDATION/F01/review.md",
+        "results/WORK_REVALIDATION/F01/observations.json",
+        "db/read_encyclopedia.py"
+      ],
+      "unknown_fields": [
+        "post_import_search_precision",
+        "post_import_unknown_slot_query"
+      ],
+      "limits": "후보 종합 절차; 실제 정본 검색·이관·제작 성공 증거 아님. 승인·권리·환경 조건 유지.",
+      "approval": "PENDING_R08",
+      "production_validated": false,
+      "knowledge_kind": "DERIVED_PRODUCTION_GUIDANCE_CANDIDATE"
+    },
+    {
+      "id": "R07-L03",
+      "title": "제작 순서와 부품 보호 계획",
+      "requirement_ids": [
+        "R01-K30"
+      ],
+      "source_fact": "R04~R06 후보는 원본 식별, 부품 보호, 비율·접합, 기하/표면 분담, UV, 품질 비교를 제공한다.",
+      "procedure": [
+        "D01/D02로 원본 ID·방향·보호 특징·미관측 부위 지정",
+        "G01/M01으로 부품 역할·재질 및 형상/UV/표면 변경 범위 구분",
+        "D03~D08 유형을 선택하고 G02~G08의 필요한 치수·형상 판단 활용",
+        "G10으로 기하/표면 분담, G09로 접합·틈·지지, 다칸은 G11/G12",
+        "관련 재질 M02~M09 및 UV M10~M12; 필요한 경우 M13",
+        "D09/D10/D11/D13으로 출력 형식·상태·필요 기능 구분, D12 동일 조건 비교",
+        "L01로 변경·검증·승인·미확인 기록 보존"
+      ],
+      "source_refs": [
+        "results/F01/R04/material_texture_knowledge.json",
+        "results/F01/R05/geometry_part_knowledge.json",
+        "results/F01/R06/design_identity_knowledge.json",
+        "results/F01/gaps.json"
+      ],
+      "unknown_fields": [
+        "target_production_acceptance",
+        "target_workflow_effectiveness"
+      ],
+      "limits": "후보 종합 절차; 실제 정본 검색·이관·제작 성공 증거 아님. 승인·권리·환경 조건 유지.",
+      "approval": "PENDING_R08",
+      "production_validated": false,
+      "knowledge_kind": "DERIVED_PRODUCTION_GUIDANCE_CANDIDATE"
+    }
+  ],
+  "catalog": [
+    {
+      "id": "R04-M01",
+      "title": "부품별 재질 지정과 수정 범위 보호",
+      "requirement_ids": [
+        "R01-K11",
+        "R01-K14"
+      ],
+      "source_file": "results/F01/R04/material_texture_knowledge.json",
+      "source_blob": "a9a45b297333f4c75360b778df121dfc6dd94987",
+      "source_locator": "records[id=R04-M01]",
+      "approval": "PENDING_R08",
+      "direct_topics": [
+        "fabric",
+        "parts"
+      ],
+      "support_topics": [
+        "leather",
+        "color",
+        "chair",
+        "workflow"
+      ],
+      "unknown_fields": [
+        "target_part_material"
+      ],
+      "existing_canonical_links": [
+        "dict:method:swap",
+        "knowledge-hc"
+      ],
+      "related_candidates": []
+    },
+    {
+      "id": "R04-M02",
+      "title": "목재의 결 방향과 무늬 규모",
+      "requirement_ids": [
+        "R01-K12",
+        "R01-K17"
+      ],
+      "source_file": "results/F01/R04/material_texture_knowledge.json",
+      "source_blob": "a9a45b297333f4c75360b778df121dfc6dd94987",
+      "source_locator": "records[id=R04-M02]",
+      "approval": "PENDING_R08",
+      "direct_topics": [
+        "wood"
+      ],
+      "support_topics": [
+        "uv",
+        "seam",
+        "table"
+      ],
+      "unknown_fields": [
+        "wood_target_palette",
+        "wood_roughness_target"
+      ],
+      "existing_canonical_links": [],
+      "related_candidates": []
+    },
+    {
+      "id": "R04-M03",
+      "title": "목재 단면과 측면의 별도 처리",
+      "requirement_ids": [
+        "R01-K12",
+        "R01-K17"
+      ],
+      "source_file": "results/F01/R04/material_texture_knowledge.json",
+      "source_blob": "a9a45b297333f4c75360b778df121dfc6dd94987",
+      "source_locator": "records[id=R04-M03]",
+      "approval": "PENDING_R08",
+      "direct_topics": [
+        "wood"
+      ],
+      "support_topics": [
+        "table"
+      ],
+      "unknown_fields": [
+        "wood_end_target_appearance"
+      ],
+      "existing_canonical_links": [],
+      "related_candidates": []
+    },
+    {
+      "id": "R04-M04",
+      "title": "판재 이음과 거친 목재의 표현",
+      "requirement_ids": [
+        "R01-K12",
+        "R01-K17"
+      ],
+      "source_file": "results/F01/R04/material_texture_knowledge.json",
+      "source_blob": "a9a45b297333f4c75360b778df121dfc6dd94987",
+      "source_locator": "records[id=R04-M04]",
+      "approval": "PENDING_R08",
+      "direct_topics": [
+        "wood",
+        "seam"
+      ],
+      "support_topics": [
+        "plate",
+        "table",
+        "quality"
+      ],
+      "unknown_fields": [
+        "wood_roughness_target",
+        "wood_wear_amount",
+        "wood_variable_effect"
+      ],
+      "existing_canonical_links": [],
+      "related_candidates": []
+    },
+    {
+      "id": "R04-M05",
+      "title": "금속 표면의 명암과 부위별 구조",
+      "requirement_ids": [
+        "R01-K11",
+        "R01-K13",
+        "R01-K24"
+      ],
+      "source_file": "results/F01/R04/material_texture_knowledge.json",
+      "source_blob": "a9a45b297333f4c75360b778df121dfc6dd94987",
+      "source_locator": "records[id=R04-M05]",
+      "approval": "PENDING_R08",
+      "direct_topics": [
+        "metal"
+      ],
+      "support_topics": [
+        "color",
+        "appliance_parts",
+        "appliance"
+      ],
+      "unknown_fields": [
+        "metal_target_finish",
+        "metal_reflectance"
+      ],
+      "existing_canonical_links": [],
+      "related_candidates": []
+    },
+    {
+      "id": "R04-M06",
+      "title": "가전 외장과 상태별 표면 슬롯",
+      "requirement_ids": [
+        "R01-K11",
+        "R01-K13",
+        "R01-K24"
+      ],
+      "source_file": "results/F01/R04/material_texture_knowledge.json",
+      "source_blob": "a9a45b297333f4c75360b778df121dfc6dd94987",
+      "source_locator": "records[id=R04-M06]",
+      "approval": "PENDING_R08",
+      "direct_topics": [
+        "metal"
+      ],
+      "support_topics": [
+        "appliance_parts",
+        "geometry_texture",
+        "appliance"
+      ],
+      "unknown_fields": [
+        "painted_metal_recipe",
+        "plastic_recipe",
+        "appliance_target_palette",
+        "appliance_runtime_light"
+      ],
+      "existing_canonical_links": [],
+      "related_candidates": []
+    },
+    {
+      "id": "R04-M07",
+      "title": "직물의 잔무늬와 색상 변형",
+      "requirement_ids": [
+        "R01-K11",
+        "R01-K14"
+      ],
+      "source_file": "results/F01/R04/material_texture_knowledge.json",
+      "source_blob": "a9a45b297333f4c75360b778df121dfc6dd94987",
+      "source_locator": "records[id=R04-M07]",
+      "approval": "PENDING_R08",
+      "direct_topics": [
+        "fabric",
+        "leather"
+      ],
+      "support_topics": [
+        "color",
+        "chair"
+      ],
+      "unknown_fields": [
+        "fabric_target_palette",
+        "fabric_seam_pattern",
+        "leather_recipe"
+      ],
+      "existing_canonical_links": [],
+      "related_candidates": []
+    },
+    {
+      "id": "R04-M08",
+      "title": "단색 표면·색상 변형·장식 패턴",
+      "requirement_ids": [
+        "R01-K13",
+        "R01-K15"
+      ],
+      "source_file": "results/F01/R04/material_texture_knowledge.json",
+      "source_blob": "a9a45b297333f4c75360b778df121dfc6dd94987",
+      "source_locator": "records[id=R04-M08]",
+      "approval": "PENDING_R08",
+      "direct_topics": [
+        "color"
+      ],
+      "support_topics": [
+        "metal",
+        "appliance"
+      ],
+      "unknown_fields": [
+        "ceramic_target_palette",
+        "stone_recipe",
+        "surface_gloss_recipe"
+      ],
+      "existing_canonical_links": [],
+      "related_candidates": []
+    },
+    {
+      "id": "R04-M09",
+      "title": "유리의 불투명·컷아웃·부분 알파 구분",
+      "requirement_ids": [
+        "R01-K15",
+        "R01-K24"
+      ],
+      "source_file": "results/F01/R04/material_texture_knowledge.json",
+      "source_blob": "a9a45b297333f4c75360b778df121dfc6dd94987",
+      "source_locator": "records[id=R04-M09]",
+      "approval": "PENDING_R08",
+      "direct_topics": [
+        "glass"
+      ],
+      "support_topics": [
+        "decor"
+      ],
+      "unknown_fields": [
+        "glass_target_alpha",
+        "glass_render_layer",
+        "glass_blend_order"
+      ],
+      "existing_canonical_links": [],
+      "related_candidates": []
+    },
+    {
+      "id": "R04-M10",
+      "title": "실제 프레임 기준 면별 텍셀 밀도",
+      "requirement_ids": [
+        "R01-K16",
+        "R01-K17"
+      ],
+      "source_file": "results/F01/R04/material_texture_knowledge.json",
+      "source_blob": "a9a45b297333f4c75360b778df121dfc6dd94987",
+      "source_locator": "records[id=R04-M10]",
+      "approval": "PENDING_R08",
+      "direct_topics": [
+        "uv"
+      ],
+      "support_topics": [
+        "wood",
+        "seam",
+        "chair",
+        "format",
+        "workflow"
+      ],
+      "unknown_fields": [
+        "target_texel_density",
+        "thin_face_quantization_choice"
+      ],
+      "existing_canonical_links": [
+        "dict:uv:frame",
+        "knowledge-uv"
+      ],
+      "related_candidates": []
+    },
+    {
+      "id": "R04-M11",
+      "title": "UV 패턴 위상과 의도적인 경계",
+      "requirement_ids": [
+        "R01-K12",
+        "R01-K16",
+        "R01-K17"
+      ],
+      "source_file": "results/F01/R04/material_texture_knowledge.json",
+      "source_blob": "a9a45b297333f4c75360b778df121dfc6dd94987",
+      "source_locator": "records[id=R04-M11]",
+      "approval": "PENDING_R08",
+      "direct_topics": [
+        "wood",
+        "uv",
+        "seam"
+      ],
+      "support_topics": [
+        "chair",
+        "table",
+        "state"
+      ],
+      "unknown_fields": [
+        "target_seam_threshold",
+        "target_world_uvlock_result"
+      ],
+      "existing_canonical_links": [],
+      "related_candidates": []
+    },
+    {
+      "id": "R04-M12",
+      "title": "영두께 기하·영면적 UV·투명 영역 구분",
+      "requirement_ids": [
+        "R01-K16",
+        "R01-K24"
+      ],
+      "source_file": "results/F01/R04/material_texture_knowledge.json",
+      "source_blob": "a9a45b297333f4c75360b778df121dfc6dd94987",
+      "source_locator": "records[id=R04-M12]",
+      "approval": "PENDING_R08",
+      "direct_topics": [
+        "glass",
+        "uv"
+      ],
+      "support_topics": [
+        "shape",
+        "complexity",
+        "format"
+      ],
+      "unknown_fields": [
+        "target_overlay_render_result"
+      ],
+      "existing_canonical_links": [],
+      "related_candidates": []
+    },
+    {
+      "id": "R04-M13",
+      "title": "발광·애니메이션·Tint와 상태 변화",
+      "requirement_ids": [
+        "R01-K24"
+      ],
+      "source_file": "results/F01/R04/material_texture_knowledge.json",
+      "source_blob": "a9a45b297333f4c75360b778df121dfc6dd94987",
+      "source_locator": "records[id=R04-M13]",
+      "approval": "PENDING_R08",
+      "direct_topics": [
+        "light"
+      ],
+      "support_topics": [
+        "appliance",
+        "decor",
+        "extras"
+      ],
+      "unknown_fields": [
+        "target_light_level",
+        "target_animation_timing",
+        "target_tint_provider"
+      ],
+      "existing_canonical_links": [],
+      "related_candidates": []
+    },
+    {
+      "id": "R05-G01",
+      "title": "부품 역할·보호 범위 및 의미 판정",
+      "requirement_ids": [
+        "R01-K02",
+        "R01-K06"
+      ],
+      "source_file": "results/F01/R05/geometry_part_knowledge.json",
+      "source_blob": "fae7f7fe24cacebb52e817e10a72e9afeefacee9",
+      "source_locator": "records[id=R05-G01]",
+      "approval": "PENDING_R08",
+      "direct_topics": [
+        "parts"
+      ],
+      "support_topics": [
+        "fabric",
+        "joint",
+        "identity",
+        "chair",
+        "workflow"
+      ],
+      "unknown_fields": [
+        "target_part_role",
+        "hidden_part_geometry",
+        "protected_part_set"
+      ],
+      "existing_canonical_links": [],
+      "related_candidates": []
+    },
+    {
+      "id": "R05-G02",
+      "title": "전체 외형과 상대 비율·플레이어 스케일",
+      "requirement_ids": [
+        "R01-K03",
+        "R01-K05"
+      ],
+      "source_file": "results/F01/R05/geometry_part_knowledge.json",
+      "source_blob": "fae7f7fe24cacebb52e817e10a72e9afeefacee9",
+      "source_locator": "records[id=R05-G02]",
+      "approval": "PENDING_R08",
+      "direct_topics": [
+        "scale"
+      ],
+      "support_topics": [
+        "anchor",
+        "identity",
+        "chair"
+      ],
+      "unknown_fields": [
+        "target_width",
+        "target_height",
+        "target_depth",
+        "target_seat_height",
+        "target_player_pose_anchor"
+      ],
+      "existing_canonical_links": [],
+      "related_candidates": []
+    },
+    {
+      "id": "R05-G03",
+      "title": "판재의 두께·설치 높이·지지 구조",
+      "requirement_ids": [
+        "R01-K04",
+        "R01-K06",
+        "R01-K09"
+      ],
+      "source_file": "results/F01/R05/geometry_part_knowledge.json",
+      "source_blob": "fae7f7fe24cacebb52e817e10a72e9afeefacee9",
+      "source_locator": "records[id=R05-G03]",
+      "approval": "PENDING_R08",
+      "direct_topics": [
+        "plate"
+      ],
+      "support_topics": [
+        "wood",
+        "scale",
+        "joint",
+        "table"
+      ],
+      "unknown_fields": [
+        "target_plate_thickness",
+        "target_plate_height",
+        "target_support_layout"
+      ],
+      "existing_canonical_links": [],
+      "related_candidates": []
+    },
+    {
+      "id": "R05-G04",
+      "title": "본체 대비 상단 띠·뚜껑·돌출부 비율",
+      "requirement_ids": [
+        "R01-K04",
+        "R01-K10"
+      ],
+      "source_file": "results/F01/R05/geometry_part_knowledge.json",
+      "source_blob": "fae7f7fe24cacebb52e817e10a72e9afeefacee9",
+      "source_locator": "records[id=R05-G04]",
+      "approval": "PENDING_R08",
+      "direct_topics": [
+        "appliance_parts"
+      ],
+      "support_topics": [
+        "metal",
+        "scale",
+        "appliance"
+      ],
+      "unknown_fields": [
+        "washer_target_upper_band_thickness",
+        "washer_target_lid_thickness",
+        "washer_target_panel_angle",
+        "target_protrusion_ratio"
+      ],
+      "existing_canonical_links": [],
+      "related_candidates": []
+    },
+    {
+      "id": "R05-G05",
+      "title": "설치 원점·피벗·점유·외형 분리",
+      "requirement_ids": [
+        "R01-K03",
+        "R01-K05",
+        "R01-K20"
+      ],
+      "source_file": "results/F01/R05/geometry_part_knowledge.json",
+      "source_blob": "fae7f7fe24cacebb52e817e10a72e9afeefacee9",
+      "source_locator": "records[id=R05-G05]",
+      "approval": "PENDING_R08",
+      "direct_topics": [
+        "scale",
+        "anchor"
+      ],
+      "support_topics": [
+        "assembly",
+        "identity",
+        "table",
+        "state",
+        "function"
+      ],
+      "unknown_fields": [
+        "target_anchor",
+        "target_pivot",
+        "target_front_vector",
+        "target_occupancy",
+        "target_collision_bounds"
+      ],
+      "existing_canonical_links": [],
+      "related_candidates": []
+    },
+    {
+      "id": "R05-G06",
+      "title": "직육면체·얇은 판·영두께 표면 구성",
+      "requirement_ids": [
+        "R01-K06",
+        "R01-K10"
+      ],
+      "source_file": "results/F01/R05/geometry_part_knowledge.json",
+      "source_blob": "fae7f7fe24cacebb52e817e10a72e9afeefacee9",
+      "source_locator": "records[id=R05-G06]",
+      "approval": "PENDING_R08",
+      "direct_topics": [
+        "shape"
+      ],
+      "support_topics": [
+        "glass",
+        "uv",
+        "geometry_texture",
+        "complexity",
+        "storage",
+        "decor",
+        "format"
+      ],
+      "unknown_fields": [
+        "target_plane_render_support",
+        "target_min_geometry_detail"
+      ],
+      "existing_canonical_links": [],
+      "related_candidates": []
+    },
+    {
+      "id": "R05-G07",
+      "title": "경사·곡면·둥근 모서리 선택",
+      "requirement_ids": [
+        "R01-K06",
+        "R01-K07"
+      ],
+      "source_file": "results/F01/R05/geometry_part_knowledge.json",
+      "source_blob": "fae7f7fe24cacebb52e817e10a72e9afeefacee9",
+      "source_locator": "records[id=R05-G07]",
+      "approval": "PENDING_R08",
+      "direct_topics": [
+        "shape"
+      ],
+      "support_topics": [
+        "fabric"
+      ],
+      "unknown_fields": [
+        "target_rotation_format_limit",
+        "target_curve_segments",
+        "target_slope_angle",
+        "target_corner_profile"
+      ],
+      "existing_canonical_links": [],
+      "related_candidates": []
+    },
+    {
+      "id": "R05-G08",
+      "title": "방석의 볼륨과 부드러운 윤곽",
+      "requirement_ids": [
+        "R01-K04",
+        "R01-K07",
+        "R01-K08"
+      ],
+      "source_file": "results/F01/R05/geometry_part_knowledge.json",
+      "source_blob": "fae7f7fe24cacebb52e817e10a72e9afeefacee9",
+      "source_locator": "records[id=R05-G08]",
+      "approval": "PENDING_R08",
+      "direct_topics": [
+        "fabric"
+      ],
+      "support_topics": [
+        "shape",
+        "joint",
+        "chair",
+        "sofa_bed"
+      ],
+      "unknown_fields": [
+        "cushion_target_total_height",
+        "cushion_target_center_edge_delta",
+        "cushion_target_layer_count",
+        "cushion_target_edge_profile"
+      ],
+      "existing_canonical_links": [],
+      "related_candidates": []
+    },
+    {
+      "id": "R05-G09",
+      "title": "접촉·지지·정렬·끼움과 의도적 틈",
+      "requirement_ids": [
+        "R01-K02",
+        "R01-K09"
+      ],
+      "source_file": "results/F01/R05/geometry_part_knowledge.json",
+      "source_blob": "fae7f7fe24cacebb52e817e10a72e9afeefacee9",
+      "source_locator": "records[id=R05-G09]",
+      "approval": "PENDING_R08",
+      "direct_topics": [
+        "joint"
+      ],
+      "support_topics": [
+        "seam",
+        "plate",
+        "chair",
+        "table",
+        "quality",
+        "workflow"
+      ],
+      "unknown_fields": [
+        "target_joint_gap",
+        "target_joint_tolerance",
+        "target_rotated_contact",
+        "target_joint_visual_acceptance"
+      ],
+      "existing_canonical_links": [],
+      "related_candidates": []
+    },
+    {
+      "id": "R05-G10",
+      "title": "실제 형상과 표면 표현의 분담",
+      "requirement_ids": [
+        "R01-K06",
+        "R01-K10"
+      ],
+      "source_file": "results/F01/R05/geometry_part_knowledge.json",
+      "source_blob": "fae7f7fe24cacebb52e817e10a72e9afeefacee9",
+      "source_locator": "records[id=R05-G10]",
+      "approval": "PENDING_R08",
+      "direct_topics": [
+        "geometry_texture"
+      ],
+      "support_topics": [
+        "appliance_parts",
+        "shape",
+        "storage",
+        "appliance"
+      ],
+      "unknown_fields": [
+        "target_required_depth",
+        "target_simplification_limit"
+      ],
+      "existing_canonical_links": [],
+      "related_candidates": []
+    },
+    {
+      "id": "R05-G11",
+      "title": "상태별 부품 조립과 연결형 가구",
+      "requirement_ids": [
+        "R01-K06",
+        "R01-K09",
+        "R01-K20"
+      ],
+      "source_file": "results/F01/R05/geometry_part_knowledge.json",
+      "source_blob": "fae7f7fe24cacebb52e817e10a72e9afeefacee9",
+      "source_locator": "records[id=R05-G11]",
+      "approval": "PENDING_R08",
+      "direct_topics": [
+        "assembly"
+      ],
+      "support_topics": [
+        "sofa_bed",
+        "state"
+      ],
+      "unknown_fields": [
+        "target_neighbor_connection_rule",
+        "target_corner_parts",
+        "target_connected_support"
+      ],
+      "existing_canonical_links": [],
+      "related_candidates": []
+    },
+    {
+      "id": "R05-G12",
+      "title": "다중 블록 가구와 표시·충돌 분리",
+      "requirement_ids": [
+        "R01-K03",
+        "R01-K05",
+        "R01-K20"
+      ],
+      "source_file": "results/F01/R05/geometry_part_knowledge.json",
+      "source_blob": "fae7f7fe24cacebb52e817e10a72e9afeefacee9",
+      "source_locator": "records[id=R05-G12]",
+      "approval": "PENDING_R08",
+      "direct_topics": [
+        "anchor",
+        "assembly"
+      ],
+      "support_topics": [
+        "sofa_bed",
+        "function"
+      ],
+      "unknown_fields": [
+        "target_multiblock_anchor",
+        "target_multiblock_occupancy",
+        "target_multiblock_runtime",
+        "target_placement_collision"
+      ],
+      "existing_canonical_links": [],
+      "related_candidates": []
+    },
+    {
+      "id": "R05-G13",
+      "title": "복잡도 절감과 가림·표시 보존",
+      "requirement_ids": [
+        "R01-K06",
+        "R01-K27"
+      ],
+      "source_file": "results/F01/R05/geometry_part_knowledge.json",
+      "source_blob": "fae7f7fe24cacebb52e817e10a72e9afeefacee9",
+      "source_locator": "records[id=R05-G13]",
+      "approval": "PENDING_R08",
+      "direct_topics": [
+        "complexity"
+      ],
+      "support_topics": [
+        "glass",
+        "storage",
+        "quality"
+      ],
+      "unknown_fields": [
+        "target_geometry_budget",
+        "target_repeat_placement_performance",
+        "target_occlusion_effect"
+      ],
+      "existing_canonical_links": [],
+      "related_candidates": []
+    },
+    {
+      "id": "R06-D01",
+      "title": "원본 식별과 방향·변형의 분리",
+      "requirement_ids": [
+        "R01-K01",
+        "R01-K18"
+      ],
+      "source_file": "results/F01/R06/design_identity_knowledge.json",
+      "source_blob": "e0e572f6b914983dbb51b1dcb8c22edfcafc00a0",
+      "source_locator": "records[id=R06-D01]",
+      "approval": "PENDING_R08",
+      "direct_topics": [
+        "identity"
+      ],
+      "support_topics": [
+        "parts",
+        "anchor",
+        "workflow"
+      ],
+      "unknown_fields": [
+        "target_pz_identity",
+        "target_front_vector",
+        "target_hidden_surfaces",
+        "target_variant_assembly"
+      ],
+      "existing_canonical_links": [],
+      "related_candidates": [
+        "R05-G01",
+        "R05-G05"
+      ]
+    },
+    {
+      "id": "R06-D02",
+      "title": "원본 정체성과 Minecraft 스타일의 독립 판단",
+      "requirement_ids": [
+        "R01-K18",
+        "R01-K25"
+      ],
+      "source_file": "results/F01/R06/design_identity_knowledge.json",
+      "source_blob": "e0e572f6b914983dbb51b1dcb8c22edfcafc00a0",
+      "source_locator": "records[id=R06-D02]",
+      "approval": "PENDING_R08",
+      "direct_topics": [
+        "identity"
+      ],
+      "support_topics": [
+        "parts",
+        "scale",
+        "quality",
+        "workflow"
+      ],
+      "unknown_fields": [
+        "target_identity_priority",
+        "target_allowed_simplification",
+        "target_style_acceptance"
+      ],
+      "existing_canonical_links": [],
+      "related_candidates": [
+        "R04-M02",
+        "R04-M04",
+        "R05-G07",
+        "R05-G10"
+      ]
+    },
+    {
+      "id": "R06-D03",
+      "title": "의자·스툴의 유형별 디자인",
+      "requirement_ids": [
+        "R01-K19",
+        "R01-K18"
+      ],
+      "source_file": "results/F01/R06/design_identity_knowledge.json",
+      "source_blob": "e0e572f6b914983dbb51b1dcb8c22edfcafc00a0",
+      "source_locator": "records[id=R06-D03]",
+      "approval": "PENDING_R08",
+      "direct_topics": [
+        "chair"
+      ],
+      "support_topics": [
+        "fabric",
+        "leather",
+        "parts"
+      ],
+      "unknown_fields": [
+        "chair_target_seat_height",
+        "chair_target_cushion_shape",
+        "chair_target_sit_pose"
+      ],
+      "existing_canonical_links": [],
+      "related_candidates": [
+        "R04-M01",
+        "R04-M07",
+        "R05-G02",
+        "R05-G08"
+      ]
+    },
+    {
+      "id": "R06-D04",
+      "title": "소형·대형 탁자의 유형별 디자인",
+      "requirement_ids": [
+        "R01-K19",
+        "R01-K18"
+      ],
+      "source_file": "results/F01/R06/design_identity_knowledge.json",
+      "source_blob": "e0e572f6b914983dbb51b1dcb8c22edfcafc00a0",
+      "source_locator": "records[id=R06-D04]",
+      "approval": "PENDING_R08",
+      "direct_topics": [
+        "table"
+      ],
+      "support_topics": [
+        "wood",
+        "plate"
+      ],
+      "unknown_fields": [
+        "table_target_top_thickness",
+        "table_target_support_layout"
+      ],
+      "existing_canonical_links": [],
+      "related_candidates": [
+        "R04-M04",
+        "R05-G03",
+        "R05-G09",
+        "R05-G11"
+      ]
+    },
+    {
+      "id": "R06-D05",
+      "title": "수납장·책장·선반의 유형별 디자인",
+      "requirement_ids": [
+        "R01-K19",
+        "R01-K23"
+      ],
+      "source_file": "results/F01/R06/design_identity_knowledge.json",
+      "source_blob": "e0e572f6b914983dbb51b1dcb8c22edfcafc00a0",
+      "source_locator": "records[id=R06-D05]",
+      "approval": "PENDING_R08",
+      "direct_topics": [
+        "storage"
+      ],
+      "support_topics": [
+        "geometry_texture",
+        "function"
+      ],
+      "unknown_fields": [
+        "storage_target_interior",
+        "storage_target_open_behavior",
+        "storage_target_capacity"
+      ],
+      "existing_canonical_links": [],
+      "related_candidates": [
+        "R05-G06",
+        "R05-G10",
+        "R05-G13"
+      ]
+    },
+    {
+      "id": "R06-D06",
+      "title": "소파·벤치 및 침대의 유형별 디자인",
+      "requirement_ids": [
+        "R01-K19",
+        "R01-K23",
+        "R01-K22"
+      ],
+      "source_file": "results/F01/R06/design_identity_knowledge.json",
+      "source_blob": "e0e572f6b914983dbb51b1dcb8c22edfcafc00a0",
+      "source_locator": "records[id=R06-D06]",
+      "approval": "PENDING_R08",
+      "direct_topics": [
+        "sofa_bed"
+      ],
+      "support_topics": [
+        "fabric",
+        "assembly",
+        "function"
+      ],
+      "unknown_fields": [
+        "sofa_target_connection",
+        "bed_target_assembly",
+        "target_sleep_behavior"
+      ],
+      "existing_canonical_links": [],
+      "related_candidates": [
+        "R05-G08",
+        "R05-G11",
+        "R05-G12"
+      ]
+    },
+    {
+      "id": "R06-D07",
+      "title": "주방 설비·가전의 유형별 디자인",
+      "requirement_ids": [
+        "R01-K19",
+        "R01-K18",
+        "R01-K22"
+      ],
+      "source_file": "results/F01/R06/design_identity_knowledge.json",
+      "source_blob": "e0e572f6b914983dbb51b1dcb8c22edfcafc00a0",
+      "source_locator": "records[id=R06-D07]",
+      "approval": "PENDING_R08",
+      "direct_topics": [
+        "appliance_parts",
+        "appliance"
+      ],
+      "support_topics": [
+        "metal",
+        "light"
+      ],
+      "unknown_fields": [
+        "appliance_target_top_band",
+        "appliance_target_panel_angle",
+        "appliance_target_finish",
+        "appliance_target_operation"
+      ],
+      "existing_canonical_links": [],
+      "related_candidates": [
+        "R04-M06",
+        "R04-M13",
+        "R05-G04",
+        "R05-G10"
+      ]
+    },
+    {
+      "id": "R06-D08",
+      "title": "조명·장식 및 기타 유형의 디자인",
+      "requirement_ids": [
+        "R01-K19",
+        "R01-K23",
+        "R01-K28"
+      ],
+      "source_file": "results/F01/R06/design_identity_knowledge.json",
+      "source_blob": "e0e572f6b914983dbb51b1dcb8c22edfcafc00a0",
+      "source_locator": "records[id=R06-D08]",
+      "approval": "PENDING_R08",
+      "direct_topics": [
+        "light",
+        "decor"
+      ],
+      "support_topics": [],
+      "unknown_fields": [
+        "lamp_target_light",
+        "decor_target_contents",
+        "unrepresented_type_guidance"
+      ],
+      "existing_canonical_links": [],
+      "related_candidates": [
+        "R04-M13",
+        "R05-G06"
+      ]
+    },
+    {
+      "id": "R06-D09",
+      "title": "목표 형식·참조·Blockbench 편집 가능성",
+      "requirement_ids": [
+        "R01-K21",
+        "R01-K25"
+      ],
+      "source_file": "results/F01/R06/design_identity_knowledge.json",
+      "source_blob": "e0e572f6b914983dbb51b1dcb8c22edfcafc00a0",
+      "source_locator": "records[id=R06-D09]",
+      "approval": "PENDING_R08",
+      "direct_topics": [
+        "format"
+      ],
+      "support_topics": [
+        "uv",
+        "extras",
+        "revision"
+      ],
+      "unknown_fields": [
+        "target_model_format",
+        "target_editor_compatibility",
+        "target_special_renderer"
+      ],
+      "existing_canonical_links": [],
+      "related_candidates": [
+        "R04-M10",
+        "R05-G06"
+      ]
+    },
+    {
+      "id": "R06-D10",
+      "title": "블록상태·회전·표시와 실제 배치",
+      "requirement_ids": [
+        "R01-K22",
+        "R01-K21"
+      ],
+      "source_file": "results/F01/R06/design_identity_knowledge.json",
+      "source_blob": "e0e572f6b914983dbb51b1dcb8c22edfcafc00a0",
+      "source_locator": "records[id=R06-D10]",
+      "approval": "PENDING_R08",
+      "direct_topics": [
+        "state"
+      ],
+      "support_topics": [
+        "uv",
+        "anchor",
+        "assembly"
+      ],
+      "unknown_fields": [
+        "target_blockstate_rules",
+        "target_rotation_mapping",
+        "target_world_uvlock",
+        "target_placement_result"
+      ],
+      "existing_canonical_links": [],
+      "related_candidates": [
+        "R04-M11",
+        "R05-G05",
+        "R05-G11"
+      ]
+    },
+    {
+      "id": "R06-D11",
+      "title": "렌더 외형·선택·충돌·가구 기능",
+      "requirement_ids": [
+        "R01-K23",
+        "R01-K22"
+      ],
+      "source_file": "results/F01/R06/design_identity_knowledge.json",
+      "source_blob": "e0e572f6b914983dbb51b1dcb8c22edfcafc00a0",
+      "source_locator": "records[id=R06-D11]",
+      "approval": "PENDING_R08",
+      "direct_topics": [
+        "function"
+      ],
+      "support_topics": [
+        "anchor",
+        "storage",
+        "sofa_bed",
+        "state",
+        "extras"
+      ],
+      "unknown_fields": [
+        "target_collision_shape",
+        "target_selection_shape",
+        "target_function_behavior"
+      ],
+      "existing_canonical_links": [],
+      "related_candidates": [
+        "R05-G02",
+        "R05-G05",
+        "R05-G12"
+      ]
+    },
+    {
+      "id": "R06-D12",
+      "title": "시각 품질 비교 및 수정 전후 판단",
+      "requirement_ids": [
+        "R01-K25",
+        "R01-K18"
+      ],
+      "source_file": "results/F01/R06/design_identity_knowledge.json",
+      "source_blob": "e0e572f6b914983dbb51b1dcb8c22edfcafc00a0",
+      "source_locator": "records[id=R06-D12]",
+      "approval": "PENDING_R08",
+      "direct_topics": [
+        "quality"
+      ],
+      "support_topics": [
+        "wood",
+        "parts",
+        "joint",
+        "complexity",
+        "identity",
+        "revision",
+        "workflow"
+      ],
+      "unknown_fields": [
+        "target_visual_acceptance",
+        "target_user_approval",
+        "target_independent_review"
+      ],
+      "existing_canonical_links": [],
+      "related_candidates": [
+        "R04-M04",
+        "R05-G09",
+        "R05-G13"
+      ]
+    },
+    {
+      "id": "R06-D13",
+      "title": "조건부 아이템·파티클·GUI 등 부가 기능",
+      "requirement_ids": [
+        "R01-K28",
+        "R01-K21",
+        "R01-K23"
+      ],
+      "source_file": "results/F01/R06/design_identity_knowledge.json",
+      "source_blob": "e0e572f6b914983dbb51b1dcb8c22edfcafc00a0",
+      "source_locator": "records[id=R06-D13]",
+      "approval": "PENDING_R08",
+      "direct_topics": [
+        "extras"
+      ],
+      "support_topics": [
+        "light",
+        "format",
+        "function"
+      ],
+      "unknown_fields": [
+        "target_item_display",
+        "target_particles",
+        "target_gui",
+        "target_recipe",
+        "target_sound"
+      ],
+      "existing_canonical_links": [],
+      "related_candidates": [
+        "R04-M13"
+      ]
+    },
+    {
+      "id": "R07-L01",
+      "title": "개정·승인·권리 범위 활용",
+      "requirement_ids": [
+        "R01-K26"
+      ],
+      "source_file": "results/F01/R07/knowledge_links.json",
+      "source_blob": null,
+      "source_locator": "procedures[id=R07-L01]",
+      "approval": "PENDING_R08",
+      "direct_topics": [
+        "revision"
+      ],
+      "support_topics": [
+        "retrieval"
+      ],
+      "unknown_fields": [
+        "future_revision_id",
+        "approved_candidate_scope",
+        "candidate_rights_disposition"
+      ],
+      "existing_canonical_links": [],
+      "related_candidates": []
+    },
+    {
+      "id": "R07-L02",
+      "title": "직접 주제 우선 검색과 근거 역추적",
+      "requirement_ids": [
+        "R01-K29"
+      ],
+      "source_file": "results/F01/R07/knowledge_links.json",
+      "source_blob": null,
+      "source_locator": "procedures[id=R07-L02]",
+      "approval": "PENDING_R08",
+      "direct_topics": [
+        "retrieval"
+      ],
+      "support_topics": [],
+      "unknown_fields": [
+        "post_import_search_precision",
+        "post_import_unknown_slot_query"
+      ],
+      "existing_canonical_links": [],
+      "related_candidates": []
+    },
+    {
+      "id": "R07-L03",
+      "title": "제작 순서와 부품 보호 계획",
+      "requirement_ids": [
+        "R01-K30"
+      ],
+      "source_file": "results/F01/R07/knowledge_links.json",
+      "source_blob": null,
+      "source_locator": "procedures[id=R07-L03]",
+      "approval": "PENDING_R08",
+      "direct_topics": [
+        "workflow"
+      ],
+      "support_topics": [],
+      "unknown_fields": [
+        "target_production_acceptance",
+        "target_workflow_effectiveness"
+      ],
+      "existing_canonical_links": [],
+      "related_candidates": []
+    }
+  ],
+  "topics": [
+    {
+      "id": "wood",
+      "title": "목재 결·판재·거칠기",
+      "aliases": [
+        "목재",
+        "나뭇결",
+        "wood grain",
+        "거친 판재",
+        "목재 질감",
+        "rough wood",
+        "판재 이음"
+      ],
+      "direct": [
+        "R04-M02",
+        "R04-M03",
+        "R04-M04",
+        "R04-M11"
+      ],
+      "support": [
+        "R04-M10",
+        "R05-G03",
+        "R06-D04",
+        "R06-D12"
+      ],
+      "canonical_pages": [
+        "dict:material:surface",
+        "dict:uv:frame"
+      ],
+      "limitation": "직접 주제 연결은 후보 지식의 충분성 증명이 아님."
+    },
+    {
+      "id": "fabric",
+      "title": "직물·방석·패딩",
+      "aliases": [
+        "직물",
+        "천",
+        "fabric",
+        "녹색 방석",
+        "쿠션",
+        "패딩",
+        "upholstery"
+      ],
+      "direct": [
+        "R04-M01",
+        "R04-M07",
+        "R05-G08"
+      ],
+      "support": [
+        "R05-G01",
+        "R05-G07",
+        "R06-D03",
+        "R06-D06"
+      ],
+      "canonical_pages": [
+        "dict:material:surface",
+        "dict:method:swap",
+        "catalog:mod:hc-chair"
+      ],
+      "limitation": "직접 주제 연결은 후보 지식의 충분성 증명이 아님."
+    },
+    {
+      "id": "metal",
+      "title": "금속·도장·플라스틱",
+      "aliases": [
+        "금속",
+        "metal",
+        "도장 금속",
+        "무광 도장 외장",
+        "enamel",
+        "painted metal",
+        "플라스틱",
+        "plastic"
+      ],
+      "direct": [
+        "R04-M05",
+        "R04-M06"
+      ],
+      "support": [
+        "R04-M08",
+        "R06-D07",
+        "R05-G04"
+      ],
+      "canonical_pages": [
+        "dict:material:surface"
+      ],
+      "limitation": "도장/플라스틱 직접 레시피 미확인."
+    },
+    {
+      "id": "leather",
+      "title": "가죽 표현",
+      "aliases": [
+        "가죽",
+        "leather"
+      ],
+      "direct": [
+        "R04-M07"
+      ],
+      "support": [
+        "R04-M01",
+        "R06-D03"
+      ],
+      "canonical_pages": [],
+      "limitation": "직접 가죽 레시피 미확인. M07의 빈칸 확인용."
+    },
+    {
+      "id": "color",
+      "title": "단색·색 변형·장식",
+      "aliases": [
+        "팔레트",
+        "색상",
+        "단색 표면",
+        "테라코타",
+        "콘크리트",
+        "surface color"
+      ],
+      "direct": [
+        "R04-M08"
+      ],
+      "support": [
+        "R04-M01",
+        "R04-M05",
+        "R04-M07"
+      ],
+      "canonical_pages": [
+        "dict:material:surface"
+      ],
+      "limitation": "직접 주제 연결은 후보 지식의 충분성 증명이 아님."
+    },
+    {
+      "id": "glass",
+      "title": "유리와 투명도",
+      "aliases": [
+        "유리",
+        "glass",
+        "부분 알파",
+        "투명도",
+        "alpha"
+      ],
+      "direct": [
+        "R04-M09",
+        "R04-M12"
+      ],
+      "support": [
+        "R05-G06",
+        "R05-G13"
+      ],
+      "canonical_pages": [
+        "dict:material:surface"
+      ],
+      "limitation": "직접 주제 연결은 후보 지식의 충분성 증명이 아님."
+    },
+    {
+      "id": "uv",
+      "title": "UV·텍셀 밀도",
+      "aliases": [
+        "UV",
+        "텍셀 밀도",
+        "texel density",
+        "UV 회전",
+        "1:1 density"
+      ],
+      "direct": [
+        "R04-M10",
+        "R04-M11",
+        "R04-M12"
+      ],
+      "support": [
+        "R04-M02",
+        "R05-G06",
+        "R06-D09",
+        "R06-D10"
+      ],
+      "canonical_pages": [
+        "dict:uv:frame"
+      ],
+      "limitation": "직접 주제 연결은 후보 지식의 충분성 증명이 아님."
+    },
+    {
+      "id": "seam",
+      "title": "무늬 연속성·이음",
+      "aliases": [
+        "UV 연속성",
+        "seam",
+        "결 연속성",
+        "패턴 위상",
+        "무늬 연결"
+      ],
+      "direct": [
+        "R04-M11",
+        "R04-M04"
+      ],
+      "support": [
+        "R04-M02",
+        "R04-M10",
+        "R05-G09"
+      ],
+      "canonical_pages": [
+        "dict:uv:frame"
+      ],
+      "limitation": "직접 주제 연결은 후보 지식의 충분성 증명이 아님."
+    },
+    {
+      "id": "light",
+      "title": "발광·수면·Tint",
+      "aliases": [
+        "발광",
+        "램프",
+        "수면",
+        "Tint",
+        "animation",
+        "애니메이션"
+      ],
+      "direct": [
+        "R04-M13",
+        "R06-D08"
+      ],
+      "support": [
+        "R06-D07",
+        "R06-D13"
+      ],
+      "canonical_pages": [],
+      "limitation": "직접 주제 연결은 후보 지식의 충분성 증명이 아님."
+    },
+    {
+      "id": "parts",
+      "title": "부품 역할·보호",
+      "aliases": [
+        "부품 보호",
+        "목재 좌판",
+        "패딩 등받이",
+        "protected parts",
+        "재질 보호",
+        "부품 역할"
+      ],
+      "direct": [
+        "R05-G01",
+        "R04-M01"
+      ],
+      "support": [
+        "R06-D01",
+        "R06-D02",
+        "R06-D03",
+        "R06-D12"
+      ],
+      "canonical_pages": [
+        "dict:part:structure",
+        "dict:method:swap"
+      ],
+      "limitation": "직접 주제 연결은 후보 지식의 충분성 증명이 아님."
+    },
+    {
+      "id": "scale",
+      "title": "외형·상대 크기",
+      "aliases": [
+        "크기",
+        "플레이어 스케일",
+        "비율",
+        "bounds",
+        "외형"
+      ],
+      "direct": [
+        "R05-G02",
+        "R05-G05"
+      ],
+      "support": [
+        "R05-G03",
+        "R05-G04",
+        "R06-D02"
+      ],
+      "canonical_pages": [
+        "dict:style:transfer"
+      ],
+      "limitation": "직접 주제 연결은 후보 지식의 충분성 증명이 아님."
+    },
+    {
+      "id": "plate",
+      "title": "판재 두께·상판·지지대",
+      "aliases": [
+        "상판 두께",
+        "판재 두께",
+        "plate",
+        "tabletop",
+        "지지대"
+      ],
+      "direct": [
+        "R05-G03"
+      ],
+      "support": [
+        "R05-G09",
+        "R04-M04",
+        "R06-D04"
+      ],
+      "canonical_pages": [
+        "dict:method:plate",
+        "pilot:vanilla:v02",
+        "catalog:mod:s12",
+        "catalog:mod:s13"
+      ],
+      "limitation": "직접 주제 연결은 후보 지식의 충분성 증명이 아님."
+    },
+    {
+      "id": "appliance_parts",
+      "title": "가전 부품 비율",
+      "aliases": [
+        "세탁기 덮개",
+        "상단 띠",
+        "조작판",
+        "뚜껑 두께",
+        "washing machine lid"
+      ],
+      "direct": [
+        "R05-G04",
+        "R06-D07"
+      ],
+      "support": [
+        "R04-M06",
+        "R04-M05",
+        "R05-G10"
+      ],
+      "canonical_pages": [],
+      "limitation": "직접 주제 연결은 후보 지식의 충분성 증명이 아님."
+    },
+    {
+      "id": "anchor",
+      "title": "설치 기준점·피벗",
+      "aliases": [
+        "anchor",
+        "앵커",
+        "설치 기준점",
+        "피벗",
+        "pivot",
+        "2칸 책상",
+        "점유"
+      ],
+      "direct": [
+        "R05-G05",
+        "R05-G12"
+      ],
+      "support": [
+        "R05-G02",
+        "R06-D01",
+        "R06-D10",
+        "R06-D11"
+      ],
+      "canonical_pages": [
+        "pilot:method:offset",
+        "dict:style:transfer"
+      ],
+      "limitation": "직접 주제 연결은 후보 지식의 충분성 증명이 아님."
+    },
+    {
+      "id": "shape",
+      "title": "형상·평면·분할",
+      "aliases": [
+        "직육면체",
+        "영두께",
+        "얇은 판",
+        "곡면",
+        "경사",
+        "둥근 모서리",
+        "분절"
+      ],
+      "direct": [
+        "R05-G06",
+        "R05-G07"
+      ],
+      "support": [
+        "R05-G08",
+        "R04-M12",
+        "R05-G10"
+      ],
+      "canonical_pages": [
+        "dict:part:structure"
+      ],
+      "limitation": "직접 주제 연결은 후보 지식의 충분성 증명이 아님."
+    },
+    {
+      "id": "joint",
+      "title": "접합·끼움·틈",
+      "aliases": [
+        "접합",
+        "끼움",
+        "접촉",
+        "의도적 틈",
+        "joint",
+        "support"
+      ],
+      "direct": [
+        "R05-G09"
+      ],
+      "support": [
+        "R05-G01",
+        "R05-G03",
+        "R05-G08",
+        "R06-D12"
+      ],
+      "canonical_pages": [
+        "dict:part:structure"
+      ],
+      "limitation": "직접 주제 연결은 후보 지식의 충분성 증명이 아님."
+    },
+    {
+      "id": "geometry_texture",
+      "title": "형상과 텍스처 역할",
+      "aliases": [
+        "형상 텍스처 분담",
+        "돌출 손잡이",
+        "서랍 앞면",
+        "선반 깊이",
+        "geometry vs texture"
+      ],
+      "direct": [
+        "R05-G10"
+      ],
+      "support": [
+        "R05-G06",
+        "R06-D05",
+        "R04-M06"
+      ],
+      "canonical_pages": [
+        "dict:part:structure"
+      ],
+      "limitation": "직접 주제 연결은 후보 지식의 충분성 증명이 아님."
+    },
+    {
+      "id": "assembly",
+      "title": "다중 칸·연결 가구",
+      "aliases": [
+        "다중 블록",
+        "다칸",
+        "multipart",
+        "코너 소파",
+        "연결형",
+        "침대 조립"
+      ],
+      "direct": [
+        "R05-G11",
+        "R05-G12"
+      ],
+      "support": [
+        "R05-G05",
+        "R06-D06",
+        "R06-D10"
+      ],
+      "canonical_pages": [],
+      "limitation": "직접 주제 연결은 후보 지식의 충분성 증명이 아님."
+    },
+    {
+      "id": "complexity",
+      "title": "복잡도·가림",
+      "aliases": [
+        "복잡도",
+        "성능",
+        "cullface",
+        "가림",
+        "요소 수",
+        "FPS"
+      ],
+      "direct": [
+        "R05-G13"
+      ],
+      "support": [
+        "R05-G06",
+        "R04-M12",
+        "R06-D12"
+      ],
+      "canonical_pages": [
+        "dict:qa:failure"
+      ],
+      "limitation": "직접 주제 연결은 후보 지식의 충분성 증명이 아님."
+    },
+    {
+      "id": "identity",
+      "title": "원본 식별·스타일",
+      "aliases": [
+        "원본 정체성",
+        "Minecraft 스타일",
+        "정면",
+        "타일 ID",
+        "실루엣",
+        "identity"
+      ],
+      "direct": [
+        "R06-D01",
+        "R06-D02"
+      ],
+      "support": [
+        "R05-G01",
+        "R05-G02",
+        "R05-G05",
+        "R06-D12"
+      ],
+      "canonical_pages": [
+        "dict:style:transfer"
+      ],
+      "limitation": "직접 주제 연결은 후보 지식의 충분성 증명이 아님."
+    },
+    {
+      "id": "chair",
+      "title": "의자·스툴",
+      "aliases": [
+        "의자",
+        "chair",
+        "stool",
+        "스툴",
+        "Green Dinner Chair",
+        "녹색 방석 의자"
+      ],
+      "direct": [
+        "R06-D03"
+      ],
+      "support": [
+        "R05-G01",
+        "R05-G02",
+        "R05-G08",
+        "R05-G09",
+        "R04-M01",
+        "R04-M07",
+        "R04-M10",
+        "R04-M11"
+      ],
+      "canonical_pages": [
+        "dict:type:chairs",
+        "pilot:mod:af-chair",
+        "catalog:mod:hc-chair"
+      ],
+      "limitation": "직접 주제 연결은 후보 지식의 충분성 증명이 아님."
+    },
+    {
+      "id": "table",
+      "title": "탁자·책상",
+      "aliases": [
+        "탁자",
+        "테이블",
+        "책상",
+        "table",
+        "desk",
+        "Medium Table",
+        "중형 목재 탁자"
+      ],
+      "direct": [
+        "R06-D04"
+      ],
+      "support": [
+        "R05-G03",
+        "R05-G05",
+        "R05-G09",
+        "R04-M02",
+        "R04-M03",
+        "R04-M04",
+        "R04-M11"
+      ],
+      "canonical_pages": [
+        "dict:type:tables",
+        "catalog:mod:s12",
+        "catalog:mod:s13"
+      ],
+      "limitation": "직접 주제 연결은 후보 지식의 충분성 증명이 아님."
+    },
+    {
+      "id": "storage",
+      "title": "수납장·책장·선반",
+      "aliases": [
+        "수납장",
+        "서랍",
+        "책장",
+        "선반",
+        "cabinet",
+        "drawer",
+        "bookshelf"
+      ],
+      "direct": [
+        "R06-D05"
+      ],
+      "support": [
+        "R05-G10",
+        "R05-G06",
+        "R05-G13",
+        "R06-D11"
+      ],
+      "canonical_pages": [],
+      "limitation": "직접 주제 연결은 후보 지식의 충분성 증명이 아님."
+    },
+    {
+      "id": "sofa_bed",
+      "title": "소파·벤치·침대",
+      "aliases": [
+        "소파",
+        "벤치",
+        "침대",
+        "sofa",
+        "bench",
+        "bed"
+      ],
+      "direct": [
+        "R06-D06"
+      ],
+      "support": [
+        "R05-G08",
+        "R05-G11",
+        "R05-G12",
+        "R06-D11"
+      ],
+      "canonical_pages": [],
+      "limitation": "직접 주제 연결은 후보 지식의 충분성 증명이 아님."
+    },
+    {
+      "id": "appliance",
+      "title": "주방·가전",
+      "aliases": [
+        "가전",
+        "세탁기",
+        "Washing Machine",
+        "오븐",
+        "oven",
+        "싱크대",
+        "주방 설비"
+      ],
+      "direct": [
+        "R06-D07"
+      ],
+      "support": [
+        "R05-G04",
+        "R05-G10",
+        "R04-M05",
+        "R04-M06",
+        "R04-M08",
+        "R04-M13"
+      ],
+      "canonical_pages": [],
+      "limitation": "직접 주제 연결은 후보 지식의 충분성 증명이 아님."
+    },
+    {
+      "id": "decor",
+      "title": "조명·장식",
+      "aliases": [
+        "조명",
+        "장식",
+        "화분",
+        "lamp",
+        "decoration"
+      ],
+      "direct": [
+        "R06-D08"
+      ],
+      "support": [
+        "R04-M09",
+        "R04-M13",
+        "R05-G06"
+      ],
+      "canonical_pages": [],
+      "limitation": "직접 주제 연결은 후보 지식의 충분성 증명이 아님."
+    },
+    {
+      "id": "format",
+      "title": "형식·편집·출력",
+      "aliases": [
+        "Blockbench",
+        "bbmodel",
+        "Java Block/Item",
+        "모델 형식",
+        "내보내기",
+        "편집"
+      ],
+      "direct": [
+        "R06-D09"
+      ],
+      "support": [
+        "R04-M10",
+        "R04-M12",
+        "R05-G06",
+        "R06-D13"
+      ],
+      "canonical_pages": [],
+      "limitation": "직접 주제 연결은 후보 지식의 충분성 증명이 아님."
+    },
+    {
+      "id": "state",
+      "title": "블록상태·회전",
+      "aliases": [
+        "blockstate",
+        "블록상태",
+        "facing",
+        "uvlock",
+        "회전",
+        "배치"
+      ],
+      "direct": [
+        "R06-D10"
+      ],
+      "support": [
+        "R05-G05",
+        "R05-G11",
+        "R04-M11",
+        "R06-D11"
+      ],
+      "canonical_pages": [
+        "pilot:method:offset"
+      ],
+      "limitation": "직접 주제 연결은 후보 지식의 충분성 증명이 아님."
+    },
+    {
+      "id": "function",
+      "title": "충돌·실제 기능",
+      "aliases": [
+        "collision",
+        "충돌",
+        "선택 상자",
+        "착석",
+        "수납 기능",
+        "게임 기능"
+      ],
+      "direct": [
+        "R06-D11"
+      ],
+      "support": [
+        "R05-G05",
+        "R05-G12",
+        "R06-D05",
+        "R06-D06",
+        "R06-D13"
+      ],
+      "canonical_pages": [],
+      "limitation": "직접 주제 연결은 후보 지식의 충분성 증명이 아님."
+    },
+    {
+      "id": "quality",
+      "title": "품질·실패·수정",
+      "aliases": [
+        "품질",
+        "시각 검수",
+        "실패 사례",
+        "수정 전후",
+        "quality",
+        "비교 카메라"
+      ],
+      "direct": [
+        "R06-D12"
+      ],
+      "support": [
+        "R06-D02",
+        "R05-G09",
+        "R05-G13",
+        "R04-M04"
+      ],
+      "canonical_pages": [
+        "dict:qa:failure"
+      ],
+      "limitation": "직접 주제 연결은 후보 지식의 충분성 증명이 아님."
+    },
+    {
+      "id": "extras",
+      "title": "아이템·부가 기능",
+      "aliases": [
+        "아이템",
+        "파티클",
+        "GUI",
+        "레시피",
+        "사운드",
+        "particle"
+      ],
+      "direct": [
+        "R06-D13"
+      ],
+      "support": [
+        "R06-D09",
+        "R06-D11",
+        "R04-M13"
+      ],
+      "canonical_pages": [],
+      "limitation": "직접 주제 연결은 후보 지식의 충분성 증명이 아님."
+    },
+    {
+      "id": "revision",
+      "title": "개정·승인",
+      "aliases": [
+        "개정",
+        "revision",
+        "승인",
+        "사용자 승인",
+        "권리"
+      ],
+      "direct": [
+        "R07-L01"
+      ],
+      "support": [
+        "R06-D12",
+        "R06-D09"
+      ],
+      "canonical_pages": [
+        "dict:qa:failure"
+      ],
+      "limitation": "직접 주제 연결은 후보 지식의 충분성 증명이 아님."
+    },
+    {
+      "id": "retrieval",
+      "title": "검색·출처·미확인",
+      "aliases": [
+        "검색",
+        "색인",
+        "출처",
+        "UNKNOWN",
+        "빈칸",
+        "search"
+      ],
+      "direct": [
+        "R07-L02"
+      ],
+      "support": [
+        "R07-L01"
+      ],
+      "canonical_pages": [],
+      "limitation": "직접 주제 연결은 후보 지식의 충분성 증명이 아님."
+    },
+    {
+      "id": "workflow",
+      "title": "제작 순서·보호 계획",
+      "aliases": [
+        "제작 순서",
+        "제작 계획",
+        "workflow",
+        "보호 계획"
+      ],
+      "direct": [
+        "R07-L03"
+      ],
+      "support": [
+        "R06-D01",
+        "R06-D02",
+        "R05-G01",
+        "R04-M01",
+        "R05-G09",
+        "R04-M10",
+        "R06-D12"
+      ],
+      "canonical_pages": [],
+      "limitation": "직접 주제 연결은 후보 지식의 충분성 증명이 아님."
+    }
+  ],
+  "links": [
+    {
+      "from": "wood",
+      "to": "R04-M02",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "wood",
+      "to": "R04-M03",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "wood",
+      "to": "R04-M04",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "wood",
+      "to": "R04-M11",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "wood",
+      "to": "R04-M10",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "wood",
+      "to": "R05-G03",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "wood",
+      "to": "R06-D04",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "wood",
+      "to": "R06-D12",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "wood",
+      "to": "dict:material:surface",
+      "relation": "APPROVED_PAGE_REFERENCE"
+    },
+    {
+      "from": "wood",
+      "to": "dict:uv:frame",
+      "relation": "APPROVED_PAGE_REFERENCE"
+    },
+    {
+      "from": "fabric",
+      "to": "R04-M01",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "fabric",
+      "to": "R04-M07",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "fabric",
+      "to": "R05-G08",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "fabric",
+      "to": "R05-G01",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "fabric",
+      "to": "R05-G07",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "fabric",
+      "to": "R06-D03",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "fabric",
+      "to": "R06-D06",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "fabric",
+      "to": "dict:material:surface",
+      "relation": "APPROVED_PAGE_REFERENCE"
+    },
+    {
+      "from": "fabric",
+      "to": "dict:method:swap",
+      "relation": "APPROVED_PAGE_REFERENCE"
+    },
+    {
+      "from": "fabric",
+      "to": "catalog:mod:hc-chair",
+      "relation": "APPROVED_PAGE_REFERENCE"
+    },
+    {
+      "from": "metal",
+      "to": "R04-M05",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "metal",
+      "to": "R04-M06",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "metal",
+      "to": "R04-M08",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "metal",
+      "to": "R06-D07",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "metal",
+      "to": "R05-G04",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "metal",
+      "to": "dict:material:surface",
+      "relation": "APPROVED_PAGE_REFERENCE"
+    },
+    {
+      "from": "leather",
+      "to": "R04-M07",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "leather",
+      "to": "R04-M01",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "leather",
+      "to": "R06-D03",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "color",
+      "to": "R04-M08",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "color",
+      "to": "R04-M01",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "color",
+      "to": "R04-M05",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "color",
+      "to": "R04-M07",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "color",
+      "to": "dict:material:surface",
+      "relation": "APPROVED_PAGE_REFERENCE"
+    },
+    {
+      "from": "glass",
+      "to": "R04-M09",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "glass",
+      "to": "R04-M12",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "glass",
+      "to": "R05-G06",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "glass",
+      "to": "R05-G13",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "glass",
+      "to": "dict:material:surface",
+      "relation": "APPROVED_PAGE_REFERENCE"
+    },
+    {
+      "from": "uv",
+      "to": "R04-M10",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "uv",
+      "to": "R04-M11",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "uv",
+      "to": "R04-M12",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "uv",
+      "to": "R04-M02",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "uv",
+      "to": "R05-G06",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "uv",
+      "to": "R06-D09",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "uv",
+      "to": "R06-D10",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "uv",
+      "to": "dict:uv:frame",
+      "relation": "APPROVED_PAGE_REFERENCE"
+    },
+    {
+      "from": "seam",
+      "to": "R04-M11",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "seam",
+      "to": "R04-M04",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "seam",
+      "to": "R04-M02",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "seam",
+      "to": "R04-M10",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "seam",
+      "to": "R05-G09",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "seam",
+      "to": "dict:uv:frame",
+      "relation": "APPROVED_PAGE_REFERENCE"
+    },
+    {
+      "from": "light",
+      "to": "R04-M13",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "light",
+      "to": "R06-D08",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "light",
+      "to": "R06-D07",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "light",
+      "to": "R06-D13",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "parts",
+      "to": "R05-G01",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "parts",
+      "to": "R04-M01",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "parts",
+      "to": "R06-D01",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "parts",
+      "to": "R06-D02",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "parts",
+      "to": "R06-D03",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "parts",
+      "to": "R06-D12",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "parts",
+      "to": "dict:part:structure",
+      "relation": "APPROVED_PAGE_REFERENCE"
+    },
+    {
+      "from": "parts",
+      "to": "dict:method:swap",
+      "relation": "APPROVED_PAGE_REFERENCE"
+    },
+    {
+      "from": "scale",
+      "to": "R05-G02",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "scale",
+      "to": "R05-G05",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "scale",
+      "to": "R05-G03",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "scale",
+      "to": "R05-G04",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "scale",
+      "to": "R06-D02",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "scale",
+      "to": "dict:style:transfer",
+      "relation": "APPROVED_PAGE_REFERENCE"
+    },
+    {
+      "from": "plate",
+      "to": "R05-G03",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "plate",
+      "to": "R05-G09",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "plate",
+      "to": "R04-M04",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "plate",
+      "to": "R06-D04",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "plate",
+      "to": "dict:method:plate",
+      "relation": "APPROVED_PAGE_REFERENCE"
+    },
+    {
+      "from": "plate",
+      "to": "pilot:vanilla:v02",
+      "relation": "APPROVED_PAGE_REFERENCE"
+    },
+    {
+      "from": "plate",
+      "to": "catalog:mod:s12",
+      "relation": "APPROVED_PAGE_REFERENCE"
+    },
+    {
+      "from": "plate",
+      "to": "catalog:mod:s13",
+      "relation": "APPROVED_PAGE_REFERENCE"
+    },
+    {
+      "from": "appliance_parts",
+      "to": "R05-G04",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "appliance_parts",
+      "to": "R06-D07",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "appliance_parts",
+      "to": "R04-M06",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "appliance_parts",
+      "to": "R04-M05",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "appliance_parts",
+      "to": "R05-G10",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "anchor",
+      "to": "R05-G05",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "anchor",
+      "to": "R05-G12",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "anchor",
+      "to": "R05-G02",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "anchor",
+      "to": "R06-D01",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "anchor",
+      "to": "R06-D10",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "anchor",
+      "to": "R06-D11",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "anchor",
+      "to": "pilot:method:offset",
+      "relation": "APPROVED_PAGE_REFERENCE"
+    },
+    {
+      "from": "anchor",
+      "to": "dict:style:transfer",
+      "relation": "APPROVED_PAGE_REFERENCE"
+    },
+    {
+      "from": "shape",
+      "to": "R05-G06",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "shape",
+      "to": "R05-G07",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "shape",
+      "to": "R05-G08",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "shape",
+      "to": "R04-M12",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "shape",
+      "to": "R05-G10",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "shape",
+      "to": "dict:part:structure",
+      "relation": "APPROVED_PAGE_REFERENCE"
+    },
+    {
+      "from": "joint",
+      "to": "R05-G09",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "joint",
+      "to": "R05-G01",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "joint",
+      "to": "R05-G03",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "joint",
+      "to": "R05-G08",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "joint",
+      "to": "R06-D12",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "joint",
+      "to": "dict:part:structure",
+      "relation": "APPROVED_PAGE_REFERENCE"
+    },
+    {
+      "from": "geometry_texture",
+      "to": "R05-G10",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "geometry_texture",
+      "to": "R05-G06",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "geometry_texture",
+      "to": "R06-D05",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "geometry_texture",
+      "to": "R04-M06",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "geometry_texture",
+      "to": "dict:part:structure",
+      "relation": "APPROVED_PAGE_REFERENCE"
+    },
+    {
+      "from": "assembly",
+      "to": "R05-G11",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "assembly",
+      "to": "R05-G12",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "assembly",
+      "to": "R05-G05",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "assembly",
+      "to": "R06-D06",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "assembly",
+      "to": "R06-D10",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "complexity",
+      "to": "R05-G13",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "complexity",
+      "to": "R05-G06",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "complexity",
+      "to": "R04-M12",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "complexity",
+      "to": "R06-D12",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "complexity",
+      "to": "dict:qa:failure",
+      "relation": "APPROVED_PAGE_REFERENCE"
+    },
+    {
+      "from": "identity",
+      "to": "R06-D01",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "identity",
+      "to": "R06-D02",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "identity",
+      "to": "R05-G01",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "identity",
+      "to": "R05-G02",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "identity",
+      "to": "R05-G05",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "identity",
+      "to": "R06-D12",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "identity",
+      "to": "dict:style:transfer",
+      "relation": "APPROVED_PAGE_REFERENCE"
+    },
+    {
+      "from": "chair",
+      "to": "R06-D03",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "chair",
+      "to": "R05-G01",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "chair",
+      "to": "R05-G02",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "chair",
+      "to": "R05-G08",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "chair",
+      "to": "R05-G09",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "chair",
+      "to": "R04-M01",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "chair",
+      "to": "R04-M07",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "chair",
+      "to": "R04-M10",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "chair",
+      "to": "R04-M11",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "chair",
+      "to": "dict:type:chairs",
+      "relation": "APPROVED_PAGE_REFERENCE"
+    },
+    {
+      "from": "chair",
+      "to": "pilot:mod:af-chair",
+      "relation": "APPROVED_PAGE_REFERENCE"
+    },
+    {
+      "from": "chair",
+      "to": "catalog:mod:hc-chair",
+      "relation": "APPROVED_PAGE_REFERENCE"
+    },
+    {
+      "from": "table",
+      "to": "R06-D04",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "table",
+      "to": "R05-G03",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "table",
+      "to": "R05-G05",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "table",
+      "to": "R05-G09",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "table",
+      "to": "R04-M02",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "table",
+      "to": "R04-M03",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "table",
+      "to": "R04-M04",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "table",
+      "to": "R04-M11",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "table",
+      "to": "dict:type:tables",
+      "relation": "APPROVED_PAGE_REFERENCE"
+    },
+    {
+      "from": "table",
+      "to": "catalog:mod:s12",
+      "relation": "APPROVED_PAGE_REFERENCE"
+    },
+    {
+      "from": "table",
+      "to": "catalog:mod:s13",
+      "relation": "APPROVED_PAGE_REFERENCE"
+    },
+    {
+      "from": "storage",
+      "to": "R06-D05",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "storage",
+      "to": "R05-G10",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "storage",
+      "to": "R05-G06",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "storage",
+      "to": "R05-G13",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "storage",
+      "to": "R06-D11",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "sofa_bed",
+      "to": "R06-D06",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "sofa_bed",
+      "to": "R05-G08",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "sofa_bed",
+      "to": "R05-G11",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "sofa_bed",
+      "to": "R05-G12",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "sofa_bed",
+      "to": "R06-D11",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "appliance",
+      "to": "R06-D07",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "appliance",
+      "to": "R05-G04",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "appliance",
+      "to": "R05-G10",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "appliance",
+      "to": "R04-M05",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "appliance",
+      "to": "R04-M06",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "appliance",
+      "to": "R04-M08",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "appliance",
+      "to": "R04-M13",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "decor",
+      "to": "R06-D08",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "decor",
+      "to": "R04-M09",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "decor",
+      "to": "R04-M13",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "decor",
+      "to": "R05-G06",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "format",
+      "to": "R06-D09",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "format",
+      "to": "R04-M10",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "format",
+      "to": "R04-M12",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "format",
+      "to": "R05-G06",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "format",
+      "to": "R06-D13",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "state",
+      "to": "R06-D10",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "state",
+      "to": "R05-G05",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "state",
+      "to": "R05-G11",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "state",
+      "to": "R04-M11",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "state",
+      "to": "R06-D11",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "state",
+      "to": "pilot:method:offset",
+      "relation": "APPROVED_PAGE_REFERENCE"
+    },
+    {
+      "from": "function",
+      "to": "R06-D11",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "function",
+      "to": "R05-G05",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "function",
+      "to": "R05-G12",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "function",
+      "to": "R06-D05",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "function",
+      "to": "R06-D06",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "function",
+      "to": "R06-D13",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "quality",
+      "to": "R06-D12",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "quality",
+      "to": "R06-D02",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "quality",
+      "to": "R05-G09",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "quality",
+      "to": "R05-G13",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "quality",
+      "to": "R04-M04",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "quality",
+      "to": "dict:qa:failure",
+      "relation": "APPROVED_PAGE_REFERENCE"
+    },
+    {
+      "from": "extras",
+      "to": "R06-D13",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "extras",
+      "to": "R06-D09",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "extras",
+      "to": "R06-D11",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "extras",
+      "to": "R04-M13",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "revision",
+      "to": "R07-L01",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "revision",
+      "to": "R06-D12",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "revision",
+      "to": "R06-D09",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "revision",
+      "to": "dict:qa:failure",
+      "relation": "APPROVED_PAGE_REFERENCE"
+    },
+    {
+      "from": "retrieval",
+      "to": "R07-L02",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "retrieval",
+      "to": "R07-L01",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "workflow",
+      "to": "R07-L03",
+      "relation": "DIRECT_SUBJECT"
+    },
+    {
+      "from": "workflow",
+      "to": "R06-D01",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "workflow",
+      "to": "R06-D02",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "workflow",
+      "to": "R05-G01",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "workflow",
+      "to": "R04-M01",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "workflow",
+      "to": "R05-G09",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "workflow",
+      "to": "R04-M10",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "workflow",
+      "to": "R06-D12",
+      "relation": "SUPPORTING_KNOWLEDGE"
+    },
+    {
+      "from": "R06-D01",
+      "to": "R05-G01",
+      "relation": "EXISTING_RELATED_CANDIDATE"
+    },
+    {
+      "from": "R06-D01",
+      "to": "R05-G05",
+      "relation": "EXISTING_RELATED_CANDIDATE"
+    },
+    {
+      "from": "R06-D02",
+      "to": "R04-M02",
+      "relation": "EXISTING_RELATED_CANDIDATE"
+    },
+    {
+      "from": "R06-D02",
+      "to": "R04-M04",
+      "relation": "EXISTING_RELATED_CANDIDATE"
+    },
+    {
+      "from": "R06-D02",
+      "to": "R05-G07",
+      "relation": "EXISTING_RELATED_CANDIDATE"
+    },
+    {
+      "from": "R06-D02",
+      "to": "R05-G10",
+      "relation": "EXISTING_RELATED_CANDIDATE"
+    },
+    {
+      "from": "R06-D03",
+      "to": "R04-M01",
+      "relation": "EXISTING_RELATED_CANDIDATE"
+    },
+    {
+      "from": "R06-D03",
+      "to": "R04-M07",
+      "relation": "EXISTING_RELATED_CANDIDATE"
+    },
+    {
+      "from": "R06-D03",
+      "to": "R05-G02",
+      "relation": "EXISTING_RELATED_CANDIDATE"
+    },
+    {
+      "from": "R06-D03",
+      "to": "R05-G08",
+      "relation": "EXISTING_RELATED_CANDIDATE"
+    },
+    {
+      "from": "R06-D04",
+      "to": "R04-M04",
+      "relation": "EXISTING_RELATED_CANDIDATE"
+    },
+    {
+      "from": "R06-D04",
+      "to": "R05-G03",
+      "relation": "EXISTING_RELATED_CANDIDATE"
+    },
+    {
+      "from": "R06-D04",
+      "to": "R05-G09",
+      "relation": "EXISTING_RELATED_CANDIDATE"
+    },
+    {
+      "from": "R06-D04",
+      "to": "R05-G11",
+      "relation": "EXISTING_RELATED_CANDIDATE"
+    },
+    {
+      "from": "R06-D05",
+      "to": "R05-G06",
+      "relation": "EXISTING_RELATED_CANDIDATE"
+    },
+    {
+      "from": "R06-D05",
+      "to": "R05-G10",
+      "relation": "EXISTING_RELATED_CANDIDATE"
+    },
+    {
+      "from": "R06-D05",
+      "to": "R05-G13",
+      "relation": "EXISTING_RELATED_CANDIDATE"
+    },
+    {
+      "from": "R06-D06",
+      "to": "R05-G08",
+      "relation": "EXISTING_RELATED_CANDIDATE"
+    },
+    {
+      "from": "R06-D06",
+      "to": "R05-G11",
+      "relation": "EXISTING_RELATED_CANDIDATE"
+    },
+    {
+      "from": "R06-D06",
+      "to": "R05-G12",
+      "relation": "EXISTING_RELATED_CANDIDATE"
+    },
+    {
+      "from": "R06-D07",
+      "to": "R04-M06",
+      "relation": "EXISTING_RELATED_CANDIDATE"
+    },
+    {
+      "from": "R06-D07",
+      "to": "R04-M13",
+      "relation": "EXISTING_RELATED_CANDIDATE"
+    },
+    {
+      "from": "R06-D07",
+      "to": "R05-G04",
+      "relation": "EXISTING_RELATED_CANDIDATE"
+    },
+    {
+      "from": "R06-D07",
+      "to": "R05-G10",
+      "relation": "EXISTING_RELATED_CANDIDATE"
+    },
+    {
+      "from": "R06-D08",
+      "to": "R04-M13",
+      "relation": "EXISTING_RELATED_CANDIDATE"
+    },
+    {
+      "from": "R06-D08",
+      "to": "R05-G06",
+      "relation": "EXISTING_RELATED_CANDIDATE"
+    },
+    {
+      "from": "R06-D09",
+      "to": "R04-M10",
+      "relation": "EXISTING_RELATED_CANDIDATE"
+    },
+    {
+      "from": "R06-D09",
+      "to": "R05-G06",
+      "relation": "EXISTING_RELATED_CANDIDATE"
+    },
+    {
+      "from": "R06-D10",
+      "to": "R04-M11",
+      "relation": "EXISTING_RELATED_CANDIDATE"
+    },
+    {
+      "from": "R06-D10",
+      "to": "R05-G05",
+      "relation": "EXISTING_RELATED_CANDIDATE"
+    },
+    {
+      "from": "R06-D10",
+      "to": "R05-G11",
+      "relation": "EXISTING_RELATED_CANDIDATE"
+    },
+    {
+      "from": "R06-D11",
+      "to": "R05-G02",
+      "relation": "EXISTING_RELATED_CANDIDATE"
+    },
+    {
+      "from": "R06-D11",
+      "to": "R05-G05",
+      "relation": "EXISTING_RELATED_CANDIDATE"
+    },
+    {
+      "from": "R06-D11",
+      "to": "R05-G12",
+      "relation": "EXISTING_RELATED_CANDIDATE"
+    },
+    {
+      "from": "R06-D12",
+      "to": "R04-M04",
+      "relation": "EXISTING_RELATED_CANDIDATE"
+    },
+    {
+      "from": "R06-D12",
+      "to": "R05-G09",
+      "relation": "EXISTING_RELATED_CANDIDATE"
+    },
+    {
+      "from": "R06-D12",
+      "to": "R05-G13",
+      "relation": "EXISTING_RELATED_CANDIDATE"
+    },
+    {
+      "from": "R06-D13",
+      "to": "R04-M13",
+      "relation": "EXISTING_RELATED_CANDIDATE"
+    }
+  ],
+  "case_routes": [
+    {
+      "case": "Medium Table",
+      "question": "판재·거칠기·프레임 보호",
+      "direct": [
+        "R06-D01",
+        "R06-D04",
+        "R04-M02",
+        "R04-M03",
+        "R04-M04",
+        "R04-M11",
+        "R05-G03",
+        "R05-G09",
+        "R06-D12"
+      ],
+      "support": [
+        "R06-D02",
+        "R04-M10",
+        "R05-G10"
+      ],
+      "unknown": "원본 거칠기·마모·정확한 치수 및 승인"
+    },
+    {
+      "case": "Washing Machine",
+      "question": "상단 띠·조작판·도장 표면",
+      "direct": [
+        "R06-D01",
+        "R06-D07",
+        "R05-G04",
+        "R04-M06",
+        "R04-M05",
+        "R05-G10",
+        "R06-D12"
+      ],
+      "support": [
+        "R04-M08",
+        "R05-G05",
+        "R04-M10",
+        "R06-D10"
+      ],
+      "unknown": "도장/플라스틱 레시피, 띠 두께/패널 각도 및 승인"
+    },
+    {
+      "case": "Green Dinner Chair",
+      "question": "목재 프레임 보호·방석 볼륨·직물",
+      "direct": [
+        "R06-D01",
+        "R06-D03",
+        "R05-G01",
+        "R04-M01",
+        "R05-G08",
+        "R04-M07",
+        "R05-G09",
+        "R06-D12"
+      ],
+      "support": [
+        "R05-G02",
+        "R05-G07",
+        "R04-M10",
+        "R04-M11"
+      ],
+      "unknown": "원본 방석 곡률·목재 색·착석 및 승인"
+    },
+    {
+      "case": "C05 B03-Q01",
+      "question": "목재 좌판/패딩 등받이 보호·재질·접합·UV",
+      "direct": [
+        "R05-G01",
+        "R04-M01",
+        "R05-G09",
+        "R04-M02",
+        "R04-M07",
+        "R04-M10",
+        "R04-M11",
+        "R06-D03",
+        "R06-D12"
+      ],
+      "support": [
+        "R05-G02",
+        "R05-G08"
+      ],
+      "unknown": "실제 팔레트·UV·포즈·게임 승인"
+    },
+    {
+      "case": "C05 B03-Q02",
+      "question": "2칸 책상의 깊이·anchor 분리",
+      "direct": [
+        "R05-G05",
+        "R05-G02",
+        "R05-G03",
+        "R05-G12",
+        "R06-D01",
+        "R06-D10",
+        "R06-D12"
+      ],
+      "support": [
+        "R05-G09",
+        "R06-D04",
+        "R06-D11"
+      ],
+      "unknown": "실제 목표 치수·anchor·게임 배치"
+    }
+  ],
+  "alias_probes": [
+    {
+      "id": "Q01",
+      "query": "거친 판재",
+      "expected_topic": "wood",
+      "expected_direct": [
+        "R04-M04",
+        "R04-M02"
+      ],
+      "actual_topics": [
+        "wood"
+      ],
+      "actual_direct": [
+        "R04-M02",
+        "R04-M03",
+        "R04-M04",
+        "R04-M11"
+      ],
+      "actual_support": [
+        "R04-M10",
+        "R05-G03",
+        "R06-D04",
+        "R06-D12"
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "Q02",
+      "query": "무광 도장 외장",
+      "expected_topic": "metal",
+      "expected_direct": [
+        "R04-M06",
+        "R04-M05"
+      ],
+      "actual_topics": [
+        "metal"
+      ],
+      "actual_direct": [
+        "R04-M05",
+        "R04-M06"
+      ],
+      "actual_support": [
+        "R04-M08",
+        "R06-D07",
+        "R05-G04"
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "Q03",
+      "query": "녹색 방석",
+      "expected_topic": "fabric",
+      "expected_direct": [
+        "R05-G08",
+        "R04-M07"
+      ],
+      "actual_topics": [
+        "fabric"
+      ],
+      "actual_direct": [
+        "R04-M01",
+        "R04-M07",
+        "R05-G08"
+      ],
+      "actual_support": [
+        "R05-G01",
+        "R05-G07",
+        "R06-D03",
+        "R06-D06"
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "Q04",
+      "query": "texel density",
+      "expected_topic": "uv",
+      "expected_direct": [
+        "R04-M10"
+      ],
+      "actual_topics": [
+        "uv"
+      ],
+      "actual_direct": [
+        "R04-M10",
+        "R04-M11",
+        "R04-M12"
+      ],
+      "actual_support": [
+        "R04-M02",
+        "R05-G06",
+        "R06-D09",
+        "R06-D10"
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "Q05",
+      "query": "피벗",
+      "expected_topic": "anchor",
+      "expected_direct": [
+        "R05-G05"
+      ],
+      "actual_topics": [
+        "anchor"
+      ],
+      "actual_direct": [
+        "R05-G05",
+        "R05-G12"
+      ],
+      "actual_support": [
+        "R05-G02",
+        "R06-D01",
+        "R06-D10",
+        "R06-D11"
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "Q06",
+      "query": "collision",
+      "expected_topic": "function",
+      "expected_direct": [
+        "R06-D11"
+      ],
+      "actual_topics": [
+        "function"
+      ],
+      "actual_direct": [
+        "R06-D11"
+      ],
+      "actual_support": [
+        "R05-G05",
+        "R05-G12",
+        "R06-D05",
+        "R06-D06",
+        "R06-D13"
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "Q07",
+      "query": "목재 좌판",
+      "expected_topic": "parts",
+      "expected_direct": [
+        "R05-G01",
+        "R04-M01"
+      ],
+      "actual_topics": [
+        "parts"
+      ],
+      "actual_direct": [
+        "R05-G01",
+        "R04-M01"
+      ],
+      "actual_support": [
+        "R06-D01",
+        "R06-D02",
+        "R06-D03",
+        "R06-D12"
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "Q08",
+      "query": "의자",
+      "expected_topic": "chair",
+      "expected_direct": [
+        "R06-D03"
+      ],
+      "actual_topics": [
+        "chair"
+      ],
+      "actual_direct": [
+        "R06-D03"
+      ],
+      "actual_support": [
+        "R05-G01",
+        "R05-G02",
+        "R05-G08",
+        "R05-G09",
+        "R04-M01",
+        "R04-M07",
+        "R04-M10",
+        "R04-M11"
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "Q09",
+      "query": "세탁기 덮개",
+      "expected_topic": "appliance_parts",
+      "expected_direct": [
+        "R05-G04",
+        "R06-D07"
+      ],
+      "actual_topics": [
+        "appliance_parts"
+      ],
+      "actual_direct": [
+        "R05-G04",
+        "R06-D07"
+      ],
+      "actual_support": [
+        "R04-M06",
+        "R04-M05",
+        "R05-G10"
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "Q10",
+      "query": "돌출 손잡이",
+      "expected_topic": "geometry_texture",
+      "expected_direct": [
+        "R05-G10"
+      ],
+      "actual_topics": [
+        "geometry_texture"
+      ],
+      "actual_direct": [
+        "R05-G10"
+      ],
+      "actual_support": [
+        "R05-G06",
+        "R06-D05",
+        "R04-M06"
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "Q11",
+      "query": "UV 연속성",
+      "expected_topic": "seam",
+      "expected_direct": [
+        "R04-M11",
+        "R04-M04"
+      ],
+      "actual_topics": [
+        "seam"
+      ],
+      "actual_direct": [
+        "R04-M11",
+        "R04-M04"
+      ],
+      "actual_support": [
+        "R04-M02",
+        "R04-M10",
+        "R05-G09"
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "Q12",
+      "query": "코너 소파",
+      "expected_topic": "assembly",
+      "expected_direct": [
+        "R05-G11"
+      ],
+      "actual_topics": [
+        "assembly"
+      ],
+      "actual_direct": [
+        "R05-G11",
+        "R05-G12"
+      ],
+      "actual_support": [
+        "R05-G05",
+        "R06-D06",
+        "R06-D10"
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "Q13",
+      "query": "가죽",
+      "expected_topic": "leather",
+      "expected_direct": [
+        "R04-M07"
+      ],
+      "actual_topics": [
+        "leather"
+      ],
+      "actual_direct": [
+        "R04-M07"
+      ],
+      "actual_support": [
+        "R04-M01",
+        "R06-D03"
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "Q14",
+      "query": "개정",
+      "expected_topic": "revision",
+      "expected_direct": [
+        "R07-L01"
+      ],
+      "actual_topics": [
+        "revision"
+      ],
+      "actual_direct": [
+        "R07-L01"
+      ],
+      "actual_support": [
+        "R06-D12",
+        "R06-D09"
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "Q15",
+      "query": "제작 순서",
+      "expected_topic": "workflow",
+      "expected_direct": [
+        "R07-L03"
+      ],
+      "actual_topics": [
+        "workflow"
+      ],
+      "actual_direct": [
+        "R07-L03"
+      ],
+      "actual_support": [
+        "R06-D01",
+        "R06-D02",
+        "R05-G01",
+        "R04-M01",
+        "R05-G09",
+        "R04-M10",
+        "R06-D12"
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "Q16",
+      "query": "UNKNOWN",
+      "expected_topic": "retrieval",
+      "expected_direct": [
+        "R07-L02"
+      ],
+      "actual_topics": [
+        "retrieval"
+      ],
+      "actual_direct": [
+        "R07-L02"
+      ],
+      "actual_support": [
+        "R07-L01"
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "Q17",
+      "query": "zxq_nonexistent_furniture_827",
+      "expected_topic": null,
+      "expected_direct": [],
+      "actual_topics": [],
+      "actual_direct": [],
+      "actual_support": [],
+      "result": "PASS"
+    }
+  ],
+  "unknown_fields": [
+    {
+      "field_id": "future_revision_id",
+      "value": null,
+      "status": "UNKNOWN",
+      "record_ids": [
+        "R07-L01"
+      ],
+      "blocking_next_stage": false,
+      "resume_when_needed": "R08 승인 범위·권리 확정 시"
+    },
+    {
+      "field_id": "approved_candidate_scope",
+      "value": null,
+      "status": "UNKNOWN",
+      "record_ids": [
+        "R07-L01"
+      ],
+      "blocking_next_stage": false,
+      "resume_when_needed": "R08 승인 범위·권리 확정 시"
+    },
+    {
+      "field_id": "candidate_rights_disposition",
+      "value": null,
+      "status": "UNKNOWN",
+      "record_ids": [
+        "R07-L01"
+      ],
+      "blocking_next_stage": false,
+      "resume_when_needed": "R08 승인 범위·권리 확정 시"
+    },
+    {
+      "field_id": "post_import_search_precision",
+      "value": null,
+      "status": "UNKNOWN",
+      "record_ids": [
+        "R07-L02"
+      ],
+      "blocking_next_stage": false,
+      "resume_when_needed": "실제 이관 후 원래 F01/F03 시험 시"
+    },
+    {
+      "field_id": "post_import_unknown_slot_query",
+      "value": null,
+      "status": "UNKNOWN",
+      "record_ids": [
+        "R07-L02"
+      ],
+      "blocking_next_stage": false,
+      "resume_when_needed": "실제 이관 후 원래 F01/F03 시험 시"
+    },
+    {
+      "field_id": "target_production_acceptance",
+      "value": null,
+      "status": "UNKNOWN",
+      "record_ids": [
+        "R07-L03"
+      ],
+      "blocking_next_stage": false,
+      "resume_when_needed": "실제 이관 후 원래 F01/F03 시험 시"
+    },
+    {
+      "field_id": "target_workflow_effectiveness",
+      "value": null,
+      "status": "UNKNOWN",
+      "record_ids": [
+        "R07-L03"
+      ],
+      "blocking_next_stage": false,
+      "resume_when_needed": "실제 이관 후 원래 F01/F03 시험 시"
+    }
+  ],
+  "prior_unknown_counts": [
+    {
+      "stage": "R04",
+      "count": 29
+    },
+    {
+      "stage": "R05",
+      "count": 46
+    },
+    {
+      "stage": "R06",
+      "count": 43
+    }
+  ],
+  "canonical_reader": {
+    "path": "project/encyclopedia/v2/db/read_encyclopedia.py",
+    "revision": "E05-FURNITURE-01-DICTIONARY-1",
+    "commands": [
+      "python db/read_encyclopedia.py index",
+      "python db/read_encyclopedia.py page pilot:mod:af-chair",
+      "python db/read_encyclopedia.py search 쿠션 --chapter 04"
+    ],
+    "command_status": "HISTORICAL_E06_EXECUTION_ONLY; NOT_RERUN_R07",
+    "notes": "후보 ID는 reader page ID가 아니다. 승인된 기존 15페이지는 그대로, 후보는 별도 문서에서 조회."
+  },
+  "source_pins": [
+    {
+      "path": "project/encyclopedia/v2/results/F01/R04/material_texture_knowledge.json",
+      "ref": "0551e7f8910fd0534636a3c29da94b4a31264c4e",
+      "blob": "a9a45b297333f4c75360b778df121dfc6dd94987"
+    },
+    {
+      "path": "project/encyclopedia/v2/results/F01/R05/geometry_part_knowledge.json",
+      "ref": "0551e7f8910fd0534636a3c29da94b4a31264c4e",
+      "blob": "fae7f7fe24cacebb52e817e10a72e9afeefacee9"
+    },
+    {
+      "path": "project/encyclopedia/v2/results/F01/R06/design_identity_knowledge.json",
+      "ref": "0551e7f8910fd0534636a3c29da94b4a31264c4e",
+      "blob": "e0e572f6b914983dbb51b1dcb8c22edfcafc00a0"
+    },
+    {
+      "path": "project/encyclopedia/v2/results/F01/R03/gap_causes.json",
+      "ref": "0551e7f8910fd0534636a3c29da94b4a31264c4e",
+      "blob": "9fbfe98d90fb9f478358ec4f94873d1725500b19"
+    },
+    {
+      "path": "project/encyclopedia/v2/results/F01/gaps.json",
+      "ref": "0551e7f8910fd0534636a3c29da94b4a31264c4e",
+      "blob": "d7731c843773df8b83407cfd4ec0ced0ad524f7b"
+    },
+    {
+      "path": "project/encyclopedia/v2/results/WORK_REVALIDATION/F01/review.md",
+      "ref": "0551e7f8910fd0534636a3c29da94b4a31264c4e",
+      "blob": "cda9d28960376ddc46fdf28829b62b2b39098cbb"
+    },
+    {
+      "path": "project/encyclopedia/v2/results/WORK_REVALIDATION/F01/observations.json",
+      "ref": "0551e7f8910fd0534636a3c29da94b4a31264c4e",
+      "blob": "2e0966ff64f540d03e037733a5cad759dcd7a560"
+    },
+    {
+      "path": "project/encyclopedia/v2/results/E06/execution.json",
+      "ref": "0551e7f8910fd0534636a3c29da94b4a31264c4e",
+      "blob": "b5b1de3f9e304e854138fc14400abc7713996a6d"
+    },
+    {
+      "path": "project/encyclopedia/v2/db/read_encyclopedia.py",
+      "ref": "0551e7f8910fd0534636a3c29da94b4a31264c4e",
+      "blob": "98ab604ed302b85a0934661c7beab898944808e7"
+    },
+    {
+      "path": "project/encyclopedia/v2/results/C05/preregistered_test.json",
+      "ref": "0551e7f8910fd0534636a3c29da94b4a31264c4e",
+      "blob": "bbc1df3b56f7a354862bdf35d41fe07f5d8f9f59"
+    },
+    {
+      "path": "project/encyclopedia/v2/results/F01/answer_lock.json",
+      "ref": "0551e7f8910fd0534636a3c29da94b4a31264c4e",
+      "blob": "3a97277ec4bed4fe64dce3dcfbc9ad1b84170359"
+    },
+    {
+      "path": "project/encyclopedia/v2/CONTRACT.md",
+      "ref": "0551e7f8910fd0534636a3c29da94b4a31264c4e",
+      "blob": "632e0d02cead0304810761cf14b71360a64b14af"
+    }
+  ],
+  "metrics": {
+    "existing_candidates": 39,
+    "new_procedures": 3,
+    "linked_candidates": 42,
+    "requirements_covered": 30,
+    "topics": 34,
+    "aliases": 198,
+    "direct_edges": 52,
+    "support_edges": 126,
+    "canonical_page_edges": 33,
+    "existing_candidate_edges": 38,
+    "probes": 17,
+    "probe_pass": 17
+  },
+  "global_knowledge_coverage": "UNKNOWN",
+  "next": "F01-R08: 승인 범위·권리·기존 ID/주장 중복 검토 후 기존 D05/E02–E05 경로로 승인된 범위만 정본 이관. 미확인 값 보존. 신규 생산·main 병합 금지."
+}

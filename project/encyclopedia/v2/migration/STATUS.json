@@ -1,0 +1,97 @@
+{
+  "revision": "MC-ENC-MIGRATION-QUEUE-02A-T4",
+  "source_commit": "6c1bafb67af2038d579595e4cb8a33c38200ecad",
+  "backup_branch": "archive/encyclopedia-pre-migration-cleanup-20261212",
+  "canonical_revision": "MC-ENC-06B-VANILLA-PRIMARY-1",
+  "canonical_records": 56714,
+  "canonical_db_packed_blob": "8b92737040b64893e512bddb2af49edac7ce0fd2",
+  "scope": "research/ tree files only; supplemental paths indexed separately",
+  "research_files": 2911,
+  "counts": {
+    "UNREVIEWED": 2808,
+    "PRIVATE_AUDIT_REPORTED": 23,
+    "PRIMARY_SCOPE_MIGRATED": 33,
+    "PARTIAL_CANDIDATE": 39,
+    "PRIVATE_RESIDUAL_REPORTED": 4,
+    "PARTIAL_PROJECTION_REVIEWED": 4
+  },
+  "fully_migrated_entire_files_certified": 0,
+  "physical_deletions": 0,
+  "private_payload_published": false,
+  "private_checkpoint_reverified": false,
+  "canonical_modified": false,
+  "progress_metric": "file classification, not field migration rate",
+  "next": "Apply T1 + T2/T3 + T4 overlays; continue content dedup v12, v19, v22 and historical vanilla ledgers.",
+  "projection_audit": {
+    "source_files": 4,
+    "source_rows": 888,
+    "report": "audits/02A_projection_audit.json",
+    "row_report": "audits/02A_projection_rows.csv",
+    "canonical_readback": false,
+    "full_files_excluded": 0
+  },
+  "triage": {
+    "report": "triage/STATUS.json",
+    "source_files": 2808,
+    "primary_review_files": 2575,
+    "reference_files": 233,
+    "counts": {
+      "operations_reference": 32,
+      "research_documents": 413,
+      "research_data": 2150,
+      "code_schema": 131,
+      "other_evidence": 7,
+      "visual_evidence": 70,
+      "historical_databases": 5
+    },
+    "primary_unique_content_reads": 2572
+  },
+  "historical_projection": {
+    "report": "audits/T2_historical_projection.json",
+    "manifest": "triage/T2_historical_projection_manifest.csv",
+    "residual": "partial/T2_residual_fields.csv",
+    "sources": 4,
+    "source_rows": 757,
+    "exact_rows": 644,
+    "residual_rows": 113,
+    "equal_cells": 16384,
+    "different_cells": 247,
+    "absent_cells": 0,
+    "unmatched_cells": 0,
+    "full_source_projections": 2,
+    "canonical_readback": false
+  },
+  "historical_projection_T3": {
+    "report": "audits/T3_historical_projection.json",
+    "manifest": "triage/T3_historical_projection_manifest.csv",
+    "residual": "partial/T3_residual_fields.csv",
+    "sources": 5,
+    "source_rows": 2720,
+    "exact_rows": 2720,
+    "residual_rows": 0,
+    "equal_cells": 118592,
+    "different_cells": 0,
+    "absent_cells": 0,
+    "unmatched_cells": 0,
+    "full_source_projections": 5,
+    "failed": [],
+    "canonical_readback": false
+  },
+  "historical_projection_cumulative": {
+    "sources": 9,
+    "source_rows": 3477,
+    "exact_rows": 3364,
+    "residual_rows": 113,
+    "equal_cells": 134976,
+    "different_cells": 247,
+    "absent_cells": 0,
+    "unmatched_cells": 0,
+    "full_source_projections": 7
+  },
+  "content_dedup_T4": {
+    "report": "triage/content_dedup_02A_T4/audit.json",
+    "aliases": "triage/content_dedup_02A_T4/read_aliases.csv",
+    "new_read_aliases": 9,
+    "alias_rows": 981
+  }
+}

@@ -1,0 +1,760 @@
+{
+  "unit_id": "D04",
+  "status": "PASS",
+  "scope_id": "D03-FURNITURE-01",
+  "revision": 1,
+  "input_head": "edf7e0bc21fdf0f1d5e7c531e232c5c5852a3cd8",
+  "date_kst": "2026-12-06",
+  "scope_pin": {
+    "commit": "edf7e0bc21fdf0f1d5e7c531e232c5c5852a3cd8",
+    "sha256": "687386dd6fd0964d55fe4e62daf1a8e5c3e129cf5d5cc6dbface54306473b541"
+  },
+  "environment": {
+    "runtime": "ChatGPT Work JavaScript and source reading",
+    "method": "Join ELEMENTS on case/element index for these fixed state pairs; subtract each assembly min and max coordinate and compare local sizes and face counts. Separate historical face summary and static/runtime/semantic boundaries.",
+    "config": {
+      "model_units_per_block": 16,
+      "cases": [
+        "S01",
+        "S02",
+        "S06",
+        "S07",
+        "V02",
+        "S12",
+        "S13"
+      ]
+    }
+  },
+  "claims": [
+    {
+      "id": "AF-STATE",
+      "kind": "HISTORICAL_STATIC",
+      "statement": "S01 and S02 north/variant 1 select separate model/provider keys with a shared state-document digest. Each has 10 elements, 46 faces and spans 12×16×12 model units.",
+      "evidence": [
+        {
+          "source": "cases",
+          "location": "17–18",
+          "sha256": "577758fa338906af64e62405232b858243fa608008fe87df57116ab0a5a796e8"
+        },
+        {
+          "source": "apps",
+          "location": "24–25",
+          "sha256": "da2a2c907dfe1fde0a9c5118feaa74efcdb1f91e33533147c9e6c237cb72581e"
+        },
+        {
+          "source": "uv",
+          "location": "2–3",
+          "sha256": "985a546916e20d1fec87e0854376aceff46365c91c4d75fbeb91ff12f14c3353"
+        }
+      ],
+      "rights": "derived research summary within pinned topic",
+      "review": "SCOPED_DRAFT"
+    },
+    {
+      "id": "AF-DELTA",
+      "kind": "RECOMPUTED_FROM_REPORT_ROWS",
+      "statement": "All 10 paired element min/max endpoints move by (0,0,-9); local sizes, face counts and dimensions match. There are 16 model units per block.",
+      "evidence": [
+        {
+          "source": "elements",
+          "location": "57–76",
+          "sha256": "aa4dc284d948912c7a991deb52261244cc2008668695625e2c2e22d3be9b25c2"
+        },
+        {
+          "source": "measure",
+          "location": "공통 단위와 비교 예시",
+          "sha256": "1e3dd9a260e6acbe7349aabc108788b6c1d26e7cd6164798cdbc20f3f1053b9c"
+        }
+      ],
+      "rights": "derived research summary within pinned topic",
+      "review": "SCOPED_DRAFT"
+    },
+    {
+      "id": "AF-FACES",
+      "kind": "HISTORICAL_STATIC",
+      "statement": "The historical face-diff report records no PNG ID, UV or RGBA fingerprint change across the 46 faces. The UV handoff confirms counts only.",
+      "evidence": [
+        {
+          "source": "compare",
+          "location": "C02 / line 3",
+          "sha256": "1d2100d502d424bc8414594303221dd30eae4ff01bbd0f873d48abd430e287ab"
+        },
+        {
+          "source": "uv",
+          "location": "2–3",
+          "sha256": "985a546916e20d1fec87e0854376aceff46365c91c4d75fbeb91ff12f14c3353"
+        },
+        {
+          "source": "1-5",
+          "location": "9–14",
+          "sha256": "b6dc781d873704de117a1845bc5a4abab3e68af56199547d50e75741627b6009"
+        }
+      ],
+      "rights": "derived research summary within pinned topic",
+      "review": "SCOPED_DRAFT"
+    },
+    {
+      "id": "AF-PARTS",
+      "kind": "GEOMETRY_INFERENCE",
+      "statement": "Indices 0–3 are leg candidates, 4 seat candidate, 7 back plane candidate, 8–9 uprights. Indices 5 and 6 share assembly bounds; their semantic roles and possible merge remain UNKNOWN.",
+      "evidence": [
+        {
+          "source": "elements",
+          "location": "57–66",
+          "sha256": "aa4dc284d948912c7a991deb52261244cc2008668695625e2c2e22d3be9b25c2"
+        },
+        {
+          "source": "INT-5",
+          "location": "B32/B33",
+          "sha256": "a4f586cd5b22a994d29d27e35b0c4eb22a023a81c3d47a0ceb4943cfab026d15"
+        }
+      ],
+      "rights": "derived research summary within pinned topic",
+      "review": "SCOPED_DRAFT"
+    },
+    {
+      "id": "AF-VERSION",
+      "kind": "HISTORICAL_RUNTIME_BOUNDARY",
+      "statement": "Source 4.0.3 versus runtime 4.0.2 structure comparison is reported; tuck trigger and present-game behavior remain unverified.",
+      "evidence": [
+        {
+          "source": "runtime",
+          "location": "재현 자료",
+          "sha256": "2dc29a593ae2c2aa9abbc02d07768bd4aa3cf36482875cf22b771d897b3d57e9"
+        },
+        {
+          "source": "INT-5",
+          "location": "B32",
+          "sha256": "a4f586cd5b22a994d29d27e35b0c4eb22a023a81c3d47a0ceb4943cfab026d15"
+        }
+      ],
+      "rights": "derived research summary within pinned topic",
+      "review": "SCOPED_DRAFT"
+    },
+    {
+      "id": "HC-CUSHION",
+      "kind": "HISTORICAL_STATIC_AND_RECOMPUTED_BOUNDS",
+      "statement": "S06/S07 match all 13 assembly boxes. Element 12 is 10×2×12. The comparison reports PNG IDs and RGBA changed on six faces of element 12 with unchanged UV.",
+      "evidence": [
+        {
+          "source": "elements",
+          "location": "102–127",
+          "sha256": "aa4dc284d948912c7a991deb52261244cc2008668695625e2c2e22d3be9b25c2"
+        },
+        {
+          "source": "compare",
+          "location": "C03 / line 4",
+          "sha256": "1d2100d502d424bc8414594303221dd30eae4ff01bbd0f873d48abd430e287ab"
+        },
+        {
+          "source": "uv",
+          "location": "7–8",
+          "sha256": "985a546916e20d1fec87e0854376aceff46365c91c4d75fbeb91ff12f14c3353"
+        }
+      ],
+      "rights": "derived research summary within pinned topic",
+      "review": "SCOPED_DRAFT"
+    },
+    {
+      "id": "V02-S13",
+      "kind": "HISTORICAL_STATIC",
+      "statement": "V02 is one 16×8×16 element at Y=0–8. Macaw S13 is one 16×2×16 element at Y=14–16 while S12 adds a 4×14×4 support.",
+      "evidence": [
+        {
+          "source": "cases",
+          "location": "3,28–29",
+          "sha256": "577758fa338906af64e62405232b858243fa608008fe87df57116ab0a5a796e8"
+        },
+        {
+          "source": "elements",
+          "location": "4,171–173",
+          "sha256": "aa4dc284d948912c7a991deb52261244cc2008668695625e2c2e22d3be9b25c2"
+        },
+        {
+          "source": "compare",
+          "location": "C04 / line 5",
+          "sha256": "1d2100d502d424bc8414594303221dd30eae4ff01bbd0f873d48abd430e287ab"
+        }
+      ],
+      "rights": "derived research summary within pinned topic",
+      "review": "SCOPED_DRAFT"
+    },
+    {
+      "id": "UV-RULE",
+      "kind": "HISTORICAL_METHOD_AND_DERIVATION",
+      "statement": "Convert normalized UV into frame texels before division by local face edge length; account for UV rotation. Zero-thickness geometry and zero-UV-area are different classifications.",
+      "evidence": [
+        {
+          "source": "measure",
+          "location": "공통 단위와 비교 예시",
+          "sha256": "1e3dd9a260e6acbe7349aabc108788b6c1d26e7cd6164798cdbc20f3f1053b9c"
+        },
+        {
+          "source": "1-4",
+          "location": "11–14",
+          "sha256": "c5d9fa9a67e9929ad6bd4d566ab5d48391cf8d250ed61d38bfcaa99a9af810bd"
+        },
+        {
+          "source": "INT-2",
+          "location": "33–57",
+          "sha256": "6f5697219bc47f61d2788a26ed1113ef9081488f98a8a50a73bbc50f7a880ca2"
+        },
+        {
+          "source": "TV-001",
+          "location": "T4",
+          "sha256": "c77e97b497a80932bd7657923f6dacdd62b494d12c9da5d202ce466d8812be97"
+        }
+      ],
+      "rights": "derived research summary within pinned topic",
+      "review": "SCOPED_DRAFT"
+    },
+    {
+      "id": "STYLE-GUIDANCE",
+      "kind": "DERIVED_PRACTICE",
+      "statement": "Separate placement anchor from visual bounds. Preserve identifiable parts and validate silhouette, scale and contacts before treating a visual comparison as transfer guidance.",
+      "evidence": [
+        {
+          "source": "experience",
+          "location": "B02-K02/03/04/06/07/09/11",
+          "sha256": "3b5dc14ab824b3dd3c4465a56958b1d41575002eff48c1cbf57d259cff08c677"
+        },
+        {
+          "source": "INT-4",
+          "location": "12–28",
+          "sha256": "deba1136ad5710049072085615e3d404db4aca08d760a54b6b6fcae8dadbf41d"
+        },
+        {
+          "source": "cross",
+          "location": "의자·스툴 및 반례",
+          "sha256": "3863994d906b021c27debef846fbc299a06e7f57c554e42e723b2245f8a80e26"
+        }
+      ],
+      "rights": "derived research summary within pinned topic",
+      "review": "SCOPED_DRAFT"
+    }
+  ],
+  "checks": {
+    "af_count": 10,
+    "af_faces": 46,
+    "af_delta": [
+      0,
+      0,
+      -9,
+      0,
+      0,
+      -9
+    ],
+    "hc_bounds_same": 13,
+    "af_shift_rows": [
+      {
+        "index": 0,
+        "source_lines": [
+          57,
+          67
+        ],
+        "local": [
+          2,
+          5,
+          2
+        ],
+        "from": [
+          2,
+          0,
+          2,
+          4,
+          5,
+          4
+        ],
+        "to": [
+          2,
+          0,
+          -7,
+          4,
+          5,
+          -5
+        ],
+        "delta": [
+          0,
+          0,
+          -9,
+          0,
+          0,
+          -9
+        ],
+        "faces": 5
+      },
+      {
+        "index": 1,
+        "source_lines": [
+          58,
+          68
+        ],
+        "local": [
+          2,
+          5,
+          2
+        ],
+        "from": [
+          12,
+          0,
+          12,
+          14,
+          5,
+          14
+        ],
+        "to": [
+          12,
+          0,
+          3,
+          14,
+          5,
+          5
+        ],
+        "delta": [
+          0,
+          0,
+          -9,
+          0,
+          0,
+          -9
+        ],
+        "faces": 5
+      },
+      {
+        "index": 2,
+        "source_lines": [
+          59,
+          69
+        ],
+        "local": [
+          2,
+          5,
+          2
+        ],
+        "from": [
+          12,
+          0,
+          2,
+          14,
+          5,
+          4
+        ],
+        "to": [
+          12,
+          0,
+          -7,
+          14,
+          5,
+          -5
+        ],
+        "delta": [
+          0,
+          0,
+          -9,
+          0,
+          0,
+          -9
+        ],
+        "faces": 5
+      },
+      {
+        "index": 3,
+        "source_lines": [
+          60,
+          70
+        ],
+        "local": [
+          2,
+          5,
+          2
+        ],
+        "from": [
+          2,
+          0,
+          12,
+          4,
+          5,
+          14
+        ],
+        "to": [
+          2,
+          0,
+          3,
+          4,
+          5,
+          5
+        ],
+        "delta": [
+          0,
+          0,
+          -9,
+          0,
+          0,
+          -9
+        ],
+        "faces": 5
+      },
+      {
+        "index": 4,
+        "source_lines": [
+          61,
+          71
+        ],
+        "local": [
+          12,
+          2,
+          12
+        ],
+        "from": [
+          2,
+          5,
+          2,
+          14,
+          7,
+          14
+        ],
+        "to": [
+          2,
+          5,
+          -7,
+          14,
+          7,
+          5
+        ],
+        "delta": [
+          0,
+          0,
+          -9,
+          0,
+          0,
+          -9
+        ],
+        "faces": 6
+      },
+      {
+        "index": 5,
+        "source_lines": [
+          62,
+          72
+        ],
+        "local": [
+          10,
+          2,
+          10
+        ],
+        "from": [
+          3,
+          2,
+          3,
+          13,
+          4,
+          13
+        ],
+        "to": [
+          3,
+          2,
+          -6,
+          13,
+          4,
+          4
+        ],
+        "delta": [
+          0,
+          0,
+          -9,
+          0,
+          0,
+          -9
+        ],
+        "faces": 4
+      },
+      {
+        "index": 6,
+        "source_lines": [
+          63,
+          73
+        ],
+        "local": [
+          10,
+          2,
+          10
+        ],
+        "from": [
+          3,
+          2,
+          3,
+          13,
+          4,
+          13
+        ],
+        "to": [
+          3,
+          2,
+          -6,
+          13,
+          4,
+          4
+        ],
+        "delta": [
+          0,
+          0,
+          -9,
+          0,
+          0,
+          -9
+        ],
+        "faces": 4
+      },
+      {
+        "index": 7,
+        "source_lines": [
+          64,
+          74
+        ],
+        "local": [
+          8,
+          9,
+          0
+        ],
+        "from": [
+          4,
+          7,
+          13,
+          12,
+          16,
+          13
+        ],
+        "to": [
+          4,
+          7,
+          4,
+          12,
+          16,
+          4
+        ],
+        "delta": [
+          0,
+          0,
+          -9,
+          0,
+          0,
+          -9
+        ],
+        "faces": 2
+      },
+      {
+        "index": 8,
+        "source_lines": [
+          65,
+          75
+        ],
+        "local": [
+          2,
+          9,
+          2
+        ],
+        "from": [
+          12,
+          7,
+          12,
+          14,
+          16,
+          14
+        ],
+        "to": [
+          12,
+          7,
+          3,
+          14,
+          16,
+          5
+        ],
+        "delta": [
+          0,
+          0,
+          -9,
+          0,
+          0,
+          -9
+        ],
+        "faces": 5
+      },
+      {
+        "index": 9,
+        "source_lines": [
+          66,
+          76
+        ],
+        "local": [
+          2,
+          9,
+          2
+        ],
+        "from": [
+          2,
+          7,
+          12,
+          4,
+          16,
+          14
+        ],
+        "to": [
+          2,
+          7,
+          3,
+          4,
+          16,
+          5
+        ],
+        "delta": [
+          0,
+          0,
+          -9,
+          0,
+          0,
+          -9
+        ],
+        "faces": 5
+      }
+    ]
+  },
+  "method_links": [
+    {
+      "from": "AF-CHAIR",
+      "to": "AF-LEGS",
+      "relationship": "HAS_PART",
+      "inverse": "PART_OF"
+    },
+    {
+      "from": "AF-CHAIR",
+      "to": "AF-SEAT",
+      "relationship": "HAS_PART",
+      "inverse": "PART_OF"
+    },
+    {
+      "from": "AF-CHAIR",
+      "to": "AF-BACK",
+      "relationship": "HAS_PART",
+      "inverse": "PART_OF"
+    },
+    {
+      "from": "AF-CHAIR",
+      "to": "AF-UPRIGHTS",
+      "relationship": "HAS_PART",
+      "inverse": "PART_OF"
+    },
+    {
+      "from": "AF-LEGS",
+      "to": "M-STATE-OFFSET",
+      "relationship": "APPLIES_METHOD",
+      "inverse": "USED_BY_PART"
+    },
+    {
+      "from": "AF-SEAT",
+      "to": "M-STATE-OFFSET",
+      "relationship": "APPLIES_METHOD",
+      "inverse": "USED_BY_PART"
+    },
+    {
+      "from": "AF-BACK",
+      "to": "M-STATE-OFFSET",
+      "relationship": "APPLIES_METHOD",
+      "inverse": "USED_BY_PART"
+    },
+    {
+      "from": "AF-UPRIGHTS",
+      "to": "M-STATE-OFFSET",
+      "relationship": "APPLIES_METHOD",
+      "inverse": "USED_BY_PART"
+    },
+    {
+      "from": "HC-CUSHION-PART",
+      "to": "M-MATERIAL-SWAP",
+      "relationship": "APPLIES_METHOD",
+      "inverse": "USED_BY_PART"
+    },
+    {
+      "from": "V02-PLATE",
+      "to": "M-PLATE",
+      "relationship": "APPLIES_METHOD",
+      "inverse": "USED_BY_PART"
+    },
+    {
+      "from": "S13-PLATE",
+      "to": "M-PLATE",
+      "relationship": "APPLIES_METHOD",
+      "inverse": "USED_BY_PART"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "PZ-IDENTITY-DIMENSIONS",
+      "value": null,
+      "state": "UNKNOWN",
+      "reason": "Selected source set contains no exact matched PZ furniture ID, metric dimensions, verified anchors or color sample."
+    },
+    {
+      "id": "AF-TUCK-BEHAVIOR",
+      "value": null,
+      "state": "UNKNOWN",
+      "reason": "State pair does not determine trigger, collision, support, or current-game behavior."
+    },
+    {
+      "id": "AF-RAW-DECLARATIONS",
+      "value": null,
+      "state": "UNKNOWN",
+      "reason": "Effective UV lock/weight and assembly boxes do not certify literal model/state declarations or pivots."
+    },
+    {
+      "id": "AF-ELEMENTS-5-6",
+      "value": null,
+      "state": "UNKNOWN",
+      "reason": "Same bounds and face counts cannot fix function, material, face direction or duplication."
+    },
+    {
+      "id": "UV-EXACT-RECT",
+      "value": null,
+      "state": "UNKNOWN",
+      "reason": "The handoff is a count summary; individual UV rectangle and color values for this pilot are not directly read."
+    },
+    {
+      "id": "CURRENT-BLOCKBENCH",
+      "value": null,
+      "state": "UNKNOWN",
+      "reason": "No current Blockbench/game run or PZ asset observation in this scope."
+    }
+  ],
+  "quality": {
+    "technical": "report row calculation validated",
+    "source": "public pinned reports",
+    "visual_and_pz_identity": "UNKNOWN",
+    "game_and_blockbench": "NOT_RUN",
+    "migration": "NOT_APPROVED"
+  },
+  "cursor": {
+    "completed": [
+      "AF-STATE",
+      "AF-DELTA",
+      "AF-FACES",
+      "AF-PARTS",
+      "AF-VERSION",
+      "HC-CUSHION",
+      "V02-S13",
+      "UV-RULE",
+      "STYLE-GUIDANCE"
+    ],
+    "isolated": [],
+    "held": [
+      "PZ-IDENTITY-DIMENSIONS",
+      "AF-TUCK-BEHAVIOR",
+      "AF-RAW-DECLARATIONS",
+      "AF-ELEMENTS-5-6",
+      "UV-EXACT-RECT",
+      "CURRENT-BLOCKBENCH"
+    ],
+    "remaining": [
+      "other topics and full coverage"
+    ],
+    "next": "D05"
+  }
+}

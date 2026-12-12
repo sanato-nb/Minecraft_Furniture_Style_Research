@@ -1,0 +1,101 @@
+name: Encyclopedia V2 F03 bounded table trial
+on:
+  push:
+    branches: [work/enc-encyclopedia-20261206]
+    paths:
+      - 'project/encyclopedia/v2/db/trial_f03.py'
+      - 'project/encyclopedia/v2/db/render_f03.py'
+      - 'project/encyclopedia/v2/results/F03/preflight.json'
+      - '.github/workflows/encyclopedia-v2-f03.yml'
+permissions:
+  contents: read
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Resolve existing evidence refs
+        run: |
+          python - <<'PY'
+          import json,subprocess
+          m=json.load(open('project/encyclopedia/v2/results/D05/approved_set_FURNITURE-01.json'))
+          for ref in sorted({p['ref'] for p in m['source_pins']}):
+              if subprocess.run(['git','cat-file','-e',ref+'^{commit}']).returncode:
+                  subprocess.check_call(['git','fetch','--no-tags','origin',ref])
+          PY
+      - name: Actual model, atlas, geometry and trace
+        run: python project/encyclopedia/v2/db/trial_f03.py --out "$RUNNER_TEMP/f03"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f03-static-trial
+          path: ${{ runner.temp }}/f03/
+      - name: Confirm tracked files unchanged
+        run: git diff --exit-code
+  render:
+    needs: static
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: f03-static-trial
+          path: ${{ runner.temp }}/f03
+      - name: Install existing offline renderer environment
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends blender libegl1 libgl1 libgl1-mesa-dri libosmesa6 xvfb xauth
+          blender --version | head -n 2
+          ref=b1fdd65483eb23b2b881a800eb1466529d427c63
+          git cat-file -e "$ref^{commit}" || git fetch --no-tags origin "$ref"
+          git show "$ref:scripts/tv001/blender_batch.py" > "$RUNNER_TEMP/blender_batch.py"
+          test "$(git hash-object "$RUNNER_TEMP/blender_batch.py")" = 81c243c092b41e8a540cf0f70fe3634a9c1b3b0b
+      - name: Render six views using pinned TV001 functions
+        run: |
+          xvfb-run -a blender --background --factory-startup --threads 2 --python-exit-code 1 --python project/encyclopedia/v2/db/render_f03.py -- --renderer "$RUNNER_TEMP/blender_batch.py" --input "$RUNNER_TEMP/f03" --out "$RUNNER_TEMP/f03-renders"
+      - name: Decode and fingerprint rendered images
+        run: |
+          python -m pip install 'Pillow>=10,<13'
+          python - <<'PY'
+          import hashlib,json,os
+          from pathlib import Path
+          from PIL import Image
+          root=Path(os.environ['RUNNER_TEMP'])/'f03-renders'
+          rows=[]
+          for p in sorted(root.glob('*.png')):
+              with Image.open(p) as im:
+                  im.load()
+                  assert im.size==(256,256) and im.mode=='RGBA'
+                  a=im.getchannel('A')
+                  lo,hi=a.getextrema()
+                  pixels=list(im.getdata())
+                  interior=[px for px in pixels if px[3]>=250]
+                  colors=len(set(px[:3] for px in interior))
+                  row={'view':p.stem,'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'size':list(im.size),'alpha_extrema':[lo,hi],'alpha_bbox':a.getbbox(),'opaque_pixels':len(interior),'distinct_opaque_rgb':colors,'strict_alpha_255':(lo,hi)==(0,255),'nonempty':lo==0 and hi>=250 and len(interior)>100 and colors>1}
+                  rows.append(row)
+                  print('F03_RENDER_DIAGNOSTIC '+json.dumps(row),flush=True)
+          assert len(rows)==6
+          (root/'render_receipt.json').write_text(json.dumps(rows,indent=2))
+          print('F03_RENDER_RESULT '+json.dumps(rows),flush=True)
+          import base64
+          for p in sorted(root.glob('*.png')):
+              raw=p.read_bytes()
+              b64=base64.b64encode(raw).decode()
+              blob=hashlib.sha1(('blob '+str(len(raw))+chr(0)).encode()+raw).hexdigest()
+              for i in range(0,len(b64),8000):
+                  print('F03_RENDER_FILE '+json.dumps({'view':p.stem,'blob':blob,'offset':i,'base64':b64[i:i+8000]}),flush=True)
+          assert all(row['nonempty'] for row in rows), 'render not nonempty textured silhouette'
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f03-offline-renders
+          path: ${{ runner.temp }}/f03-renders/

@@ -1,0 +1,140 @@
+{
+  "unit_id": "F04",
+  "input_head": "b95df9a1d0899d6c2e197f97d79d0afc37f36437",
+  "unit_blob": "739ae26ebdd0a2e1554fc6a83375935e184f50f6",
+  "source_receipts": {
+    "results/F01/execution.json": "8f51d4eaf5a3e9b883372a6919523cee10ff6e0b",
+    "results/F02/execution.json": "845ba498ad019e093f72378a7ff3e23d821f635b",
+    "results/F03/execution.json": "4bc6e55a25edebd00a8198c6990de469830bcaa7",
+    "results/F01/gaps.json": "d7731c843773df8b83407cfd4ec0ced0ad524f7b"
+  },
+  "db_sha256": "a71e0be767e2af643a6823f1582a17634f24fcf8bfa6ff35810ce01e41e5c6bd",
+  "db_blob": "b6111c21e6c48f37473ababc4135ac2e7b39e7f2",
+  "revision": "E05-FURNITURE-01-DICTIONARY-1",
+  "expected": {
+    "records": 162,
+    "slots": 1664,
+    "states": {
+      "KNOWN": 1070,
+      "UNKNOWN": 594
+    },
+    "field_claim": 1105,
+    "claims": 10,
+    "links": 88,
+    "directions": 176,
+    "pages": 15,
+    "cases": 7,
+    "revisions": 3,
+    "approved": [
+      162,
+      162
+    ],
+    "elements": 9,
+    "faces": 54,
+    "contacts": 16,
+    "overlap": 0,
+    "bounds": [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        15,
+        12,
+        15
+      ]
+    ],
+    "atlas": [
+      64,
+      64
+    ],
+    "render_count": 6
+  },
+  "model_files": {
+    "assets/f03/models/block/medium_table.json": {
+      "bytes": 11862,
+      "git_blob": "0bc428633c62be8f629271b04d04baa47d2a0d81",
+      "sha256": "007738b6c88bcc6c13b901e94800b6a23b5e4f370dd48781e5ee4453e2654ff3"
+    },
+    "assets/f03/textures/block/medium_table.png": {
+      "bytes": 1057,
+      "git_blob": "696a2259f24b2df14cf2d8e2a6b56759acefed63",
+      "sha256": "62d3f60c5463b5e724e74efb60d58874674cb66bf6de69c78118dae99fc5a510"
+    },
+    "uv_layout.json": {
+      "bytes": 7603,
+      "git_blob": "4c369a9a94c622f89d45e6dab0147d82389230f8",
+      "sha256": "3a2bd4795ede1c9a13d864df4b0fef0930c09f6d24552edae224636476f11774"
+    }
+  },
+  "renders": [
+    {
+      "path": "results/F03/renders/east.png",
+      "sha256": "a3f70ff26d46364f972e7b398f50a8bb8d4d4ca617e92a21b6bb21036a067848",
+      "blob": "57e5de2c1682a67082b0fb3720f34b513111429a",
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "path": "results/F03/renders/iso.png",
+      "sha256": "4b0764bea96c7b811500c7b7b842a63f3a5913aa02c7d63c210d49f5b6906f1b",
+      "blob": "c515a93e6622c562e2a9ebcfaa42e8f32e6206ea",
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "path": "results/F03/renders/north.png",
+      "sha256": "25ed37c223a7b8aa7583f6f08373f76957cf252cfeb45cf508981ce4919cfc74",
+      "blob": "6649a590f64b2854d91e08aacc3635f027d14a3b",
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "path": "results/F03/renders/south.png",
+      "sha256": "1f698e0e97eff77d4e203ed200578ea20f035ca4b14cc50614c886e0886222e5",
+      "blob": "7f4e846d0ae9e26607b93462ff78d427431074ae",
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "path": "results/F03/renders/up.png",
+      "sha256": "d72314e7309526e645286db13632f30bf80203b65aed2b1e8b184a800fc0d213",
+      "blob": "45def217f85fa8d1ac56b2e3248e1800c3cbd40c",
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "path": "results/F03/renders/west.png",
+      "sha256": "d63a358ce59b8350f34894c61d3eed774662d64e537c2532e32a681fddb57594",
+      "blob": "5cf68c0c8ad7346634f60aba016af8f7ab62f860",
+      "size": [
+        256,
+        256
+      ]
+    }
+  ],
+  "tests": [
+    "P01_pins",
+    "P02_database",
+    "P03_states",
+    "P04_coverage",
+    "P05_history",
+    "P06_model",
+    "P07_uv",
+    "P08_contact",
+    "P09_renders",
+    "P10_unchanged"
+  ],
+  "limits": "New independent implementation by same assistant; not independent reviewer, blind judgment, game or editor test. Read-only; no new production."
+}
