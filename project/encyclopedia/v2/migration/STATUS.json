@@ -1,5 +1,5 @@
 {
-  "revision": "MC-ENC-MIGRATION-QUEUE-02A-T6E",
+  "revision": "MC-ENC-MIGRATION-QUEUE-02A-T6F",
   "source_commit": "6c1bafb67af2038d579595e4cb8a33c38200ecad",
   "backup_branch": "archive/encyclopedia-pre-migration-cleanup-20261212",
   "canonical_revision": "MC-ENC-06B-VANILLA-PRIMARY-1",
@@ -21,7 +21,7 @@
   "private_checkpoint_reverified": false,
   "canonical_modified": false,
   "progress_metric": "file classification, not field migration rate",
-  "next": "Screen remaining vanilla cumulative ledger families, starting with phase 1-2-B scope status snapshots (entry2-entry9) and final scope target discovery; preserve historical status transitions. Apply T1-T6E overlays.",
+  "next": "Compare B-stage model geometry entry1-entry10 with MODEL_GEOMETRY_ALL_2360.csv; verify schema differences and preserve historical fields. Apply T1-T6F overlays.",
   "projection_audit": {
     "source_files": 4,
     "source_rows": 888,
@@ -194,16 +194,16 @@
   },
   "coverage_audit": {
     "total_research_files": 2911,
-    "unique_content_compared_files": 110,
-    "unique_source_files": 92,
-    "unique_target_files": 18,
+    "unique_content_compared_files": 119,
+    "unique_source_files": 100,
+    "unique_target_files": 19,
     "additional_exact_blob_check_files": 11,
-    "unique_files_with_content_or_hash_comparison": 121,
+    "unique_files_with_content_or_hash_comparison": 130,
     "primary_queue_initial": 2575,
     "unique_primary_read_exclusions": 70,
     "primary_queue_remaining": 2505,
-    "basis": "Previous 02A/T1-T6D path unions rebuilt from 13 actual audit files in same baseline: 94 content, 105 content/hash, 68 exclusions, zero overlap with all 16 T6E paths. Add 14 source and 2 target paths. Partial comparison counts as inspected, not full semantic verification or canonical migration.",
-    "report": "triage/historical_projection_02A_T6E/audit.json"
+    "basis": "Prior manifests and 02A/T1 records independently reconstructed 110 content, 121 content/hash, 70 exclusions; no overlap with 9 T6F paths. Entry10 target already outside primary queue; only full source projections add exclusions. Not semantic or canonical migration coverage.",
+    "report": "triage/historical_projection_02A_T6F/audit.json"
   },
   "historical_projection_T6E": {
     "report": "triage/historical_projection_02A_T6E/audit.json",
@@ -215,6 +215,18 @@
     "equal_cells": 381,
     "residual_cells": 227,
     "new_read_aliases": 2,
+    "canonical_readback": false
+  },
+  "historical_projection_T6F": {
+    "report": "triage/historical_projection_02A_T6F/audit.json",
+    "manifest": "triage/historical_projection_02A_T6F/manifest.csv",
+    "residual": "partial/T6F_residual_row_index.csv",
+    "source_files": 8,
+    "source_rows": 19120,
+    "exact_rows": 7432,
+    "equal_cells": 223072,
+    "residual_cells": 101968,
+    "new_read_aliases": 0,
     "canonical_readback": false
   }
 }

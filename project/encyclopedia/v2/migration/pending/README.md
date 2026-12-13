@@ -37,3 +37,6 @@
 
 ## T6E 추가
 [예외 원장 비교](../triage/historical_projection_02A_T6E/README.md) · [manifest](../triage/historical_projection_02A_T6E/manifest.csv) · [잔여 필드](../partial/T6E_residual_fields.csv). 신규 제외 2개, 누적 70개. 내용 대조 110/2911. 다음 B 범위 상태 원장. 정본 승인 없음.
+
+## T6F 추가
+[상태 원장 비교](../triage/historical_projection_02A_T6F/README.md) · [잔여 행 인덱스](../partial/T6F_residual_row_index.csv). 101968 필드 보존, 신규 제외 0개. 내용 검사 119/2911. 다음 B 모델 기하 원장. 정본 승인 없음.
