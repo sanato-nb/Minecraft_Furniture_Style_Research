@@ -22,3 +22,6 @@
 
 ## T5C 추가
 [v19/v22 잔여 필드 투영](../triage/content_projection_02A_T5C/README.md): 7개 원장 72행, 419개 직접 일치 필드, 388개 잔여 필드. [잔여 필드](../partial/T5C_residual_fields.csv) 우선 검토, 원장 7개 유지. 다음 역사 바닐라 원장 중복 대조. 정본 승인 없음.
+
+## T6A 추가
+[바닐라 역사 원장 투영](../triage/historical_projection_02A_T6A/README.md), [manifest](../triage/historical_projection_02A_T6A/manifest.csv): 6개 원장, 6개 재읽기 제외. [잔여 필드](../partial/T6A_residual_fields.csv) 0개 보존. T1~T6A 함께 적용. 다음 나머지 P1 원장. 정본 승인 없음.

@@ -1,5 +1,5 @@
 {
-  "revision": "MC-ENC-MIGRATION-QUEUE-02A-T5C",
+  "revision": "MC-ENC-MIGRATION-QUEUE-02A-T6A",
   "source_commit": "6c1bafb67af2038d579595e4cb8a33c38200ecad",
   "backup_branch": "archive/encyclopedia-pre-migration-cleanup-20261212",
   "canonical_revision": "MC-ENC-06B-VANILLA-PRIMARY-1",
@@ -21,7 +21,7 @@
   "private_checkpoint_reverified": false,
   "canonical_modified": false,
   "progress_metric": "file classification, not field migration rate",
-  "next": "Continue historical vanilla ledger deduplication with T1-T5C overlays; retain T5C residual fields for subsequent targeted review.",
+  "next": "Continue remaining active historical P1 evidence ledgers v52-v59 and v62-v68 against retained v69; apply T1-T6A overlays. Keep all residual fields and source provenance.",
   "projection_audit": {
     "source_files": 4,
     "source_rows": 888,
@@ -128,6 +128,21 @@
     "exact_fields": 419,
     "residual_fields": 388,
     "new_read_aliases": 0,
+    "canonical_readback": false
+  },
+  "historical_projection_T6A": {
+    "report": "triage/historical_projection_02A_T6A/audit.json",
+    "manifest": "triage/historical_projection_02A_T6A/manifest.csv",
+    "residual": "partial/T6A_residual_fields.csv",
+    "source_files": 6,
+    "source_rows": 3264,
+    "exact_rows": 3264,
+    "residual_rows": 0,
+    "equal_cells": 283968,
+    "different_cells": 0,
+    "absent_cells": 0,
+    "unmatched_cells": 0,
+    "new_read_aliases": 6,
     "canonical_readback": false
   }
 }
