@@ -1,5 +1,5 @@
 {
-  "revision": "MC-ENC-MIGRATION-QUEUE-02A-T6C",
+  "revision": "MC-ENC-MIGRATION-QUEUE-02A-T6D",
   "source_commit": "6c1bafb67af2038d579595e4cb8a33c38200ecad",
   "backup_branch": "archive/encyclopedia-pre-migration-cleanup-20261212",
   "canonical_revision": "MC-ENC-06B-VANILLA-PRIMARY-1",
@@ -21,7 +21,7 @@
   "private_checkpoint_reverified": false,
   "canonical_modified": false,
   "progress_metric": "file classification, not field migration rate",
-  "next": "Continue remaining active historical 04_SOURCE_REVIEW_LEDGER_544.csv v64-v68 against retained v69 and screen other vanilla cumulative ledger families; apply T1-T6C overlays. Keep all residual fields and source provenance.",
+  "next": "Screen other active vanilla cumulative ledger families using T1-T6D overlays; no repeat of P1 v47-v68 or source review v62-v68. Preserve partial residuals.",
   "projection_audit": {
     "source_files": 4,
     "source_rows": 888,
@@ -173,6 +173,21 @@
     "absent_cells": 0,
     "unmatched_cells": 0,
     "new_read_aliases": 7,
+    "canonical_readback": false
+  },
+  "historical_projection_T6D": {
+    "report": "triage/historical_projection_02A_T6D/audit.json",
+    "manifest": "triage/historical_projection_02A_T6D/manifest.csv",
+    "residual": "partial/T6D_residual_fields.csv",
+    "source_files": 3,
+    "source_rows": 1632,
+    "exact_rows": 1632,
+    "residual_rows": 0,
+    "equal_cells": 326400,
+    "different_cells": 0,
+    "absent_cells": 0,
+    "unmatched_cells": 0,
+    "new_read_aliases": 3,
     "canonical_readback": false
   }
 }

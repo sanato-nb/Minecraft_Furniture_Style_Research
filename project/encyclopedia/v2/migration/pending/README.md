@@ -31,3 +31,6 @@
 
 ## T6C 추가
 [바닐라 역사 원장 투영](../triage/historical_projection_02A_T6C/README.md), [manifest](../triage/historical_projection_02A_T6C/manifest.csv): 7개 원장, 7개 재읽기 제외. [잔여 필드](../partial/T6C_residual_fields.csv) 0개 보존. T1~T6C 함께 적용. 다음 남은 출처 검토 원장. 정본 승인 없음.
+
+## T6D 추가
+[바닐라 역사 원장 투영](../triage/historical_projection_02A_T6D/README.md), [manifest](../triage/historical_projection_02A_T6D/manifest.csv): 3개 신규 대조, 3개 재읽기 제외. v64~v68 출처 검토는 T3 완료. [잔여 필드](../partial/T6D_residual_fields.csv) 0개 보존. T1~T6D 함께 적용. 정본 승인 없음.

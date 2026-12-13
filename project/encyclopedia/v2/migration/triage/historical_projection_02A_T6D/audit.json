@@ -1,0 +1,60 @@
+{
+  "revision": "MC-ENC-MIGRATION-QUEUE-02A-T6D",
+  "baseline_commit": "a373d22167ea84ff01bd4a34e1e69655bfbfccb0",
+  "verified_blobs": [
+    {
+      "path": "research/vanilla_models/v60/07_P1_544_EVIDENCE_LEDGER.csv",
+      "sha": "d2b29b77605ee949dfd23e82f13b5bb45e2487aa",
+      "bytes": "1543138",
+      "rows": 544,
+      "columns": 279
+    },
+    {
+      "path": "research/vanilla_models/v61/07_P1_544_EVIDENCE_LEDGER.csv",
+      "sha": "24ac44ffd173cf76bc833b70207a2391dad74eb3",
+      "bytes": "1559847",
+      "rows": 544,
+      "columns": 297
+    },
+    {
+      "path": "research/vanilla_models/v62/04_SOURCE_REVIEW_LEDGER_544.csv",
+      "sha": "e6a264425f391c0c479a8a2502aa048da8eb8f73",
+      "bytes": "278551",
+      "rows": 544,
+      "columns": 24
+    },
+    {
+      "path": "research/vanilla_models/v69/07_P1_544_EVIDENCE_LEDGER.csv",
+      "sha": "97beb828fad8c77f6871dcaba56b19fb4c5740f9",
+      "bytes": "1801134",
+      "rows": 544,
+      "columns": 393
+    },
+    {
+      "path": "research/vanilla_models/v69/04_SOURCE_REVIEW_LEDGER_544.csv",
+      "sha": "875c9770bae5e405471e05a0d5193abae54e0370",
+      "bytes": "398286",
+      "rows": 544,
+      "columns": 70
+    }
+  ],
+  "sources": 3,
+  "targets": 2,
+  "source_rows": 1632,
+  "exact_rows": 1632,
+  "residual_rows": 0,
+  "equal_cells": 326400,
+  "different_cells": 0,
+  "absent_cells": 0,
+  "unmatched_cells": 0,
+  "full_source_projections": 3,
+  "new_read_aliases": 3,
+  "cumulative_primary_exclusions": 69,
+  "primary_reads_remaining": 2506,
+  "scope_correction": "v64-v68 source-review already covered by T3, five prior full projections; v63 covered by T6A. Avoid repeat work and inspect omitted v60/v61 P1 and v62 source-review instead.",
+  "method": "Independent full UTF-8 Git blob SHA-1 and inventory byte size; exact source_path + source_git_blob_sha key, unique in both tables; every original field by unchanged header and exact string.",
+  "limitations": [
+    "Not canonical migration or semantic revalidation.",
+    "All source files preserved."
+  ]
+}
