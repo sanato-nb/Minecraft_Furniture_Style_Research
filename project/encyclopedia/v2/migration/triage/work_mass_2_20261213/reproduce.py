@@ -15,6 +15,8 @@ import sys
 import bulk_extra
 import canonical
 import focused
+import historical
+import material
 import snapshots
 
 M = Path('project/encyclopedia/v2/migration')
@@ -28,7 +30,7 @@ import bulk
 from reproduce_support import read as read_path, write, dump
 
 js = bulk.js
- 
+
 def read(path):
     return read_path(Path(path))
 
@@ -56,6 +58,7 @@ def combine(inventory, new, direct, focused_paths, canonical_paths):
     unfinished = []
     updates = []
     direct_paths={r['path'] for r in direct}
+    independent_research={r['path'] for r in direct if r['state']!='DIRECT_NAVIGATION_REVIEW'}
     for path,r in previous.items():
         prior = r['content_scope']
         scope = new.get(path,prior)
@@ -97,11 +100,15 @@ def combine(inventory, new, direct, focused_paths, canonical_paths):
     assert prior_content<=inspected and len(prior_content)==531 and len(states) <= 4
     priority = {p for p,r in previous.items() if r['queue']=='PRIMARY_REVIEW' and r['reread_excluded']=='0'}
     assert len(priority)==2498
+    stage_order={'1-1':0,'1-2':1,'1-3':2,'1-4':3,'1-5':4,'other':5}
+    ordered=sorted(priority-inspected,key=lambda p:(stage_order[previous[p]['stage']],p in direct_paths,p))
+    write(OUT/'remaining_priority.csv','path stage git_blob_sha1 direct_review canonical_status',
+          ((p,previous[p]['stage'],previous[p]['git_blob_sha1'],int(p in direct_paths),previous[p]['canonical_status']) for p in ordered))
     return {'listed':len(previous),'content_compared':len(inspected),'new_content_compared':len(inspected-prior_content),
             'without_content_comparison':len(previous)-len(inspected),'full_source_fields':states['FULL_SOURCE_FIELDS'],
             'partial_or_representative':states['PARTIAL_OR_TARGET_COMPARISON'],'hash_only':states['BYTE_DUPLICATE_CHECK'],
             'content_or_hash':len(inspected)+states['BYTE_DUPLICATE_CHECK'],'independent_direct_review':len(direct_paths),
-            'direct_review_without_comparison':len(direct_paths-inspected),'duplicate_exclusions':len(exclusions),
+            'independent_research_direct_review':len(independent_research),'direct_review_without_comparison':len(direct_paths-inspected),'duplicate_exclusions':len(exclusions),
             'priority_excluded':77,'priority_after_exclusions':len(priority),'priority_without_comparison':len(priority-inspected),
             'unfinished':len(unfinished),'whole_file_migration_certified':0,'stages':stages}
 
@@ -138,6 +145,10 @@ def main():
         excluded={r['source_path'] for r in read(PRIOR/'reread_exclusions.csv')}
         live_snapshots,snapshot_audit=snapshots.compare(db,inventory,excluded,OUT,me,bulk)
         print('Captured JSON',snapshot_audit,flush=True)
+        material_states,material_audit=material.compare(db,inventory,OUT,me,bulk)
+        print('Pinned material measurements',material_audit,flush=True)
+        independent_states,independent_audit=focused.compare_independent(OUT,me,db)
+        print('Independent source scopes',independent_audit,flush=True)
     difference_counts=sum((Counter(c) for c in b.values()), Counter())
     assert len(conflicts)==3
     for r in read(PRIOR/'conflicts.csv'):
@@ -152,8 +163,16 @@ def main():
     print('New ledger comparisons',table_count,searched,comparisons,new_residual,flush=True)
     d=bulk_extra.previous_residual(PRIOR,OUT,me,bulk)
     print('Prior residual classification',d,flush=True)
-    for p,state in live_snapshots.items():
-        new.setdefault(p,state)
+    historical_states,historical_audit=historical.compare(OUT,me,bulk)
+    print('Historical SQLite',historical_audit,flush=True)
+    mod_states,mod_audit=historical.compare_mods(OUT,me,bulk)
+    print('Furniture research SQLite',mod_audit,flush=True)
+    for scopes in (live_snapshots,material_states,historical_states,mod_states,independent_states):
+        for p,state in scopes.items():
+            if state=='FULL_SOURCE_FIELDS':
+                new[p]=state
+            else:
+                new.setdefault(p,state)
     cache_path='research/vanilla_models/phase_1-2-B/entry10/SOURCE_JSON_CACHE_2360.json'
     new.setdefault(cache_path,'PARTIAL_OR_TARGET_COMPARISON')
     for p in provider_paths:
@@ -179,7 +198,7 @@ def main():
     dump(OUT/'audit.json',{'revision':REVISION,'comparison_base':BASE,'research_tree':tree,'canonical_sha256':DB_SHA,
         'metrics':metrics,'t6h':a,'providers':b,'provider_checks':difference_counts,'entry5_entry6_shared_providers':len(pairs),
         'texture_differences':texture,'conflict_dispositions':Counter(r[3] for r in conflicts),'csv_recovery':repair,
-        'mass1_residual':d,'canonical':f,'snapshot_readback':snapshot_audit,'new_csv':{'candidate_files':table_count,'digest_identity_searched':searched,
+        'mass1_residual':d,'canonical':f,'snapshot_readback':snapshot_audit,'material_measurements':material_audit,'historical_sqlite_readback':historical_audit,'mod_sqlite_readback':mod_audit,'independent_research_evidence':independent_audit,'new_csv':{'candidate_files':table_count,'digest_identity_searched':searched,
         'directional_comparisons':comparisons,'remaining_relative_fields':new_residual},
         'private':{'checkpoints_opened':6,'published_payload':False,'report':'private_scope.md'}})
     print('Coverage',metrics,flush=True)

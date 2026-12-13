@@ -133,7 +133,7 @@ def providers(migration, prior, out, db, io):
                 cached_counts = io.js([len(elements),sum(len(e.get('faces',{})) for e in elements)])
                 assert json.loads(cached_counts) == original[:2]
                 counts['SOURCE_CACHE_DECLARATIONS_MATCH'] += 1
-            label = 'REPRODUCED_FROM_SCOPED_ELEMENTS' if original == derived else 'AGGREGATE_DIFF_REVIEW' 
+            label = 'REPRODUCED_FROM_SCOPED_ELEMENTS' if original == derived else 'AGGREGATE_DIFF_REVIEW'
             counts[label] += 1
             details.append((str(p), n, path, sha, io.js(original), io.js(derived), label, cached_counts, io.js(list(map(str, element_paths)))))
         assert seen == set(declarations)
@@ -232,3 +232,76 @@ def repair(out, io):
         io.write(out / filename, 'physical_start physical_end ' + ' '.join(header), records)
     io.write(out / 'csv_structure.csv', 'path physical_start physical_end input_width header_width state detail',audit)
     return Counter(row[5] for row in audit), [str(spec[0]) for spec in specs]
+
+
+def compare_independent(out, io, db):
+    """Recalculate public findings that were not covered by the first audit."""
+    rows=[]
+    links={}
+    v7=Path('research/vanilla_models/v7')
+    archive=next(v7.glob('*.sqlite'))
+    import sqlite3
+    from contextlib import closing
+    with closing(sqlite3.connect(archive.resolve().as_uri()+'?mode=ro&immutable=1',uri=True)) as old:
+        assert old.execute('pragma integrity_check').fetchone()==('ok',)
+        for prefix,table in (('02_','assembly_parts_v7'),('03_','assembly_primitives_v7')):
+            source=next(v7.glob(prefix+'*.csv'))
+            ledger=list(io.read(source))
+            db_rows=Counter(tuple(str(x) for x in r) for r in old.execute(f'select * from {table}'))
+            original=Counter(tuple(r.values()) for r in ledger)
+            equal=sum((db_rows&original).values())
+            assert equal==len(ledger)==sum(db_rows.values())
+            links[str(source)]='FULL_SOURCE_FIELDS'
+            rows.append((source,archive,len(ledger),equal,'INDEPENDENT_HISTORICAL_ASSEMBLY_SCOPE','Original ordered model parts or rotated elements are retained in the v7 SQLite table '+table))
+    links[str(archive)]='PARTIAL_OR_TARGET_COMPARISON'
+    door_dir=TEXTURE/'by_stage/1-1-11/TEX11-R006'
+    pairs=door_dir/'DOOR_HALF_ALIGNMENT.csv'
+    instances=door_dir/'ROTATED_MODEL_INSTANCES.csv'
+    selected=defaultdict(list)
+    for r in io.read(instances):
+        if r['kind']=='door':
+            selected[r['state_id']].append(r)
+    total=equal=0
+    door_rows=[]
+    for r in io.read(pairs):
+        total+=1
+        lower,=selected[r['lower_state_id']]
+        upper,=selected[r['upper_state_id']]
+        footprint=tuple(lower[k] for k in ('world_x_min','world_z_min','world_x_max','world_z_max'))==tuple(upper[k] for k in ('world_x_min','world_z_min','world_x_max','world_z_max'))
+        rotation=lower['block_y_rotation']==upper['block_y_rotation']
+        contact=(lower['world_y_max'],upper['world_y_min'])==('16','0')
+        actual=(r['pair_key'],lower['model_ref'],upper['model_ref'],lower['block_y_rotation'],upper['block_y_rotation'],lower['world_y_max'],upper['world_y_min'],*(str(x).lower() for x in (footprint,rotation,contact,footprint and rotation and contact)))
+        expected=tuple(r[k] for k in ('pair_key','lower_model','upper_model','lower_y_rotation','upper_y_rotation','lower_top_local_y','upper_bottom_local_y','xz_footprint_match','rotation_match','vertical_contact_at_block_boundary','source_geometry_pair_aligned'))
+        matched=actual==expected
+        equal+=matched
+        door_rows.append((*actual,lower['model_source_sha'],upper['model_source_sha'],int(matched)))
+    assert total==112
+    io.write(out/'door_geometry_readback.csv','pair_key lower upper lower_rotation upper_rotation top bottom footprint_equal rotation_equal boundary_contact pair_aligned lower_sha upper_sha agrees_with_scope_ledger',door_rows)
+    links.update({str(pairs):'PARTIAL_OR_TARGET_COMPARISON',str(instances):'PARTIAL_OR_TARGET_COMPARISON'})
+    rows.append((pairs,instances,total,equal,'INDEPENDENT_DOOR_GEOMETRY_SCOPE','Static projected bounds and source model SHA; no visual or seam assertion'))
+    source=TEXTURE/'by_stage/1-1-09/TEX09-R002/STATIC_FACE_RESOLUTION_70.csv'
+    faces=defaultdict(list)
+    for item,payload in db.execute("select item_id,payload from mc_item where kind='face'"):
+        f=json.loads(payload)['C']
+        key=(f['leaf_path'],f['leaf_sha'],f['element_index'],f['direction'])
+        faces[key].append((item,f))
+    total=matched=0
+    details=[]
+    for i,r in enumerate(io.read(source),2):
+        total+=1
+        path='1.21.11/assets/minecraft/models/block/'+r['selected_model']+'.json'
+        hits=faces[path,r['model_git_sha1'],int(r['element_index']),r['face']]
+        expected='minecraft:block/'+r['resolved_texture_id']
+        values=[(item,f['face_texture'],f['resolved_texture'],f.get('slot_chain') or '') for item,f in hits]
+        exact=[v for v in values if v[1]==r['texture_slot'] and v[2]==expected]
+        inherited=[v for v in values if v[2]==expected and r['texture_slot'].removeprefix('#') in v[3].split('>')]
+        matched+=bool(exact or inherited)
+        state='SLOT_AND_TEXTURE_MATCH' if exact else 'SLOT_CHAIN_AND_TEXTURE_MATCH' if inherited else 'IDENTITY_OR_SELECTION_HOLD'
+        details.append((i,path,r['model_git_sha1'],r['element_index'],r['face'],r['texture_slot'],expected,state,io.js(values)))
+    assert total==70
+    io.write(out/'static_face_scope_readback.csv','source_record model_path model_sha element_index face expected_slot expected_texture state readback',details)
+    if matched:
+        links[str(source)]='PARTIAL_OR_TARGET_COMPARISON'
+    rows.append((source,'06B face.C',total,matched,'INDEPENDENT_STATIC_FACE_SCOPE','Matched subset only; previous PNG samples and unresolved model face identities retained'))
+    io.write(out/'independent_confirmed.csv','path evidence source_rows matched_rows disposition scope',rows)
+    return links, {'source_rows':sum(r[2] for r in rows),'matched_rows':sum(r[3] for r in rows),'groups':len(rows)}

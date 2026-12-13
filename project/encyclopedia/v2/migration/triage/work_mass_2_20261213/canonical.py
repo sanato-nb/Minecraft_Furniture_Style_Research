@@ -112,7 +112,7 @@ def scan(db, prior, out, io):
                         elif field.endswith(('_grade','_claim_grade')):
                             state='VERIFICATION_OR_PROVENANCE_LINK_MISSING'
                         else:
-                            state='ABSENT_WITHIN_VERIFIED_06B_SCOPE' 
+                            state='ABSENT_WITHIN_VERIFIED_06B_SCOPE'
                 per_file[path][state] += 1
                 output.append((path,number,field,value,io.js(identity),anchor[0] if anchor else '',checked,state,io.js(evidence)))
     assert len(output)==4234
