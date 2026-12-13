@@ -43,3 +43,6 @@
 
 ## T6G 추가
 [모델 형상 원장 비교](../triage/historical_projection_02A_T6G/README.md) · [잔여 필드 인덱스](../partial/T6G_residual_field_index.csv). 12563 필드 보존, 신규 제외 1개. 내용 검사 130/2911. 다음 B 요소 원장. 정본 승인 없음.
+
+## T6H 추가
+[요소 원장 대조](../triage/historical_projection_02A_T6H/README.md). 내용 검사 143/2911, 신규 제외 5개. 다음은 02A-WORK-MASS 일괄 대조.

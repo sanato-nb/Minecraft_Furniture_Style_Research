@@ -1,5 +1,5 @@
 {
-  "revision": "MC-ENC-MIGRATION-QUEUE-02A-T6G",
+  "revision": "MC-ENC-MIGRATION-QUEUE-02A-T6H",
   "source_commit": "6c1bafb67af2038d579595e4cb8a33c38200ecad",
   "backup_branch": "archive/encyclopedia-pre-migration-cleanup-20261212",
   "canonical_revision": "MC-ENC-06B-VANILLA-PRIMARY-1",
@@ -21,7 +21,7 @@
   "private_checkpoint_reverified": false,
   "canonical_modified": false,
   "progress_metric": "file classification, not field migration rate",
-  "next": "Compare B-stage ELEMENTS.csv entry1-entry10 with ELEMENTS_P1_ALL.csv, ELEMENTS_P2_ALL.csv and ELEMENTS_P3_ALL.csv, using model/provider identity plus element index. Preserve distinct geometry and historical fields; apply T1-T6G overlays.",
+  "next": "02A-WORK-MASS: apply T1–T6H overlays; exact CSV row multiset comparisons and canonical provenance readback; explicitly retain uncertain pairs.",
   "projection_audit": {
     "source_files": 4,
     "source_rows": 888,
@@ -194,16 +194,16 @@
   },
   "coverage_audit": {
     "total_research_files": 2911,
-    "unique_content_compared_files": 130,
-    "unique_source_files": 110,
-    "unique_target_files": 20,
+    "unique_content_compared_files": 143,
+    "unique_source_files": 120,
+    "unique_target_files": 23,
     "additional_exact_blob_check_files": 11,
-    "unique_files_with_content_or_hash_comparison": 141,
+    "unique_files_with_content_or_hash_comparison": 154,
     "primary_queue_initial": 2575,
-    "unique_primary_read_exclusions": 71,
-    "primary_queue_remaining": 2504,
-    "basis": "Prior 15 audit files independently rebuilt 119 content, 130 content/hash, 70 exclusions; zero overlap with 11 T6G paths. Only complete original-field projections exclude source files. Partial comparisons count as inspected, not semantic or canonical migration coverage.",
-    "report": "triage/historical_projection_02A_T6G/audit.json"
+    "unique_primary_read_exclusions": 76,
+    "primary_queue_remaining": 2499,
+    "basis": "T6G baseline plus 13 disjoint T6H paths; T6H verified against Git blobs; T6H exclusion only when every original cell is exact.",
+    "report": "triage/historical_projection_02A_T6H/audit.json"
   },
   "historical_projection_T6E": {
     "report": "triage/historical_projection_02A_T6E/audit.json",
@@ -240,5 +240,41 @@
     "residual_cells": 12563,
     "new_read_aliases": 1,
     "canonical_readback": false
+  },
+  "historical_projection_T6H": {
+    "source_rows": 5689,
+    "target_rows": 5689,
+    "exact_rows": 3913,
+    "field_status_counts": {
+      "EXACT_FIELD": 112794,
+      "ABSENT_TARGET_FIELD": 3000
+    },
+    "primary_read_exclusions": [
+      "research/vanilla_models/phase_1-2-B/entry10/ELEMENTS.csv",
+      "research/vanilla_models/phase_1-2-B/entry5/ELEMENTS.csv",
+      "research/vanilla_models/phase_1-2-B/entry7/ELEMENTS.csv",
+      "research/vanilla_models/phase_1-2-B/entry8/ELEMENTS.csv",
+      "research/vanilla_models/phase_1-2-B/entry9/ELEMENTS.csv"
+    ],
+    "canonical": {
+      "blob": "8b92737040b64893e512bddb2af49edac7ce0fd2",
+      "sha256": "cdf04fd7a434d1baa30fb869a3ac36843c95c9a709b812477e0ee517866531db",
+      "revision": "MC-ENC-06B-VANILLA-PRIMARY-1",
+      "kind_counts": {
+        "application": 19440,
+        "asset": 1168,
+        "exception": 86,
+        "face": 23090,
+        "model": 2390,
+        "observation": 150,
+        "runtime": 86,
+        "state": 9193,
+        "texture": 1111
+      },
+      "matching_source_paths": 0,
+      "source_paths_checked": 13,
+      "element_rows": 0,
+      "scope": "Explicit element records and source path registry only. Related face/geometry fields are not ruled out."
+    }
   }
 }
