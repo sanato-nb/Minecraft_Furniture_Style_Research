@@ -28,3 +28,6 @@
 
 ## T6B 추가
 [바닐라 역사 원장 투영](../triage/historical_projection_02A_T6B/README.md), [manifest](../triage/historical_projection_02A_T6B/manifest.csv): 8개 원장, 8개 재읽기 제외. [잔여 필드](../partial/T6B_residual_fields.csv) 0개 보존. T1~T6B 함께 적용. 다음 v62~v68 P1 원장. 정본 승인 없음.
+
+## T6C 추가
+[바닐라 역사 원장 투영](../triage/historical_projection_02A_T6C/README.md), [manifest](../triage/historical_projection_02A_T6C/manifest.csv): 7개 원장, 7개 재읽기 제외. [잔여 필드](../partial/T6C_residual_fields.csv) 0개 보존. T1~T6C 함께 적용. 다음 남은 출처 검토 원장. 정본 승인 없음.
