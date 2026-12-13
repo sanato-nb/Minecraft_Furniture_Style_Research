@@ -33,4 +33,4 @@
 [바닐라 역사 원장 투영](../triage/historical_projection_02A_T6C/README.md), [manifest](../triage/historical_projection_02A_T6C/manifest.csv): 7개 원장, 7개 재읽기 제외. [잔여 필드](../partial/T6C_residual_fields.csv) 0개 보존. T1~T6C 함께 적용. 다음 남은 출처 검토 원장. 정본 승인 없음.
 
 ## T6D 추가
-[바닐라 역사 원장 투영](../triage/historical_projection_02A_T6D/README.md), [manifest](../triage/historical_projection_02A_T6D/manifest.csv): 3개 신규 대조, 3개 재읽기 제외. v64~v68 출처 검토는 T3 완료. [잔여 필드](../partial/T6D_residual_fields.csv) 0개 보존. T1~T6D 함께 적용. 정본 승인 없음.
+[바닐라 역사 원장 투영](../triage/historical_projection_02A_T6D/README.md), [manifest](../triage/historical_projection_02A_T6D/manifest.csv): 3개 대조(신규 2개, T2 재검증 1개), 신규 재읽기 제외 2개. v64~v68 출처 검토는 T3 완료. 누적 제외 68개, 남은 2507개. 전체 2911개 중 내용 대조 94개(3.23%), 동일 해시 검사 포함 105개(3.61%). [잔여 필드](../partial/T6D_residual_fields.csv) 0개 보존. T1~T6D 함께 적용. 정본 승인 없음.
