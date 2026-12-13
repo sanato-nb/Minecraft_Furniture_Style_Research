@@ -1,5 +1,5 @@
 {
-  "revision": "MC-ENC-MIGRATION-QUEUE-02A-T6D",
+  "revision": "MC-ENC-MIGRATION-QUEUE-02A-T6E",
   "source_commit": "6c1bafb67af2038d579595e4cb8a33c38200ecad",
   "backup_branch": "archive/encyclopedia-pre-migration-cleanup-20261212",
   "canonical_revision": "MC-ENC-06B-VANILLA-PRIMARY-1",
@@ -21,7 +21,7 @@
   "private_checkpoint_reverified": false,
   "canonical_modified": false,
   "progress_metric": "file classification, not field migration rate",
-  "next": "Screen other active vanilla cumulative ledger families using T1-T6D overlays; no repeat of P1 v47-v68 or source review v62-v68. Preserve partial residuals.",
+  "next": "Screen remaining vanilla cumulative ledger families, starting with phase 1-2-B scope status snapshots (entry2-entry9) and final scope target discovery; preserve historical status transitions. Apply T1-T6E overlays.",
   "projection_audit": {
     "source_files": 4,
     "source_rows": 888,
@@ -194,15 +194,27 @@
   },
   "coverage_audit": {
     "total_research_files": 2911,
-    "unique_content_compared_files": 94,
-    "unique_source_files": 78,
-    "unique_target_files": 16,
+    "unique_content_compared_files": 110,
+    "unique_source_files": 92,
+    "unique_target_files": 18,
     "additional_exact_blob_check_files": 11,
-    "unique_files_with_content_or_hash_comparison": 105,
+    "unique_files_with_content_or_hash_comparison": 121,
     "primary_queue_initial": 2575,
-    "unique_primary_read_exclusions": 68,
-    "primary_queue_remaining": 2507,
-    "basis": "Union of path+SHA from T2/T3, T4/T5 comparison CSVs, T6A-D manifests and 02A projection audit; T5C paths already included; T1 identical-blob group paths counted separately. Verified all reported file paths and SHA against current research tree. Exclusion union crosschecked with actual read_aliases.csv; v62 overlap T2/T6D counted once. Not total historical research audit coverage or canonical migration rate.",
-    "report": "triage/historical_projection_02A_T6D/audit.json"
+    "unique_primary_read_exclusions": 70,
+    "primary_queue_remaining": 2505,
+    "basis": "Previous 02A/T1-T6D path unions rebuilt from 13 actual audit files in same baseline: 94 content, 105 content/hash, 68 exclusions, zero overlap with all 16 T6E paths. Add 14 source and 2 target paths. Partial comparison counts as inspected, not full semantic verification or canonical migration.",
+    "report": "triage/historical_projection_02A_T6E/audit.json"
+  },
+  "historical_projection_T6E": {
+    "report": "triage/historical_projection_02A_T6E/audit.json",
+    "manifest": "triage/historical_projection_02A_T6E/manifest.csv",
+    "residual": "partial/T6E_residual_fields.csv",
+    "source_files": 14,
+    "source_rows": 66,
+    "exact_rows": 15,
+    "equal_cells": 381,
+    "residual_cells": 227,
+    "new_read_aliases": 2,
+    "canonical_readback": false
   }
 }
