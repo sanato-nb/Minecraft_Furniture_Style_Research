@@ -1,5 +1,5 @@
 {
-  "revision": "MC-ENC-MIGRATION-QUEUE-02A-T5B2B",
+  "revision": "MC-ENC-MIGRATION-QUEUE-02A-T5C",
   "source_commit": "6c1bafb67af2038d579595e4cb8a33c38200ecad",
   "backup_branch": "archive/encyclopedia-pre-migration-cleanup-20261212",
   "canonical_revision": "MC-ENC-06B-VANILLA-PRIMARY-1",
@@ -21,7 +21,7 @@
   "private_checkpoint_reverified": false,
   "canonical_modified": false,
   "progress_metric": "file classification, not field migration rate",
-  "next": "Project unmatched v19/v22 fields with explicit key/column maps; then remaining historical vanilla ledgers. Apply T1-T5B2B overlays.",
+  "next": "Continue historical vanilla ledger deduplication with T1-T5C overlays; retain T5C residual fields for subsequent targeted review.",
   "projection_audit": {
     "source_files": 4,
     "source_rows": 888,
@@ -117,5 +117,17 @@
     "aliases": "triage/content_dedup_02A_T5B2B/read_aliases.csv",
     "new_read_aliases": 5,
     "alias_rows": 43
+  },
+  "content_projection_T5C": {
+    "report": "triage/content_projection_02A_T5C/audit.json",
+    "rows": "triage/content_projection_02A_T5C/row_projection.csv",
+    "fields": "triage/content_projection_02A_T5C/field_projection.csv",
+    "residual": "partial/T5C_residual_fields.csv",
+    "source_files": 7,
+    "source_rows": 72,
+    "exact_fields": 419,
+    "residual_fields": 388,
+    "new_read_aliases": 0,
+    "canonical_readback": false
   }
 }

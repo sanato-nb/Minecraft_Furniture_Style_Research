@@ -19,3 +19,6 @@
 
 ## T5B2B 추가
 [v22 PNG 비교](../triage/content_dedup_02A_T5B2B/README.md), [신규 읽기 별칭](../triage/content_dedup_02A_T5B2B/read_aliases.csv): 5개. 다음 v19/v22 필드 차이 대조. 정본 승인 없음.
+
+## T5C 추가
+[v19/v22 잔여 필드 투영](../triage/content_projection_02A_T5C/README.md): 7개 원장 72행, 419개 직접 일치 필드, 388개 잔여 필드. [잔여 필드](../partial/T5C_residual_fields.csv) 우선 검토, 원장 7개 유지. 다음 역사 바닐라 원장 중복 대조. 정본 승인 없음.
