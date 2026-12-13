@@ -17,6 +17,17 @@ CSV 원장 행 번호는 헤더를 포함한 논리 레코드 번호다. JSON과
 저장소 루트에서 Python 3.11 이상과 Pillow로 재현한다.
 
 ```sh
-PYTHONDONTWRITEBYTECODE=1 python project/encyclopedia/v2/migration/triage/work_mass_3_20261214/reproduce.py
+PYTHONDONTWRITEBYTECODE=1 python project/encyclopedia/v2/migration/triage/work_mass_3_20261214/reproduce.py expanded
 (cd project/encyclopedia/v2/migration/triage/work_mass_3_20261214 && sha256sum -c SHA256SUMS)
 ```
+
+## 최종 체크포인트
+
+신규 내용 대조 598개를 기존 793개와 합쳐 **1,391개(47.78%)**다. 독립 연구 자료 직접 검토는 1,389개이며, 안내·운영·코드를 포함한 직접 검토는 1,530개다. 내용 대조 또는 직접 검토의 고유 경로 합집합은 2,906개(99.83%)다. 직접 검토의 근거는 원장 내 실제 값 표본, 관련 보고서 문장, 코드에서 수행하는 작업, 또는 화면 내용이다. 남은 5개는 데이터 행이 없는 원장이며 별도 보류했다. 재읽기 제외는 누적 79개, 신규 0개다.
+
+- [같은 회차 행·집계·과거 SQLite의 검증 연결](additional_comparisons.csv), [신규 현황](new_inspections.csv), [우선 재개 목록](remaining_priority.csv)
+- [원본 자산 고정 비교](typed_asset_summary.csv), [회차 내 측정 집계](aggregate_readback.csv), [역사 SQLite](historical_readback.csv)
+- [표본 직접 검토](direct_review_observations.csv.gz), [시각 판독](visual_review.csv), [수동으로 확인한 추가 근거](additional_direct_notes.csv)
+- [동일 원본 위치 잔여 집계](residual_group_audit.json), [동일 고정 자산의 반복값 후보](pinned_repeated_values_audit.json)
+
+반복 후보 10,440그룹의 73,895개 위치는 원래 자산·지문·원장·회차를 붙여 보존했다. 후속 의미와 이관 상태를 판정하기 전에는 파일을 읽기 대상에서 제외할 근거로 사용하지 않는다. 이전 26개 직접 이관 범위와 79개 재읽기 제외를 포함한 후속 목록 산정 기준을 유지했다. 우선 큐 내용 미대조 1,273개는 1-1 재질·텍스처부터 이어 간다.

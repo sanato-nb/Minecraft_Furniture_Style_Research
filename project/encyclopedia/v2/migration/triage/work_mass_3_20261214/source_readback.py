@@ -9,7 +9,6 @@ from pathlib import Path
 import re
 
 from PIL import Image
-from functools import cache
 
 PATHS = (
     'path','source_path','full_source_path','original_path','original_source_path','model_path',

@@ -56,3 +56,9 @@
 [검사 결과](../triage/work_mass_2_20261213/README.md) · [우선 미대조 목록](../triage/work_mass_2_20261213/remaining_priority.csv) · [전체 미완료 목록](../triage/work_mass_2_20261213/unfinished.csv).
 
 재개 순서는 1-1 원장부터 시작한다. 동일 원본을 식별할 근거가 부족한 원장의 대응을 확인한 뒤 1-2 C~G, 1-3 분할 원장, 1-4/1-5 및 역사 자료의 비교를 이어 간다. 실제 의미 판정과 백과사전 이관 여부는 각 근거 위치와 연결해 기록한다.
+
+## WORK-MASS-3 추가
+
+[공개 대량 비교 결과](../triage/work_mass_3_20261214/README.md) · [우선 미대조 목록](../triage/work_mass_3_20261214/remaining_priority.csv) · [의미 판정 목록](../triage/work_mass_3_20261214/semantic_followup.csv).
+
+우선 큐의 1-1 재질·텍스처 원장부터 재개한다. 내용 대조와 직접 검토는 해당 회차 파일 현황의 별도 필드를 유지한다. 이전 회차의 잔여 근거를 이용해 최신 대표 원장·정본을 검증한다.
