@@ -1,5 +1,5 @@
 {
-  "revision": "MC-ENC-MIGRATION-QUEUE-02A-T6H",
+  "revision": "MC-ENC-MIGRATION-QUEUE-02A-WORK-MASS-1",
   "source_commit": "6c1bafb67af2038d579595e4cb8a33c38200ecad",
   "backup_branch": "archive/encyclopedia-pre-migration-cleanup-20261212",
   "canonical_revision": "MC-ENC-06B-VANILLA-PRIMARY-1",
@@ -21,7 +21,7 @@
   "private_checkpoint_reverified": false,
   "canonical_modified": false,
   "progress_metric": "file classification, not field migration rate",
-  "next": "02A-WORK-MASS: apply T1–T6H overlays; exact CSV row multiset comparisons and canonical provenance readback; explicitly retain uncertain pairs.",
+  "next": "02A-WORK-MASS-2: use unfinished.csv and file_status.csv. Start vanilla 1-2-B element and provider residual (T6H and residual.csv.gz), then 1-1 by_stage source/measurement ledgers, 1-2 C–G unmatched identities, 1-3 v12–v24 split evidence, 1-4/1-5 state/UV and comparison semantics. Check missing 06B values at approved model/texture/state identities without publishing or updating the DB.",
   "projection_audit": {
     "source_files": 4,
     "source_rows": 888,
@@ -194,16 +194,18 @@
   },
   "coverage_audit": {
     "total_research_files": 2911,
-    "unique_content_compared_files": 143,
-    "unique_source_files": 120,
-    "unique_target_files": 23,
-    "additional_exact_blob_check_files": 11,
-    "unique_files_with_content_or_hash_comparison": 154,
+    "unique_content_compared_files": 531,
+    "unique_source_files": 482,
+    "unique_target_files": 284,
+    "additional_exact_blob_check_files": 10,
+    "unique_files_with_content_or_hash_comparison": 541,
     "primary_queue_initial": 2575,
-    "unique_primary_read_exclusions": 76,
-    "primary_queue_remaining": 2499,
-    "basis": "T6G baseline plus 13 disjoint T6H paths; T6H verified against Git blobs; T6H exclusion only when every original cell is exact.",
-    "report": "triage/historical_projection_02A_T6H/audit.json"
+    "unique_primary_read_exclusions": 77,
+    "primary_queue_remaining": 2498,
+    "basis": "Path union of prior audited projections, new CSV row comparisons, paired JSON/document/SQLite comparisons, and canonical field readback. All 2,911 Git blob computations are integrity checks; duplicate groups separately counted.",
+    "report": "triage/work_mass_20261213/audit.json",
+    "complete_source_field_comparison": 167,
+    "partial_or_target_only": 364
   },
   "historical_projection_T6E": {
     "report": "triage/historical_projection_02A_T6E/audit.json",
@@ -276,5 +278,38 @@
       "element_rows": 0,
       "scope": "Explicit element records and source path registry only. Related face/geometry fields are not ruled out."
     }
+  },
+  "private_work_inspection": {
+    "overlay_databases_opened_read_only": 6,
+    "private_payload_published": false,
+    "prior_private_report_membership_reconciled": false
+  },
+  "work_mass_audit": "triage/work_mass_20261213/audit.json",
+  "canonical_readback_work": {
+    "revision": "MC-ENC-06B-VANILLA-PRIMARY-1",
+    "sha256": "cdf04fd7a434d1baa30fb869a3ac36843c95c9a709b812477e0ee517866531db",
+    "records": 56714,
+    "source_registry_rows": 33,
+    "direct_field_sources": 33,
+    "counts_by_status": {
+      "UNVERIFIED": 2838,
+      "PRIVATE_REPORTED": 27,
+      "PARTIAL_FACE_COORDINATES_CONFIRMED": 10,
+      "ALL_FIELDS_CONFIRMED_AT_DIRECT_LOCATORS": 26,
+      "NO_EXPLICIT_ELEMENT_RECORD_OR_SOURCE_PATH": 3,
+      "PARTIAL_LINKED_PAYLOAD": 7
+    },
+    "exact_fields": 691841,
+    "documented_empty_as_null": 60937,
+    "documented_typed_value_matches": 275645,
+    "fields_absent_in_direct_payload": 4234,
+    "fields_without_direct_row_locator": 0,
+    "differing_values_in_direct_payload": 0,
+    "element_source_paths_without_explicit_element_record": 13,
+    "element_sources_with_partial_face_coordinates": 10,
+    "element_face_coordinate_readback": {
+      "COORDINATES_MATCH_IN_FACE": 5689
+    },
+    "whole_file_migration_certified": 0
   }
 }

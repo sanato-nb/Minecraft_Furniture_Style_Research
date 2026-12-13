@@ -46,3 +46,7 @@
 
 ## T6H 추가
 [요소 원장 대조](../triage/historical_projection_02A_T6H/README.md). 내용 검사 143/2911, 신규 제외 5개. 다음은 02A-WORK-MASS 일괄 대조.
+
+
+## WORK-MASS-1 추가
+[전체 검사 현황과 재개 지점](../triage/work_mass_20261213/README.md). 내용 대조 531/2911개, 우선 재읽기 제외 77개. 다음 WORK-MASS-2는 B 요소·제공자 잔여와 1-1 재질 원장부터 재개.
