@@ -40,3 +40,6 @@
 
 ## T6F 추가
 [상태 원장 비교](../triage/historical_projection_02A_T6F/README.md) · [잔여 행 인덱스](../partial/T6F_residual_row_index.csv). 101968 필드 보존, 신규 제외 0개. 내용 검사 119/2911. 다음 B 모델 기하 원장. 정본 승인 없음.
+
+## T6G 추가
+[모델 형상 원장 비교](../triage/historical_projection_02A_T6G/README.md) · [잔여 필드 인덱스](../partial/T6G_residual_field_index.csv). 12563 필드 보존, 신규 제외 1개. 내용 검사 130/2911. 다음 B 요소 원장. 정본 승인 없음.
