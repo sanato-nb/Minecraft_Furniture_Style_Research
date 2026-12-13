@@ -1,5 +1,5 @@
 {
-  "revision": "MC-ENC-MIGRATION-QUEUE-02A-WORK-MASS-2",
+  "revision": "MC-ENC-MIGRATION-QUEUE-02A-WORK-MASS-3",
   "source_commit": "6c1bafb67af2038d579595e4cb8a33c38200ecad",
   "backup_branch": "archive/encyclopedia-pre-migration-cleanup-20261212",
   "canonical_revision": "MC-ENC-06B-VANILLA-PRIMARY-1",
@@ -20,8 +20,8 @@
   "private_payload_published": false,
   "private_checkpoint_reverified": true,
   "canonical_modified": false,
-  "progress_metric": "file classification, not field migration rate",
-  "next": "02A-WORK-MASS-3: triage/work_mass_2_20261213/remaining_priority.csv, beginning with 1-1 by_stage ledgers lacking approved digest-backed keys; validate residual meaning and canonical provenance, then remaining 1-2, 1-3 and 1-4/1-5 scopes.",
+  "progress_metric": "Latest integrated corpus coverage in coverage_audit; migration rates are separate.",
+  "next": "triage/work_mass_3_20261214/remaining_priority.csv: continue first with uncovered phase 1-1 and preserve inherited residual queues for a separate semantic pass.",
   "projection_audit": {
     "source_files": 4,
     "source_rows": 888,
@@ -193,19 +193,21 @@
     "full_source_projections": 3
   },
   "coverage_audit": {
+    "checkpoint": "1_CORE",
+    "report": "triage/work_mass_3_20261214/audit.json",
     "total_research_files": 2911,
-    "unique_content_compared_files": 531,
-    "unique_source_files": 482,
-    "unique_target_files": 284,
-    "additional_exact_blob_check_files": 10,
-    "unique_files_with_content_or_hash_comparison": 541,
+    "unique_content_compared_files": 1296,
+    "complete_source_field_comparison": 197,
+    "partial_or_target_only": 1099,
+    "additional_exact_blob_check_files": 5,
+    "unique_files_with_content_or_hash_comparison": 1301,
+    "direct_review": 44,
+    "content_or_direct_review": 1335,
     "primary_queue_initial": 2575,
     "unique_primary_read_exclusions": 77,
     "primary_queue_remaining": 2498,
-    "basis": "Path union of prior audited projections, new CSV row comparisons, paired JSON/document/SQLite comparisons, and canonical field readback. All 2,911 Git blob computations are integrity checks; duplicate groups separately counted.",
-    "report": "triage/work_mass_20261213/audit.json",
-    "complete_source_field_comparison": 167,
-    "partial_or_target_only": 364
+    "primary_without_content_comparison": 1368,
+    "next_work_files": 2806
   },
   "historical_projection_T6E": {
     "report": "triage/historical_projection_02A_T6E/audit.json",
@@ -393,5 +395,29 @@
     },
     "first_checkpoint": "a5031a22e606ef68492df165f0e3ff5521636713",
     "reread_exclusion_basis_unchanged": true
+  },
+  "historical_coverage_audits": {
+    "work_mass_1": {
+      "total_research_files": 2911,
+      "unique_content_compared_files": 531,
+      "unique_source_files": 482,
+      "unique_target_files": 284,
+      "additional_exact_blob_check_files": 10,
+      "unique_files_with_content_or_hash_comparison": 541,
+      "primary_queue_initial": 2575,
+      "unique_primary_read_exclusions": 77,
+      "primary_queue_remaining": 2498,
+      "basis": "Path union of prior audited projections, new CSV row comparisons, paired JSON/document/SQLite comparisons, and canonical field readback. All 2,911 Git blob computations are integrity checks; duplicate groups separately counted.",
+      "report": "triage/work_mass_20261213/audit.json",
+      "complete_source_field_comparison": 167,
+      "partial_or_target_only": 364
+    }
+  },
+  "work_mass_3": {
+    "audit": "triage/work_mass_3_20261214/audit.json",
+    "baseline": "8f5fafec58482edbeb57753044bd03489fbc78a2",
+    "file_status": "triage/work_mass_3_20261214/file_status.csv",
+    "remaining_priority": "triage/work_mass_3_20261214/remaining_priority.csv",
+    "unfinished": "triage/work_mass_3_20261214/unfinished.csv"
   }
 }
