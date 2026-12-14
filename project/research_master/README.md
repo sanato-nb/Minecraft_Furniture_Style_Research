@@ -9,3 +9,7 @@ python project/research_master/build.py --out /tmp/minecraft_research_master.sql
 ```
 
 SQLite integrity 및 외래키 검사와 실제 파일별 적재 결과를 보고한다. 원본값 전수 재대조 및 의미 검증은 후속 단계. 공개 저장소에는 데이터베이스 원본 재배포 대신 적재 코드와 감사 결과만 게시한다. 기존 DB를 덮어쓰지 않는다.
+
+## 원본 대조 및 기존 보류 근거
+
+`python project/research_master/verify.py --db /tmp/minecraft_research_master.sqlite --audit /tmp/research_master_readback.json`으로 원본 바이트, 실제 레코드 및 스키마를 전수 재조회한다. 기존 MASS-6 파일별 판정은 `prior_review`와 `prior_open_review`에서 조회하며, 기존 압축 위치 원장과 스키마를 `prior_evidence`에 보존한다. 이 판정은 기존 비교의 상대 위치이며 새 고유 연구 지식 또는 새 충돌 확정으로 계산하지 않는다. 원본 이미지 70개는 참조만, 두 보정 원장은 보정 투영 대조와 원래 바이트 보존을 별도로 기록한다.

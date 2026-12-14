@@ -17,6 +17,8 @@ CREATE TABLE source_schema(source_id INTEGER REFERENCES source(id),section TEXT,
 CREATE TABLE source_record(source_id INTEGER REFERENCES source(id),section TEXT,locator TEXT,payload TEXT NOT NULL,PRIMARY KEY(source_id,section,locator)) WITHOUT ROWID;
 CREATE TABLE hold(source_id INTEGER REFERENCES source(id),locator TEXT,reason TEXT,detail TEXT);
 CREATE TABLE prior_evidence(path TEXT PRIMARY KEY,sha256 TEXT,codec TEXT,body BLOB);
+CREATE TABLE prior_review(source_id INTEGER PRIMARY KEY REFERENCES source(id),evidence_path TEXT NOT NULL,evidence_row_id INTEGER NOT NULL,content_scope TEXT NOT NULL,outcome TEXT NOT NULL,comparison_target TEXT,dispositions TEXT NOT NULL);
+CREATE VIEW prior_open_review AS SELECT s.path,p.* FROM prior_review p JOIN source s ON s.id=p.source_id WHERE json_extract(p.dispositions,'$.D')>0 OR json_extract(p.dispositions,'$.F')>0 OR json_extract(p.dispositions,'$.R')>0 OR json_extract(p.dispositions,'$.N')>0 OR json_extract(p.dispositions,'$.U')>0 OR json_extract(p.dispositions,'$.X')>0;
 CREATE INDEX source_stage ON source(stage,format,state);
 CREATE INDEX hold_source ON hold(source_id);
 CREATE VIEW research_rows AS SELECT s.path,s.stage,s.format,r.section,r.locator,r.payload FROM source_record r JOIN source s ON s.id=r.source_id;
@@ -135,13 +137,19 @@ def main():
         # Preserve existing evidence without claiming that it has been newly resolved.
         for folder in sorted((root/TRIAGE).glob("work_mass*")):
             for f in sorted(folder.iterdir()):
-                if f.is_file() and (f.name in ("audit.json","file_status.csv","SHA256SUMS","residual_delta_manifest.csv","value_catalog_audit.json") or f.name.startswith(("value_catalog_","value_sources_","value_index_delta_","prior_value_ids","subject_index_","mod_subject_manifest","canonical_positive_delta_","differences.csv","unmatched.csv"))):
+                if f.is_file() and (f.name in ("audit.json","file_status.csv","SHA256SUMS","residual_delta_manifest.csv","value_catalog_audit.json") or f.name in ("field_schema.csv.gz","task_ledger_evidence.csv","report_ledger_claims.csv","visual_tile_positions.csv","TEX01_R001_fields.csv") or f.name.startswith(("field_positions_","value_catalog_","value_sources_","value_index_delta_","prior_value_ids","subject_index_","mod_subject_manifest","canonical_positive_delta_","differences.csv","unmatched.csv"))):
                     b=f.read_bytes(); db.execute("INSERT INTO prior_evidence VALUES(?,?,?,?)",(str(f.relative_to(root)),hashlib.sha256(b).hexdigest(),"gzip",gzip.compress(b,mtime=0)))
+        evidence=TRIAGE+"work_mass_6_full_comparison/file_status.csv"
+        with (root/evidence).open(encoding="utf-8-sig",newline="") as f:
+            reviews=list(csv.DictReader(f))
+        ids=dict(db.execute("select path,id from source"))
+        assert len(reviews)==len(ids)==len({r["path"] for r in reviews})
+        db.executemany("INSERT INTO prior_review VALUES(?,?,?,?,?,?,?)",((ids[r["path"]],evidence,int(r["id"]),r["content_scope"],r["outcome"],r["comparison_target"],r["dispositions"]) for r in reviews))
         db.commit()
         check=db.execute("pragma integrity_check").fetchall()
         fk=db.execute("pragma foreign_key_check").fetchall()
         stats=dict(db.execute("select state,count(*) from source group by state"))
-        report={"inventory":len(inv),"states":stats,"records":db.execute("select count(*) from source_record").fetchone()[0],"source_bodies":db.execute("select count(*) from source_body").fetchone()[0],"prior_evidence_files":db.execute("select count(*) from prior_evidence").fetchone()[0],"stage":[list(x) for x in db.execute("select stage,state,count(*),sum(records) from source group by stage,state")],"integrity":check,"foreign_key_errors":len(fk),"holds":[list(x) for x in db.execute("select path,note from source where state='HOLD'")],"scope":"raw staging only; no new semantic claims, no encyclopedia merge"}
+        report={"inventory":len(inv),"states":stats,"records":db.execute("select count(*) from source_record").fetchone()[0],"source_bodies":db.execute("select count(*) from source_body").fetchone()[0],"prior_review_files":db.execute("select count(*) from prior_review").fetchone()[0],"prior_evidence_files":db.execute("select count(*) from prior_evidence").fetchone()[0],"stage":[list(x) for x in db.execute("select stage,state,count(*),sum(records) from source group by stage,state")],"integrity":check,"foreign_key_errors":len(fk),"holds":[list(x) for x in db.execute("select path,note from source where state='HOLD'")],"scope":"raw staging only; no new semantic claims, no encyclopedia merge"}
     report["database_bytes"]=out.stat().st_size
     with out.open("rb") as f: report["database_sha256"]=hashlib.file_digest(f,"sha256").hexdigest()
     a.audit.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
