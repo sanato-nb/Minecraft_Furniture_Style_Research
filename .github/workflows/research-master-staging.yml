@@ -21,6 +21,7 @@ jobs:
         run: |
           python project/research_master/build.py --out "$RUNNER_TEMP/minecraft_research_master.sqlite" --audit "$RUNNER_TEMP/research_master_audit.json"
           python project/research_master/verify.py --db "$RUNNER_TEMP/minecraft_research_master.sqlite" --audit "$RUNNER_TEMP/research_master_readback.json"
+          python project/research_master/index_existing.py --db "$RUNNER_TEMP/minecraft_research_master.sqlite" --audit "$RUNNER_TEMP/research_master_index.json"
           git diff --exit-code -- research project/encyclopedia
       - uses: actions/upload-artifact@v4
         with:
@@ -28,5 +29,6 @@ jobs:
           path: |
             ${{ runner.temp }}/research_master_audit.json
             ${{ runner.temp }}/research_master_readback.json
+            ${{ runner.temp }}/research_master_index.json
           if-no-files-found: error
           retention-days: 7
