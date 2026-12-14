@@ -59,3 +59,16 @@ python project/research_master/extract.py --db /tmp/minecraft_research_master.sq
 같은 단계·열 구조·원장 범위를 공유하는 자료에 동일한 규칙을 적용한다. 원본 표는 열 번호와 역할 문자열로 연결하며, 기존 셀을 복제 없이 조회한다. JSON은 원본 레코드의 RFC 6901 포인터 및 SQLite JSON 경로를 보존한다. 각 표 행의 원래 순서는 `source_record`의 원본 식별자로 되짚을 수 있다. 기존 출처 및 보류 주소에 우선권을 주며 행과 필드를 합치거나 의미상 중복을 정리하지 않는다.
 
 `extraction_research_values`는 추출된 값, 역사 계산 기록, 런타임 관찰 기록 및 비교 기록을 원본 주소와 함께 보여 준다. 역할은 열과 원장 구조에서 추정한 추출 분류이며 값의 독립 검증 등급을 올리지 않는다. JSON 스칼라 열은 JSON 리터럴을 보존하고 표의 역사 SQLite 값은 원래 SQLite 타입과 직렬화된 값을 제공한다. `extraction_document_knowledge`는 원문 줄과 1차 문서 판정, 직접 원장 참조 수를 제공한다. `extraction_open_positions`는 기존 보류, 새 해석 보류, 미분류 주소용 조회 뷰다. 집계 시 해석 보류 및 미분류는 신규 분류 완료에서 제외한다. 관찰 개수, 원본 위치, 고유 연구 지식은 각각 별개의 단위다.
+
+## 통합 연구 지식 대량 추출 3차
+
+2차 배포 DB의 검증된 작업 사본에만 적용한다. 대상 SHA256은
+`de9fe71d2bfd161e893eb766d2ca30a4f462b0a85ac799d65b612d0dcc1975d4`이다.
+
+```sh
+python project/research_master/extract_pass3.py --db /tmp/minecraft_research_master.sqlite --output /tmp/research_extract_03
+```
+
+기존 미분류 및 해석 보류 주소에만 원장별 규칙을 적용한다. 역사 SQLite의 스키마, 가구 모드 C 단계 원장, 바닐라 모델의 버전별 근거표와 블록상태 선택 기록을 구분한다. 빈 셀과 명시적 null은 구조 역할로 기록하며, 신규 연구값 수에서 제외한다. 동일한 의미를 입증하지 못한 값은 원래 보류 상태로 유지한다. 표와 JSON의 이전 분류는 `phase3_tabular_delta`, `phase3_json_delta`에서 확인할 수 있다. 원본 주소와 값은 기존 조회 뷰를 그대로 사용한다.
+
+`phase3_new_document_knowledge`는 원문 및 분류에 사용한 제목 또는 표 머리글을 연결한다. `phase3_image_document`, `phase3_image_record`, `phase3_image_tile`은 명시적으로 인용된 문서와 원장, 기존 타일 대조를 구분한다. 이미지 원본 바이트와 별도 시각 연구는 추가하지 않는다. 잔여 주소와 보류 이유는 `phase3_open_positions`에서 조회한다. 집계는 `extract_03_audit.json`에 공개한다. 1차 보류 291곳을 포함한 기존 방식의 누계와 해당 보류를 제외한 역할 분류 수를 함께 기록한다.
