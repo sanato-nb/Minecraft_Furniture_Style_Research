@@ -21,3 +21,7 @@ SQLite integrity 및 외래키 검사와 실제 파일별 적재 결과를 보�
 ## 가구 모드 검증값 연결 및 원본 중복 파일
 
 `python project/research_master/index_mods.py --db /tmp/minecraft_research_master.sqlite --audit /tmp/research_master_mods.json`으로 기존 MASS-4/5 모드 투영의 6개 원장, 원본 행 및 필드, 릴리스별 연구 대상 연결을 통합한다. `mod_verified_values`는 원본 레코드의 실제 값과 출처를 조회하며, 대상 미확인값은 `mod_unqualified_values`에 남긴다. `exact_original_file_duplicates`는 원본 바이트가 일치한 파일의 별칭만 표시한다. 원본 자료 및 연구값은 삭제하지 않는다. 기존 정적 대표값과 모드 투영 수량은 겹칠 수 있으므로 합산하지 않는다.
+
+## 동일 연구 조건의 정확 일치 및 복수값 후보 분류
+
+`python project/research_master/review_scopes.py --db /tmp/minecraft_research_master.sqlite --audit /tmp/research_master_scopes.json`으로 기존 정적 대표값의 유형·자산·원본 해시·조건·항목·단위가 완전히 동일한 경우만 묶는다. 모드 투영은 기존 릴리스가 고정된 subject ID 및 투영 종류·필드가 동일한 경우만 묶는다. 저장값까지 일치하면 조회용 대표값만 선택하고 모든 출처를 유지한다. 복수값 및 대상 불명은 `static_scope_held`, `mod_scope_held`에서 확인한다. `static_scope_clear`, `mod_scope_clear_with_origin`은 해당 정확 일치 기준에서 미해결 복수값이 없는 조회 결과이며 전체 의미 검증 완료를 뜻하지 않는다. 두 색인 간 및 버전 간 통합, 새로운 원본값의 의미 판정, 백과사전 이관은 수행하지 않는다. 각 입력 모집단을 조회 가능·보류·동일값 중복으로 분할하여 수량을 검사한다.
