@@ -1,5 +1,5 @@
 {
-  "revision": "MC-ENC-MIGRATION-QUEUE-02A-WORK-MASS-5",
+  "revision": "MC-ENC-MIGRATION-QUEUE-02A-WORK-MASS-6-FULL-COMPARISON",
   "source_commit": "6c1bafb67af2038d579595e4cb8a33c38200ecad",
   "backup_branch": "archive/encyclopedia-pre-migration-cleanup-20261212",
   "canonical_revision": "MC-ENC-06B-VANILLA-PRIMARY-1",
@@ -21,7 +21,7 @@
   "private_checkpoint_reverified": true,
   "canonical_modified": false,
   "progress_metric": "Latest integrated corpus coverage in coverage_audit; migration rates are separate.",
-  "next": "triage/work_mass_5_20261214/remaining_priority.csv — research/vanilla_textures/by_stage/1-1-01/TEX01-R001/D1_COMPARISONS.csv; continue file readback and distinct residual field/scope checks.",
+  "next": "triage/work_mass_6_full_comparison/unfinished.csv — research/vanilla_textures/1-1_150_texture_numbered_task_ledger.csv",
   "projection_audit": {
     "source_files": 4,
     "source_rows": 888,
@@ -193,22 +193,25 @@
     "full_source_projections": 3
   },
   "coverage_audit": {
-    "checkpoint": "WORK-MASS-5",
-    "report": "triage/work_mass_5_20261214/audit.json",
+    "checkpoint": "WORK-MASS-6-FULL-COMPARISON",
+    "report": "triage/work_mass_6_full_comparison/audit.json",
     "total_research_files": 2911,
-    "unique_content_compared_files": 1432,
-    "complete_source_field_comparison": 208,
-    "partial_or_target_only": 1224,
-    "additional_exact_blob_check_files": 5,
-    "unique_files_with_content_or_hash_comparison": 1437,
+    "unique_content_compared_files": 1587,
+    "complete_source_field_comparison": 310,
+    "partial_or_target_only": 1277,
+    "additional_exact_blob_check_files": 0,
+    "unique_files_with_content_or_hash_comparison": 1587,
     "direct_review": 1530,
     "content_or_direct_review": 2906,
     "primary_queue_initial": 2575,
     "unique_primary_read_exclusions": 77,
     "primary_queue_remaining": 2498,
-    "primary_without_content_comparison": 1232,
+    "primary_without_content_comparison": 1132,
     "next_work_files": 2800,
-    "primary_actionable_without_content_comparison": 1227
+    "primary_actionable_without_content_comparison": 1127,
+    "fully_read_bodies": 2911,
+    "full_field_applicable": 2285,
+    "full_comparison_followup_files": 2594
   },
   "historical_projection_T6E": {
     "report": "triage/historical_projection_02A_T6E/audit.json",
@@ -447,6 +450,24 @@
       "primary_without_content_comparison": 1238,
       "next_work_files": 2800,
       "primary_actionable_without_content_comparison": 1233
+    },
+    "work_mass_5": {
+      "checkpoint": "WORK-MASS-5",
+      "report": "triage/work_mass_5_20261214/audit.json",
+      "total_research_files": 2911,
+      "unique_content_compared_files": 1432,
+      "complete_source_field_comparison": 208,
+      "partial_or_target_only": 1224,
+      "additional_exact_blob_check_files": 5,
+      "unique_files_with_content_or_hash_comparison": 1437,
+      "direct_review": 1530,
+      "content_or_direct_review": 2906,
+      "primary_queue_initial": 2575,
+      "unique_primary_read_exclusions": 77,
+      "primary_queue_remaining": 2498,
+      "primary_without_content_comparison": 1232,
+      "next_work_files": 2800,
+      "primary_actionable_without_content_comparison": 1227
     }
   },
   "work_mass_3": {
@@ -492,6 +513,27 @@
       "unconfirmed": 112550,
       "prior_residual_dispositions_preserved": 4234,
       "no_subject_path_in_query": 172
+    }
+  },
+  "work_mass_6_full_comparison": {
+    "baseline": "d8831bf1eae4a6638accb90998dc87cc2d0fbcbb",
+    "audit": "triage/work_mass_6_full_comparison/audit.json",
+    "file_status": "triage/work_mass_6_full_comparison/file_status.csv",
+    "remaining": "triage/work_mass_6_full_comparison/unfinished.csv",
+    "fixed_files": 2911,
+    "actual_content_paired_files": 1587,
+    "raw_full_field_files": 310,
+    "field_applicable_files": 2285,
+    "whole_bodies_read": 2911,
+    "existing_full_field_proof": 208,
+    "issue_statuses_written": {
+      "N": 4855843,
+      "E": 2227891,
+      "V": 257300,
+      "F": 2485998,
+      "R": 2025896,
+      "D": 74200,
+      "U": 68
     }
   }
 }

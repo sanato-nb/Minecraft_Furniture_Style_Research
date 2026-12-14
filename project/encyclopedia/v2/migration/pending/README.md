@@ -74,3 +74,9 @@
 [대상·연구값 통합과 재현](../triage/work_mass_5_20261214/README.md) · [우선 미대조 1,227파일](../triage/work_mass_5_20261214/remaining_priority.csv) · [검색한 06B 정본에서 대상 경로를 확인하지 못한 172값](../triage/work_mass_5_20261214/migration_review_candidates.csv.gz).
 
 다음 파일 대조는 `research/vanilla_textures/by_stage/1-1-01/TEX01-R001/D1_COMPARISONS.csv`에서 이어 간다. 필드 의미와 조사 범위는 [파일별 보류](../triage/work_mass_5_20261214/file_hold.csv.gz)를 참조한다.
+
+## WORK-MASS-6 전수 대조
+
+[전수 판정과 재현 방법](../triage/work_mass_6_full_comparison/README.md) · [고정 2,911개 파일 상태](../triage/work_mass_6_full_comparison/file_status.csv) · [실제 후속 대조](../triage/work_mass_6_full_comparison/unfinished.csv).
+
+후속 작업은 이 목록에서 원본 비교값 또는 형식별 검토가 남은 파일부터 확인한다. 위치 증거는 필드 조각과 원본 주소 스키마를 사용한다. 차이 해결과 연구값 통합은 전수 대조 이후 작업으로 남긴다.
