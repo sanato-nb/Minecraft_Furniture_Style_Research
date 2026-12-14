@@ -25,3 +25,9 @@ SQLite integrity 및 외래키 검사와 실제 파일별 적재 결과를 보�
 ## 동일 연구 조건의 정확 일치 및 복수값 후보 분류
 
 `python project/research_master/review_scopes.py --db /tmp/minecraft_research_master.sqlite --audit /tmp/research_master_scopes.json`으로 기존 정적 대표값의 유형·자산·원본 해시·조건·항목·단위가 완전히 동일한 경우만 묶는다. 모드 투영은 기존 릴리스가 고정된 subject ID 및 투영 종류·필드가 동일한 경우만 묶는다. 저장값까지 일치하면 조회용 대표값만 선택하고 모든 출처를 유지한다. 복수값 및 대상 불명은 `static_scope_held`, `mod_scope_held`에서 확인한다. `static_scope_clear`, `mod_scope_clear_with_origin`은 해당 정확 일치 기준에서 미해결 복수값이 없는 조회 결과이며 전체 의미 검증 완료를 뜻하지 않는다. 두 색인 간 및 버전 간 통합, 새로운 원본값의 의미 판정, 백과사전 이관은 수행하지 않는다. 각 입력 모집단을 조회 가능·보류·동일값 중복으로 분할하여 수량을 검사한다.
+
+## 문서 원문 및 전체 원본 필드 조회
+
+`python project/research_master/index_documents.py --db /tmp/minecraft_research_master.sqlite --audit /tmp/research_master_documents.json`은 모든 보존 문서를 원문 행으로 색인하고 MD/TXT의 연구 주제 후보를 `document_knowledge_candidates`로 노출한다. 후보는 검증된 지식이 아니다. 원문이 명시적으로 인용한 원장의 행 수를 `document_ledger_claims`에 비교 기록한다. `raw_table_fields`, `raw_json_nodes`는 원본 정형값을 즉시 조회하는 뷰이며 별도 수백만 행을 복제하지 않는다. `research_source_coverage`는 파일별 기존 값 출처·문서 후보·원본 수량을 구분한다. 값 출처 수는 중복 가능하며, 원본만 조회 가능한 상태도 지식 추출 완료로 취급하지 않는다.
+
+모드 원본값 조회는 투영 원장 → 해당 행 → 원본 행 기본키 → 필드 순서로 고정하여 불필요한 전체 조인을 막는다. 실패한 실행에서도 생성된 감사 결과를 보존한다.

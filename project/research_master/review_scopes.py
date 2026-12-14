@@ -48,9 +48,10 @@ CREATE VIEW static_scope_held AS
 CREATE VIEW mod_observation_keys AS
  SELECT p.id AS projection_id,m.source_record,f.bit,m.subject_id,p.kind AS projection_kind,
  f.field,json_extract(r.payload,'$['||f.column_index||']') AS value
- FROM mod_projection_row m JOIN mod_projection p ON p.id=m.projection_id
- JOIN mod_projection_field f ON f.projection_id=p.id AND (m.mask & (1<<f.bit))<>0
- JOIN source_record r ON r.source_id=p.source_id AND r.section='table' AND r.locator=CAST(m.source_record-1 AS TEXT);
+ FROM mod_projection p
+ CROSS JOIN mod_projection_row m ON m.projection_id=p.id
+ CROSS JOIN source_record r ON r.source_id=p.source_id AND r.section='table' AND r.locator=CAST(m.source_record-1 AS TEXT)
+ CROSS JOIN mod_projection_field f ON f.projection_id=p.id AND (m.mask & (1<<f.bit))<>0;
 CREATE VIEW mod_scope_clear AS
  SELECT k.* FROM mod_observation_keys k
  LEFT JOIN mod_scope_member m ON (m.projection_id,m.source_record,m.bit)=(k.projection_id,k.source_record,k.bit)

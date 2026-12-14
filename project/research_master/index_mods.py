@@ -27,9 +27,10 @@ CREATE VIEW mod_verified_values AS
  f.field,json_extract(r.payload,'$['||f.column_index||']') AS value,
  src.path AS source_path,m.source_record AS original_logical_row,m.subject_id,
  dst.path AS prior_comparison_target,p.receipt
- FROM mod_projection_row m JOIN mod_projection p ON p.id=m.projection_id
- JOIN mod_projection_field f ON f.projection_id=p.id AND (m.mask & (1<<f.bit))<>0
- JOIN source_record r ON r.source_id=p.source_id AND r.section='table' AND r.locator=CAST(m.source_record-1 AS TEXT)
+ FROM mod_projection p
+ CROSS JOIN mod_projection_row m ON m.projection_id=p.id
+ CROSS JOIN source_record r ON r.source_id=p.source_id AND r.section='table' AND r.locator=CAST(m.source_record-1 AS TEXT)
+ CROSS JOIN mod_projection_field f ON f.projection_id=p.id AND (m.mask & (1<<f.bit))<>0
  JOIN source src ON src.id=p.source_id JOIN source dst ON dst.id=p.target_id
  LEFT JOIN mod_subject s ON s.id=m.subject_id LEFT JOIN mod_asset a ON a.id=s.asset_id;
 CREATE VIEW mod_unqualified_values AS SELECT * FROM mod_verified_values WHERE subject_id IS NULL;
@@ -83,6 +84,8 @@ def main():
             db.executemany("INSERT INTO mod_projection_row VALUES(?,?,?,?)",entries)
             totals.update(counts);reports.append({"path":p["source_path"],**dict(counts)})
         require(totals=={"pairs":785443,"qualified":785227,"unqualified":216},"projection totals")
+        print("Mod masks and subject links loaded; checking indexed lookup",flush=True)
+        print(db.execute("explain query plan select count(*) from mod_verified_values").fetchall(),flush=True)
         actual=db.execute("select count(*),sum(subject_id is not null),sum(subject_id is null),sum(value is null or value='') from mod_verified_values").fetchone()
         require(actual==(785443,785227,216,0),"query readback mismatch")
         # Ensure exact-file alias candidates are backed by the pinned raw byte equality.

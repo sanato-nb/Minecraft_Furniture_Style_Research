@@ -24,8 +24,10 @@ jobs:
           python project/research_master/index_existing.py --db "$RUNNER_TEMP/minecraft_research_master.sqlite" --audit "$RUNNER_TEMP/research_master_index.json"
           python project/research_master/index_mods.py --db "$RUNNER_TEMP/minecraft_research_master.sqlite" --audit "$RUNNER_TEMP/research_master_mods.json"
           python project/research_master/review_scopes.py --db "$RUNNER_TEMP/minecraft_research_master.sqlite" --audit "$RUNNER_TEMP/research_master_scopes.json"
+          python project/research_master/index_documents.py --db "$RUNNER_TEMP/minecraft_research_master.sqlite" --audit "$RUNNER_TEMP/research_master_documents.json"
           git diff --exit-code -- research project/encyclopedia
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: research-master-audit
           path: |
@@ -34,5 +36,6 @@ jobs:
             ${{ runner.temp }}/research_master_index.json
             ${{ runner.temp }}/research_master_mods.json
             ${{ runner.temp }}/research_master_scopes.json
+            ${{ runner.temp }}/research_master_documents.json
           if-no-files-found: error
           retention-days: 7
