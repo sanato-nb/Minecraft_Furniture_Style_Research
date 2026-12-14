@@ -68,3 +68,9 @@
 [연구값 통합 검사와 재현 절차](../triage/work_mass_4_20261214/README.md) · [우선 미대조 1,233파일](../triage/work_mass_4_20261214/remaining_priority.csv) · [06B 이관 미확인 8,312값](../triage/work_mass_4_20261214/unconfirmed_migration_value_ids.csv.gz).
 
 값 색인으로 이미 확인한 출처 80,577위치의 반복 검토를 줄였다. 기존 원본이나 정본을 변경한 작업은 없다. 다음 파일 검토는 `research/vanilla_textures/audits/2026-11-14_v42_scope_verification/SUMMARY.json`에서 이어 간다.
+
+## WORK-MASS-5 추가
+
+[대상·연구값 통합과 재현](../triage/work_mass_5_20261214/README.md) · [우선 미대조 1,227파일](../triage/work_mass_5_20261214/remaining_priority.csv) · [검색한 06B 정본에서 대상 경로를 확인하지 못한 172값](../triage/work_mass_5_20261214/migration_review_candidates.csv.gz).
+
+다음 파일 대조는 `research/vanilla_textures/by_stage/1-1-01/TEX01-R001/D1_COMPARISONS.csv`에서 이어 간다. 필드 의미와 조사 범위는 [파일별 보류](../triage/work_mass_5_20261214/file_hold.csv.gz)를 참조한다.

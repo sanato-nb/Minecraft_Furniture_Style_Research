@@ -1,5 +1,5 @@
 {
-  "revision": "MC-ENC-MIGRATION-QUEUE-02A-WORK-MASS-4",
+  "revision": "MC-ENC-MIGRATION-QUEUE-02A-WORK-MASS-5",
   "source_commit": "6c1bafb67af2038d579595e4cb8a33c38200ecad",
   "backup_branch": "archive/encyclopedia-pre-migration-cleanup-20261212",
   "canonical_revision": "MC-ENC-06B-VANILLA-PRIMARY-1",
@@ -21,7 +21,7 @@
   "private_checkpoint_reverified": true,
   "canonical_modified": false,
   "progress_metric": "Latest integrated corpus coverage in coverage_audit; migration rates are separate.",
-  "next": "triage/work_mass_4_20261214/remaining_priority.csv — research/vanilla_textures/audits/2026-11-14_v42_scope_verification/SUMMARY.json. Continue scoped residual and unconfirmed migration review with the normalized value index.",
+  "next": "triage/work_mass_5_20261214/remaining_priority.csv — research/vanilla_textures/by_stage/1-1-01/TEX01-R001/D1_COMPARISONS.csv; continue file readback and distinct residual field/scope checks.",
   "projection_audit": {
     "source_files": 4,
     "source_rows": 888,
@@ -193,22 +193,22 @@
     "full_source_projections": 3
   },
   "coverage_audit": {
-    "checkpoint": "WORK-MASS-4",
-    "report": "triage/work_mass_4_20261214/audit.json",
+    "checkpoint": "WORK-MASS-5",
+    "report": "triage/work_mass_5_20261214/audit.json",
     "total_research_files": 2911,
-    "unique_content_compared_files": 1426,
+    "unique_content_compared_files": 1432,
     "complete_source_field_comparison": 208,
-    "partial_or_target_only": 1218,
+    "partial_or_target_only": 1224,
     "additional_exact_blob_check_files": 5,
-    "unique_files_with_content_or_hash_comparison": 1431,
+    "unique_files_with_content_or_hash_comparison": 1437,
     "direct_review": 1530,
     "content_or_direct_review": 2906,
     "primary_queue_initial": 2575,
     "unique_primary_read_exclusions": 77,
     "primary_queue_remaining": 2498,
-    "primary_without_content_comparison": 1238,
+    "primary_without_content_comparison": 1232,
     "next_work_files": 2800,
-    "primary_actionable_without_content_comparison": 1233
+    "primary_actionable_without_content_comparison": 1227
   },
   "historical_projection_T6E": {
     "report": "triage/historical_projection_02A_T6E/audit.json",
@@ -429,6 +429,24 @@
       "primary_queue_remaining": 2498,
       "primary_without_content_comparison": 1273,
       "next_work_files": 2806
+    },
+    "work_mass_4": {
+      "checkpoint": "WORK-MASS-4",
+      "report": "triage/work_mass_4_20261214/audit.json",
+      "total_research_files": 2911,
+      "unique_content_compared_files": 1426,
+      "complete_source_field_comparison": 208,
+      "partial_or_target_only": 1218,
+      "additional_exact_blob_check_files": 5,
+      "unique_files_with_content_or_hash_comparison": 1431,
+      "direct_review": 1530,
+      "content_or_direct_review": 2906,
+      "primary_queue_initial": 2575,
+      "unique_primary_read_exclusions": 77,
+      "primary_queue_remaining": 2498,
+      "primary_without_content_comparison": 1238,
+      "next_work_files": 2800,
+      "primary_actionable_without_content_comparison": 1233
     }
   },
   "work_mass_3": {
@@ -454,5 +472,26 @@
     "previously_compared_csv_sqlite_scalar_pairs": 785443,
     "canonical_matched_value_ids": 41159,
     "canonical_unconfirmed_value_ids": 8312
+  },
+  "work_mass_5": {
+    "baseline": "e2cd94fade3493ff6e302ec6b63d60aca25a0bbc",
+    "audit": "triage/work_mass_5_20261214/audit.json",
+    "file_status": "triage/work_mass_5_20261214/file_status.csv",
+    "value_catalog_base": "triage/work_mass_4_20261214/audit.json",
+    "value_catalog_delta": "triage/work_mass_5_20261214/value_index_delta_01.csv.gz",
+    "pending_base_residual_positions": 1290961,
+    "base_residual_resolved_by_exact_value": 330906,
+    "verified_value_ids": 199689,
+    "source_positions": 494043,
+    "duplicate_source_positions": 294354,
+    "canonical": {
+      "previous_unconfirmed_reviewed": 8312,
+      "previous_unconfirmed_newly_matched": 87,
+      "new_values_matched": 45893,
+      "total_positive": 87139,
+      "unconfirmed": 112550,
+      "prior_residual_dispositions_preserved": 4234,
+      "no_subject_path_in_query": 172
+    }
   }
 }
