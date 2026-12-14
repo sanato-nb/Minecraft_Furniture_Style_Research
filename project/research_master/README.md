@@ -90,3 +90,7 @@ python project/research_master/extract_pass4.py --db /tmp/minecraft_research_mas
 ## 5차 일반 채팅 누적 추출
 
 4차 비공개 DB의 SHA256을 확인한 작업 사본에서 `python project/research_master/extract_pass5_chat.py --db /tmp/minecraft_research_master.sqlite --out /tmp/research_extract_05_chat`을 실행한다. 지정한 기존 원장과 필드만 재분류하며 `phase5_chat_tabular_delta`에서 이전 역할과 신규 역할을 대조할 수 있다. 이번 실제 처리량 282,340곳, 신규 잠정 연구값 70,489곳, 누적 15,503,952곳. 전체 SQLite 무결성 및 외래키 검사를 통과했다. 문서 및 JSON 역할은 변경하지 않았다. DB 자체 및 상세 결과는 비공개 백업으로 관리하며 집계와 재현 코드만 공개한다. 기존 검증 수준을 승격하지 않으며 의미적 중복 정리는 후속 단계다.
+
+## 6차 일반 채팅 누적 추출
+
+5차 비공개 DB SHA256을 확인한 작업 사본에서 `python project/research_master/extract_pass6_chat.py --db /tmp/minecraft_research_master.sqlite --out /tmp/research_extract_06_chat --contracts project/research_master/role_contracts.json`을 실행한다. 실제 원장별 열 및 JSON 위치에서 조사한 계약만 적용하고, 기존 역할 `?`와 `U`만 갱신한다. 변경 이력은 `phase6_chat_tabular_delta`, `phase6_chat_json_delta`에 보존한다. 신규 분류 491,240곳(표 453,928, JSON 37,312), 잠정 연구값 151,393곳, 누적 15,995,192곳. 무결성과 전체 외래키 검사를 통과했다. 문서 역할은 변경하지 않았다. 기존 검증 수준과 원본을 보존하며 새 의미 검증 또는 의미 중복 제거로 간주하지 않는다. DB와 상세 기록은 비공개 백업으로 보존한다.
