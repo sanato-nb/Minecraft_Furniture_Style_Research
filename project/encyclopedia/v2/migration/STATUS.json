@@ -1,5 +1,5 @@
 {
-  "revision": "MC-ENC-MIGRATION-QUEUE-02A-WORK-MASS-3",
+  "revision": "MC-ENC-MIGRATION-QUEUE-02A-WORK-MASS-4",
   "source_commit": "6c1bafb67af2038d579595e4cb8a33c38200ecad",
   "backup_branch": "archive/encyclopedia-pre-migration-cleanup-20261212",
   "canonical_revision": "MC-ENC-06B-VANILLA-PRIMARY-1",
@@ -21,7 +21,7 @@
   "private_checkpoint_reverified": true,
   "canonical_modified": false,
   "progress_metric": "Latest integrated corpus coverage in coverage_audit; migration rates are separate.",
-  "next": "triage/work_mass_3_20261214/remaining_priority.csv: continue first with uncovered phase 1-1 and preserve inherited residual queues for a separate semantic pass.",
+  "next": "WORK-MASS-4 checkpoint 2: reconcile all earlier residual positions with the typed value catalog and preserve the previous migration verdicts.",
   "projection_audit": {
     "source_files": 4,
     "source_rows": 888,
@@ -420,5 +420,11 @@
     "remaining_priority": "triage/work_mass_3_20261214/remaining_priority.csv",
     "unfinished": "triage/work_mass_3_20261214/unfinished.csv",
     "prior_remote_checkpoint": "5165beb532ef5aad9c13c3c5f3c457fe6dacbcdf"
+  },
+  "work_mass_4": {
+    "checkpoint": "1_TYPED_VALUE_CATALOG",
+    "baseline": "dd624025803298c2b6e8cbeae8444d37577dd8bd",
+    "catalog": "triage/work_mass_4_20261214/value_catalog_audit.json",
+    "repeated_candidates": "triage/work_mass_4_20261214/catalog_receipt.json"
   }
 }
