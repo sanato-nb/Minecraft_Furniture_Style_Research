@@ -17,3 +17,7 @@ SQLite integrity 및 외래키 검사와 실제 파일별 적재 결과를 보�
 ## 기존 검증값과 대조 위치의 조회 색인
 
 원본 적재와 원본값 검증 후 `python project/research_master/index_existing.py --db /tmp/minecraft_research_master.sqlite --audit /tmp/research_master_index.json`을 실행한다. 기존 MASS-4/5 대표값 및 출처를 `verified_modeling_values`, `verified_value_origins`로 연결하고 MASS-6 압축 대조 위치는 `comparison_open_groups`로 조회한다. 원본 레코드를 수정하지 않는다. 실제 기존 검증값·출처 수와 파일별 판정 수량을 대조한다. 아직 해결하지 않은 차이는 기존 판정이며, 신규 고유 연구값이나 실제 충돌 확정 수로 계산하지 않는다. 공식 백과사전은 조회/수정하지 않는다.
+
+## 가구 모드 검증값 연결 및 원본 중복 파일
+
+`python project/research_master/index_mods.py --db /tmp/minecraft_research_master.sqlite --audit /tmp/research_master_mods.json`으로 기존 MASS-4/5 모드 투영의 6개 원장, 원본 행 및 필드, 릴리스별 연구 대상 연결을 통합한다. `mod_verified_values`는 원본 레코드의 실제 값과 출처를 조회하며, 대상 미확인값은 `mod_unqualified_values`에 남긴다. `exact_original_file_duplicates`는 원본 바이트가 일치한 파일의 별칭만 표시한다. 원본 자료 및 연구값은 삭제하지 않는다. 기존 정적 대표값과 모드 투영 수량은 겹칠 수 있으므로 합산하지 않는다.
