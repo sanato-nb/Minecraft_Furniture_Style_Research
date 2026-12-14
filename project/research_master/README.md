@@ -31,3 +31,16 @@ SQLite integrity 및 외래키 검사와 실제 파일별 적재 결과를 보�
 `python project/research_master/index_documents.py --db /tmp/minecraft_research_master.sqlite --audit /tmp/research_master_documents.json`은 모든 보존 문서를 원문 행으로 색인하고 MD/TXT의 연구 주제 후보를 `document_knowledge_candidates`로 노출한다. 후보는 검증된 지식이 아니다. 원문이 명시적으로 인용한 원장의 행 수를 `document_ledger_claims`에 비교 기록한다. `raw_table_fields`, `raw_json_nodes`는 원본 정형값을 즉시 조회하는 뷰이며 별도 수백만 행을 복제하지 않는다. `research_source_coverage`는 파일별 기존 값 출처·문서 후보·원본 수량을 구분한다. 값 출처 수는 중복 가능하며, 원본만 조회 가능한 상태도 지식 추출 완료로 취급하지 않는다.
 
 모드 원본값 조회는 투영 원장 → 해당 행 → 원본 행 기본키 → 필드 순서로 고정하여 불필요한 전체 조인을 막는다. 실패한 실행에서도 생성된 감사 결과를 보존한다.
+
+## 통합 연구값 정리 1차
+
+위 단계로 구축한 `minecraft_research_master.sqlite`의 작업 사본에 적용한다. 기존 원본 적재 테이블 및 승인된 검증값을 유지한다.
+
+```sh
+python project/research_master/cleanup.py --db /tmp/minecraft_research_master.sqlite --reports /tmp/research_cleanup_01
+python project/research_master/verify.py --db /tmp/minecraft_research_master.sqlite --audit /tmp/research_cleanup_01/final_readback.json
+```
+
+`cleanup_research_values`에서 기존 정적 대표값 재사용, 고정 자산의 직접 재조회, 역사 DB의 정적 원장 기록과 런타임 관찰 기록을 상태별로 조회한다. `cleanup_origin`은 출처의 원본 파일, 행 또는 JSON 경로, 필드와 대응 근거를 보존한다. 동일 대상·원본·조건·측정 항목·단위·타입값 안에서만 대표를 공유한다. 명시적으로 일치하는 원본 가져오기 영수증과 값이 있는 CSV는 대응하는 SQLite 출처에 연결한다. `cleanup_uncertain`에 고정 자산과의 불일치 및 같은 조건의 복수값 후보를 기록한다.
+
+`cleanup_document_review`에서 실제 문장과 인용 근거를 보며 관찰·결론·지침·예외·검토 대기를 구분한다. 문서 분류와 과거 DB 기록 추출의 수량은 독립적으로 검증된 지식 수와 별도로 집계한다. `cleanup_file_status`는 2,911개 파일별 이번 처리 위치와 다음 작업량을 보여 준다. 이번 범위의 집계와 DB 배포 체크섬은 `cleanup_01_audit.json`에 있고, 원문과 원값이 들어 있는 SQLite 및 상세 파일별 산출물은 비공개로 제공한다.
