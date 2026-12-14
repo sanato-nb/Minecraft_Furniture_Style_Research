@@ -86,3 +86,7 @@ python project/research_master/extract_pass4.py --db /tmp/minecraft_research_mas
 `phase4_face_correspondence`는 C 면 CSV와 역사 SQLite에서 대상 키 및 9개 원본 필드가 실제 일치한 두 주소를 제공한다. 이 연결은 새 연구값 수와 별도로 집계한다. `phase4_new_document_knowledge`는 원문과 제목 또는 표 머리글을 이어 주며, 명시된 비교 항목 번호는 `phase4_claim_evidence`에서 기록 원장에 연결한다. `phase4_image_observation`는 새로 분류된 문서의 기존 이미지 참조를 재사용하는 조회용 뷰다. 새로운 시각 판정은 수행하지 않는다.
 
 집계는 `extract_04_audit.json`에서 확인한다. 잔여 주소는 `phase3_open_positions`의 기존 조회 규칙을 사용한다. 역할 분류율과 연구값 추출량, 원장 간 정확 대응 수는 각각 다른 척도다.
+
+## 5차 일반 채팅 누적 추출
+
+4차 비공개 DB의 SHA256을 확인한 작업 사본에서 `python project/research_master/extract_pass5_chat.py --db /tmp/minecraft_research_master.sqlite --out /tmp/research_extract_05_chat`을 실행한다. 지정한 기존 원장과 필드만 재분류하며 `phase5_chat_tabular_delta`에서 이전 역할과 신규 역할을 대조할 수 있다. 이번 실제 처리량 282,340곳, 신규 잠정 연구값 70,489곳, 누적 15,503,952곳. 전체 SQLite 무결성 및 외래키 검사를 통과했다. 문서 및 JSON 역할은 변경하지 않았다. DB 자체 및 상세 결과는 비공개 백업으로 관리하며 집계와 재현 코드만 공개한다. 기존 검증 수준을 승격하지 않으며 의미적 중복 정리는 후속 단계다.
