@@ -44,3 +44,18 @@ python project/research_master/verify.py --db /tmp/minecraft_research_master.sql
 `cleanup_research_values`에서 기존 정적 대표값 재사용, 고정 자산의 직접 재조회, 역사 DB의 정적 원장 기록과 런타임 관찰 기록을 상태별로 조회한다. `cleanup_origin`은 출처의 원본 파일, 행 또는 JSON 경로, 필드와 대응 근거를 보존한다. 동일 대상·원본·조건·측정 항목·단위·타입값 안에서만 대표를 공유한다. 명시적으로 일치하는 원본 가져오기 영수증과 값이 있는 CSV는 대응하는 SQLite 출처에 연결한다. `cleanup_uncertain`에 고정 자산과의 불일치 및 같은 조건의 복수값 후보를 기록한다.
 
 `cleanup_document_review`에서 실제 문장과 인용 근거를 보며 관찰·결론·지침·예외·검토 대기를 구분한다. 문서 분류와 과거 DB 기록 추출의 수량은 독립적으로 검증된 지식 수와 별도로 집계한다. `cleanup_file_status`는 2,911개 파일별 이번 처리 위치와 다음 작업량을 보여 준다. 이번 범위의 집계와 DB 배포 체크섬은 `cleanup_01_audit.json`에 있고, 원문과 원값이 들어 있는 SQLite 및 상세 파일별 산출물은 비공개로 제공한다.
+
+## 통합 연구 지식 대량 추출 2차
+
+1차 DB를 확인한 뒤 작업 사본에서 기존 연구 원장의 값을 추출한다. 공개 집계는 `extract_02_audit.json`에 있다.
+
+```sh
+sha256sum /tmp/minecraft_research_master.sqlite
+python project/research_master/extract.py --db /tmp/minecraft_research_master.sqlite --output /tmp/research_extract_02
+```
+
+1차 배포 SHA256은 `285418e2cc527f16f6b2c4c312ef920684b34cec4d234bb76fd6a09e82abaeff`이다. 재구축한 경우에는 1차의 동일 논리 모집단과 원본 주소 보존 검사를 적용한다. 새 테이블은 단일 트랜잭션으로 추가한다.
+
+같은 단계·열 구조·원장 범위를 공유하는 자료에 동일한 규칙을 적용한다. 원본 표는 열 번호와 역할 문자열로 연결하며, 기존 셀을 복제 없이 조회한다. JSON은 원본 레코드의 RFC 6901 포인터 및 SQLite JSON 경로를 보존한다. 각 표 행의 원래 순서는 `source_record`의 원본 식별자로 되짚을 수 있다. 기존 출처 및 보류 주소에 우선권을 주며 행과 필드를 합치거나 의미상 중복을 정리하지 않는다.
+
+`extraction_research_values`는 추출된 값, 역사 계산 기록, 런타임 관찰 기록 및 비교 기록을 원본 주소와 함께 보여 준다. 역할은 열과 원장 구조에서 추정한 추출 분류이며 값의 독립 검증 등급을 올리지 않는다. JSON 스칼라 열은 JSON 리터럴을 보존하고 표의 역사 SQLite 값은 원래 SQLite 타입과 직렬화된 값을 제공한다. `extraction_document_knowledge`는 원문 줄과 1차 문서 판정, 직접 원장 참조 수를 제공한다. `extraction_open_positions`는 기존 보류, 새 해석 보류, 미분류 주소용 조회 뷰다. 집계 시 해석 보류 및 미분류는 신규 분류 완료에서 제외한다. 관찰 개수, 원본 위치, 고유 연구 지식은 각각 별개의 단위다.
