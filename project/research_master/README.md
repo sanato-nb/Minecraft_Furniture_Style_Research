@@ -72,3 +72,17 @@ python project/research_master/extract_pass3.py --db /tmp/minecraft_research_mas
 기존 미분류 및 해석 보류 주소에만 원장별 규칙을 적용한다. 역사 SQLite의 스키마, 가구 모드 C 단계 원장, 바닐라 모델의 버전별 근거표와 블록상태 선택 기록을 구분한다. 빈 셀과 명시적 null은 구조 역할로 기록하며, 신규 연구값 수에서 제외한다. 동일한 의미를 입증하지 못한 값은 원래 보류 상태로 유지한다. 표와 JSON의 이전 분류는 `phase3_tabular_delta`, `phase3_json_delta`에서 확인할 수 있다. 원본 주소와 값은 기존 조회 뷰를 그대로 사용한다.
 
 `phase3_new_document_knowledge`는 원문 및 분류에 사용한 제목 또는 표 머리글을 연결한다. `phase3_image_document`, `phase3_image_record`, `phase3_image_tile`은 명시적으로 인용된 문서와 원장, 기존 타일 대조를 구분한다. 이미지 원본 바이트와 별도 시각 연구는 추가하지 않는다. 잔여 주소와 보류 이유는 `phase3_open_positions`에서 조회한다. 집계는 `extract_03_audit.json`에 공개한다. 1차 보류 291곳을 포함한 기존 방식의 누계와 해당 보류를 제외한 역할 분류 수를 함께 기록한다.
+
+## 모델링 연구값 대량 추출 4차
+
+3차 비공개 SQLite 사본을 검증한 뒤, 원장 스키마와 실제 연구 목적이 함께 확인된 미분류 및 해석 보류 주소를 갱신한다.
+
+```sh
+python project/research_master/extract_pass4.py --db /tmp/minecraft_research_master.sqlite --output /tmp/research_extract_04
+```
+
+입력 DB SHA256은 `e129495e7952b3117cfb01152a863b3aabdc2e4f32b6b240d6ddaa7e2e9f5d78`이다. 모드 모델·UV·런타임 비교 원장과 바닐라 블록상태, 기하, 텍스처 기록을 각각의 스키마에 따라 해석한다. 기존 등급은 유지한다. 명시적 런타임 판독, 배포 파일의 출처 검증, 모델링 비교 기록은 서로 다른 역할로 기록한다.
+
+`phase4_face_correspondence`는 C 면 CSV와 역사 SQLite에서 대상 키 및 9개 원본 필드가 실제 일치한 두 주소를 제공한다. 이 연결은 새 연구값 수와 별도로 집계한다. `phase4_new_document_knowledge`는 원문과 제목 또는 표 머리글을 이어 주며, 명시된 비교 항목 번호는 `phase4_claim_evidence`에서 기록 원장에 연결한다. `phase4_image_observation`는 새로 분류된 문서의 기존 이미지 참조를 재사용하는 조회용 뷰다. 새로운 시각 판정은 수행하지 않는다.
+
+집계는 `extract_04_audit.json`에서 확인한다. 잔여 주소는 `phase3_open_positions`의 기존 조회 규칙을 사용한다. 역할 분류율과 연구값 추출량, 원장 간 정확 대응 수는 각각 다른 척도다.
