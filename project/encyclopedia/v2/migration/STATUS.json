@@ -21,7 +21,7 @@
   "private_checkpoint_reverified": true,
   "canonical_modified": false,
   "progress_metric": "Latest integrated corpus coverage in coverage_audit; migration rates are separate.",
-  "next": "WORK-MASS-4 checkpoint 2: reconcile all earlier residual positions with the typed value catalog and preserve the previous migration verdicts.",
+  "next": "triage/work_mass_4_20261214/remaining_priority.csv — research/vanilla_textures/audits/2026-11-14_v42_scope_verification/SUMMARY.json. Continue scoped residual and unconfirmed migration review with the normalized value index.",
   "projection_audit": {
     "source_files": 4,
     "source_rows": 888,
@@ -193,21 +193,22 @@
     "full_source_projections": 3
   },
   "coverage_audit": {
-    "checkpoint": "2_EXPANDED",
-    "report": "triage/work_mass_3_20261214/audit.json",
+    "checkpoint": "WORK-MASS-4",
+    "report": "triage/work_mass_4_20261214/audit.json",
     "total_research_files": 2911,
-    "unique_content_compared_files": 1391,
+    "unique_content_compared_files": 1426,
     "complete_source_field_comparison": 208,
-    "partial_or_target_only": 1183,
+    "partial_or_target_only": 1218,
     "additional_exact_blob_check_files": 5,
-    "unique_files_with_content_or_hash_comparison": 1396,
+    "unique_files_with_content_or_hash_comparison": 1431,
     "direct_review": 1530,
     "content_or_direct_review": 2906,
     "primary_queue_initial": 2575,
     "unique_primary_read_exclusions": 77,
     "primary_queue_remaining": 2498,
-    "primary_without_content_comparison": 1273,
-    "next_work_files": 2806
+    "primary_without_content_comparison": 1238,
+    "next_work_files": 2800,
+    "primary_actionable_without_content_comparison": 1233
   },
   "historical_projection_T6E": {
     "report": "triage/historical_projection_02A_T6E/audit.json",
@@ -411,6 +412,23 @@
       "report": "triage/work_mass_20261213/audit.json",
       "complete_source_field_comparison": 167,
       "partial_or_target_only": 364
+    },
+    "work_mass_3": {
+      "checkpoint": "2_EXPANDED",
+      "report": "triage/work_mass_3_20261214/audit.json",
+      "total_research_files": 2911,
+      "unique_content_compared_files": 1391,
+      "complete_source_field_comparison": 208,
+      "partial_or_target_only": 1183,
+      "additional_exact_blob_check_files": 5,
+      "unique_files_with_content_or_hash_comparison": 1396,
+      "direct_review": 1530,
+      "content_or_direct_review": 2906,
+      "primary_queue_initial": 2575,
+      "unique_primary_read_exclusions": 77,
+      "primary_queue_remaining": 2498,
+      "primary_without_content_comparison": 1273,
+      "next_work_files": 2806
     }
   },
   "work_mass_3": {
@@ -422,9 +440,19 @@
     "prior_remote_checkpoint": "5165beb532ef5aad9c13c3c5f3c457fe6dacbcdf"
   },
   "work_mass_4": {
-    "checkpoint": "1_TYPED_VALUE_CATALOG",
+    "checkpoint": "2_RESIDUAL_AND_MIGRATION_CANDIDATES",
     "baseline": "dd624025803298c2b6e8cbeae8444d37577dd8bd",
-    "catalog": "triage/work_mass_4_20261214/value_catalog_audit.json",
-    "repeated_candidates": "triage/work_mass_4_20261214/catalog_receipt.json"
+    "first_remote_checkpoint": "a38b5f700c76927e2870f5414e3cec64a01e7895",
+    "audit": "triage/work_mass_4_20261214/audit.json",
+    "file_status": "triage/work_mass_4_20261214/file_status.csv",
+    "completed_cleanup": "triage/work_mass_4_20261214/completed_cleanup.csv",
+    "remaining_priority": "triage/work_mass_4_20261214/remaining_priority.csv",
+    "research_value_queue": "triage/work_mass_4_20261214/research_value_queue.csv.gz",
+    "residual_audit": "triage/work_mass_4_20261214/residual_audit.json",
+    "verified_value_ids": 49471,
+    "new_same_value_source_positions_avoidable": 80577,
+    "previously_compared_csv_sqlite_scalar_pairs": 785443,
+    "canonical_matched_value_ids": 41159,
+    "canonical_unconfirmed_value_ids": 8312
   }
 }

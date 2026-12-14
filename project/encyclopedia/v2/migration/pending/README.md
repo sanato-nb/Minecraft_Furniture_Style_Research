@@ -62,3 +62,9 @@
 [공개 대량 비교 결과](../triage/work_mass_3_20261214/README.md) · [우선 미대조 목록](../triage/work_mass_3_20261214/remaining_priority.csv) · [의미 판정 목록](../triage/work_mass_3_20261214/semantic_followup.csv).
 
 우선 큐의 1-1 재질·텍스처 원장부터 재개한다. 내용 대조와 직접 검토는 해당 회차 파일 현황의 별도 필드를 유지한다. 이전 회차의 잔여 근거를 이용해 최신 대표 원장·정본을 검증한다.
+
+## WORK-MASS-4 추가
+
+[연구값 통합 검사와 재현 절차](../triage/work_mass_4_20261214/README.md) · [우선 미대조 1,233파일](../triage/work_mass_4_20261214/remaining_priority.csv) · [06B 이관 미확인 8,312값](../triage/work_mass_4_20261214/unconfirmed_migration_value_ids.csv.gz).
+
+값 색인으로 이미 확인한 출처 80,577위치의 반복 검토를 줄였다. 기존 원본이나 정본을 변경한 작업은 없다. 다음 파일 검토는 `research/vanilla_textures/audits/2026-11-14_v42_scope_verification/SUMMARY.json`에서 이어 간다.

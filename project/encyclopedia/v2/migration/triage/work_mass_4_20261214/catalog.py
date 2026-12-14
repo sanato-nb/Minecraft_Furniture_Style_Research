@@ -194,6 +194,9 @@ def finish_catalog(db,inv):
         (ids[row[0]],files[row[1]],*row[2:]) for row in db.execute('''select fact,path,locator,field,literal,evidence
         from eligible_observation order by fact,path,locator,field''')),limit=26000)
     c.pack(i.OUT/'ambiguous_source_cells.csv.gz','path locator field possible_values',db.execute('select * from ambiguous order by path,locator,field'))
+    c.pack(i.OUT/'unconfirmed_migration_value_ids.csv.gz','id fact_sha256 type metric representative_source_id representative_locator field',
+           ((n,row[0],row[1],row[5],files[row[9]],row[10],row[11])
+            for n,row in enumerate(facts,1) if row[8]=='UNCONFIRMED'))
     counts=Counter(row[8] for row in facts)
     counts['source_positions']=sum(row[12] for row in facts)
     counts['same_value_additional_source_positions']=sum(row[12]-1 for row in facts)
