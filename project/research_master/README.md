@@ -102,3 +102,15 @@ python project/research_master/extract_pass4.py --db /tmp/minecraft_research_mas
 ## 8차 일반 채팅 누적 추출
 
 7차 비공개 DB의 SHA256을 확인한 작업 사본에서 `python project/research_master/extract_pass8_chat.py --db /tmp/minecraft_research_master.sqlite --out /tmp/research_extract_08_chat --contracts project/research_master/role_contracts_pass8.json`을 실행한다. 실제 잔여 필드와 표본값을 조사해 지정한 원장/JSON 경로 계약으로 기존 미분류 및 해석 보류를 변경하고, 직접 읽은 보고서 33줄을 원문 해시와 함께 분류한다. `phase8_chat_tabular_delta`, `phase8_chat_json_delta`, `phase8_chat_document_delta`에 변경 이력을 보존한다. 정형 신규 분류 143,781곳, 잠정 연구값 39,823곳, 누적 16,311,250곳(99.11%), 잔여 146,242곳. 숫자 측정값으로 해석되지 않는 상태 표시를 측정값으로 승격하지 않는다. 전체 무결성 및 외래키 검사 통과. 의미적 독립 검증이나 중복 제거는 하지 않았다. DB와 상세 기록은 비공개 백업으로 보존한다.
+
+## 9차 문서 중심 추출 및 종료 심사
+
+검증한 8차 작업 사본에서 실행한다.
+
+```sh
+python project/research_master/extract_pass9.py --db /tmp/minecraft_research_master.sqlite --output /tmp/research_extract_09
+```
+
+기준 SHA256은 `ce80c438424220a148974053266ec866fe2c856e6edc24a7f340836d4c947fe9`이다. 문단과 표 머리글, 원문의 관찰·비교·조건을 묶고 기존 원장 인용을 `phase9_knowledge_ledger`로 연결한다. 문서의 기존 주장과 가설은 독립 검증 결과로 승격하지 않는다. 새 역할과 기존 분류는 `phase9_document_delta`에 있고, 원문과 문맥 위치는 `phase9_knowledge_sources`에서 조회할 수 있다.
+
+정형 자료는 명시적으로 조사한 원장·필드 계약이나 정확히 빈 값을 대상으로 하며 기존 미분류와 해석 보류만 변경한다. `phase9_tabular_delta`와 `phase9_json_delta`가 이전 역할 및 원본 주소를 보존한다. 새 분류, 잠정 연구값, 원문 행, 문맥 묶음과 고유 연구 지식은 별도의 집계 단위다. 종료 심사와 수량은 `extract_09_audit.json`을 참조한다. 상세 근거와 DB는 소유자 비공개 백업으로 관리한다.
