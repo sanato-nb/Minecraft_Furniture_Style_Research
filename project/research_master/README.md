@@ -114,3 +114,15 @@ python project/research_master/extract_pass9.py --db /tmp/minecraft_research_mas
 기준 SHA256은 `ce80c438424220a148974053266ec866fe2c856e6edc24a7f340836d4c947fe9`이다. 문단과 표 머리글, 원문의 관찰·비교·조건을 묶고 기존 원장 인용을 `phase9_knowledge_ledger`로 연결한다. 문서의 기존 주장과 가설은 독립 검증 결과로 승격하지 않는다. 새 역할과 기존 분류는 `phase9_document_delta`에 있고, 원문과 문맥 위치는 `phase9_knowledge_sources`에서 조회할 수 있다.
 
 정형 자료는 명시적으로 조사한 원장·필드 계약이나 정확히 빈 값을 대상으로 하며 기존 미분류와 해석 보류만 변경한다. `phase9_tabular_delta`와 `phase9_json_delta`가 이전 역할 및 원본 주소를 보존한다. 새 분류, 잠정 연구값, 원문 행, 문맥 묶음과 고유 연구 지식은 별도의 집계 단위다. 종료 심사와 수량은 `extract_09_audit.json`을 참조한다. 상세 근거와 DB는 소유자 비공개 백업으로 관리한다.
+
+### 10차 문서 집중 의미 분석
+
+`extract_pass10.py`는 9차 SHA256과 일치하는 SQLite 작업 사본에 수동 검토 결정 파일을 적용한다. 결정 파일과 실제 DB는 비공개 백업에 있다.
+
+```sh
+python project/research_master/extract_pass10.py minecraft_research_master.sqlite decisions.json reports
+```
+
+`phase10_report`는 전체 문맥을 읽은 보고서와 일부를 읽은 파일을 구분한다. `phase10_knowledge`는 새로 구성한 지식 묶음과 기존 연구의 맥락 보강을 기록한다. `phase10_evidence`, `phase10_ledger`, `phase10_prior`에서 원문 줄, 정형 근거와 9차 지식 묶음을 조회할 수 있다. `phase10_document_delta`와 `phase10_tabular_delta`는 분류 변경 전후의 상태를 보존한다. 연구 기록의 검증 수준은 원래 근거를 따른다.
+
+집계는 `extract_10_audit.json`에 있다. 종료 심사 결과는 A이며 미검토 보고서와 미분류 위치는 후속 추출 범위에 포함된다.
