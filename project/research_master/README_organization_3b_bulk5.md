@@ -1,0 +1,8 @@
+# 3-B bulk5: v23 face bindings, C part observations, UV source support
+
+Baseline commit e80ba7ee45578113f259b15a6978997ffe43ea26; SQLite d19e07aeef3ea9fb0f1ef56375194413f576d54000c094389c8e1758e9b81bf4. Output ffd03b4aa82f293802cff6c6e98bdb2198fbd57dce3529c5a96249564ac4668b. Restore the preceding reconciled-v17 DB, place baseline.sqlite in a new working root, run `python organize_3b_bulk5.py root` and `python verify_3b_bulk5.py root`.
+
+- 32,263 newly linked distinct pending addresses (21,834 model structure and 10,429 UV). v23 face resolution 12,309/12,397, PARTS 9,525/9,555, UV exception support 10,429/11,310. No overlapping prior exact addresses.
+- Six contracts distinguish declared geometry, applied face and material binding, recorded part candidate, UV exception group and recorded frame source support. The part candidate UNDETERMINED is a recorded candidate state, not a proven part identity. PNG source support is not renderer verification; no fresh pixel decoding. Eight vanilla-dependent v23 faces, six C elements and 101 UV-support rows are not newly linked.
+- 2,909,162/3,815,547 cumulative addresses; 906,385 pending. Existing 109 tables and schema preserved; 111 tables FK checked, integrity ok. Five private backup parts verified; reconstructed compressed stream decompressed and hashed to exact SQLite SHA. Backup: https://drive.google.com/drive/folders/19DjHbe2jr0FhvR171hQcJgHdYXDS27pa.
+- No new extraction, fact merging, runtime verification or encyclopedia integration. 3-B remains partial. Next: v49 potted face bindings (9,963), TEX11-R008 door pixel UV bindings (9,856), TEX11-R011 door projections (8,736), and remaining JSON.
