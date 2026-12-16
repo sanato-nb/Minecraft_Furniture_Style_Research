@@ -1,0 +1,302 @@
+{
+  "bulk": 18,
+  "sqlite_version": "3.55.0",
+  "baseline_sha256": "662ca13edc94ef3955d94bf0c4f2f80113f3f33fd8f5ae5fc2b7e1702b855664",
+  "baseline_bytes": 3283501056,
+  "result_sha256": "945e9eae0bd8e1b76d8d5f13a9ec88041e5c836c2cb2ad3d7f450a45e6bb7d8d",
+  "result_bytes": 3301343232,
+  "total": 3815547,
+  "previous_remaining": 190769,
+  "new": 16808,
+  "remaining": 173961,
+  "identified": 3641586,
+  "identification_rate_percent": 95.4407,
+  "baseline_reviewed": 190769,
+  "objective": "shared_versioned_subject_index",
+  "study_scope": {
+    "1-1": {
+      "total": 258789,
+      "new": 5334,
+      "identified": 218399,
+      "remaining": 40390,
+      "identification_rate_percent": 84.3927
+    },
+    "1-2": {
+      "total": 1400463,
+      "new": 11066,
+      "identified": 1298316,
+      "remaining": 102147,
+      "identification_rate_percent": 92.7062
+    },
+    "1-3": {
+      "total": 1751675,
+      "new": 0,
+      "identified": 1722592,
+      "remaining": 29083,
+      "identification_rate_percent": 98.3397
+    },
+    "1-4": {
+      "total": 374463,
+      "new": 178,
+      "identified": 372281,
+      "remaining": 2182,
+      "identification_rate_percent": 99.4173
+    },
+    "1-5": {
+      "total": 30157,
+      "new": 230,
+      "identified": 29998,
+      "remaining": 159,
+      "identification_rate_percent": 99.4728
+    }
+  },
+  "manifest_source_blobs": 64,
+  "hold_summary": {
+    "JSON_PARENT_OR_FIELD_LINK_NEEDED": 21980,
+    "ORIGINAL_SUBJECT_KEY_NEEDED": 78767,
+    "NATIVE_PRIMARY_KEY_OR_EVIDENCE_LINK_NEEDED": 429,
+    "APPLICABILITY_OR_VERSION_NEEDS_CORROBORATION": 1568,
+    "CONFLICTING_RETAINED_EVIDENCE": 9597,
+    "AGGREGATE_OR_DOCUMENT_METADATA_WITHOUT_SUBJECT": 582,
+    "UNSPECIFIED_OR_INCOMPLETE_RESEARCH_VALUE": 34135,
+    "INDEPENDENT_LEDGER_LINK_NEEDED": 26022,
+    "NO_BULK13_CANDIDATE_PROOF": 881
+  },
+  "contracts": {
+    "INDEX_NATIVE_RECORD": 178,
+    "INDEX_R10_ARCHIVED_CAPTURE": 230,
+    "INDEX_SOURCE_FACE": 8211,
+    "INDEX_MODEL_GEOMETRY": 1241,
+    "INDEX_STATE_OPTION": 3524,
+    "INDEX_F3_ARCHIVED_INTERPRETATION": 340,
+    "INDEX_PNG_SCOPE": 3084
+  },
+  "passes": {
+    "affected-subject": {
+      "sources": 3,
+      "positions_reviewed": 1009
+    },
+    "bulk13-archive-diff": {
+      "sources": 1,
+      "positions_reviewed": 394
+    },
+    "shared-original": {
+      "sources": 1299,
+      "positions_reviewed": 190769
+    }
+  },
+  "source_audit": {
+    "base_commit": "8021897e664a12710b69f00eb9443a7dcaa1f840",
+    "reviewed_lineages": [
+      "initial vanilla/mod/reconciliation and bulk follow-up",
+      "Bulk2 and Bulk3 grouped projections",
+      "Bulk5–10 additional subject contracts",
+      "Bulk11–12 archived and native evidence",
+      "Bulk13–14 delta and restoration workflows",
+      "Bulk15–17 separate corroboration and final verification"
+    ],
+    "constraints": [
+      "same baseline source bodies and extracted values",
+      "historical contract semantics stay distinct",
+      "the controlled timing does not include complete old run timings",
+      "same four evidence batches and probe digest"
+    ],
+    "findings": [
+      "Separate passages initialized their ledger groups again.",
+      "Previous Evidence used per-instance caches for raw, CSV, JSON and JSONL reads.",
+      "Earlier passage-specific functions repeated matching of paths, providers and JSON parents.",
+      "Existing append-only application and verification can be reused at one integrated output milestone.",
+      "Additional scopes and differing field representations must be kept separate."
+    ]
+  },
+  "evidence_structure": {
+    "subject_asset_cross_context": 0,
+    "edge_cross_context": 0,
+    "dangling_target": 0,
+    "foreign_key_violations": 0,
+    "same_context_path_multiple_blobs": 0,
+    "semantic_conflict_groups": 0,
+    "multiple_subjects_per_target_address": 0,
+    "rows": {
+      "asset": 18731,
+      "subject": 5858,
+      "subject_asset": 12341,
+      "subject_edge": 1226,
+      "source_anchor": 28035,
+      "observation": 102065,
+      "target_field": 16897,
+      "checkpoint": 1303,
+      "mod_release": 4
+    },
+    "subject_kinds": {
+      "archived_texture_display": 77,
+      "local_face": 2350,
+      "model": 862,
+      "model_first_frame": 340,
+      "png_rectangle": 204,
+      "state_alternative": 1040,
+      "state_assembly": 160,
+      "state_transition": 528,
+      "texture": 208,
+      "texture_frame": 89
+    },
+    "accepted_demoted_by_index_conflict": 0,
+    "accepted_after_affected_pass": 16808,
+    "affected_source_ledgers": {
+      "423": 779,
+      "545": 230,
+      "1572": 0
+    },
+    "structurally_closed": "all applicable accepted groups have unique source evidence within their indexed scopes"
+  },
+  "graph_checkpoint": {
+    "name": "MC_3B_Subject_Index.sqlite.xz",
+    "sha256": "c6af0d414b72b4d223bcbe13aba5c50df63e512124fd1c6f4ad11035a7973446",
+    "sqlite_sha256": "bb6825c6137c9ae714802d5502370b77740cced7899df7793194d6cf0bf93b61",
+    "bytes": 1669488
+  },
+  "source_index_build": {
+    "subject_asset_cross_context": 0,
+    "edge_cross_context": 0,
+    "dangling_target": 0,
+    "foreign_key_violations": 0,
+    "same_context_path_multiple_blobs": 0,
+    "semantic_conflict_groups": 0,
+    "multiple_subjects_per_target_address": 0,
+    "rows": {
+      "asset": 18731,
+      "subject": 5352,
+      "subject_asset": 11666,
+      "subject_edge": 1226,
+      "source_anchor": 24110,
+      "observation": 100896,
+      "target_field": 16060,
+      "checkpoint": 1299,
+      "mod_release": 4
+    },
+    "subject_kinds": {
+      "local_face": 2350,
+      "model": 862,
+      "png_rectangle": 204,
+      "state_alternative": 1040,
+      "state_assembly": 160,
+      "state_transition": 528,
+      "texture": 208
+    },
+    "wall_seconds": 72.943,
+    "source_io": {
+      "json_requests": 6885,
+      "sql_statements": 631,
+      "source_bodies_loaded": 250,
+      "json_verified": 99,
+      "table_requests": 172,
+      "tables_verified": 140,
+      "jsonl_requests": 1,
+      "jsonl_verified": 1
+    }
+  },
+  "controlled_benchmark": {
+    "independent": {
+      "mode": "independent",
+      "batches": 4,
+      "ledger_probes": 36,
+      "equivalent_probe_digest": "e4658a8a1e49abee5f2e906d5400ee67d2ed9be97308d6108e4a63577b083955",
+      "wall_seconds": 15.259,
+      "cpu_seconds": 15.251,
+      "peak_rss_kib": 770624,
+      "counters": {
+        "json_requests": 844,
+        "sql_statements": 3168,
+        "source_bodies_loaded": 1352,
+        "json_verified": 808,
+        "table_requests": 520,
+        "tables_verified": 504
+      }
+    },
+    "shared": {
+      "mode": "shared",
+      "batches": 4,
+      "ledger_probes": 36,
+      "equivalent_probe_digest": "e4658a8a1e49abee5f2e906d5400ee67d2ed9be97308d6108e4a63577b083955",
+      "wall_seconds": 3.353,
+      "cpu_seconds": 3.351,
+      "peak_rss_kib": 387416,
+      "counters": {
+        "json_requests": 217,
+        "sql_statements": 537,
+        "source_bodies_loaded": 215,
+        "json_verified": 88,
+        "table_requests": 151,
+        "tables_verified": 117
+      }
+    }
+  },
+  "baseline_f3_residual": 340,
+  "resolved_f3_residual": 340,
+  "bulk13_original_inputs_available": true,
+  "bulk13_address_classification_verified": true,
+  "bulk13_archive_reconciliation": {
+    "original_count": 21445,
+    "recovered_count": 21087,
+    "shared_count": 21069,
+    "shared_value_mismatch_count": 0,
+    "original_only_count": 376,
+    "recovered_only_count": 18,
+    "original_zip_members_checksummed": 9,
+    "baseline_value_mismatches": 0,
+    "differences_verified": 394,
+    "additional_f3_review": {
+      "corroborated_static_interpretation": 2
+    },
+    "prior_status": {
+      "original_only_held_in_bulk17": 338,
+      "recovered_only_identified_in_bulk17": 18,
+      "original_only_identified_in_bulk17": 38
+    },
+    "disposition": {
+      "corroborated_static_interpretation": 338,
+      "prior_identification_preserved": 56
+    },
+    "former_missing_archive_holds_reclassified": 881
+  },
+  "retained_conflict_review": {
+    "baseline_conflicts_reviewed": 9870,
+    "baseline_conflicts_still_held": 9597,
+    "common_source_and_measurement_scope_needed": 5901,
+    "retained_comparison_requires_same_scope": 3696,
+    "baseline_conflicts_resolved": 273
+  },
+  "verification": {
+    "complete": true,
+    "integrity_check": "ok",
+    "foreign_key_violations": 0,
+    "schema_objects_preserved": 262,
+    "pages": {
+      "identical_existing_non_schema_pages": 801610,
+      "old_schema_tree_pages": 26,
+      "page_size": 4096,
+      "modified_existing_data_pages": 0
+    },
+    "duplicate_new": 0,
+    "overlap_previous": 0,
+    "remaining": 173961,
+    "identified": 3641586,
+    "universe": 3815547,
+    "remaining_csv_verified": true,
+    "database_sha256": "945e9eae0bd8e1b76d8d5f13a9ec88041e5c836c2cb2ad3d7f450a45e6bb7d8d",
+    "before_after_values_verified": 16808,
+    "new_relations_verified": 16808,
+    "remaining_addresses_verified": 173961,
+    "held_with_required_evidence": 173961,
+    "sqlite_version": "3.55.0"
+  },
+  "replay": {
+    "verified": true,
+    "sqlite_version": "3.55.0",
+    "baseline_sha256": "662ca13edc94ef3955d94bf0c4f2f80113f3f33fd8f5ae5fc2b7e1702b855664",
+    "expected_result_sha256": "945e9eae0bd8e1b76d8d5f13a9ec88041e5c836c2cb2ad3d7f450a45e6bb7d8d",
+    "replayed_result_sha256": "945e9eae0bd8e1b76d8d5f13a9ec88041e5c836c2cb2ad3d7f450a45e6bb7d8d"
+  },
+  "closure_decision": "DEFERRED",
+  "phase_3c_ready": false
+}
