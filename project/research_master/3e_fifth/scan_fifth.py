@@ -10,6 +10,7 @@ for n,t in [('first','citation'),('second','citation_second'),('third','citation
   pairs[ds].add(sid);occurrences.append((ds,sid,ln,tk,ex))
 cache={}
 for d in sorted(Path('.').glob('evidence*'))+[Path('stage3e_third/fetched'),Path('stage3e_fourth/evidence_cache')]:
+ if not d.is_dir():continue
  for f in d.iterdir():
   if f.is_file() and f.name.isdigit():cache[int(f.name)]=f
 for s,f in json.load(open('stage3e_third/source_cache.json')).items():
