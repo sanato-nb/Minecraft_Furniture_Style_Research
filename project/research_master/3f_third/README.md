@@ -1,0 +1,7 @@
+# 3-F 3차 — 잔여 원문 연구값 복구
+기준: 3-F 2차 MC_3F_Second_Checkpoint.zip (libfile_d085e8b9a808819182fcf01c3f21cdf3), ZIP SHA256 ebfad7a5c93ffd7c97a70de9827a347b80090432a1eb8c11f13c288c338231a9. DB SHA256 4fe52c5a03b80d3813834aa11b78469413701ff11879fb783fa137b998bbc414. 원본 Git 176f7f34de2336eb7984c4734e97b6eb156c19f4.
+- 잔여 미보존 관계 91,688개 모두 복구(70개 원본). CSV 76,844 / SQLite 11,267 / JSON 3,577. 전체 2,366,870/2,366,881 대표 관계, 3,651,763/3,651,774 주소. 기존 3-D 보류 11개(1-2 4, 1-3 7), 3-I 분모 외 보류 163,773개 그대로. 기존 3-E 2,282 인용 행/2,018쌍 유지.
+- CSV 1-based 데이터 행 및 0-based 열과 필드 일치. JSON RFC6901 포인터 직접 조회, 보존 raw_hash 이중 JSON 인코딩 검증. SQLite는 고정 원본의 1-based 행 순서 및 등록 열 검증. 두 SQLite 원장의 원본 무결성 통과, 일반 rowid/PK 순서 동일, WITHOUT ROWID의 기본 스캔 및 명시 PK 순서 동일. 435 comparison_face 기존 88개 값 대조 일치; 다른 SQLite 섹션에는 직접 기존 선택값 표본이 없어 원본 PK/행 순서 대조에 근거함. 모든 신규값은 직접 원장 대조로 검증, 5,029개 보존 raw_hash도 재검증.
+- 원문 값 및 행/JSON 상위 객체 문맥을 recovery3_source/recovery3_context에 보존. 모든 의미 조건/단위의 정규화 완료는 아님. 기존 3-F 2차 선택/원문/대표/인용 전량 보존, 신규 겹침 0, FK 0, integrity ok, 원본 셀 재대조 불일치 0.
+- 재현: python recover.py SECOND.sqlite evidence THIRD.sqlite (sources.json 함께 유지), python verify.py THIRD.sqlite SECOND.sqlite RESTORED_3D.sqlite, python audit_recovery.py THIRD.sqlite evidence. 복원 3-D SHA256 932e3f6821984ba676c3f7d280fa0caf53033f3854e45ea023a0266e27475261. evidence에 70개 기존 고정 파일 포함. DB는 zstd -d로 해제.
+- 3-F의 일반 원문 복구 대기열 종료. 기존 보류 강제 확정, 신규 연구 추출, 이미지 재분석, main/정본 DB 변경, 3-I 실행 금지. 다음 단계 시작 전 3-F 결과의 의미 조건 정규화와 후속 단계 범위를 기존 작업 계획과 대조.
