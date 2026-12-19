@@ -1,0 +1,38 @@
+{
+  "id": "F01-R08-DERIVED-01-EXECUTION-1",
+  "parent": "E05-FURNITURE-01-DICTIONARY-1",
+  "revision": "F01-R08-DERIVED-01-1",
+  "scope": "D03-FURNITURE-01",
+  "baseline_sha256": "a71e0be767e2af643a6823f1582a17634f24fcf8bfa6ff35810ce01e41e5c6bd",
+  "baseline_git_blob": "b6111c21e6c48f37473ababc4135ac2e7b39e7f2",
+  "proposal_blob": "f1c79c6ca902bd51007f5a56b7cd7f272d6f6090",
+  "expected_candidate_count": 42,
+  "expected_parent_records": 162,
+  "expected_parent_pages": 15,
+  "expected_parent_unknown": 594,
+  "external_verified": [
+    {
+      "repository": "terrarium-earth/Handcrafted",
+      "path": "common/src/main/resources/assets/handcrafted/models/block/oven/oven.json",
+      "ref": "8d21d1665916850c3fa3bdaf1370c50ec2ca7035",
+      "blob": "b598084bc1c9889930593d96cbeda6ecb9b2f731",
+      "locator": "direct source declaration, not raw asset redistribution"
+    },
+    {
+      "repository": "terrarium-earth/Handcrafted",
+      "path": "common/src/main/resources/assets/handcrafted/models/block/oven/oven_on.json",
+      "ref": "8d21d1665916850c3fa3bdaf1370c50ec2ca7035",
+      "blob": "2f4aa103e9153976ffe009d1e5043cecbfaa8fca",
+      "locator": "direct source declaration, not raw asset redistribution"
+    },
+    {
+      "repository": "terrarium-earth/Handcrafted",
+      "path": "common/src/main/resources/assets/handcrafted/blockstates/oven.json",
+      "ref": "8d21d1665916850c3fa3bdaf1370c50ec2ca7035",
+      "blob": "8514bee6513581c52c9291cc14cf0eec525efe1e",
+      "locator": "direct source declaration, not raw asset redistribution"
+    }
+  ],
+  "expected": "approval exact pin, report-derived source pins, unchanged sealed history, exact included/held candidate disposition; schema/type/ref/foreign key checks; rollback injection; deterministic repeat; current reader and historical reader; only then publish verified scratch DB to branch, not main",
+  "policy": "If a source pin fails, hold only affected candidate. No new production. Facts from public reports are historical bounded, not raw pixel remeasurement or independent proof. New claims support rows only within approved candidate scope."
+}

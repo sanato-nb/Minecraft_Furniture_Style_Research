@@ -1,0 +1,539 @@
+{
+  "revision": "MC-ENC-MIGRATION-QUEUE-02A-WORK-MASS-6-FULL-COMPARISON",
+  "source_commit": "6c1bafb67af2038d579595e4cb8a33c38200ecad",
+  "backup_branch": "archive/encyclopedia-pre-migration-cleanup-20261212",
+  "canonical_revision": "MC-ENC-06B-VANILLA-PRIMARY-1",
+  "canonical_records": 56714,
+  "canonical_db_packed_blob": "8b92737040b64893e512bddb2af49edac7ce0fd2",
+  "scope": "research/ tree files only; supplemental paths indexed separately",
+  "research_files": 2911,
+  "counts": {
+    "UNREVIEWED": 2808,
+    "PRIVATE_AUDIT_REPORTED": 23,
+    "PRIMARY_SCOPE_MIGRATED": 33,
+    "PARTIAL_CANDIDATE": 39,
+    "PRIVATE_RESIDUAL_REPORTED": 4,
+    "PARTIAL_PROJECTION_REVIEWED": 4
+  },
+  "fully_migrated_entire_files_certified": 0,
+  "physical_deletions": 0,
+  "private_payload_published": false,
+  "private_checkpoint_reverified": true,
+  "canonical_modified": false,
+  "progress_metric": "Latest integrated corpus coverage in coverage_audit; migration rates are separate.",
+  "next": "triage/work_mass_6_full_comparison/unfinished.csv — research/vanilla_textures/1-1_150_texture_numbered_task_ledger.csv",
+  "projection_audit": {
+    "source_files": 4,
+    "source_rows": 888,
+    "report": "audits/02A_projection_audit.json",
+    "row_report": "audits/02A_projection_rows.csv",
+    "canonical_readback": false,
+    "full_files_excluded": 0
+  },
+  "triage": {
+    "report": "triage/STATUS.json",
+    "source_files": 2808,
+    "primary_review_files": 2575,
+    "reference_files": 233,
+    "counts": {
+      "operations_reference": 32,
+      "research_documents": 413,
+      "research_data": 2150,
+      "code_schema": 131,
+      "other_evidence": 7,
+      "visual_evidence": 70,
+      "historical_databases": 5
+    },
+    "primary_unique_content_reads": 2572
+  },
+  "historical_projection": {
+    "report": "audits/T2_historical_projection.json",
+    "manifest": "triage/T2_historical_projection_manifest.csv",
+    "residual": "partial/T2_residual_fields.csv",
+    "sources": 4,
+    "source_rows": 757,
+    "exact_rows": 644,
+    "residual_rows": 113,
+    "equal_cells": 16384,
+    "different_cells": 247,
+    "absent_cells": 0,
+    "unmatched_cells": 0,
+    "full_source_projections": 2,
+    "canonical_readback": false
+  },
+  "historical_projection_T3": {
+    "report": "audits/T3_historical_projection.json",
+    "manifest": "triage/T3_historical_projection_manifest.csv",
+    "residual": "partial/T3_residual_fields.csv",
+    "sources": 5,
+    "source_rows": 2720,
+    "exact_rows": 2720,
+    "residual_rows": 0,
+    "equal_cells": 118592,
+    "different_cells": 0,
+    "absent_cells": 0,
+    "unmatched_cells": 0,
+    "full_source_projections": 5,
+    "failed": [],
+    "canonical_readback": false
+  },
+  "historical_projection_cumulative": {
+    "sources": 9,
+    "source_rows": 3477,
+    "exact_rows": 3364,
+    "residual_rows": 113,
+    "equal_cells": 134976,
+    "different_cells": 247,
+    "absent_cells": 0,
+    "unmatched_cells": 0,
+    "full_source_projections": 7
+  },
+  "content_dedup_T4": {
+    "report": "triage/content_dedup_02A_T4/audit.json",
+    "aliases": "triage/content_dedup_02A_T4/read_aliases.csv",
+    "new_read_aliases": 9,
+    "alias_rows": 981
+  },
+  "content_dedup_T5A": {
+    "report": "triage/content_dedup_02A_T5A/audit.json",
+    "aliases": "triage/content_dedup_02A_T5A/read_aliases.csv",
+    "new_read_aliases": 11,
+    "alias_rows": 927
+  },
+  "content_dedup_T5B1": {
+    "report": "triage/content_dedup_02A_T5B1/audit.json",
+    "aliases": "triage/content_dedup_02A_T5B1/read_aliases.csv",
+    "new_read_aliases": 5,
+    "alias_rows": 804
+  },
+  "content_dedup_T5B2A": {
+    "report": "triage/content_dedup_02A_T5B2A/audit.json",
+    "aliases": "triage/content_dedup_02A_T5B2A/read_aliases.csv",
+    "new_read_aliases": 5,
+    "alias_rows": 214
+  },
+  "content_dedup_T5B2B": {
+    "report": "triage/content_dedup_02A_T5B2B/audit.json",
+    "aliases": "triage/content_dedup_02A_T5B2B/read_aliases.csv",
+    "new_read_aliases": 5,
+    "alias_rows": 43
+  },
+  "content_projection_T5C": {
+    "report": "triage/content_projection_02A_T5C/audit.json",
+    "rows": "triage/content_projection_02A_T5C/row_projection.csv",
+    "fields": "triage/content_projection_02A_T5C/field_projection.csv",
+    "residual": "partial/T5C_residual_fields.csv",
+    "source_files": 7,
+    "source_rows": 72,
+    "exact_fields": 419,
+    "residual_fields": 388,
+    "new_read_aliases": 0,
+    "canonical_readback": false
+  },
+  "historical_projection_T6A": {
+    "report": "triage/historical_projection_02A_T6A/audit.json",
+    "manifest": "triage/historical_projection_02A_T6A/manifest.csv",
+    "residual": "partial/T6A_residual_fields.csv",
+    "source_files": 6,
+    "source_rows": 3264,
+    "exact_rows": 3264,
+    "residual_rows": 0,
+    "equal_cells": 283968,
+    "different_cells": 0,
+    "absent_cells": 0,
+    "unmatched_cells": 0,
+    "new_read_aliases": 6,
+    "canonical_readback": false
+  },
+  "historical_projection_T6B": {
+    "report": "triage/historical_projection_02A_T6B/audit.json",
+    "manifest": "triage/historical_projection_02A_T6B/manifest.csv",
+    "residual": "partial/T6B_residual_fields.csv",
+    "source_files": 8,
+    "source_rows": 4352,
+    "exact_rows": 4352,
+    "residual_rows": 0,
+    "equal_cells": 891616,
+    "different_cells": 0,
+    "absent_cells": 0,
+    "unmatched_cells": 0,
+    "new_read_aliases": 8,
+    "canonical_readback": false
+  },
+  "historical_projection_T6C": {
+    "report": "triage/historical_projection_02A_T6C/audit.json",
+    "manifest": "triage/historical_projection_02A_T6C/manifest.csv",
+    "residual": "partial/T6C_residual_fields.csv",
+    "source_files": 7,
+    "source_rows": 3808,
+    "exact_rows": 3808,
+    "residual_rows": 0,
+    "equal_cells": 1303968,
+    "different_cells": 0,
+    "absent_cells": 0,
+    "unmatched_cells": 0,
+    "new_read_aliases": 7,
+    "canonical_readback": false
+  },
+  "historical_projection_T6D": {
+    "report": "triage/historical_projection_02A_T6D/audit.json",
+    "manifest": "triage/historical_projection_02A_T6D/manifest.csv",
+    "residual": "partial/T6D_residual_fields.csv",
+    "source_files": 3,
+    "source_rows": 1632,
+    "exact_rows": 1632,
+    "residual_rows": 0,
+    "equal_cells": 326400,
+    "different_cells": 0,
+    "absent_cells": 0,
+    "unmatched_cells": 0,
+    "new_read_aliases": 2,
+    "canonical_readback": false,
+    "repeated_source_files": 1,
+    "full_source_projections": 3
+  },
+  "coverage_audit": {
+    "checkpoint": "WORK-MASS-6-FULL-COMPARISON",
+    "report": "triage/work_mass_6_full_comparison/audit.json",
+    "total_research_files": 2911,
+    "unique_content_compared_files": 1587,
+    "complete_source_field_comparison": 310,
+    "partial_or_target_only": 1277,
+    "additional_exact_blob_check_files": 0,
+    "unique_files_with_content_or_hash_comparison": 1587,
+    "direct_review": 1530,
+    "content_or_direct_review": 2906,
+    "primary_queue_initial": 2575,
+    "unique_primary_read_exclusions": 77,
+    "primary_queue_remaining": 2498,
+    "primary_without_content_comparison": 1132,
+    "next_work_files": 2800,
+    "primary_actionable_without_content_comparison": 1127,
+    "fully_read_bodies": 2911,
+    "full_field_applicable": 2285,
+    "full_comparison_followup_files": 2594
+  },
+  "historical_projection_T6E": {
+    "report": "triage/historical_projection_02A_T6E/audit.json",
+    "manifest": "triage/historical_projection_02A_T6E/manifest.csv",
+    "residual": "partial/T6E_residual_fields.csv",
+    "source_files": 14,
+    "source_rows": 66,
+    "exact_rows": 15,
+    "equal_cells": 381,
+    "residual_cells": 227,
+    "new_read_aliases": 2,
+    "canonical_readback": false
+  },
+  "historical_projection_T6F": {
+    "report": "triage/historical_projection_02A_T6F/audit.json",
+    "manifest": "triage/historical_projection_02A_T6F/manifest.csv",
+    "residual": "partial/T6F_residual_row_index.csv",
+    "source_files": 8,
+    "source_rows": 19120,
+    "exact_rows": 7432,
+    "equal_cells": 223072,
+    "residual_cells": 101968,
+    "new_read_aliases": 0,
+    "canonical_readback": false
+  },
+  "historical_projection_T6G": {
+    "report": "triage/historical_projection_02A_T6G/audit.json",
+    "manifest": "triage/historical_projection_02A_T6G/manifest.csv",
+    "residual": "partial/T6G_residual_field_index.csv",
+    "source_files": 10,
+    "source_rows": 2360,
+    "exact_rows": 636,
+    "equal_cells": 49583,
+    "residual_cells": 12563,
+    "new_read_aliases": 1,
+    "canonical_readback": false
+  },
+  "historical_projection_T6H": {
+    "source_rows": 5689,
+    "target_rows": 5689,
+    "exact_rows": 3913,
+    "field_status_counts": {
+      "EXACT_FIELD": 112794,
+      "ABSENT_TARGET_FIELD": 3000
+    },
+    "primary_read_exclusions": [
+      "research/vanilla_models/phase_1-2-B/entry10/ELEMENTS.csv",
+      "research/vanilla_models/phase_1-2-B/entry5/ELEMENTS.csv",
+      "research/vanilla_models/phase_1-2-B/entry7/ELEMENTS.csv",
+      "research/vanilla_models/phase_1-2-B/entry8/ELEMENTS.csv",
+      "research/vanilla_models/phase_1-2-B/entry9/ELEMENTS.csv"
+    ],
+    "canonical": {
+      "blob": "8b92737040b64893e512bddb2af49edac7ce0fd2",
+      "sha256": "cdf04fd7a434d1baa30fb869a3ac36843c95c9a709b812477e0ee517866531db",
+      "revision": "MC-ENC-06B-VANILLA-PRIMARY-1",
+      "kind_counts": {
+        "application": 19440,
+        "asset": 1168,
+        "exception": 86,
+        "face": 23090,
+        "model": 2390,
+        "observation": 150,
+        "runtime": 86,
+        "state": 9193,
+        "texture": 1111
+      },
+      "matching_source_paths": 0,
+      "source_paths_checked": 13,
+      "element_rows": 0,
+      "scope": "Explicit element records and source path registry only. Related face/geometry fields are not ruled out."
+    }
+  },
+  "private_work_inspection": {
+    "overlay_databases_opened_read_only": 6,
+    "private_payload_published": false,
+    "prior_private_report_membership_reconciled": false
+  },
+  "work_mass_audit": "triage/work_mass_20261213/audit.json",
+  "canonical_readback_work": {
+    "revision": "MC-ENC-06B-VANILLA-PRIMARY-1",
+    "sha256": "cdf04fd7a434d1baa30fb869a3ac36843c95c9a709b812477e0ee517866531db",
+    "records": 56714,
+    "source_registry_rows": 33,
+    "direct_field_sources": 33,
+    "counts_by_status": {
+      "UNVERIFIED": 2838,
+      "PRIVATE_REPORTED": 27,
+      "PARTIAL_FACE_COORDINATES_CONFIRMED": 10,
+      "ALL_FIELDS_CONFIRMED_AT_DIRECT_LOCATORS": 26,
+      "NO_EXPLICIT_ELEMENT_RECORD_OR_SOURCE_PATH": 3,
+      "PARTIAL_LINKED_PAYLOAD": 7
+    },
+    "exact_fields": 691841,
+    "documented_empty_as_null": 60937,
+    "documented_typed_value_matches": 275645,
+    "fields_absent_in_direct_payload": 4234,
+    "fields_without_direct_row_locator": 0,
+    "differing_values_in_direct_payload": 0,
+    "element_source_paths_without_explicit_element_record": 13,
+    "element_sources_with_partial_face_coordinates": 10,
+    "element_face_coordinate_readback": {
+      "COORDINATES_MATCH_IN_FACE": 5689
+    },
+    "whole_file_migration_certified": 0
+  },
+  "work_mass_2": {
+    "audit": "triage/work_mass_2_20261213/audit.json",
+    "file_status": "triage/work_mass_2_20261213/file_status.csv",
+    "unfinished": "triage/work_mass_2_20261213/unfinished.csv",
+    "metrics": {
+      "listed": 2911,
+      "content_compared": 793,
+      "new_content_compared": 262,
+      "without_content_comparison": 2118,
+      "full_source_fields": 195,
+      "partial_or_representative": 598,
+      "hash_only": 10,
+      "content_or_hash": 803,
+      "independent_direct_review": 44,
+      "independent_research_direct_review": 41,
+      "direct_review_without_comparison": 44,
+      "duplicate_exclusions": 79,
+      "priority_excluded": 77,
+      "priority_after_exclusions": 2498,
+      "priority_without_comparison": 1846,
+      "unfinished": 2806,
+      "whole_file_migration_certified": 0,
+      "stages": {
+        "other": {
+          "total": 3,
+          "STRUCTURE_OR_SIGNATURE_ONLY": 3,
+          "direct_review": 3
+        },
+        "1-3": {
+          "total": 414,
+          "STRUCTURE_OR_SIGNATURE_ONLY": 289,
+          "direct_review": 14,
+          "PARTIAL_OR_TARGET_COMPARISON": 47,
+          "FULL_SOURCE_FIELDS": 76,
+          "BYTE_DUPLICATE_CHECK": 2
+        },
+        "1-4": {
+          "total": 75,
+          "STRUCTURE_OR_SIGNATURE_ONLY": 56,
+          "direct_review": 3,
+          "PARTIAL_OR_TARGET_COMPARISON": 12,
+          "FULL_SOURCE_FIELDS": 7
+        },
+        "1-5": {
+          "total": 79,
+          "STRUCTURE_OR_SIGNATURE_ONLY": 64,
+          "direct_review": 7,
+          "FULL_SOURCE_FIELDS": 6,
+          "PARTIAL_OR_TARGET_COMPARISON": 9
+        },
+        "1-2": {
+          "total": 1585,
+          "PARTIAL_OR_TARGET_COMPARISON": 481,
+          "direct_review": 5,
+          "STRUCTURE_OR_SIGNATURE_ONLY": 1001,
+          "BYTE_DUPLICATE_CHECK": 4,
+          "FULL_SOURCE_FIELDS": 99
+        },
+        "1-1": {
+          "total": 755,
+          "STRUCTURE_OR_SIGNATURE_ONLY": 695,
+          "direct_review": 12,
+          "PARTIAL_OR_TARGET_COMPARISON": 49,
+          "FULL_SOURCE_FIELDS": 7,
+          "BYTE_DUPLICATE_CHECK": 4
+        }
+      }
+    },
+    "canonical_residual_verdicts": {
+      "ABSENT_WITHIN_VERIFIED_06B_SCOPE": 2540,
+      "VERIFICATION_OR_PROVENANCE_LINK_MISSING": 1544,
+      "EQUIVALENT_AT_OTHER_LOCATION": 150
+    },
+    "remaining_priority": "triage/work_mass_2_20261213/remaining_priority.csv",
+    "t6h_residual_verdicts": {
+      "EXACTLY_RECONSTRUCTABLE_FROM_COORDINATES": 1224,
+      "SOURCE_EVIDENCE_CONTEXT": 350,
+      "HISTORICAL_VERIFICATION_STATUS": 1426
+    },
+    "first_checkpoint": "a5031a22e606ef68492df165f0e3ff5521636713",
+    "reread_exclusion_basis_unchanged": true
+  },
+  "historical_coverage_audits": {
+    "work_mass_1": {
+      "total_research_files": 2911,
+      "unique_content_compared_files": 531,
+      "unique_source_files": 482,
+      "unique_target_files": 284,
+      "additional_exact_blob_check_files": 10,
+      "unique_files_with_content_or_hash_comparison": 541,
+      "primary_queue_initial": 2575,
+      "unique_primary_read_exclusions": 77,
+      "primary_queue_remaining": 2498,
+      "basis": "Path union of prior audited projections, new CSV row comparisons, paired JSON/document/SQLite comparisons, and canonical field readback. All 2,911 Git blob computations are integrity checks; duplicate groups separately counted.",
+      "report": "triage/work_mass_20261213/audit.json",
+      "complete_source_field_comparison": 167,
+      "partial_or_target_only": 364
+    },
+    "work_mass_3": {
+      "checkpoint": "2_EXPANDED",
+      "report": "triage/work_mass_3_20261214/audit.json",
+      "total_research_files": 2911,
+      "unique_content_compared_files": 1391,
+      "complete_source_field_comparison": 208,
+      "partial_or_target_only": 1183,
+      "additional_exact_blob_check_files": 5,
+      "unique_files_with_content_or_hash_comparison": 1396,
+      "direct_review": 1530,
+      "content_or_direct_review": 2906,
+      "primary_queue_initial": 2575,
+      "unique_primary_read_exclusions": 77,
+      "primary_queue_remaining": 2498,
+      "primary_without_content_comparison": 1273,
+      "next_work_files": 2806
+    },
+    "work_mass_4": {
+      "checkpoint": "WORK-MASS-4",
+      "report": "triage/work_mass_4_20261214/audit.json",
+      "total_research_files": 2911,
+      "unique_content_compared_files": 1426,
+      "complete_source_field_comparison": 208,
+      "partial_or_target_only": 1218,
+      "additional_exact_blob_check_files": 5,
+      "unique_files_with_content_or_hash_comparison": 1431,
+      "direct_review": 1530,
+      "content_or_direct_review": 2906,
+      "primary_queue_initial": 2575,
+      "unique_primary_read_exclusions": 77,
+      "primary_queue_remaining": 2498,
+      "primary_without_content_comparison": 1238,
+      "next_work_files": 2800,
+      "primary_actionable_without_content_comparison": 1233
+    },
+    "work_mass_5": {
+      "checkpoint": "WORK-MASS-5",
+      "report": "triage/work_mass_5_20261214/audit.json",
+      "total_research_files": 2911,
+      "unique_content_compared_files": 1432,
+      "complete_source_field_comparison": 208,
+      "partial_or_target_only": 1224,
+      "additional_exact_blob_check_files": 5,
+      "unique_files_with_content_or_hash_comparison": 1437,
+      "direct_review": 1530,
+      "content_or_direct_review": 2906,
+      "primary_queue_initial": 2575,
+      "unique_primary_read_exclusions": 77,
+      "primary_queue_remaining": 2498,
+      "primary_without_content_comparison": 1232,
+      "next_work_files": 2800,
+      "primary_actionable_without_content_comparison": 1227
+    }
+  },
+  "work_mass_3": {
+    "audit": "triage/work_mass_3_20261214/audit.json",
+    "baseline": "8f5fafec58482edbeb57753044bd03489fbc78a2",
+    "file_status": "triage/work_mass_3_20261214/file_status.csv",
+    "remaining_priority": "triage/work_mass_3_20261214/remaining_priority.csv",
+    "unfinished": "triage/work_mass_3_20261214/unfinished.csv",
+    "prior_remote_checkpoint": "5165beb532ef5aad9c13c3c5f3c457fe6dacbcdf"
+  },
+  "work_mass_4": {
+    "checkpoint": "2_RESIDUAL_AND_MIGRATION_CANDIDATES",
+    "baseline": "dd624025803298c2b6e8cbeae8444d37577dd8bd",
+    "first_remote_checkpoint": "a38b5f700c76927e2870f5414e3cec64a01e7895",
+    "audit": "triage/work_mass_4_20261214/audit.json",
+    "file_status": "triage/work_mass_4_20261214/file_status.csv",
+    "completed_cleanup": "triage/work_mass_4_20261214/completed_cleanup.csv",
+    "remaining_priority": "triage/work_mass_4_20261214/remaining_priority.csv",
+    "research_value_queue": "triage/work_mass_4_20261214/research_value_queue.csv.gz",
+    "residual_audit": "triage/work_mass_4_20261214/residual_audit.json",
+    "verified_value_ids": 49471,
+    "new_same_value_source_positions_avoidable": 80577,
+    "previously_compared_csv_sqlite_scalar_pairs": 785443,
+    "canonical_matched_value_ids": 41159,
+    "canonical_unconfirmed_value_ids": 8312
+  },
+  "work_mass_5": {
+    "baseline": "e2cd94fade3493ff6e302ec6b63d60aca25a0bbc",
+    "audit": "triage/work_mass_5_20261214/audit.json",
+    "file_status": "triage/work_mass_5_20261214/file_status.csv",
+    "value_catalog_base": "triage/work_mass_4_20261214/audit.json",
+    "value_catalog_delta": "triage/work_mass_5_20261214/value_index_delta_01.csv.gz",
+    "pending_base_residual_positions": 1290961,
+    "base_residual_resolved_by_exact_value": 330906,
+    "verified_value_ids": 199689,
+    "source_positions": 494043,
+    "duplicate_source_positions": 294354,
+    "canonical": {
+      "previous_unconfirmed_reviewed": 8312,
+      "previous_unconfirmed_newly_matched": 87,
+      "new_values_matched": 45893,
+      "total_positive": 87139,
+      "unconfirmed": 112550,
+      "prior_residual_dispositions_preserved": 4234,
+      "no_subject_path_in_query": 172
+    }
+  },
+  "work_mass_6_full_comparison": {
+    "baseline": "d8831bf1eae4a6638accb90998dc87cc2d0fbcbb",
+    "audit": "triage/work_mass_6_full_comparison/audit.json",
+    "file_status": "triage/work_mass_6_full_comparison/file_status.csv",
+    "remaining": "triage/work_mass_6_full_comparison/unfinished.csv",
+    "fixed_files": 2911,
+    "actual_content_paired_files": 1587,
+    "raw_full_field_files": 310,
+    "field_applicable_files": 2285,
+    "whole_bodies_read": 2911,
+    "existing_full_field_proof": 208,
+    "issue_statuses_written": {
+      "N": 4855843,
+      "E": 2227891,
+      "V": 257300,
+      "F": 2485998,
+      "R": 2025896,
+      "D": 74200,
+      "U": 68
+    }
+  }
+}

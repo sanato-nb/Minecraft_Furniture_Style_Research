@@ -1,0 +1,92 @@
+{
+  "input_commit": "44cce27573d451f1b21de9e1a355717e3ef749cd",
+  "legacy_main": "176f7f34de2336eb7984c4734e97b6eb156c19f4",
+  "legacy_pr139": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+  "date_kst": "2026-12-06",
+  "method": "Read-only source reports at pinned refs; historical claims preserved, no new original research or production execution.",
+  "task": "ENC-00-F",
+  "status": "PASS",
+  "issues": [
+    {
+      "id": "TV-UVLOCK",
+      "historical": "confirmed defect",
+      "scope": "TV001 R03-inner x=180 uvlock=true not applied in historical Blender implementation",
+      "requirement": "retain T4 PARTIAL; independently verify UV behavior before equivalent accuracy claim",
+      "source": {
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "path": "project/audits/tv001/TV001_T4_T8_CLOSURE_2026-11-28.md",
+        "blob": "4e503a8cad455f2775d7f2da140b4ca8812a1a68"
+      }
+    },
+    {
+      "id": "TV-TEXEL",
+      "historical": "unverified",
+      "scope": "all 25 renders full-face texel UV",
+      "requirement": "independent per-face texel expected values before claim",
+      "source": {
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "path": "project/audits/tv001/T4_T8_2026-11-28_EVIDENCE_SUMMARY.json",
+        "blob": "8a6a26d8a33fc6a3e4f3d824457defe97c9ea07a"
+      }
+    },
+    {
+      "id": "TV-RESTORE",
+      "historical": "same-job PASS only",
+      "scope": "12->13->0 process resume; not cross-job",
+      "requirement": "do not promote historical TV; VAN later bounded restore separate",
+      "source": {
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "path": "project/audits/tv001/TV001_T4_T8_CLOSURE_2026-11-28.md",
+        "blob": "4e503a8cad455f2775d7f2da140b4ca8812a1a68"
+      }
+    },
+    {
+      "id": "VAN-MIXED-RESTORE",
+      "historical": "V1 P03 PARTIAL",
+      "scope": "whole mixed original checkpoint exact cross-job bytes not restored; v1.2 2 metadata rows checkpoint only",
+      "requirement": "production-scale source DB restore in 11-B after authorization; preserve old state",
+      "source": {
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "path": "project/research_scope/vanilla/VAN001/PREFLIGHT_11A_FINAL_REVIEW_V1_2.json",
+        "blob": "9d44bf385a8cd3b896e66f4feb1186ba97e2ea68"
+      }
+    },
+    {
+      "id": "VAN-RENDER",
+      "historical": "V1 P05 PARTIAL_READ_ONLY; v1.2 limited backend use",
+      "scope": "Blender 13138/15284, BMR14589/15284, union14592/15284 input support only; no production slot accuracy",
+      "requirement": "11-E independent oracle; tint, translucency, degenerate faces, reversed coordinates, special models, unsupported HOLD/FAIL; no auto fallback",
+      "source": {
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "path": "project/research_scope/vanilla/VAN001/PREFLIGHT_11A_FINAL_REVIEW_V1_2.json",
+        "blob": "9d44bf385a8cd3b896e66f4feb1186ba97e2ea68"
+      }
+    },
+    {
+      "id": "VAN-RIGHTS",
+      "historical": "V1 P06 HOLD; v1.2 policy adopted with limits",
+      "scope": "unverified rights and current full collaborator roster; official JAR/original declarations/mixed DB/restricted PNG not transferred",
+      "requirement": "owner-confirmed access and item-specific rights before any transfer",
+      "source": {
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "path": "project/research_scope/vanilla/VAN001/PREFLIGHT_11A_FINAL_REVIEW_V1_2.json",
+        "blob": "9d44bf385a8cd3b896e66f4feb1186ba97e2ea68"
+      }
+    },
+    {
+      "id": "RQ-FORMAT",
+      "historical": "quality FAIL",
+      "scope": "TEX05-R004/SOURCE_LEDGER.csv and TEX05-R007/BLOCK_VS_TERRAIN_SHADER.csv format failures; original preserved",
+      "requirement": "exclude unattended import; classify ENC05/06",
+      "source": {
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "path": "project/research_scope/vanilla/VAN001/LEGACY_REUSE_REVIEW.md",
+        "blob": "dbfd1547786ae40e21d9280a17e8f07a96e2d5d1"
+      }
+    }
+  ],
+  "verification": {
+    "defect_impact_recheck_and_source_present": true,
+    "no_fix_or_new_research": true
+  }
+}

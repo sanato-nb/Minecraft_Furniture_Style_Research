@@ -1,0 +1,216 @@
+{
+  "unit_id": "A03",
+  "status": "PASS",
+  "executed": true,
+  "scope": "출처별 접근·권리·복원 상태 처분 원장 완성; 원본 복원 또는 권리 승인 PASS 아님",
+  "date_kst": "2026-12-06",
+  "input_head": "17050947342389f06115895ee056721de64b4dd3",
+  "pinned_inputs": [
+    {
+      "ref": "a5b1827b5e6779c066f714c595877a8d390fc17d",
+      "path": "project/encyclopedia/results/ENC-00/resume_manifest.json",
+      "blob": "3f64d89aebb29092e4d64fee7cf65fb90f6609ce"
+    },
+    {
+      "ref": "17050947342389f06115895ee056721de64b4dd3",
+      "path": "project/encyclopedia/v2/SCOPE.md",
+      "blob": "1ad281d4dea6b5db6b56a26ce237f12ac34c6849"
+    },
+    {
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "path": "project/research_scope/vanilla/VAN001/PREFLIGHT_11A_RETENTION_RIGHTS_RECHECK.md",
+      "blob": "92df4df94772c73eeac1cab483588f794283bcb2"
+    }
+  ],
+  "method": "W01 역사 메타데이터와 원장 재사용, 사용자 제공 비공개 저장소의 현재 저장소/Release 메타데이터 직접 확인 및 2개 기준 digest 대조, 고정 권리 정책 읽기. Drive/TV/Actions의 동일 조회는 새 근거 필요 전까지 반복하지 않음.",
+  "private_metadata_summary": {
+    "repository_private": true,
+    "connector_metadata_read": true,
+    "release_count": 18,
+    "asset_count": 33,
+    "total_bytes": 587077020,
+    "sha256_metadata_count": 33,
+    "uploaded_count": 33,
+    "r2_expected_size_match": true,
+    "r2_historical_digest_match": true,
+    "oracle_prior_metadata_digest_match": true,
+    "source_checkpoint_candidate_count": 11,
+    "latest_candidate_sequence": 41,
+    "actual_bytes_rehashed": false,
+    "full_acl_verified": false
+  },
+  "historical_metadata": {
+    "actions_count": 21,
+    "actions_digest_matches": 21,
+    "extra_artifact_digest_match": true,
+    "earliest_observed_expiry": "2026-12-29T02:17:57Z",
+    "drive_files": 9,
+    "drive_bytes": 6700642,
+    "drive_digest_metadata": 9,
+    "drive_single_prior_digest_match": true,
+    "tv_empty_lists": 2,
+    "provenance": "V1 W01 resume_manifest; not refreshed in A03"
+  },
+  "sources": [
+    {
+      "id": "A03-PINNED-REPORTS",
+      "source": "기존 공개 연구 문서·원장",
+      "metadata": "PINNED_READ",
+      "bytes": "W01 source pins recorded; A03 rights policy and resume manifest directly read, other reports read on demand",
+      "rights": "Read existing reports in authorized research context; underlying raw asset/republication rights not inferred",
+      "restore": "NOT_APPLICABLE_TO_REPORTS",
+      "disposition": "USE_REPORTS_WITH_HISTORICAL_LIMITS",
+      "consumers": [
+        "A04",
+        "B01",
+        "C05",
+        "D01",
+        "D02",
+        "D04"
+      ],
+      "resume": "Read actual pinned report when extracting claims; source assets separately verify."
+    },
+    {
+      "id": "A03-PUBLIC-TRANSPORT",
+      "source": "기존 Actions 전송 아티팩트",
+      "metadata": "HISTORICAL_21_OF_21_DIGESTS_MATCH_PLUS_ONE_EXTRA",
+      "bytes": "NOT_REHASHED",
+      "rights": "Transport availability is not publication or redistribution permission",
+      "restore": "NOT_TESTED_IN_A03",
+      "disposition": "HOLD_PAYLOAD_USE_PENDING_ITEM_CHECK",
+      "consumers": [
+        "D02",
+        "D04",
+        "D05",
+        "E03",
+        "H01",
+        "H02"
+      ],
+      "resume": "Only when needed, confirm still accessible, permitted type and destination, download via authorized route and compare bytes before restore; prior earliest observed expiry 2026-12-29T02:17:57Z, not current recheck."
+    },
+    {
+      "id": "A03-DRIVE",
+      "source": "기존 승인된 비공개 Drive 보존 폴더",
+      "metadata": "HISTORICAL_9_OF_9_LISTED",
+      "bytes": "NOT_REHASHED",
+      "rights": "Historical owner-only metadata; item-level use/transfer rights unconfirmed",
+      "restore": "NOT_TESTED_IN_A03",
+      "disposition": "HOLD_PAYLOAD_USE_PENDING_ITEM_CHECK",
+      "consumers": [
+        "D02",
+        "D04",
+        "D05",
+        "H01",
+        "H02"
+      ],
+      "resume": "Reuse W01 metadata; if needed, use authorized private source access, item-specific rights and exact hash/restore check. No repeated listing without new need."
+    },
+    {
+      "id": "A03-PRIVATE-RELEASE",
+      "source": "사용자가 제공한 비공개 보존 Release 저장소",
+      "metadata": "CURRENT_READ_CONFIRMED",
+      "bytes": "NOT_REHASHED",
+      "rights": "Repository private and connector pull available; full collaborator roster and individual source/derivative rights unconfirmed",
+      "restore": "Historical bounded R2 evidence retained; A03 did not restore",
+      "disposition": "METADATA_ONLY; HOLD_PAYLOAD_USE_PENDING_ITEM_CHECK",
+      "consumers": [
+        "A04",
+        "D01",
+        "D02",
+        "D04",
+        "D05",
+        "H01",
+        "H02"
+      ],
+      "resume": "A04 may reconcile metadata candidates and existing execution records; actual checkpoint contents, rights, hash and restore required before claiming latest verified recovery or production. Private locator not published."
+    },
+    {
+      "id": "A03-TV-ORIGINAL",
+      "source": "TV001 역사 원본 아카이브 2건",
+      "metadata": "HISTORICAL_RUN_ARTIFACT_LISTS_EMPTY_CAUSE_UNKNOWN",
+      "bytes": "NOT_AVAILABLE_IN_PRIOR_LISTING",
+      "rights": "Unconfirmed original and derived asset use",
+      "restore": "NOT_TESTED_IN_A03",
+      "disposition": "HOLD_ORIGINALS; KEEP_EXISTING_REPORTS",
+      "consumers": [
+        "D02",
+        "D04",
+        "D05",
+        "F01",
+        "F03"
+      ],
+      "resume": "Use prior report within its scope; only if essential seek authorized backup or narrowly reproduce the missing evidence. Do not assume expired/deleted."
+    },
+    {
+      "id": "A03-RIGHTS",
+      "source": "VAN 원본·파생 자산 보존/사용 권리 및 협업 권한",
+      "metadata": "PINNED_POLICY_READ",
+      "bytes": "NOT_APPLICABLE_TO_POLICY",
+      "rights": "ITEM_LEVEL_UNVERIFIED; original and derived assets not authorized merely by read access",
+      "restore": "NOT_APPLICABLE_TO_POLICY",
+      "disposition": "HOLD_UNCONFIRMED_USE_OR_TRANSFER",
+      "consumers": [
+        "D02",
+        "D04",
+        "D05",
+        "E03",
+        "E04",
+        "E05",
+        "F03",
+        "H01",
+        "H02"
+      ],
+      "resume": "Verify source/license/asset class, exact allowed operation and destination, owner approval if needed, and relevant collaborator roster; no rights changes or raw public copies."
+    },
+    {
+      "id": "A03-MIXED-DB",
+      "source": "전체 혼합 생산 DB/체크포인트",
+      "metadata": "HISTORICAL_BOUNDED_RESTORE_ONLY; LATER_CANDIDATES",
+      "bytes": "NOT_REHASHED",
+      "rights": "NOT_AUTHORIZED_FOR_NEW_PRODUCTION_OR_UNVERIFIED_TRANSFER",
+      "restore": "FULL_PRODUCTION_RESTORE_NOT_ESTABLISHED",
+      "disposition": "HOLD_FULL_RESTORE_AND_PRODUCTION",
+      "consumers": [
+        "A04",
+        "H01",
+        "H02"
+      ],
+      "resume": "Reconcile latest actual checkpoint in A04; actual scope-specific rights, approved destination, exact bytes/hash, integrity and restore test; separate user production approval."
+    },
+    {
+      "id": "A03-CODEX-EXPERIENCE",
+      "source": "기존 Codex 제작 경험 보고서 (독립 감사 보고서와 별개)",
+      "metadata": "EXACT_PIN_PENDING_B02",
+      "bytes": "NOT_READ_IN_A03",
+      "rights": "Report and underlying original 506 assets distinct; permitted scope to confirm",
+      "restore": "NOT_APPLICABLE_TO_REPORT",
+      "disposition": "DEFER_TO_B02; NOT_GLOBAL_BLOCK",
+      "consumers": [
+        "B02",
+        "D02",
+        "D04",
+        "E05"
+      ],
+      "resume": "Locate actual report and record exact source/hash and allowed read scope in B02, no automatic original asset upload."
+    }
+  ],
+  "checks": {
+    "active_and_ready": true,
+    "manifest_scope": true,
+    "rights_policy_pin": true,
+    "private_read_confirmed": true,
+    "private_counts_match_scope": true,
+    "metadata_digest_coverage": true,
+    "reference_digest_comparisons": true,
+    "all_known_source_dispositions": true,
+    "no_claim_of_byte_restore_or_production": true,
+    "known_candidate_not_promoted": true
+  },
+  "restrictions": [
+    "No private locator, asset names or detailed private file IDs published",
+    "No bytes downloaded, no ACL/permissions changes, no transfer or restoration",
+    "H02 production remains unapproved; historical 0/275 not current progress",
+    "Current rights policy reviewed as historical research evidence, not new legal determination"
+  ],
+  "next": "A04"
+}

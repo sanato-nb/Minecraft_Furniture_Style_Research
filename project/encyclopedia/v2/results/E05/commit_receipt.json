@@ -1,0 +1,82 @@
+{
+  "unit_id": "E05",
+  "status": "PASS",
+  "scope": "First D05-approved batch only; organization and restore verified, no global knowledge sufficiency claim.",
+  "execution_head": "131ef910a28a19f4632052edc0105d0484387b4c",
+  "execution_run": 47657056590,
+  "execution_job": 146105812556,
+  "artifact": 15990427521,
+  "artifact_digest": "sha256:d86151056b8126dfe411bb600ff84c0356d0eed3a85d35752eba5c5c26782816",
+  "publish_workflow_commit": "d0668b5ec6d10358ea6bd88abb7426395884c34d",
+  "publish_run": 47657402929,
+  "publish_job": 146106899102,
+  "published_commit": "900e3256a9353f9c7f89140e2083c4f84afe79ab",
+  "regression": "12/12",
+  "verified_files": [
+    {
+      "path": "project/encyclopedia/v2/data/encyclopedia.sqlite",
+      "blob": "b6111c21e6c48f37473ababc4135ac2e7b39e7f2",
+      "sha256": "a71e0be767e2af643a6823f1582a17634f24fcf8bfa6ff35810ce01e41e5c6bd",
+      "size": 3874816
+    },
+    {
+      "path": "project/encyclopedia/v2/data/views/dictionary.md",
+      "blob": "c353ef17b061c1ce6e1ae2aca374a7f35aadee90",
+      "sha256": "9b2626acb25b84f71d00f867026857de9f4d7e789790ab3e1abac3b82e762c0a",
+      "size": 46327
+    },
+    {
+      "path": "project/encyclopedia/v2/data/views/dictionary.json",
+      "blob": "e50712a421aab39dd86c934f23e936bd5592053d",
+      "sha256": "e78ae358e63a058a227bbfa9b8aa61a2127af79ea225c0ef625011aa9d9b62b9",
+      "size": 1390845
+    },
+    {
+      "path": "project/encyclopedia/v2/results/E05/execution.json",
+      "blob": "fc0f181a408293c2abb7880def00cff96690f253",
+      "sha256": "13cff4935c36579f4ecd2007e82c4b133ae7411461207b9c0fd5fa83c56836d8",
+      "size": 11853
+    }
+  ],
+  "summary": {
+    "pages": 15,
+    "new_pages": 9,
+    "method_definitions": 3,
+    "method_applications": 7,
+    "knowledge_records": 7,
+    "claims": 10,
+    "unknown": 594,
+    "all_links": 176,
+    "historical_views_equivalent": 6,
+    "actual_failure_records": 0
+  },
+  "counts": {
+    "records": 162,
+    "slots": 1664,
+    "known": 1070,
+    "unknown": 594,
+    "links": 88,
+    "cases": 7,
+    "pages": 15
+  },
+  "restore": {
+    "backup_bytes": 3874816,
+    "backup_sha256": "482fc3bab5b34fc5e505843210c4f926d816dea6197867f62b2da8f555ac3351",
+    "restored_sha256": "482fc3bab5b34fc5e505843210c4f926d816dea6197867f62b2da8f555ac3351",
+    "logical_fingerprint": "b9a5fe28a3119a46b009152a1ca2091edae154687561edd173b364f9f27c751f",
+    "integrity": "ok",
+    "page_count": 15
+  },
+  "history": {
+    "E03-FURNITURE-01-PILOT-1": "919be5b1e03189d0bfda763013be6340db28ce62d2afb0d2f2652660ad3e51e8",
+    "E04-FURNITURE-01-CATALOG-1": "771d1ad64371a437f4322f938bab309648d96b47ca3b6489d7edb016ec4953ac"
+  },
+  "transfer_note": "Git blob connector failed twice on 3,874,816-byte SQLite (HTTP/2 connection error; cause not established). A single-use job with contents:write downloaded the already verified run artifact, checked all four byte lengths, SHA256 and Git blob SHA1, staged exactly four approved paths and pushed non-force to the existing PR branch. No main, repo settings, source payload or new research changes. One-use workflow removed in completion commit.",
+  "limits": [
+    "First approved batch only; global coverage unmeasured.",
+    "Nine new page mappings; E04 views retained as equivalent snapshots. No extra knowledge record or new raw assets.",
+    "Failure section explicitly unknown; no actual failure/reproduction record. S12 missing direct part/method application, known limitations retained.",
+    "C05 question 5 PASS/5 PARTIAL unchanged; no new game/editor/user test or independent audit."
+  ],
+  "next": "E06"
+}

@@ -1,0 +1,4215 @@
+{
+  "revision": "E03-FURNITURE-01-PILOT-1",
+  "counts": {
+    "records": 146,
+    "slots": 1486,
+    "known": 932,
+    "unknown": 554,
+    "links": 81,
+    "cases": 7,
+    "pages": 3,
+    "not_attempted": 16
+  },
+  "coverage": [
+    146,
+    162,
+    0.9012345679012346
+  ],
+  "roundtrip_all_fields_units_claims_versions": true,
+  "integrity": "ok",
+  "page_details": [
+    {
+      "id": "pilot:method:offset",
+      "kind": "method",
+      "records": 53,
+      "sections": 9,
+      "md": "offset.md",
+      "json": "offset.json"
+    },
+    {
+      "id": "pilot:mod:af-chair",
+      "kind": "mod-furniture",
+      "records": 86,
+      "sections": 12,
+      "md": "af-chair.md",
+      "json": "af-chair.json"
+    },
+    {
+      "id": "pilot:vanilla:v02",
+      "kind": "vanilla",
+      "records": 27,
+      "sections": 12,
+      "md": "v02.md",
+      "json": "v02.json"
+    }
+  ],
+  "query_rows": {
+    "knowledge-af": {
+      "synthesis.applicability": {
+        "status": "KNOWN",
+        "value": [
+          {
+            "claim_refs": [
+              "AF-STATE",
+              "AF-DELTA",
+              "AF-FACES",
+              "AF-PARTS",
+              "AF-VERSION"
+            ],
+            "condition": "D03-FURNITURE-01 historical selected cases",
+            "reason": "Selected historical report scope; not current runtime proof",
+            "scope": "D03-FURNITURE-01",
+            "status": "BOUNDED"
+          }
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-DELTA",
+          "AF-FACES",
+          "AF-PARTS",
+          "AF-STATE",
+          "AF-VERSION"
+        ]
+      },
+      "synthesis.application_guidance": {
+        "status": "KNOWN",
+        "value": "다리 2×5×2와 좌판 12×2×12의 접합 Y=5, 등받이 면 8×9×0과 기둥 2×9×2를 비교한다. 상태 변경은 공통 이동량으로 검토하고 실제 설치·충돌·착석은 별도 검증한다.",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-DELTA",
+          "AF-FACES",
+          "AF-PARTS",
+          "AF-STATE",
+          "AF-VERSION"
+        ]
+      },
+      "synthesis.case_refs": {
+        "status": "KNOWN",
+        "value": [
+          "af-chair"
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-DELTA",
+          "AF-FACES",
+          "AF-PARTS",
+          "AF-STATE",
+          "AF-VERSION"
+        ]
+      },
+      "synthesis.claim_refs": {
+        "status": "KNOWN",
+        "value": [
+          "AF-STATE",
+          "AF-DELTA",
+          "AF-FACES",
+          "AF-PARTS",
+          "AF-VERSION"
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-DELTA",
+          "AF-FACES",
+          "AF-PARTS",
+          "AF-STATE",
+          "AF-VERSION"
+        ]
+      },
+      "synthesis.comparison": {
+        "status": "KNOWN",
+        "value": "두 상태의 면 서명 변화 0은 역사 보고서 결과이며 직접 PNG 재검증이 아니다. S01 Z=2~14, S02 Z=−7~5. 4.0.3 소스와 4.0.2 runtime 범위 구분.",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-DELTA",
+          "AF-FACES",
+          "AF-PARTS",
+          "AF-STATE",
+          "AF-VERSION"
+        ]
+      },
+      "synthesis.conflict_refs": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "고정 첫 배치의 보고서에서 해당 값 또는 적용성을 확정하지 못함",
+        "resume": "해당 근거·적용성·권리 확인 후 해당 범위만 갱신",
+        "unit": null,
+        "claims": []
+      },
+      "synthesis.decision_refs": {
+        "status": "KNOWN",
+        "value": [
+          "B03-J03",
+          "B03-J04",
+          "B03-J05",
+          "B03-J07",
+          "B03-J10",
+          "B03-J15"
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-DELTA",
+          "AF-FACES",
+          "AF-PARTS",
+          "AF-STATE",
+          "AF-VERSION"
+        ]
+      },
+      "synthesis.knowledge_id": {
+        "status": "KNOWN",
+        "value": "knowledge-af",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-DELTA",
+          "AF-FACES",
+          "AF-PARTS",
+          "AF-STATE",
+          "AF-VERSION"
+        ]
+      },
+      "synthesis.limitations": {
+        "status": "KNOWN",
+        "value": [
+          {
+            "claim_refs": [
+              "AF-STATE",
+              "AF-DELTA",
+              "AF-FACES",
+              "AF-PARTS",
+              "AF-VERSION"
+            ],
+            "condition": "No original payload, exact PZ target, current editor/game/user proof",
+            "reason": "Selected historical report scope; not current runtime proof",
+            "scope": "D03-FURNITURE-01",
+            "status": "BOUNDED"
+          }
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-DELTA",
+          "AF-FACES",
+          "AF-PARTS",
+          "AF-STATE",
+          "AF-VERSION"
+        ]
+      },
+      "synthesis.open_questions": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "고정 첫 배치의 보고서에서 해당 값 또는 적용성을 확정하지 못함",
+        "resume": "해당 근거·적용성·권리 확인 후 해당 범위만 갱신",
+        "unit": null,
+        "claims": []
+      },
+      "synthesis.related_knowledge_refs": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "고정 첫 배치의 보고서에서 해당 값 또는 적용성을 확정하지 못함",
+        "resume": "해당 근거·적용성·권리 확인 후 해당 범위만 갱신",
+        "unit": null,
+        "claims": []
+      },
+      "synthesis.related_method_refs": {
+        "status": "KNOWN",
+        "value": [
+          "offset"
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-DELTA",
+          "AF-FACES",
+          "AF-PARTS",
+          "AF-STATE",
+          "AF-VERSION"
+        ]
+      },
+      "synthesis.summary": {
+        "status": "KNOWN",
+        "value": "AF 참나무 의자는 북향 variant 1의 두 상태에서 12×16×12 모델 단위, 10요소·46면을 유지한다. 대응 요소의 Z 이동은 −9단위다. 다리 0–3, 좌판 4, 등받이 면 7, 기둥 8–9는 위치 기반 부품 후보이고 5–6의 의미는 미확인이다.",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-DELTA",
+          "AF-FACES",
+          "AF-PARTS",
+          "AF-STATE",
+          "AF-VERSION"
+        ]
+      },
+      "synthesis.synthesis_status": {
+        "status": "KNOWN",
+        "value": "BOUNDED",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-DELTA",
+          "AF-FACES",
+          "AF-PARTS",
+          "AF-STATE",
+          "AF-VERSION"
+        ]
+      },
+      "synthesis.topic_ref": {
+        "status": "KNOWN",
+        "value": "af-chair",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-DELTA",
+          "AF-FACES",
+          "AF-PARTS",
+          "AF-STATE",
+          "AF-VERSION"
+        ]
+      }
+    },
+    "knowledge-v02": {
+      "synthesis.applicability": {
+        "status": "KNOWN",
+        "value": [
+          {
+            "claim_refs": [
+              "V02-S13"
+            ],
+            "condition": "D03-FURNITURE-01 historical selected cases",
+            "reason": "Selected historical report scope; not current runtime proof",
+            "scope": "D03-FURNITURE-01",
+            "status": "BOUNDED"
+          }
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "V02-S13"
+        ]
+      },
+      "synthesis.application_guidance": {
+        "status": "KNOWN",
+        "value": "책상이나 상판을 만들 때 폭·깊이와 두께·설치 높이를 별도로 결정한다. 반 블록의 두께를 모든 상판에 강제하지 않는다.",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "V02-S13"
+        ]
+      },
+      "synthesis.case_refs": {
+        "status": "KNOWN",
+        "value": [
+          "v02",
+          "s12",
+          "s13"
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "V02-S13"
+        ]
+      },
+      "synthesis.claim_refs": {
+        "status": "KNOWN",
+        "value": [
+          "V02-S13"
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "V02-S13"
+        ]
+      },
+      "synthesis.comparison": {
+        "status": "KNOWN",
+        "value": "Macaw S13은 같은 폭/깊이에 두께 2, Y=14~16. 기능과 설치 기준점은 별개.",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "V02-S13"
+        ]
+      },
+      "synthesis.conflict_refs": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "고정 첫 배치의 보고서에서 해당 값 또는 적용성을 확정하지 못함",
+        "resume": "해당 근거·적용성·권리 확인 후 해당 범위만 갱신",
+        "unit": null,
+        "claims": []
+      },
+      "synthesis.decision_refs": {
+        "status": "KNOWN",
+        "value": [
+          "B03-J04",
+          "B03-J05",
+          "B03-J08",
+          "B03-J11"
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "V02-S13"
+        ]
+      },
+      "synthesis.knowledge_id": {
+        "status": "KNOWN",
+        "value": "knowledge-v02",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "V02-S13"
+        ]
+      },
+      "synthesis.limitations": {
+        "status": "KNOWN",
+        "value": [
+          {
+            "claim_refs": [
+              "V02-S13"
+            ],
+            "condition": "No original payload, exact PZ target, current editor/game/user proof",
+            "reason": "Selected historical report scope; not current runtime proof",
+            "scope": "D03-FURNITURE-01",
+            "status": "BOUNDED"
+          }
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "V02-S13"
+        ]
+      },
+      "synthesis.open_questions": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "고정 첫 배치의 보고서에서 해당 값 또는 적용성을 확정하지 못함",
+        "resume": "해당 근거·적용성·권리 확인 후 해당 범위만 갱신",
+        "unit": null,
+        "claims": []
+      },
+      "synthesis.related_knowledge_refs": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "고정 첫 배치의 보고서에서 해당 값 또는 적용성을 확정하지 못함",
+        "resume": "해당 근거·적용성·권리 확인 후 해당 범위만 갱신",
+        "unit": null,
+        "claims": []
+      },
+      "synthesis.related_method_refs": {
+        "status": "KNOWN",
+        "value": [
+          "plate"
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "V02-S13"
+        ]
+      },
+      "synthesis.summary": {
+        "status": "KNOWN",
+        "value": "바닐라 하단 참나무 반 블록 V02는 16×8×16, Y=0~8, 단일 요소·6면의 판재 비교 사례다.",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "V02-S13"
+        ]
+      },
+      "synthesis.synthesis_status": {
+        "status": "KNOWN",
+        "value": "BOUNDED",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "V02-S13"
+        ]
+      },
+      "synthesis.topic_ref": {
+        "status": "KNOWN",
+        "value": "v02",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "V02-S13"
+        ]
+      }
+    },
+    "knowledge-uv": {
+      "synthesis.applicability": {
+        "status": "KNOWN",
+        "value": [
+          {
+            "claim_refs": [
+              "UV-RULE",
+              "AF-FACES",
+              "HC-CUSHION"
+            ],
+            "condition": "D03-FURNITURE-01 historical selected cases",
+            "reason": "Selected historical report scope; not current runtime proof",
+            "scope": "D03-FURNITURE-01",
+            "status": "BOUNDED"
+          }
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-FACES",
+          "HC-CUSHION",
+          "UV-RULE"
+        ]
+      },
+      "synthesis.application_guidance": {
+        "status": "KNOWN",
+        "value": "UV 좌표계를 실제 PNG 프레임 픽셀로 환산해 대응 면 길이로 나누고 90/270도 회전 축 교환을 반영한다. 12단위 면에 12텍셀이면 1텍셀/모델 단위라는 계산 예시일 뿐 보편 밀도 기준은 아니다.",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-FACES",
+          "HC-CUSHION",
+          "UV-RULE"
+        ]
+      },
+      "synthesis.case_refs": {
+        "status": "KNOWN",
+        "value": [
+          "af-chair",
+          "hc-chair"
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-FACES",
+          "HC-CUSHION",
+          "UV-RULE"
+        ]
+      },
+      "synthesis.claim_refs": {
+        "status": "KNOWN",
+        "value": [
+          "UV-RULE",
+          "AF-FACES",
+          "HC-CUSHION"
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-FACES",
+          "HC-CUSHION",
+          "UV-RULE"
+        ]
+      },
+      "synthesis.comparison": {
+        "status": "KNOWN",
+        "value": "AF의 로컬 면 서명 불변, HC의 UV 불변 표면 교체는 서로 다른 기법이다. 개별 UV/PNG 미확인.",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-FACES",
+          "HC-CUSHION",
+          "UV-RULE"
+        ]
+      },
+      "synthesis.conflict_refs": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "고정 첫 배치의 보고서에서 해당 값 또는 적용성을 확정하지 못함",
+        "resume": "해당 근거·적용성·권리 확인 후 해당 범위만 갱신",
+        "unit": null,
+        "claims": []
+      },
+      "synthesis.decision_refs": {
+        "status": "KNOWN",
+        "value": [
+          "B03-J09",
+          "B03-J10",
+          "B03-J12"
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-FACES",
+          "HC-CUSHION",
+          "UV-RULE"
+        ]
+      },
+      "synthesis.knowledge_id": {
+        "status": "KNOWN",
+        "value": "knowledge-uv",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-FACES",
+          "HC-CUSHION",
+          "UV-RULE"
+        ]
+      },
+      "synthesis.limitations": {
+        "status": "KNOWN",
+        "value": [
+          {
+            "claim_refs": [
+              "UV-RULE",
+              "AF-FACES",
+              "HC-CUSHION"
+            ],
+            "condition": "No original payload, exact PZ target, current editor/game/user proof",
+            "reason": "Selected historical report scope; not current runtime proof",
+            "scope": "D03-FURNITURE-01",
+            "status": "BOUNDED"
+          }
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-FACES",
+          "HC-CUSHION",
+          "UV-RULE"
+        ]
+      },
+      "synthesis.open_questions": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "고정 첫 배치의 보고서에서 해당 값 또는 적용성을 확정하지 못함",
+        "resume": "해당 근거·적용성·권리 확인 후 해당 범위만 갱신",
+        "unit": null,
+        "claims": []
+      },
+      "synthesis.related_knowledge_refs": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "고정 첫 배치의 보고서에서 해당 값 또는 적용성을 확정하지 못함",
+        "resume": "해당 근거·적용성·권리 확인 후 해당 범위만 갱신",
+        "unit": null,
+        "claims": []
+      },
+      "synthesis.related_method_refs": {
+        "status": "KNOWN",
+        "value": [
+          "offset",
+          "swap"
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-FACES",
+          "HC-CUSHION",
+          "UV-RULE"
+        ]
+      },
+      "synthesis.summary": {
+        "status": "KNOWN",
+        "value": "로컬 면 길이와 UV가 덮는 실제 프레임 텍셀 수를 축별로 비교한다. 영두께 요소와 영면적 UV는 서로 다른 분류다.",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-FACES",
+          "HC-CUSHION",
+          "UV-RULE"
+        ]
+      },
+      "synthesis.synthesis_status": {
+        "status": "KNOWN",
+        "value": "BOUNDED",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-FACES",
+          "HC-CUSHION",
+          "UV-RULE"
+        ]
+      },
+      "synthesis.topic_ref": {
+        "status": "KNOWN",
+        "value": "knowledge-uv",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-FACES",
+          "HC-CUSHION",
+          "UV-RULE"
+        ]
+      }
+    },
+    "knowledge-style": {
+      "synthesis.applicability": {
+        "status": "KNOWN",
+        "value": [
+          {
+            "claim_refs": [
+              "STYLE-GUIDANCE",
+              "AF-PARTS",
+              "V02-S13"
+            ],
+            "condition": "D03-FURNITURE-01 historical selected cases",
+            "reason": "Selected historical report scope; not current runtime proof",
+            "scope": "D03-FURNITURE-01",
+            "status": "BOUNDED"
+          }
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-PARTS",
+          "STYLE-GUIDANCE",
+          "V02-S13"
+        ]
+      },
+      "synthesis.application_guidance": {
+        "status": "KNOWN",
+        "value": "실제 PZ 대상 매칭 후 정면·다리 배치·좌판/등받이 비례·재질 경계를 먼저 확인한다. 동일 축척에서 비교하고 접점·실루엣과 실제 게임 동작을 따로 검증한다.",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-PARTS",
+          "STYLE-GUIDANCE",
+          "V02-S13"
+        ]
+      },
+      "synthesis.case_refs": {
+        "status": "KNOWN",
+        "value": [
+          "af-chair",
+          "v02",
+          "s12",
+          "s13"
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-PARTS",
+          "STYLE-GUIDANCE",
+          "V02-S13"
+        ]
+      },
+      "synthesis.claim_refs": {
+        "status": "KNOWN",
+        "value": [
+          "STYLE-GUIDANCE",
+          "AF-PARTS",
+          "V02-S13"
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-PARTS",
+          "STYLE-GUIDANCE",
+          "V02-S13"
+        ]
+      },
+      "synthesis.comparison": {
+        "status": "KNOWN",
+        "value": "현재 PZ 대응 ID·치수·색·anchor 및 Blockbench/게임 시험은 미확인. 기존 비교값은 보편 제작 규격이 아니다.",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-PARTS",
+          "STYLE-GUIDANCE",
+          "V02-S13"
+        ]
+      },
+      "synthesis.conflict_refs": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "고정 첫 배치의 보고서에서 해당 값 또는 적용성을 확정하지 못함",
+        "resume": "해당 근거·적용성·권리 확인 후 해당 범위만 갱신",
+        "unit": null,
+        "claims": []
+      },
+      "synthesis.decision_refs": {
+        "status": "KNOWN",
+        "value": [
+          "B03-J02",
+          "B03-J03",
+          "B03-J04",
+          "B03-J05",
+          "B03-J07",
+          "B03-J11"
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-PARTS",
+          "STYLE-GUIDANCE",
+          "V02-S13"
+        ]
+      },
+      "synthesis.knowledge_id": {
+        "status": "KNOWN",
+        "value": "knowledge-style",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-PARTS",
+          "STYLE-GUIDANCE",
+          "V02-S13"
+        ]
+      },
+      "synthesis.limitations": {
+        "status": "KNOWN",
+        "value": [
+          {
+            "claim_refs": [
+              "STYLE-GUIDANCE",
+              "AF-PARTS",
+              "V02-S13"
+            ],
+            "condition": "No original payload, exact PZ target, current editor/game/user proof",
+            "reason": "Selected historical report scope; not current runtime proof",
+            "scope": "D03-FURNITURE-01",
+            "status": "BOUNDED"
+          }
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-PARTS",
+          "STYLE-GUIDANCE",
+          "V02-S13"
+        ]
+      },
+      "synthesis.open_questions": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "고정 첫 배치의 보고서에서 해당 값 또는 적용성을 확정하지 못함",
+        "resume": "해당 근거·적용성·권리 확인 후 해당 범위만 갱신",
+        "unit": null,
+        "claims": []
+      },
+      "synthesis.related_knowledge_refs": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "고정 첫 배치의 보고서에서 해당 값 또는 적용성을 확정하지 못함",
+        "resume": "해당 근거·적용성·권리 확인 후 해당 범위만 갱신",
+        "unit": null,
+        "claims": []
+      },
+      "synthesis.related_method_refs": {
+        "status": "KNOWN",
+        "value": [
+          "offset",
+          "plate"
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-PARTS",
+          "STYLE-GUIDANCE",
+          "V02-S13"
+        ]
+      },
+      "synthesis.summary": {
+        "status": "KNOWN",
+        "value": "원본 PZ 정체성과 Minecraft 스타일 조화는 독립적 판단이다. 점유와 실제 외형·설치 기준점·부품 의미를 분리한다.",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-PARTS",
+          "STYLE-GUIDANCE",
+          "V02-S13"
+        ]
+      },
+      "synthesis.synthesis_status": {
+        "status": "KNOWN",
+        "value": "BOUNDED",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-PARTS",
+          "STYLE-GUIDANCE",
+          "V02-S13"
+        ]
+      },
+      "synthesis.topic_ref": {
+        "status": "KNOWN",
+        "value": "knowledge-style",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-PARTS",
+          "STYLE-GUIDANCE",
+          "V02-S13"
+        ]
+      }
+    },
+    "offset": {
+      "method.alternative_refs": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "해당 조건/반례/실행 증거가 고정 근거에 없음; 범용 기법으로 승격 금지",
+        "resume": "해당 근거·적용성·권리 확인 후 해당 범위만 갱신",
+        "unit": null,
+        "claims": []
+      },
+      "method.applicability": {
+        "status": "KNOWN",
+        "value": [
+          {
+            "claim_refs": [
+              "AF-DELTA",
+              "AF-FACES",
+              "AF-VERSION"
+            ],
+            "condition": "위치만 변경하는 상태에서 크기 및 로컬 UV 유지; 다른 상태나 실제 충돌에는 일반화 금지",
+            "reason": "Selected historical report scope; not current runtime proof",
+            "scope": "D03-FURNITURE-01",
+            "status": "BOUNDED"
+          }
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-DELTA",
+          "AF-FACES",
+          "AF-VERSION"
+        ]
+      },
+      "method.category_refs": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "해당 조건/반례/실행 증거가 고정 근거에 없음; 범용 기법으로 승격 금지",
+        "resume": "해당 근거·적용성·권리 확인 후 해당 범위만 갱신",
+        "unit": null,
+        "claims": []
+      },
+      "method.counterexample_refs": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "해당 조건/반례/실행 증거가 고정 근거에 없음; 범용 기법으로 승격 금지",
+        "resume": "해당 근거·적용성·권리 확인 후 해당 범위만 갱신",
+        "unit": null,
+        "claims": []
+      },
+      "method.implementation_refs": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "해당 조건/반례/실행 증거가 고정 근거에 없음; 범용 기법으로 승격 금지",
+        "resume": "해당 근거·적용성·권리 확인 후 해당 범위만 갱신",
+        "unit": null,
+        "claims": []
+      },
+      "method.knowledge_status": {
+        "status": "KNOWN",
+        "value": "BOUNDED",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-DELTA",
+          "AF-FACES",
+          "AF-VERSION"
+        ]
+      },
+      "method.limitations": {
+        "status": "KNOWN",
+        "value": [
+          {
+            "claim_refs": [
+              "AF-DELTA",
+              "AF-FACES",
+              "AF-VERSION"
+            ],
+            "condition": "두 북향 상태. 다른 variant 및 게임 배치는 미검증",
+            "reason": "Fixed source scope",
+            "scope": "D03-FURNITURE-01",
+            "status": "BOUNDED"
+          }
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-DELTA",
+          "AF-FACES",
+          "AF-VERSION"
+        ]
+      },
+      "method.method_id": {
+        "status": "KNOWN",
+        "value": "offset",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-DELTA",
+          "AF-FACES",
+          "AF-VERSION"
+        ]
+      },
+      "method.parameters": {
+        "status": "KNOWN",
+        "value": [
+          {
+            "basis_refs": [
+              "AF-DELTA"
+            ],
+            "parameter_id": "delta_z",
+            "scope": "S01/S02 only",
+            "status": "KNOWN",
+            "type": "number",
+            "unit": "model_unit",
+            "value_or_range": -9
+          }
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-DELTA",
+          "AF-FACES",
+          "AF-VERSION"
+        ]
+      },
+      "method.prerequisites": {
+        "status": "KNOWN",
+        "value": [
+          {
+            "claim_refs": [
+              "AF-DELTA",
+              "AF-FACES",
+              "AF-VERSION"
+            ],
+            "condition": "같은 가구·변형·방향의 상태 및 좌표계가 비교 가능할 때",
+            "reason": "Selected historical report scope; not current runtime proof",
+            "scope": "D03-FURNITURE-01",
+            "status": "BOUNDED"
+          }
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-DELTA",
+          "AF-FACES",
+          "AF-VERSION"
+        ]
+      },
+      "method.principle": {
+        "status": "KNOWN",
+        "value": "동일 형상의 조립 좌표를 이동",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-DELTA",
+          "AF-FACES",
+          "AF-VERSION"
+        ]
+      },
+      "method.source_case_refs": {
+        "status": "KNOWN",
+        "value": [
+          "af-chair"
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-DELTA",
+          "AF-FACES",
+          "AF-VERSION"
+        ]
+      },
+      "method.steps": {
+        "status": "KNOWN",
+        "value": [
+          {
+            "action": "부품과 기준 좌표 고정",
+            "check_refs": [
+              "AF-DELTA",
+              "AF-FACES",
+              "AF-VERSION"
+            ],
+            "conditions": [
+              "두 북향 상태. 다른 variant 및 게임 배치는 미검증"
+            ],
+            "expected_output": "D04 후보 기준과 일치",
+            "input_refs": [
+              "AF-DELTA",
+              "AF-FACES",
+              "AF-VERSION"
+            ],
+            "step_id": "1"
+          },
+          {
+            "action": "각 요소의 시작점과 끝점 Z에서 9 빼기",
+            "check_refs": [
+              "AF-DELTA",
+              "AF-FACES",
+              "AF-VERSION"
+            ],
+            "conditions": [
+              "두 북향 상태. 다른 variant 및 게임 배치는 미검증"
+            ],
+            "expected_output": "D04 후보 기준과 일치",
+            "input_refs": [
+              "AF-DELTA",
+              "AF-FACES",
+              "AF-VERSION"
+            ],
+            "step_id": "2"
+          },
+          {
+            "action": "로컬 UV·PNG와 배치 대조",
+            "check_refs": [
+              "AF-DELTA",
+              "AF-FACES",
+              "AF-VERSION"
+            ],
+            "conditions": [
+              "두 북향 상태. 다른 variant 및 게임 배치는 미검증"
+            ],
+            "expected_output": "D04 후보 기준과 일치",
+            "input_refs": [
+              "AF-DELTA",
+              "AF-FACES",
+              "AF-VERSION"
+            ],
+            "step_id": "3"
+          }
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-DELTA",
+          "AF-FACES",
+          "AF-VERSION"
+        ]
+      },
+      "method.title": {
+        "status": "KNOWN",
+        "value": "상태별 요소 이동",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-DELTA",
+          "AF-FACES",
+          "AF-VERSION"
+        ]
+      },
+      "method.validation_refs": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "해당 조건/반례/실행 증거가 고정 근거에 없음; 범용 기법으로 승격 금지",
+        "resume": "해당 근거·적용성·권리 확인 후 해당 범위만 갱신",
+        "unit": null,
+        "claims": []
+      }
+    },
+    "plate": {
+      "method.alternative_refs": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "해당 조건/반례/실행 증거가 고정 근거에 없음; 범용 기법으로 승격 금지",
+        "resume": "해당 근거·적용성·권리 확인 후 해당 범위만 갱신",
+        "unit": null,
+        "claims": []
+      },
+      "method.applicability": {
+        "status": "KNOWN",
+        "value": [
+          {
+            "claim_refs": [
+              "V02-S13"
+            ],
+            "condition": "같은 폭/깊이가 두께나 설치 높이까지 동일함을 보장하지 않음",
+            "reason": "Selected historical report scope; not current runtime proof",
+            "scope": "D03-FURNITURE-01",
+            "status": "BOUNDED"
+          }
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "V02-S13"
+        ]
+      },
+      "method.category_refs": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "해당 조건/반례/실행 증거가 고정 근거에 없음; 범용 기법으로 승격 금지",
+        "resume": "해당 근거·적용성·권리 확인 후 해당 범위만 갱신",
+        "unit": null,
+        "claims": []
+      },
+      "method.counterexample_refs": {
+        "status": "KNOWN",
+        "value": [
+          "v02",
+          "s13"
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "V02-S13"
+        ]
+      },
+      "method.implementation_refs": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "해당 조건/반례/실행 증거가 고정 근거에 없음; 범용 기법으로 승격 금지",
+        "resume": "해당 근거·적용성·권리 확인 후 해당 범위만 갱신",
+        "unit": null,
+        "claims": []
+      },
+      "method.knowledge_status": {
+        "status": "KNOWN",
+        "value": "BOUNDED",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "V02-S13"
+        ]
+      },
+      "method.limitations": {
+        "status": "KNOWN",
+        "value": [
+          {
+            "claim_refs": [
+              "V02-S13"
+            ],
+            "condition": "선택 반 블록과 커피 테이블",
+            "reason": "Fixed source scope",
+            "scope": "D03-FURNITURE-01",
+            "status": "BOUNDED"
+          }
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "V02-S13"
+        ]
+      },
+      "method.method_id": {
+        "status": "KNOWN",
+        "value": "plate",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "V02-S13"
+        ]
+      },
+      "method.parameters": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "해당 조건/반례/실행 증거가 고정 근거에 없음; 범용 기법으로 승격 금지",
+        "resume": "해당 근거·적용성·권리 확인 후 해당 범위만 갱신",
+        "unit": null,
+        "claims": []
+      },
+      "method.prerequisites": {
+        "status": "KNOWN",
+        "value": [
+          {
+            "claim_refs": [
+              "V02-S13"
+            ],
+            "condition": "판재의 폭·깊이·높이·두께와 지지대 위치를 비교할 때",
+            "reason": "Selected historical report scope; not current runtime proof",
+            "scope": "D03-FURNITURE-01",
+            "status": "BOUNDED"
+          }
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "V02-S13"
+        ]
+      },
+      "method.principle": {
+        "status": "KNOWN",
+        "value": "가로세로와 별도로 상판 두께·시작 Y를 결정",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "V02-S13"
+        ]
+      },
+      "method.source_case_refs": {
+        "status": "KNOWN",
+        "value": [
+          "v02",
+          "s12",
+          "s13"
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "V02-S13"
+        ]
+      },
+      "method.steps": {
+        "status": "KNOWN",
+        "value": [
+          {
+            "action": "폭과 깊이 고정",
+            "check_refs": [
+              "V02-S13"
+            ],
+            "conditions": [
+              "선택 반 블록과 커피 테이블"
+            ],
+            "expected_output": "D04 후보 기준과 일치",
+            "input_refs": [
+              "V02-S13"
+            ],
+            "step_id": "1"
+          },
+          {
+            "action": "두께 및 시작 Y 입력",
+            "check_refs": [
+              "V02-S13"
+            ],
+            "conditions": [
+              "선택 반 블록과 커피 테이블"
+            ],
+            "expected_output": "D04 후보 기준과 일치",
+            "input_refs": [
+              "V02-S13"
+            ],
+            "step_id": "2"
+          },
+          {
+            "action": "지지대 접합 확인",
+            "check_refs": [
+              "V02-S13"
+            ],
+            "conditions": [
+              "선택 반 블록과 커피 테이블"
+            ],
+            "expected_output": "D04 후보 기준과 일치",
+            "input_refs": [
+              "V02-S13"
+            ],
+            "step_id": "3"
+          }
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "V02-S13"
+        ]
+      },
+      "method.title": {
+        "status": "KNOWN",
+        "value": "판재 두께와 높이 분리",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "V02-S13"
+        ]
+      },
+      "method.validation_refs": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "해당 조건/반례/실행 증거가 고정 근거에 없음; 범용 기법으로 승격 금지",
+        "resume": "해당 근거·적용성·권리 확인 후 해당 범위만 갱신",
+        "unit": null,
+        "claims": []
+      }
+    },
+    "frame": {
+      "geometry.axis_convention": {
+        "status": "KNOWN",
+        "value": {
+          "order": [
+            "x",
+            "y",
+            "z"
+          ],
+          "y": "height"
+        },
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-DELTA"
+        ]
+      },
+      "geometry.frame_id": {
+        "status": "KNOWN",
+        "value": "frame",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-DELTA"
+        ]
+      },
+      "geometry.frame_origin": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "Original pivot and placement origin not checked",
+        "resume": "해당 근거·적용성·권리 확인 후 해당 범위만 갱신",
+        "unit": null,
+        "claims": []
+      },
+      "geometry.unit_scale": {
+        "status": "KNOWN",
+        "value": {
+          "model_units_per_block": 16
+        },
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-DELTA"
+        ]
+      }
+    },
+    "s01-b": {
+      "geometry.bounds_frame_ref": {
+        "status": "KNOWN",
+        "value": "frame",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-STATE"
+        ]
+      },
+      "geometry.bounds_max": {
+        "status": "KNOWN",
+        "value": [
+          14,
+          16,
+          14
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": "declared_coordinate_unit",
+        "claims": [
+          "AF-STATE"
+        ]
+      },
+      "geometry.bounds_min": {
+        "status": "KNOWN",
+        "value": [
+          2,
+          0,
+          2
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": "declared_coordinate_unit",
+        "claims": [
+          "AF-STATE"
+        ]
+      },
+      "geometry.bounds_scope": {
+        "status": "KNOWN",
+        "value": "application",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-STATE"
+        ]
+      },
+      "geometry.bounds_subject_ref": {
+        "status": "KNOWN",
+        "value": "s01-app",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-STATE"
+        ]
+      },
+      "geometry.count_kind": {
+        "status": "KNOWN",
+        "value": "applied_static_model_faces_and_elements",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-STATE"
+        ]
+      },
+      "geometry.depth": {
+        "status": "KNOWN",
+        "value": 12,
+        "reason": null,
+        "resume": null,
+        "unit": "declared_coordinate_unit",
+        "claims": [
+          "AF-STATE"
+        ]
+      },
+      "geometry.element_count": {
+        "status": "KNOWN",
+        "value": 10,
+        "reason": null,
+        "resume": null,
+        "unit": "count",
+        "claims": [
+          "AF-STATE"
+        ]
+      },
+      "geometry.face_count": {
+        "status": "KNOWN",
+        "value": 46,
+        "reason": null,
+        "resume": null,
+        "unit": "count",
+        "claims": [
+          "AF-STATE"
+        ]
+      },
+      "geometry.height": {
+        "status": "KNOWN",
+        "value": 16,
+        "reason": null,
+        "resume": null,
+        "unit": "declared_coordinate_unit",
+        "claims": [
+          "AF-STATE"
+        ]
+      },
+      "geometry.width": {
+        "status": "KNOWN",
+        "value": 12,
+        "reason": null,
+        "resume": null,
+        "unit": "declared_coordinate_unit",
+        "claims": [
+          "AF-STATE"
+        ]
+      }
+    },
+    "s02-b": {
+      "geometry.bounds_frame_ref": {
+        "status": "KNOWN",
+        "value": "frame",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-STATE"
+        ]
+      },
+      "geometry.bounds_max": {
+        "status": "KNOWN",
+        "value": [
+          14,
+          16,
+          5
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": "declared_coordinate_unit",
+        "claims": [
+          "AF-STATE"
+        ]
+      },
+      "geometry.bounds_min": {
+        "status": "KNOWN",
+        "value": [
+          2,
+          0,
+          -7
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": "declared_coordinate_unit",
+        "claims": [
+          "AF-STATE"
+        ]
+      },
+      "geometry.bounds_scope": {
+        "status": "KNOWN",
+        "value": "application",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-STATE"
+        ]
+      },
+      "geometry.bounds_subject_ref": {
+        "status": "KNOWN",
+        "value": "s02-app",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-STATE"
+        ]
+      },
+      "geometry.count_kind": {
+        "status": "KNOWN",
+        "value": "applied_static_model_faces_and_elements",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-STATE"
+        ]
+      },
+      "geometry.depth": {
+        "status": "KNOWN",
+        "value": 12,
+        "reason": null,
+        "resume": null,
+        "unit": "declared_coordinate_unit",
+        "claims": [
+          "AF-STATE"
+        ]
+      },
+      "geometry.element_count": {
+        "status": "KNOWN",
+        "value": 10,
+        "reason": null,
+        "resume": null,
+        "unit": "count",
+        "claims": [
+          "AF-STATE"
+        ]
+      },
+      "geometry.face_count": {
+        "status": "KNOWN",
+        "value": 46,
+        "reason": null,
+        "resume": null,
+        "unit": "count",
+        "claims": [
+          "AF-STATE"
+        ]
+      },
+      "geometry.height": {
+        "status": "KNOWN",
+        "value": 16,
+        "reason": null,
+        "resume": null,
+        "unit": "declared_coordinate_unit",
+        "claims": [
+          "AF-STATE"
+        ]
+      },
+      "geometry.width": {
+        "status": "KNOWN",
+        "value": 12,
+        "reason": null,
+        "resume": null,
+        "unit": "declared_coordinate_unit",
+        "claims": [
+          "AF-STATE"
+        ]
+      }
+    },
+    "v02-b": {
+      "geometry.bounds_frame_ref": {
+        "status": "KNOWN",
+        "value": "frame",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "V02-S13"
+        ]
+      },
+      "geometry.bounds_max": {
+        "status": "KNOWN",
+        "value": [
+          16,
+          8,
+          16
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": "declared_coordinate_unit",
+        "claims": [
+          "V02-S13"
+        ]
+      },
+      "geometry.bounds_min": {
+        "status": "KNOWN",
+        "value": [
+          0,
+          0,
+          0
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": "declared_coordinate_unit",
+        "claims": [
+          "V02-S13"
+        ]
+      },
+      "geometry.bounds_scope": {
+        "status": "KNOWN",
+        "value": "application",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "V02-S13"
+        ]
+      },
+      "geometry.bounds_subject_ref": {
+        "status": "KNOWN",
+        "value": "v02-app",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "V02-S13"
+        ]
+      },
+      "geometry.count_kind": {
+        "status": "KNOWN",
+        "value": "applied_static_model_faces_and_elements",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "V02-S13"
+        ]
+      },
+      "geometry.depth": {
+        "status": "KNOWN",
+        "value": 16,
+        "reason": null,
+        "resume": null,
+        "unit": "declared_coordinate_unit",
+        "claims": [
+          "V02-S13"
+        ]
+      },
+      "geometry.element_count": {
+        "status": "KNOWN",
+        "value": 1,
+        "reason": null,
+        "resume": null,
+        "unit": "count",
+        "claims": [
+          "V02-S13"
+        ]
+      },
+      "geometry.face_count": {
+        "status": "KNOWN",
+        "value": 6,
+        "reason": null,
+        "resume": null,
+        "unit": "count",
+        "claims": [
+          "V02-S13"
+        ]
+      },
+      "geometry.height": {
+        "status": "KNOWN",
+        "value": 8,
+        "reason": null,
+        "resume": null,
+        "unit": "declared_coordinate_unit",
+        "claims": [
+          "V02-S13"
+        ]
+      },
+      "geometry.width": {
+        "status": "KNOWN",
+        "value": 16,
+        "reason": null,
+        "resume": null,
+        "unit": "declared_coordinate_unit",
+        "claims": [
+          "V02-S13"
+        ]
+      }
+    },
+    "s01-e4": {
+      "geometry.element_frame_ref": {
+        "status": "KNOWN",
+        "value": "frame",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-DELTA"
+        ]
+      },
+      "geometry.element_id": {
+        "status": "KNOWN",
+        "value": "s01-e4",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-DELTA"
+        ]
+      },
+      "geometry.element_owner_ref": {
+        "status": "KNOWN",
+        "value": "s01-app",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-DELTA"
+        ]
+      },
+      "geometry.local_size": {
+        "status": "KNOWN",
+        "value": [
+          12,
+          2,
+          12
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": "declared_coordinate_unit",
+        "claims": [
+          "AF-DELTA"
+        ]
+      },
+      "geometry.provider_element_index": {
+        "status": "KNOWN",
+        "value": 4,
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-DELTA"
+        ]
+      },
+      "geometry.raw_from": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "Only applied assembly bounds verified",
+        "resume": "해당 근거·적용성·권리 확인 후 해당 범위만 갱신",
+        "unit": "source_model_unit",
+        "claims": []
+      },
+      "geometry.raw_to": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "Only applied assembly bounds verified",
+        "resume": "해당 근거·적용성·권리 확인 후 해당 범위만 갱신",
+        "unit": "source_model_unit",
+        "claims": []
+      },
+      "geometry.rotation_origin": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "Raw pivot unverified",
+        "resume": "해당 근거·적용성·권리 확인 후 해당 범위만 갱신",
+        "unit": "source_model_unit",
+        "claims": []
+      },
+      "geometry.rotation_raw": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "고정 첫 배치의 보고서에서 해당 값 또는 적용성을 확정하지 못함",
+        "resume": "해당 근거·적용성·권리 확인 후 해당 범위만 갱신",
+        "unit": null,
+        "claims": []
+      },
+      "geometry.transform_ref": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "고정 첫 배치의 보고서에서 해당 값 또는 적용성을 확정하지 못함",
+        "resume": "해당 근거·적용성·권리 확인 후 해당 범위만 갱신",
+        "unit": null,
+        "claims": []
+      },
+      "geometry.zero_axes": {
+        "status": "KNOWN",
+        "value": [],
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-DELTA"
+        ]
+      }
+    },
+    "s01-e4-b": {
+      "geometry.bounds_frame_ref": {
+        "status": "KNOWN",
+        "value": "frame",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-DELTA"
+        ]
+      },
+      "geometry.bounds_max": {
+        "status": "KNOWN",
+        "value": [
+          14,
+          7,
+          14
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": "declared_coordinate_unit",
+        "claims": [
+          "AF-DELTA"
+        ]
+      },
+      "geometry.bounds_min": {
+        "status": "KNOWN",
+        "value": [
+          2,
+          5,
+          2
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": "declared_coordinate_unit",
+        "claims": [
+          "AF-DELTA"
+        ]
+      },
+      "geometry.bounds_scope": {
+        "status": "KNOWN",
+        "value": "transformed_element",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-DELTA"
+        ]
+      },
+      "geometry.bounds_subject_ref": {
+        "status": "KNOWN",
+        "value": "s01-e4",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-DELTA"
+        ]
+      },
+      "geometry.count_kind": {
+        "status": "KNOWN",
+        "value": "applied_static_model_faces",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-DELTA"
+        ]
+      },
+      "geometry.depth": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "고정 첫 배치의 보고서에서 해당 값 또는 적용성을 확정하지 못함",
+        "resume": "해당 근거·적용성·권리 확인 후 해당 범위만 갱신",
+        "unit": "declared_coordinate_unit",
+        "claims": []
+      },
+      "geometry.element_count": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "고정 첫 배치의 보고서에서 해당 값 또는 적용성을 확정하지 못함",
+        "resume": "해당 근거·적용성·권리 확인 후 해당 범위만 갱신",
+        "unit": "count",
+        "claims": []
+      },
+      "geometry.face_count": {
+        "status": "KNOWN",
+        "value": 6,
+        "reason": null,
+        "resume": null,
+        "unit": "count",
+        "claims": [
+          "AF-DELTA"
+        ]
+      },
+      "geometry.height": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "고정 첫 배치의 보고서에서 해당 값 또는 적용성을 확정하지 못함",
+        "resume": "해당 근거·적용성·권리 확인 후 해당 범위만 갱신",
+        "unit": "declared_coordinate_unit",
+        "claims": []
+      },
+      "geometry.width": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "고정 첫 배치의 보고서에서 해당 값 또는 적용성을 확정하지 못함",
+        "resume": "해당 근거·적용성·권리 확인 후 해당 범위만 갱신",
+        "unit": "declared_coordinate_unit",
+        "claims": []
+      }
+    },
+    "s01-e7": {
+      "geometry.element_frame_ref": {
+        "status": "KNOWN",
+        "value": "frame",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-DELTA"
+        ]
+      },
+      "geometry.element_id": {
+        "status": "KNOWN",
+        "value": "s01-e7",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-DELTA"
+        ]
+      },
+      "geometry.element_owner_ref": {
+        "status": "KNOWN",
+        "value": "s01-app",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-DELTA"
+        ]
+      },
+      "geometry.local_size": {
+        "status": "KNOWN",
+        "value": [
+          8,
+          9,
+          0
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": "declared_coordinate_unit",
+        "claims": [
+          "AF-DELTA"
+        ]
+      },
+      "geometry.provider_element_index": {
+        "status": "KNOWN",
+        "value": 7,
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-DELTA"
+        ]
+      },
+      "geometry.raw_from": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "Only applied assembly bounds verified",
+        "resume": "해당 근거·적용성·권리 확인 후 해당 범위만 갱신",
+        "unit": "source_model_unit",
+        "claims": []
+      },
+      "geometry.raw_to": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "Only applied assembly bounds verified",
+        "resume": "해당 근거·적용성·권리 확인 후 해당 범위만 갱신",
+        "unit": "source_model_unit",
+        "claims": []
+      },
+      "geometry.rotation_origin": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "Raw pivot unverified",
+        "resume": "해당 근거·적용성·권리 확인 후 해당 범위만 갱신",
+        "unit": "source_model_unit",
+        "claims": []
+      },
+      "geometry.rotation_raw": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "고정 첫 배치의 보고서에서 해당 값 또는 적용성을 확정하지 못함",
+        "resume": "해당 근거·적용성·권리 확인 후 해당 범위만 갱신",
+        "unit": null,
+        "claims": []
+      },
+      "geometry.transform_ref": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "고정 첫 배치의 보고서에서 해당 값 또는 적용성을 확정하지 못함",
+        "resume": "해당 근거·적용성·권리 확인 후 해당 범위만 갱신",
+        "unit": null,
+        "claims": []
+      },
+      "geometry.zero_axes": {
+        "status": "KNOWN",
+        "value": [
+          "z"
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-DELTA"
+        ]
+      }
+    },
+    "legs": {
+      "part.element_refs": {
+        "status": "KNOWN",
+        "value": [
+          "s01-e0",
+          "s02-e0",
+          "s01-e1",
+          "s02-e1",
+          "s01-e2",
+          "s02-e2",
+          "s01-e3",
+          "s02-e3"
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-PARTS"
+        ]
+      },
+      "part.material_assignment_refs": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "고정 첫 배치의 보고서에서 해당 값 또는 적용성을 확정하지 못함",
+        "resume": "해당 근거·적용성·권리 확인 후 해당 범위만 갱신",
+        "unit": null,
+        "claims": []
+      },
+      "part.owner_ref": {
+        "status": "KNOWN",
+        "value": "af-chair",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-PARTS"
+        ]
+      },
+      "part.part_id": {
+        "status": "KNOWN",
+        "value": "legs",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-PARTS"
+        ]
+      },
+      "part.protected_scope": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "고정 첫 배치의 보고서에서 해당 값 또는 적용성을 확정하지 못함",
+        "resume": "해당 근거·적용성·권리 확인 후 해당 범위만 갱신",
+        "unit": null,
+        "claims": []
+      },
+      "part.role": {
+        "status": "KNOWN",
+        "value": "다리 후보",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-PARTS"
+        ]
+      },
+      "part.role_status": {
+        "status": "KNOWN",
+        "value": "INFERRED",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-PARTS"
+        ]
+      },
+      "part.semantic_evidence_ref": {
+        "status": "KNOWN",
+        "value": "AF-PARTS",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-PARTS"
+        ]
+      },
+      "part.symmetry_group": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "고정 첫 배치의 보고서에서 해당 값 또는 적용성을 확정하지 못함",
+        "resume": "해당 근거·적용성·권리 확인 후 해당 범위만 갱신",
+        "unit": null,
+        "claims": []
+      }
+    },
+    "seat": {
+      "part.element_refs": {
+        "status": "KNOWN",
+        "value": [
+          "s01-e4",
+          "s02-e4"
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-PARTS"
+        ]
+      },
+      "part.material_assignment_refs": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "고정 첫 배치의 보고서에서 해당 값 또는 적용성을 확정하지 못함",
+        "resume": "해당 근거·적용성·권리 확인 후 해당 범위만 갱신",
+        "unit": null,
+        "claims": []
+      },
+      "part.owner_ref": {
+        "status": "KNOWN",
+        "value": "af-chair",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-PARTS"
+        ]
+      },
+      "part.part_id": {
+        "status": "KNOWN",
+        "value": "seat",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-PARTS"
+        ]
+      },
+      "part.protected_scope": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "고정 첫 배치의 보고서에서 해당 값 또는 적용성을 확정하지 못함",
+        "resume": "해당 근거·적용성·권리 확인 후 해당 범위만 갱신",
+        "unit": null,
+        "claims": []
+      },
+      "part.role": {
+        "status": "KNOWN",
+        "value": "좌판 후보",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-PARTS"
+        ]
+      },
+      "part.role_status": {
+        "status": "KNOWN",
+        "value": "INFERRED",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-PARTS"
+        ]
+      },
+      "part.semantic_evidence_ref": {
+        "status": "KNOWN",
+        "value": "AF-PARTS",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-PARTS"
+        ]
+      },
+      "part.symmetry_group": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "고정 첫 배치의 보고서에서 해당 값 또는 적용성을 확정하지 못함",
+        "resume": "해당 근거·적용성·권리 확인 후 해당 범위만 갱신",
+        "unit": null,
+        "claims": []
+      }
+    },
+    "back": {
+      "part.element_refs": {
+        "status": "KNOWN",
+        "value": [
+          "s01-e7",
+          "s02-e7"
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-PARTS"
+        ]
+      },
+      "part.material_assignment_refs": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "고정 첫 배치의 보고서에서 해당 값 또는 적용성을 확정하지 못함",
+        "resume": "해당 근거·적용성·권리 확인 후 해당 범위만 갱신",
+        "unit": null,
+        "claims": []
+      },
+      "part.owner_ref": {
+        "status": "KNOWN",
+        "value": "af-chair",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-PARTS"
+        ]
+      },
+      "part.part_id": {
+        "status": "KNOWN",
+        "value": "back",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-PARTS"
+        ]
+      },
+      "part.protected_scope": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "고정 첫 배치의 보고서에서 해당 값 또는 적용성을 확정하지 못함",
+        "resume": "해당 근거·적용성·권리 확인 후 해당 범위만 갱신",
+        "unit": null,
+        "claims": []
+      },
+      "part.role": {
+        "status": "KNOWN",
+        "value": "등받이 면 후보",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-PARTS"
+        ]
+      },
+      "part.role_status": {
+        "status": "KNOWN",
+        "value": "INFERRED",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-PARTS"
+        ]
+      },
+      "part.semantic_evidence_ref": {
+        "status": "KNOWN",
+        "value": "AF-PARTS",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "AF-PARTS"
+        ]
+      },
+      "part.symmetry_group": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "고정 첫 배치의 보고서에서 해당 값 또는 적용성을 확정하지 못함",
+        "resume": "해당 근거·적용성·권리 확인 후 해당 범위만 갱신",
+        "unit": null,
+        "claims": []
+      }
+    },
+    "release-af-source": {
+      "source.loader": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+        "resume": "Verify exact permitted source in later scoped revision.",
+        "unit": null,
+        "claims": []
+      },
+      "source.minecraft_version": {
+        "status": "KNOWN",
+        "value": "1.21.1",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "VERSION-CONTEXT"
+        ]
+      },
+      "source.release_id": {
+        "status": "KNOWN",
+        "value": "release-af-source",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "VERSION-CONTEXT"
+        ]
+      },
+      "source.release_pin": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+        "resume": "Verify exact permitted source in later scoped revision.",
+        "unit": null,
+        "claims": []
+      },
+      "source.source_kind": {
+        "status": "KNOWN",
+        "value": "mod",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "VERSION-CONTEXT"
+        ]
+      },
+      "source.source_version": {
+        "status": "KNOWN",
+        "value": "4.0.3",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "VERSION-CONTEXT"
+        ]
+      },
+      "source.target_id": {
+        "status": "KNOWN",
+        "value": "another_furniture",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "VERSION-CONTEXT"
+        ]
+      }
+    },
+    "release-vanilla-source": {
+      "source.loader": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+        "resume": "Verify exact permitted source in later scoped revision.",
+        "unit": null,
+        "claims": []
+      },
+      "source.minecraft_version": {
+        "status": "KNOWN",
+        "value": "1.21.11",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "VERSION-CONTEXT"
+        ]
+      },
+      "source.release_id": {
+        "status": "KNOWN",
+        "value": "release-vanilla-source",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "VERSION-CONTEXT"
+        ]
+      },
+      "source.release_pin": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+        "resume": "Verify exact permitted source in later scoped revision.",
+        "unit": null,
+        "claims": []
+      },
+      "source.source_kind": {
+        "status": "KNOWN",
+        "value": "vanilla",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "VERSION-CONTEXT"
+        ]
+      },
+      "source.source_version": {
+        "status": "KNOWN",
+        "value": "1.21.11",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "VERSION-CONTEXT"
+        ]
+      },
+      "source.target_id": {
+        "status": "KNOWN",
+        "value": "minecraft",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "VERSION-CONTEXT"
+        ]
+      }
+    },
+    "env-af-source": {
+      "environment.environment_id": {
+        "status": "KNOWN",
+        "value": "env-af-source",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "VERSION-CONTEXT"
+        ]
+      },
+      "environment.environment_pin": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+        "resume": "Verify exact permitted source in later scoped revision.",
+        "unit": null,
+        "claims": []
+      },
+      "environment.game_edition": {
+        "status": "KNOWN",
+        "value": "Java",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "VERSION-CONTEXT"
+        ]
+      },
+      "environment.game_version": {
+        "status": "KNOWN",
+        "value": "1.21.1",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "VERSION-CONTEXT"
+        ]
+      },
+      "environment.loader_version": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+        "resume": "Verify exact permitted source in later scoped revision.",
+        "unit": null,
+        "claims": []
+      },
+      "environment.mod_release_refs": {
+        "status": "KNOWN",
+        "value": [
+          "release-af-source"
+        ],
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "VERSION-CONTEXT"
+        ]
+      },
+      "environment.purpose": {
+        "status": "KNOWN",
+        "value": "source_analysis",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "VERSION-CONTEXT"
+        ]
+      },
+      "environment.resource_configuration": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+        "resume": "Verify exact permitted source in later scoped revision.",
+        "unit": null,
+        "claims": []
+      },
+      "environment.tool_versions": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+        "resume": "Verify exact permitted source in later scoped revision.",
+        "unit": null,
+        "claims": []
+      }
+    },
+    "env-vanilla-source": {
+      "environment.environment_id": {
+        "status": "KNOWN",
+        "value": "env-vanilla-source",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "VERSION-CONTEXT"
+        ]
+      },
+      "environment.environment_pin": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+        "resume": "Verify exact permitted source in later scoped revision.",
+        "unit": null,
+        "claims": []
+      },
+      "environment.game_edition": {
+        "status": "KNOWN",
+        "value": "Java",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "VERSION-CONTEXT"
+        ]
+      },
+      "environment.game_version": {
+        "status": "KNOWN",
+        "value": "1.21.11",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "VERSION-CONTEXT"
+        ]
+      },
+      "environment.loader_version": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+        "resume": "Verify exact permitted source in later scoped revision.",
+        "unit": null,
+        "claims": []
+      },
+      "environment.mod_release_refs": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+        "resume": "Verify exact permitted source in later scoped revision.",
+        "unit": null,
+        "claims": []
+      },
+      "environment.purpose": {
+        "status": "KNOWN",
+        "value": "source_analysis",
+        "reason": null,
+        "resume": null,
+        "unit": null,
+        "claims": [
+          "VERSION-CONTEXT"
+        ]
+      },
+      "environment.resource_configuration": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+        "resume": "Verify exact permitted source in later scoped revision.",
+        "unit": null,
+        "claims": []
+      },
+      "environment.tool_versions": {
+        "status": "UNKNOWN",
+        "value": null,
+        "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+        "resume": "Verify exact permitted source in later scoped revision.",
+        "unit": null,
+        "claims": []
+      }
+    },
+    "claims": {
+      "AF-DELTA": {
+        "statement": "All 10 paired element min/max endpoints move by (0,0,-9); local sizes, face counts and dimensions match. There are 16 model units per block.",
+        "kind": "RECOMPUTED_FROM_REPORT_ROWS",
+        "evidence": [
+          {
+            "location": "57–76",
+            "sha256": "aa4dc284d948912c7a991deb52261244cc2008668695625e2c2e22d3be9b25c2",
+            "source": "elements"
+          },
+          {
+            "location": "공통 단위와 비교 예시",
+            "sha256": "1e3dd9a260e6acbe7349aabc108788b6c1d26e7cd6164798cdbc20f3f1053b9c",
+            "source": "measure"
+          }
+        ]
+      },
+      "AF-FACES": {
+        "statement": "The historical face-diff report records no PNG ID, UV or RGBA fingerprint change across the 46 faces. The UV handoff confirms counts only.",
+        "kind": "HISTORICAL_STATIC",
+        "evidence": [
+          {
+            "location": "C02 / line 3",
+            "sha256": "1d2100d502d424bc8414594303221dd30eae4ff01bbd0f873d48abd430e287ab",
+            "source": "compare"
+          },
+          {
+            "location": "2–3",
+            "sha256": "985a546916e20d1fec87e0854376aceff46365c91c4d75fbeb91ff12f14c3353",
+            "source": "uv"
+          },
+          {
+            "location": "9–14",
+            "sha256": "b6dc781d873704de117a1845bc5a4abab3e68af56199547d50e75741627b6009",
+            "source": "1-5"
+          }
+        ]
+      },
+      "AF-PARTS": {
+        "statement": "Indices 0–3 are leg candidates, 4 seat candidate, 7 back plane candidate, 8–9 uprights. Indices 5 and 6 share assembly bounds; their semantic roles and possible merge remain UNKNOWN.",
+        "kind": "GEOMETRY_INFERENCE",
+        "evidence": [
+          {
+            "location": "57–66",
+            "sha256": "aa4dc284d948912c7a991deb52261244cc2008668695625e2c2e22d3be9b25c2",
+            "source": "elements"
+          },
+          {
+            "location": "B32/B33",
+            "sha256": "a4f586cd5b22a994d29d27e35b0c4eb22a023a81c3d47a0ceb4943cfab026d15",
+            "source": "INT-5"
+          }
+        ]
+      },
+      "AF-STATE": {
+        "statement": "S01 and S02 north/variant 1 select separate model/provider keys with a shared state-document digest. Each has 10 elements, 46 faces and spans 12×16×12 model units.",
+        "kind": "HISTORICAL_STATIC",
+        "evidence": [
+          {
+            "location": "17–18",
+            "sha256": "577758fa338906af64e62405232b858243fa608008fe87df57116ab0a5a796e8",
+            "source": "cases"
+          },
+          {
+            "location": "24–25",
+            "sha256": "da2a2c907dfe1fde0a9c5118feaa74efcdb1f91e33533147c9e6c237cb72581e",
+            "source": "apps"
+          },
+          {
+            "location": "2–3",
+            "sha256": "985a546916e20d1fec87e0854376aceff46365c91c4d75fbeb91ff12f14c3353",
+            "source": "uv"
+          }
+        ]
+      },
+      "AF-VERSION": {
+        "statement": "Source 4.0.3 versus runtime 4.0.2 structure comparison is reported; tuck trigger and present-game behavior remain unverified.",
+        "kind": "HISTORICAL_RUNTIME_BOUNDARY",
+        "evidence": [
+          {
+            "location": "재현 자료",
+            "sha256": "2dc29a593ae2c2aa9abbc02d07768bd4aa3cf36482875cf22b771d897b3d57e9",
+            "source": "runtime"
+          },
+          {
+            "location": "B32",
+            "sha256": "a4f586cd5b22a994d29d27e35b0c4eb22a023a81c3d47a0ceb4943cfab026d15",
+            "source": "INT-5"
+          }
+        ]
+      },
+      "HC-CUSHION": {
+        "statement": "S06/S07 match all 13 assembly boxes. Element 12 is 10×2×12. The comparison reports PNG IDs and RGBA changed on six faces of element 12 with unchanged UV.",
+        "kind": "HISTORICAL_STATIC_AND_RECOMPUTED_BOUNDS",
+        "evidence": [
+          {
+            "location": "102–127",
+            "sha256": "aa4dc284d948912c7a991deb52261244cc2008668695625e2c2e22d3be9b25c2",
+            "source": "elements"
+          },
+          {
+            "location": "C03 / line 4",
+            "sha256": "1d2100d502d424bc8414594303221dd30eae4ff01bbd0f873d48abd430e287ab",
+            "source": "compare"
+          },
+          {
+            "location": "7–8",
+            "sha256": "985a546916e20d1fec87e0854376aceff46365c91c4d75fbeb91ff12f14c3353",
+            "source": "uv"
+          }
+        ]
+      },
+      "STYLE-GUIDANCE": {
+        "statement": "Separate placement anchor from visual bounds. Preserve identifiable parts and validate silhouette, scale and contacts before treating a visual comparison as transfer guidance.",
+        "kind": "DERIVED_PRACTICE",
+        "evidence": [
+          {
+            "location": "B02-K02/03/04/06/07/09/11",
+            "sha256": "3b5dc14ab824b3dd3c4465a56958b1d41575002eff48c1cbf57d259cff08c677",
+            "source": "experience"
+          },
+          {
+            "location": "12–28",
+            "sha256": "deba1136ad5710049072085615e3d404db4aca08d760a54b6b6fcae8dadbf41d",
+            "source": "INT-4"
+          },
+          {
+            "location": "의자·스툴 및 반례",
+            "sha256": "3863994d906b021c27debef846fbc299a06e7f57c554e42e723b2245f8a80e26",
+            "source": "cross"
+          }
+        ]
+      },
+      "UV-RULE": {
+        "statement": "Convert normalized UV into frame texels before division by local face edge length; account for UV rotation. Zero-thickness geometry and zero-UV-area are different classifications.",
+        "kind": "HISTORICAL_METHOD_AND_DERIVATION",
+        "evidence": [
+          {
+            "location": "공통 단위와 비교 예시",
+            "sha256": "1e3dd9a260e6acbe7349aabc108788b6c1d26e7cd6164798cdbc20f3f1053b9c",
+            "source": "measure"
+          },
+          {
+            "location": "11–14",
+            "sha256": "c5d9fa9a67e9929ad6bd4d566ab5d48391cf8d250ed61d38bfcaa99a9af810bd",
+            "source": "1-4"
+          },
+          {
+            "location": "33–57",
+            "sha256": "6f5697219bc47f61d2788a26ed1113ef9081488f98a8a50a73bbc50f7a880ca2",
+            "source": "INT-2"
+          },
+          {
+            "location": "T4",
+            "sha256": "c77e97b497a80932bd7657923f6dacdd62b494d12c9da5d202ce466d8812be97",
+            "source": "TV-001"
+          }
+        ]
+      },
+      "V02-S13": {
+        "statement": "V02 is one 16×8×16 element at Y=0–8. Macaw S13 is one 16×2×16 element at Y=14–16 while S12 adds a 4×14×4 support.",
+        "kind": "HISTORICAL_STATIC",
+        "evidence": [
+          {
+            "location": "3,28–29",
+            "sha256": "577758fa338906af64e62405232b858243fa608008fe87df57116ab0a5a796e8",
+            "source": "cases"
+          },
+          {
+            "location": "4,171–173",
+            "sha256": "aa4dc284d948912c7a991deb52261244cc2008668695625e2c2e22d3be9b25c2",
+            "source": "elements"
+          },
+          {
+            "location": "C04 / line 5",
+            "sha256": "1d2100d502d424bc8414594303221dd30eae4ff01bbd0f873d48abd430e287ab",
+            "source": "compare"
+          }
+        ]
+      },
+      "VERSION-CONTEXT": {
+        "statement": "V02/S12/S13 MC 1.21.11; S01/S02/S06/S07 MC 1.21.1; AF source 4.0.3; historical runtime AF 4.0.2, HC 4.0.3, Macaw 3.4.2. HC/Macaw static exact releases unconfirmed.",
+        "kind": "HISTORICAL_REPORT_CONTEXT",
+        "evidence": [
+          {
+            "location": "3,17–18,22–23,28–29",
+            "sha256": "577758fa338906af64e62405232b858243fa608008fe87df57116ab0a5a796e8",
+            "source": "cases"
+          },
+          {
+            "location": "51–53",
+            "sha256": "2dc29a593ae2c2aa9abbc02d07768bd4aa3cf36482875cf22b771d897b3d57e9",
+            "source": "runtime"
+          }
+        ]
+      }
+    },
+    "case_contexts": [
+      {
+        "case": "S01",
+        "subject": "af-chair",
+        "release": "release-af-source",
+        "environment": "env-af-source",
+        "version": {
+          "source.loader": {
+            "status": "UNKNOWN",
+            "value": null,
+            "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+            "resume": "Verify exact permitted source in later scoped revision.",
+            "unit": null,
+            "claims": []
+          },
+          "source.minecraft_version": {
+            "status": "KNOWN",
+            "value": "1.21.1",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "source.release_id": {
+            "status": "KNOWN",
+            "value": "release-af-source",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "source.release_pin": {
+            "status": "UNKNOWN",
+            "value": null,
+            "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+            "resume": "Verify exact permitted source in later scoped revision.",
+            "unit": null,
+            "claims": []
+          },
+          "source.source_kind": {
+            "status": "KNOWN",
+            "value": "mod",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "source.source_version": {
+            "status": "KNOWN",
+            "value": "4.0.3",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "source.target_id": {
+            "status": "KNOWN",
+            "value": "another_furniture",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          }
+        },
+        "game": {
+          "environment.environment_id": {
+            "status": "KNOWN",
+            "value": "env-af-source",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "environment.environment_pin": {
+            "status": "UNKNOWN",
+            "value": null,
+            "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+            "resume": "Verify exact permitted source in later scoped revision.",
+            "unit": null,
+            "claims": []
+          },
+          "environment.game_edition": {
+            "status": "KNOWN",
+            "value": "Java",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "environment.game_version": {
+            "status": "KNOWN",
+            "value": "1.21.1",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "environment.loader_version": {
+            "status": "UNKNOWN",
+            "value": null,
+            "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+            "resume": "Verify exact permitted source in later scoped revision.",
+            "unit": null,
+            "claims": []
+          },
+          "environment.mod_release_refs": {
+            "status": "KNOWN",
+            "value": [
+              "release-af-source"
+            ],
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "environment.purpose": {
+            "status": "KNOWN",
+            "value": "source_analysis",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "environment.resource_configuration": {
+            "status": "UNKNOWN",
+            "value": null,
+            "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+            "resume": "Verify exact permitted source in later scoped revision.",
+            "unit": null,
+            "claims": []
+          },
+          "environment.tool_versions": {
+            "status": "UNKNOWN",
+            "value": null,
+            "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+            "resume": "Verify exact permitted source in later scoped revision.",
+            "unit": null,
+            "claims": []
+          }
+        },
+        "assets": [
+          "af-state-asset",
+          "s01-model-asset",
+          "s01-provider-asset"
+        ]
+      },
+      {
+        "case": "S02",
+        "subject": "af-chair",
+        "release": "release-af-source",
+        "environment": "env-af-source",
+        "version": {
+          "source.loader": {
+            "status": "UNKNOWN",
+            "value": null,
+            "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+            "resume": "Verify exact permitted source in later scoped revision.",
+            "unit": null,
+            "claims": []
+          },
+          "source.minecraft_version": {
+            "status": "KNOWN",
+            "value": "1.21.1",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "source.release_id": {
+            "status": "KNOWN",
+            "value": "release-af-source",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "source.release_pin": {
+            "status": "UNKNOWN",
+            "value": null,
+            "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+            "resume": "Verify exact permitted source in later scoped revision.",
+            "unit": null,
+            "claims": []
+          },
+          "source.source_kind": {
+            "status": "KNOWN",
+            "value": "mod",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "source.source_version": {
+            "status": "KNOWN",
+            "value": "4.0.3",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "source.target_id": {
+            "status": "KNOWN",
+            "value": "another_furniture",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          }
+        },
+        "game": {
+          "environment.environment_id": {
+            "status": "KNOWN",
+            "value": "env-af-source",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "environment.environment_pin": {
+            "status": "UNKNOWN",
+            "value": null,
+            "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+            "resume": "Verify exact permitted source in later scoped revision.",
+            "unit": null,
+            "claims": []
+          },
+          "environment.game_edition": {
+            "status": "KNOWN",
+            "value": "Java",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "environment.game_version": {
+            "status": "KNOWN",
+            "value": "1.21.1",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "environment.loader_version": {
+            "status": "UNKNOWN",
+            "value": null,
+            "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+            "resume": "Verify exact permitted source in later scoped revision.",
+            "unit": null,
+            "claims": []
+          },
+          "environment.mod_release_refs": {
+            "status": "KNOWN",
+            "value": [
+              "release-af-source"
+            ],
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "environment.purpose": {
+            "status": "KNOWN",
+            "value": "source_analysis",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "environment.resource_configuration": {
+            "status": "UNKNOWN",
+            "value": null,
+            "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+            "resume": "Verify exact permitted source in later scoped revision.",
+            "unit": null,
+            "claims": []
+          },
+          "environment.tool_versions": {
+            "status": "UNKNOWN",
+            "value": null,
+            "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+            "resume": "Verify exact permitted source in later scoped revision.",
+            "unit": null,
+            "claims": []
+          }
+        },
+        "assets": [
+          "af-state-asset",
+          "s02-model-asset",
+          "s02-provider-asset"
+        ]
+      },
+      {
+        "case": "S06",
+        "subject": "hc-chair",
+        "release": "release-hc-source",
+        "environment": "env-hc-source",
+        "version": {
+          "source.loader": {
+            "status": "UNKNOWN",
+            "value": null,
+            "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+            "resume": "Verify exact permitted source in later scoped revision.",
+            "unit": null,
+            "claims": []
+          },
+          "source.minecraft_version": {
+            "status": "KNOWN",
+            "value": "1.21.1",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "source.release_id": {
+            "status": "KNOWN",
+            "value": "release-hc-source",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "source.release_pin": {
+            "status": "UNKNOWN",
+            "value": null,
+            "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+            "resume": "Verify exact permitted source in later scoped revision.",
+            "unit": null,
+            "claims": []
+          },
+          "source.source_kind": {
+            "status": "KNOWN",
+            "value": "mod",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "source.source_version": {
+            "status": "UNKNOWN",
+            "value": null,
+            "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+            "resume": "Verify exact permitted source in later scoped revision.",
+            "unit": null,
+            "claims": []
+          },
+          "source.target_id": {
+            "status": "KNOWN",
+            "value": "handcrafted",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          }
+        },
+        "game": {
+          "environment.environment_id": {
+            "status": "KNOWN",
+            "value": "env-hc-source",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "environment.environment_pin": {
+            "status": "UNKNOWN",
+            "value": null,
+            "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+            "resume": "Verify exact permitted source in later scoped revision.",
+            "unit": null,
+            "claims": []
+          },
+          "environment.game_edition": {
+            "status": "KNOWN",
+            "value": "Java",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "environment.game_version": {
+            "status": "KNOWN",
+            "value": "1.21.1",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "environment.loader_version": {
+            "status": "UNKNOWN",
+            "value": null,
+            "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+            "resume": "Verify exact permitted source in later scoped revision.",
+            "unit": null,
+            "claims": []
+          },
+          "environment.mod_release_refs": {
+            "status": "KNOWN",
+            "value": [
+              "release-hc-source"
+            ],
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "environment.purpose": {
+            "status": "KNOWN",
+            "value": "source_analysis",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "environment.resource_configuration": {
+            "status": "UNKNOWN",
+            "value": null,
+            "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+            "resume": "Verify exact permitted source in later scoped revision.",
+            "unit": null,
+            "claims": []
+          },
+          "environment.tool_versions": {
+            "status": "UNKNOWN",
+            "value": null,
+            "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+            "resume": "Verify exact permitted source in later scoped revision.",
+            "unit": null,
+            "claims": []
+          }
+        },
+        "assets": [
+          "s06-model-asset",
+          "s06-provider-asset",
+          "s06-state-asset"
+        ]
+      },
+      {
+        "case": "S07",
+        "subject": "hc-chair",
+        "release": "release-hc-source",
+        "environment": "env-hc-source",
+        "version": {
+          "source.loader": {
+            "status": "UNKNOWN",
+            "value": null,
+            "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+            "resume": "Verify exact permitted source in later scoped revision.",
+            "unit": null,
+            "claims": []
+          },
+          "source.minecraft_version": {
+            "status": "KNOWN",
+            "value": "1.21.1",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "source.release_id": {
+            "status": "KNOWN",
+            "value": "release-hc-source",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "source.release_pin": {
+            "status": "UNKNOWN",
+            "value": null,
+            "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+            "resume": "Verify exact permitted source in later scoped revision.",
+            "unit": null,
+            "claims": []
+          },
+          "source.source_kind": {
+            "status": "KNOWN",
+            "value": "mod",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "source.source_version": {
+            "status": "UNKNOWN",
+            "value": null,
+            "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+            "resume": "Verify exact permitted source in later scoped revision.",
+            "unit": null,
+            "claims": []
+          },
+          "source.target_id": {
+            "status": "KNOWN",
+            "value": "handcrafted",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          }
+        },
+        "game": {
+          "environment.environment_id": {
+            "status": "KNOWN",
+            "value": "env-hc-source",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "environment.environment_pin": {
+            "status": "UNKNOWN",
+            "value": null,
+            "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+            "resume": "Verify exact permitted source in later scoped revision.",
+            "unit": null,
+            "claims": []
+          },
+          "environment.game_edition": {
+            "status": "KNOWN",
+            "value": "Java",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "environment.game_version": {
+            "status": "KNOWN",
+            "value": "1.21.1",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "environment.loader_version": {
+            "status": "UNKNOWN",
+            "value": null,
+            "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+            "resume": "Verify exact permitted source in later scoped revision.",
+            "unit": null,
+            "claims": []
+          },
+          "environment.mod_release_refs": {
+            "status": "KNOWN",
+            "value": [
+              "release-hc-source"
+            ],
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "environment.purpose": {
+            "status": "KNOWN",
+            "value": "source_analysis",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "environment.resource_configuration": {
+            "status": "UNKNOWN",
+            "value": null,
+            "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+            "resume": "Verify exact permitted source in later scoped revision.",
+            "unit": null,
+            "claims": []
+          },
+          "environment.tool_versions": {
+            "status": "UNKNOWN",
+            "value": null,
+            "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+            "resume": "Verify exact permitted source in later scoped revision.",
+            "unit": null,
+            "claims": []
+          }
+        },
+        "assets": [
+          "s06-provider-asset",
+          "s06-state-asset",
+          "s07-model-asset"
+        ]
+      },
+      {
+        "case": "S12",
+        "subject": "s12",
+        "release": "release-macaw-source",
+        "environment": "env-macaw-source",
+        "version": {
+          "source.loader": {
+            "status": "UNKNOWN",
+            "value": null,
+            "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+            "resume": "Verify exact permitted source in later scoped revision.",
+            "unit": null,
+            "claims": []
+          },
+          "source.minecraft_version": {
+            "status": "KNOWN",
+            "value": "1.21.11",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "source.release_id": {
+            "status": "KNOWN",
+            "value": "release-macaw-source",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "source.release_pin": {
+            "status": "UNKNOWN",
+            "value": null,
+            "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+            "resume": "Verify exact permitted source in later scoped revision.",
+            "unit": null,
+            "claims": []
+          },
+          "source.source_kind": {
+            "status": "KNOWN",
+            "value": "mod",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "source.source_version": {
+            "status": "UNKNOWN",
+            "value": null,
+            "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+            "resume": "Verify exact permitted source in later scoped revision.",
+            "unit": null,
+            "claims": []
+          },
+          "source.target_id": {
+            "status": "KNOWN",
+            "value": "mcwfurnitures",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          }
+        },
+        "game": {
+          "environment.environment_id": {
+            "status": "KNOWN",
+            "value": "env-macaw-source",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "environment.environment_pin": {
+            "status": "UNKNOWN",
+            "value": null,
+            "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+            "resume": "Verify exact permitted source in later scoped revision.",
+            "unit": null,
+            "claims": []
+          },
+          "environment.game_edition": {
+            "status": "KNOWN",
+            "value": "Java",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "environment.game_version": {
+            "status": "KNOWN",
+            "value": "1.21.11",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "environment.loader_version": {
+            "status": "UNKNOWN",
+            "value": null,
+            "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+            "resume": "Verify exact permitted source in later scoped revision.",
+            "unit": null,
+            "claims": []
+          },
+          "environment.mod_release_refs": {
+            "status": "KNOWN",
+            "value": [
+              "release-macaw-source"
+            ],
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "environment.purpose": {
+            "status": "KNOWN",
+            "value": "source_analysis",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "environment.resource_configuration": {
+            "status": "UNKNOWN",
+            "value": null,
+            "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+            "resume": "Verify exact permitted source in later scoped revision.",
+            "unit": null,
+            "claims": []
+          },
+          "environment.tool_versions": {
+            "status": "UNKNOWN",
+            "value": null,
+            "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+            "resume": "Verify exact permitted source in later scoped revision.",
+            "unit": null,
+            "claims": []
+          }
+        },
+        "assets": [
+          "s12-model-asset",
+          "s12-provider-asset",
+          "s12-state-asset"
+        ]
+      },
+      {
+        "case": "S13",
+        "subject": "s13",
+        "release": "release-macaw-source",
+        "environment": "env-macaw-source",
+        "version": {
+          "source.loader": {
+            "status": "UNKNOWN",
+            "value": null,
+            "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+            "resume": "Verify exact permitted source in later scoped revision.",
+            "unit": null,
+            "claims": []
+          },
+          "source.minecraft_version": {
+            "status": "KNOWN",
+            "value": "1.21.11",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "source.release_id": {
+            "status": "KNOWN",
+            "value": "release-macaw-source",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "source.release_pin": {
+            "status": "UNKNOWN",
+            "value": null,
+            "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+            "resume": "Verify exact permitted source in later scoped revision.",
+            "unit": null,
+            "claims": []
+          },
+          "source.source_kind": {
+            "status": "KNOWN",
+            "value": "mod",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "source.source_version": {
+            "status": "UNKNOWN",
+            "value": null,
+            "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+            "resume": "Verify exact permitted source in later scoped revision.",
+            "unit": null,
+            "claims": []
+          },
+          "source.target_id": {
+            "status": "KNOWN",
+            "value": "mcwfurnitures",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          }
+        },
+        "game": {
+          "environment.environment_id": {
+            "status": "KNOWN",
+            "value": "env-macaw-source",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "environment.environment_pin": {
+            "status": "UNKNOWN",
+            "value": null,
+            "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+            "resume": "Verify exact permitted source in later scoped revision.",
+            "unit": null,
+            "claims": []
+          },
+          "environment.game_edition": {
+            "status": "KNOWN",
+            "value": "Java",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "environment.game_version": {
+            "status": "KNOWN",
+            "value": "1.21.11",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "environment.loader_version": {
+            "status": "UNKNOWN",
+            "value": null,
+            "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+            "resume": "Verify exact permitted source in later scoped revision.",
+            "unit": null,
+            "claims": []
+          },
+          "environment.mod_release_refs": {
+            "status": "KNOWN",
+            "value": [
+              "release-macaw-source"
+            ],
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "environment.purpose": {
+            "status": "KNOWN",
+            "value": "source_analysis",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "environment.resource_configuration": {
+            "status": "UNKNOWN",
+            "value": null,
+            "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+            "resume": "Verify exact permitted source in later scoped revision.",
+            "unit": null,
+            "claims": []
+          },
+          "environment.tool_versions": {
+            "status": "UNKNOWN",
+            "value": null,
+            "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+            "resume": "Verify exact permitted source in later scoped revision.",
+            "unit": null,
+            "claims": []
+          }
+        },
+        "assets": [
+          "s12-state-asset",
+          "s13-model-asset",
+          "s13-provider-asset"
+        ]
+      },
+      {
+        "case": "V02",
+        "subject": "v02",
+        "release": "release-vanilla-source",
+        "environment": "env-vanilla-source",
+        "version": {
+          "source.loader": {
+            "status": "UNKNOWN",
+            "value": null,
+            "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+            "resume": "Verify exact permitted source in later scoped revision.",
+            "unit": null,
+            "claims": []
+          },
+          "source.minecraft_version": {
+            "status": "KNOWN",
+            "value": "1.21.11",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "source.release_id": {
+            "status": "KNOWN",
+            "value": "release-vanilla-source",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "source.release_pin": {
+            "status": "UNKNOWN",
+            "value": null,
+            "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+            "resume": "Verify exact permitted source in later scoped revision.",
+            "unit": null,
+            "claims": []
+          },
+          "source.source_kind": {
+            "status": "KNOWN",
+            "value": "vanilla",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "source.source_version": {
+            "status": "KNOWN",
+            "value": "1.21.11",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "source.target_id": {
+            "status": "KNOWN",
+            "value": "minecraft",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          }
+        },
+        "game": {
+          "environment.environment_id": {
+            "status": "KNOWN",
+            "value": "env-vanilla-source",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "environment.environment_pin": {
+            "status": "UNKNOWN",
+            "value": null,
+            "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+            "resume": "Verify exact permitted source in later scoped revision.",
+            "unit": null,
+            "claims": []
+          },
+          "environment.game_edition": {
+            "status": "KNOWN",
+            "value": "Java",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "environment.game_version": {
+            "status": "KNOWN",
+            "value": "1.21.11",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "environment.loader_version": {
+            "status": "UNKNOWN",
+            "value": null,
+            "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+            "resume": "Verify exact permitted source in later scoped revision.",
+            "unit": null,
+            "claims": []
+          },
+          "environment.mod_release_refs": {
+            "status": "UNKNOWN",
+            "value": null,
+            "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+            "resume": "Verify exact permitted source in later scoped revision.",
+            "unit": null,
+            "claims": []
+          },
+          "environment.purpose": {
+            "status": "KNOWN",
+            "value": "source_analysis",
+            "reason": null,
+            "resume": null,
+            "unit": null,
+            "claims": [
+              "VERSION-CONTEXT"
+            ]
+          },
+          "environment.resource_configuration": {
+            "status": "UNKNOWN",
+            "value": null,
+            "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+            "resume": "Verify exact permitted source in later scoped revision.",
+            "unit": null,
+            "claims": []
+          },
+          "environment.tool_versions": {
+            "status": "UNKNOWN",
+            "value": null,
+            "reason": "Not established within selected historical report scope; do not substitute runtime or raw source facts.",
+            "resume": "Verify exact permitted source in later scoped revision.",
+            "unit": null,
+            "claims": []
+          }
+        },
+        "assets": [
+          "v02-model-asset",
+          "v02-provider-asset",
+          "v02-state-asset"
+        ]
+      }
+    ],
+    "keyword_search": [
+      [
+        "knowledge-af",
+        "af-chair"
+      ],
+      [
+        "knowledge-v02",
+        "v02"
+      ],
+      [
+        "plate",
+        "plate"
+      ],
+      [
+        "v02-plate",
+        "v02"
+      ]
+    ]
+  },
+  "unit_id": "E03",
+  "plan_blob": "60d26d0b3cd05e6b937713423104e2d10c2b900d",
+  "verified_pins": [
+    {
+      "path": "project/encyclopedia/v2/results/D05/approved_set_FURNITURE-01.json",
+      "ref": "9eb26d3e711d2e67aae2f94ad5535f9b684f2b4e",
+      "blob": "33539fa2f14357aae2f8fb5a0985e3a7258d4589",
+      "sha256": "c518f01aec35ee657f010ddb94466c7467034ea71a55cf3cca877507363ec3c6"
+    },
+    {
+      "path": "project/encyclopedia/v2/results/D05/approval.json",
+      "ref": "9eb26d3e711d2e67aae2f94ad5535f9b684f2b4e",
+      "blob": "6c71326f6ebbb79c6a2962681ee6608451f76097",
+      "sha256": "9865a9b0ec132f7f89435ba0576cab94f2471ead7234263de69e5c4cfa002b8e"
+    },
+    {
+      "path": "project/encyclopedia/v2/results/E01/field_mapping.json",
+      "ref": "9eb26d3e711d2e67aae2f94ad5535f9b684f2b4e",
+      "blob": "0955b0ef0960ebd8be86a42d2ab65ae02ab8c64f",
+      "sha256": "12fbc3ea4a64b1ac361417a427d4ff032c66ece0911c60ae9382a8d02e2bf796"
+    },
+    {
+      "path": "project/encyclopedia/v2/results/E02/execution.json",
+      "ref": "9eb26d3e711d2e67aae2f94ad5535f9b684f2b4e",
+      "blob": "0c199152e641acbbbfdeac56bc06c3f15375e7e2",
+      "sha256": "c84ed2a9da09acba9bf50bd45709a7cdb57c1c86732903bbbc8c422d79fa78d9"
+    },
+    {
+      "path": "project/encyclopedia/v2/results/C05/preregistered_test.json",
+      "ref": "9eb26d3e711d2e67aae2f94ad5535f9b684f2b4e",
+      "blob": "bbc1df3b56f7a354862bdf35d41fe07f5d8f9f59",
+      "sha256": "996df284f3fa5b58409619fbe59221a339b7c89e95580e604bcceab684463652"
+    },
+    {
+      "path": "research/furniture_mods/phase_1-5/B/CASES.csv",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "blob": "aebf449326b1e015c91b40417dde6e3e2dddd4f3",
+      "sha256": "577758fa338906af64e62405232b858243fa608008fe87df57116ab0a5a796e8"
+    },
+    {
+      "path": "research/furniture_mods/phase_1-5/B/APPLICATIONS.csv",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "blob": "56e6f4c21c50714b97079ec61f7219bea845f179",
+      "sha256": "da2a2c907dfe1fde0a9c5118feaa74efcdb1f91e33533147c9e6c237cb72581e"
+    },
+    {
+      "path": "research/furniture_mods/phase_1-5/B/ELEMENTS.csv",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "blob": "d33bae64c9ea3d3e4a491b4e8f531af3a0d037d3",
+      "sha256": "aa4dc284d948912c7a991deb52261244cc2008668695625e2c2e22d3be9b25c2"
+    },
+    {
+      "path": "research/furniture_mods/phase_1-5/B/REPORT.md",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "blob": "624bab732591721da098fef28966a148be34469c",
+      "sha256": "1e3dd9a260e6acbe7349aabc108788b6c1d26e7cd6164798cdbc20f3f1053b9c"
+    },
+    {
+      "path": "research/furniture_mods/phase_1-5/C/CROSS_CATEGORY_FINDINGS.csv",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "blob": "6c4964c64dc738fe89f859982c17308f2359e2b0",
+      "sha256": "1d2100d502d424bc8414594303221dd30eae4ff01bbd0f873d48abd430e287ab"
+    },
+    {
+      "path": "research/furniture_mods/phase_1-5/C/REPORT.md",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "blob": "70d8dc45834c8120079149b4e6ed90eb37913357",
+      "sha256": "3863994d906b021c27debef846fbc299a06e7f57c554e42e723b2245f8a80e26"
+    },
+    {
+      "path": "research/furniture_mods/phase_1-5/runtime_followup/REPORT.md",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "blob": "e52be567bd08324e4d9e0dcf893e3e59a5b970af",
+      "sha256": "2dc29a593ae2c2aa9abbc02d07768bd4aa3cf36482875cf22b771d897b3d57e9"
+    },
+    {
+      "path": "research/furniture_mods/phase_1-4/entry04/1-5_TEXTURE_UV_HANDOFF.csv",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "blob": "b80e2fc0bbae365a3cfe90e9acbdf23333b88501",
+      "sha256": "985a546916e20d1fec87e0854376aceff46365c91c4d75fbeb91ff12f14c3353"
+    },
+    {
+      "path": "project/encyclopedia/v2/results/B02/experience_requirements.json",
+      "ref": "677a327895ae2cc325b95e212a374dc24a89c561",
+      "blob": "02440c961a1dc982db553291df40a27e8d2aa228",
+      "sha256": "3b5dc14ab824b3dd3c4465a56958b1d41575002eff48c1cbf57d259cff08c677"
+    },
+    {
+      "path": "research/vanilla_models/phase_1-2-review/REPORT.md",
+      "ref": "176f7f34de2336eb7984c4734e97b6eb156c19f4",
+      "blob": "b8baa21ebeb0471fef0b78ce94aa1727baa89642",
+      "sha256": "65f0f5e015de19768454e23430575fd2eed8d1fbef075512c03b66edbd8ec3c4"
+    },
+    {
+      "path": "research/furniture_mods/phase_1-4/F/REPORT.md",
+      "ref": "176f7f34de2336eb7984c4734e97b6eb156c19f4",
+      "blob": "beb4a7f0954393666b7e32f9f353834cd0df6289",
+      "sha256": "c5d9fa9a67e9929ad6bd4d566ab5d48391cf8d250ed61d38bfcaa99a9af810bd"
+    },
+    {
+      "path": "research/furniture_mods/phase_1-5/F/REPORT.md",
+      "ref": "176f7f34de2336eb7984c4734e97b6eb156c19f4",
+      "blob": "bfd62c668e1d4eac973071e1cec1185cac9ad958",
+      "sha256": "b6dc781d873704de117a1845bc5a4abab3e68af56199547d50e75741627b6009"
+    },
+    {
+      "path": "project/integration/INT2_1_4_FULL_LINKS_REPORT.md",
+      "ref": "98c29aa824d5192c786adc8255f9287958163db3",
+      "blob": "f2f870144bb99625ff40cdc62b9641e8c3b13764",
+      "sha256": "6f5697219bc47f61d2788a26ed1113ef9081488f98a8a50a73bbc50f7a880ca2"
+    },
+    {
+      "path": "project/integration/INT4_H03_H05_MODELING_SCOPED_EXIT_REPORT_V1.md",
+      "ref": "83e310f58f55eb8bae91c1820a83635c800a8177",
+      "blob": "46c12d6068f1e4e7b31e58957c39fca0ea84333b",
+      "sha256": "deba1136ad5710049072085615e3d404db4aca08d760a54b6b6fcae8dadbf41d"
+    },
+    {
+      "path": "project/integration/INT5_B31_B32_B33_THREE_PARALLEL_ORIGINAL_RESEARCH_REPORT_V1.md",
+      "ref": "492a146bd2b70b9e6c0c7346088570f4a0378c29",
+      "blob": "ca2e0d75d1a3f3f9f54b289eee648bc4bd4e2ff9",
+      "sha256": "a4f586cd5b22a994d29d27e35b0c4eb22a023a81c3d47a0ceb4943cfab026d15"
+    },
+    {
+      "path": "project/audits/tv001/TV001_T4_T8_CLOSURE_2026-11-28.md",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "blob": "4e503a8cad455f2775d7f2da140b4ca8812a1a68",
+      "sha256": "c77e97b497a80932bd7657923f6dacdd62b494d12c9da5d202ce466d8812be97"
+    },
+    {
+      "path": "project/encyclopedia/v2/results/D05/approval.json",
+      "ref": "26f817610b2b068e4f655f4e55eecc3934fe847c",
+      "blob": "6c71326f6ebbb79c6a2962681ee6608451f76097",
+      "sha256": "9865a9b0ec132f7f89435ba0576cab94f2471ead7234263de69e5c4cfa002b8e"
+    },
+    {
+      "path": "project/encyclopedia/v2/results/A03/access_dispositions.json",
+      "ref": "f8fb40befaea8925b7c84d29ce8d547aee7b3562",
+      "blob": "523214535831ac7910a6bb526ac5617df21d0285",
+      "sha256": "aaa686c9e88ad702eac4ae44e0f7ad89c1e63e835a9bf8fc13463f7bfc1aa1c4"
+    },
+    {
+      "path": "project/encyclopedia/v2/results/B02/experience_requirements.json",
+      "ref": "f8fb40befaea8925b7c84d29ce8d547aee7b3562",
+      "blob": "02440c961a1dc982db553291df40a27e8d2aa228",
+      "sha256": "3b5dc14ab824b3dd3c4465a56958b1d41575002eff48c1cbf57d259cff08c677"
+    },
+    {
+      "path": "project/encyclopedia/v2/results/D04/claims.json",
+      "ref": "f8fb40befaea8925b7c84d29ce8d547aee7b3562",
+      "blob": "985b279ca1682dd5529070b9a506c98d97f05aa6",
+      "sha256": "22b4f6dd6399e0630240f73ab1c04c418636fd77d77d27a1298da1a9ab073ee2"
+    },
+    {
+      "path": "project/encyclopedia/v2/results/B03/judgment_requirements.json",
+      "ref": "f8fb40befaea8925b7c84d29ce8d547aee7b3562",
+      "blob": "ce8cfd4f6028a6968cf447801dd9b086ed3a2ee8",
+      "sha256": "6b93c20b8c71e0c021cb98a022258364a7108acebef2b8f9348b63a69527a0e5"
+    }
+  ],
+  "idempotence": true,
+  "first_run_idempotent": false,
+  "logical_fingerprint": "919be5b1e03189d0bfda763013be6340db28ce62d2afb0d2f2652660ad3e51e8",
+  "database_sha256": "09c984b053a5d9d39a1e31cc375379707246605418be0f9754134e8f124f9e7b",
+  "database_blob": "5a477e830969ec0effa5bdac0dd25299e5e7818f",
+  "database_bytes": 1507328,
+  "sqlite": "3.46.1"
+}

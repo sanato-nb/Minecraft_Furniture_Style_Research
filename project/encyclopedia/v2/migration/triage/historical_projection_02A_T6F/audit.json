@@ -1,0 +1,104 @@
+{
+  "revision": "MC-ENC-MIGRATION-QUEUE-02A-T6F",
+  "baseline_commit": "c759b13ead5b88d7fdc2b76ca056cbc3a8045476",
+  "verified_blobs": [
+    {
+      "path": "research/vanilla_models/phase_1-2-B/entry2/B_SCOPE_2390_STATUS.csv",
+      "sha": "8b1b8a963f0d5081b01dcd075558704704a5abc6",
+      "bytes": 860137,
+      "rows": 2390,
+      "columns": 17
+    },
+    {
+      "path": "research/vanilla_models/phase_1-2-B/entry3/B_SCOPE_2390_STATUS.csv",
+      "sha": "ca84ba20ec8ba344614c6b421a5f83f74790a71f",
+      "bytes": 883155,
+      "rows": 2390,
+      "columns": 17
+    },
+    {
+      "path": "research/vanilla_models/phase_1-2-B/entry4/B_SCOPE_2390_STATUS.csv",
+      "sha": "10fda5971f361552d5601f02024329f83e36c554",
+      "bytes": 908656,
+      "rows": 2390,
+      "columns": 17
+    },
+    {
+      "path": "research/vanilla_models/phase_1-2-B/entry5/B_SCOPE_2390_STATUS.csv",
+      "sha": "fb07840e953cad7bcbd16d54baab4eb41b7a0757",
+      "bytes": 938341,
+      "rows": 2390,
+      "columns": 17
+    },
+    {
+      "path": "research/vanilla_models/phase_1-2-B/entry6/B_SCOPE_2390_STATUS.csv",
+      "sha": "ac6791ae6839892ad633074c2cd79070b990df17",
+      "bytes": 967393,
+      "rows": 2390,
+      "columns": 17
+    },
+    {
+      "path": "research/vanilla_models/phase_1-2-B/entry7/B_SCOPE_2390_STATUS.csv",
+      "sha": "787339ef35027935954a553273d50f4876dd6b49",
+      "bytes": 995132,
+      "rows": 2390,
+      "columns": 17
+    },
+    {
+      "path": "research/vanilla_models/phase_1-2-B/entry8/B_SCOPE_2390_STATUS.csv",
+      "sha": "3591ec92f73a9d84c3fae991169710f3849007ef",
+      "bytes": 1020526,
+      "rows": 2390,
+      "columns": 17
+    },
+    {
+      "path": "research/vanilla_models/phase_1-2-B/entry9/B_SCOPE_2390_STATUS.csv",
+      "sha": "8c2de6dc335f6216539944f196d273084e7de4d7",
+      "bytes": 1040365,
+      "rows": 2390,
+      "columns": 17
+    },
+    {
+      "path": "research/vanilla_models/phase_1-2-B/entry10/B_SCOPE_2390_STATUS.csv",
+      "sha": "1c4a44bce97603215e8026a0bf5a2f61f2075756",
+      "bytes": 1096766,
+      "rows": 2390,
+      "columns": 17
+    }
+  ],
+  "sources": 8,
+  "targets": 1,
+  "source_rows": 19120,
+  "matched_rows": 19120,
+  "exact_rows": 7432,
+  "residual_rows": 11688,
+  "field_status_counts": {
+    "EXACT_FIELD": 223072,
+    "UNMATCHED_KEY": 0,
+    "ABSENT_TARGET_FIELD": 0,
+    "DIFFERENT_VALUE": 101968
+  },
+  "equal_cells": 223072,
+  "residual_cells": 101968,
+  "full_source_projections": 0,
+  "new_read_aliases": 0,
+  "coverage_audit": {
+    "total_research_files": 2911,
+    "unique_content_compared_files": 119,
+    "unique_source_files": 100,
+    "unique_target_files": 19,
+    "additional_exact_blob_check_files": 11,
+    "unique_files_with_content_or_hash_comparison": 130,
+    "primary_queue_initial": 2575,
+    "unique_primary_read_exclusions": 70,
+    "primary_queue_remaining": 2505,
+    "basis": "Prior manifests and 02A/T1 records independently reconstructed 110 content, 121 content/hash, 70 exclusions; no overlap with 9 T6F paths. Entry10 target already outside primary queue; only full source projections add exclusions. Not semantic or canonical migration coverage.",
+    "report": "triage/historical_projection_02A_T6F/audit.json"
+  },
+  "method": "Full blob SHA1/size; exact model path+blob identity and exact string by same header. Preserve each changed field via pinned source row and target row plus field names, and group original and target values with counts. No normalization of historical status, false/unknown/empty.",
+  "limitations": [
+    "Entry10 final target not in primary queue; no assumption of full canonical migration.",
+    "Compact residual index refers to original values in pinned source CSV, not duplicated values per row; grouped transitions preserve all distinct value pairs.",
+    "No semantic revalidation or source deletions."
+  ]
+}

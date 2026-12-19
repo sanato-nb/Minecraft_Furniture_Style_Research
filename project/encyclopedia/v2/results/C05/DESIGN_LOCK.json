@@ -1,0 +1,113 @@
+{
+  "unit_id": "C05",
+  "status": "PASS",
+  "design_status": "LOCKED_LOGICAL_BASELINE",
+  "executed": true,
+  "date_kst": "2026-12-06",
+  "input_head": "0961f9de051933ff6bd244c206d78688931d4d77",
+  "approval_basis": "Existing V2 activation and C05 contract; logical design baseline only. No separate D05 canonical scope approval, new VAN analysis, asset transfer or main merge.",
+  "scope": "C01–04 logical design plus C05 overlay; exact git blob SHA-1 identifiers at immutable commit. C05 is a bounded representative trial, not complete field coverage, model creation or physical DB schema approval.",
+  "design_pins": [
+    {
+      "path": "project/encyclopedia/v2/results/C01/field_catalog_1.json",
+      "ref": "0961f9de051933ff6bd244c206d78688931d4d77",
+      "algorithm": "git-blob-sha1",
+      "digest": "31b53ebf78cb2878a3e91323e5cc138eeae6c3e1"
+    },
+    {
+      "path": "project/encyclopedia/v2/results/C02/field_catalog_2.json",
+      "ref": "0961f9de051933ff6bd244c206d78688931d4d77",
+      "algorithm": "git-blob-sha1",
+      "digest": "31c5c7fb495d7e4829ffa8274445ca875be873c7"
+    },
+    {
+      "path": "project/encyclopedia/v2/results/C03/toc_links.json",
+      "ref": "0961f9de051933ff6bd244c206d78688931d4d77",
+      "algorithm": "git-blob-sha1",
+      "digest": "db2ba13ea0780809d50ecd55288aad04ab7420e1"
+    },
+    {
+      "path": "project/encyclopedia/v2/results/C04/templates.json",
+      "ref": "0961f9de051933ff6bd244c206d78688931d4d77",
+      "algorithm": "git-blob-sha1",
+      "digest": "68bd8657f9ffd4f7db830963dcfbf1becb01ba49"
+    },
+    {
+      "path": "project/encyclopedia/v2/results/C04/page_templates.md",
+      "ref": "0961f9de051933ff6bd244c206d78688931d4d77",
+      "algorithm": "git-blob-sha1",
+      "digest": "4875af72cb585c39b8bbf1ae98119a87bcabd4b0"
+    },
+    {
+      "path": "project/encyclopedia/v2/results/C05/design_overlay.json",
+      "ref": "0961f9de051933ff6bd244c206d78688931d4d77",
+      "algorithm": "git-blob-sha1",
+      "digest": "67a32a4bda63c7715f8e4e9ddbe04b66063ea157"
+    }
+  ],
+  "evidence_pins": [
+    {
+      "path": "project/encyclopedia/v2/results/C05/preregistered_test.json",
+      "ref": "0961f9de051933ff6bd244c206d78688931d4d77",
+      "algorithm": "git-blob-sha1",
+      "digest": "bbc1df3b56f7a354862bdf35d41fe07f5d8f9f59"
+    },
+    {
+      "path": "project/encyclopedia/v2/results/C05/sample_pages.json",
+      "ref": "0961f9de051933ff6bd244c206d78688931d4d77",
+      "algorithm": "git-blob-sha1",
+      "digest": "81db30a6817ca6196ccd44effde4f5e5b81121ee"
+    },
+    {
+      "path": "project/encyclopedia/v2/results/C05/query_answers.json",
+      "ref": "0961f9de051933ff6bd244c206d78688931d4d77",
+      "algorithm": "git-blob-sha1",
+      "digest": "8f9cd63319665564942bcd03b0fbf6335d57409b"
+    },
+    {
+      "path": "project/encyclopedia/v2/results/C05/query_trace.json",
+      "ref": "0961f9de051933ff6bd244c206d78688931d4d77",
+      "algorithm": "git-blob-sha1",
+      "digest": "f6c1859be643cd95d9527971cf9d1cf4f975a940"
+    }
+  ],
+  "counts": {
+    "pages": 4,
+    "records": 100,
+    "slots": 1062,
+    "known_slots": 660,
+    "claims": 12,
+    "links": 23,
+    "fields": 342,
+    "record_templates": 36,
+    "page_kinds": 23,
+    "link_kinds": 25,
+    "queries": 2,
+    "criteria_pass": 10,
+    "criteria_total": 10,
+    "source_pins": 9,
+    "fixes": 5
+  },
+  "checks": {
+    "active": true,
+    "three_required_kinds": true,
+    "actual_rows": true,
+    "all_record_slots": true,
+    "unique_records": true,
+    "all_page_and_section_refs": true,
+    "method_bidirectional": true,
+    "all_link_targets": true,
+    "claims_scope": true,
+    "nine_sources": true,
+    "ten_criteria": true,
+    "fix_regression": true,
+    "noncanonical": true,
+    "production_not_approved": true
+  },
+  "limitations": [
+    "Same-assistant page use and source trace, not blind independent model or actual DB retrieval. 10/10 means the preregistered bounded question criteria including honest unknowns, not all target knowledge complete.",
+    "660 known slots includes bookkeeping; 402 unknown slots; not a knowledge coverage percent. No original JAR/PNG/model payload or current game/Blockbench execution. Parts inferred; source values historical; exact desk-specific values not known.",
+    "Only logical baseline fixed, future evidence-driven revision permitted; physical DB constraints and exhaustive composite domains E01/E02. C05 draft pages are noncanonical. Audit V2-02/03 required before affected D/E; V2-04 before affected new analysis. No rights inferred for raw assets."
+  ],
+  "next": "D01"
+}

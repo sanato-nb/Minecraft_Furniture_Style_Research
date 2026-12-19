@@ -1,0 +1,73 @@
+{
+  "unit_id": "F01",
+  "status": "OPEN",
+  "canonical_change": false,
+  "gaps": [
+    {
+      "id": "F01-G01",
+      "criteria": [
+        "Q1-1"
+      ],
+      "kind": "EXISTING_EVIDENCE_NOT_MIGRATED",
+      "finding": "RW-389 historical corrected role: wooden seat/lower structure and only colored vertical back padding; part protection boundaries are absent in current approved scope.",
+      "source": [
+        "B02-K02",
+        "user report lines 438–470,620–633"
+      ],
+      "resume": "D02–D05 scoped derived candidate + explicit approval before canonical change; do not assert AF/HC material from RW-389."
+    },
+    {
+      "id": "F01-G02",
+      "criteria": [
+        "Q1-3"
+      ],
+      "kind": "EXISTING_EVIDENCE_NOT_MIGRATED_AND_TARGET_UNKNOWN",
+      "finding": "AF Y=5 contact recomputed; existing report has deliberate gaps, rotated contact/SAT, width/height/plane alignment and nonuniversal tolerance. Actual target connections unknown.",
+      "source": [
+        "B02-K06",
+        "user report lines 438–470,620–633,871–876"
+      ],
+      "resume": "Authorize bounded historical procedure; test real target separately."
+    },
+    {
+      "id": "F01-G03",
+      "criteria": [
+        "Q1-4"
+      ],
+      "kind": "EXISTING_EVIDENCE_NOT_MIGRATED_AND_TARGET_UNKNOWN",
+      "finding": "S01 and S02 each 46/46 faces_at_density_1x1 in CASES.csv lines 17–18; do not conflate with invariant face signatures. B02-K08/K09 report material patterns and continuity. Per-part palette and actual PNG/UV absent.",
+      "source": [
+        "cases:17–18",
+        "B02-K08",
+        "B02-K09"
+      ],
+      "resume": "Map density as historical scoped metric and pattern/continuity procedure with evidence and rights; separate original face/pixel and target validation."
+    },
+    {
+      "id": "F01-G04",
+      "criteria": [
+        "Q2-1",
+        "Q2-4"
+      ],
+      "kind": "EXISTING_PROCEDURE_NOT_MIGRATED_AND_TARGET_UNKNOWN",
+      "finding": "B02-K03/K04 distinguish anchor, bounds, pivot, occupancy, front vector, support and scale; exact target geometry, placement, camera/transform parameters not established.",
+      "source": [
+        "B02-K03",
+        "B02-K04",
+        "B02-K11"
+      ],
+      "resume": "Authorize bounded procedure; preserve exact target fields UNKNOWN until target evidence and F03 environment checks."
+    },
+    {
+      "id": "F01-G05",
+      "criteria": [],
+      "kind": "READER_RELEVANCE_LIMIT",
+      "finding": "Literal search is correct but broad: 의자 and offset both hit 15/15 pages due shared records. Page exports expose claim source ID/location/digest; full path/ref/blob must be resolved via SQL anchors or dictionary, not directly provided by reader page.",
+      "source": [
+        "E06 db/read_encyclopedia.py",
+        "F01 actual search"
+      ],
+      "resume": "Optional targeted reader improvement: rank direct subject/title matches and expose verified anchor path/ref/blob while retaining all hits; no schema or knowledge promotion."
+    }
+  ]
+}

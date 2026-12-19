@@ -1,0 +1,150 @@
+{
+  "base_branch_head": "e123aadd7c5c54c884e2608de68f6f187e628dd8",
+  "bulk13_original_candidate_zip_verified": false,
+  "bulk13_original_candidate_count": 21445,
+  "bulk13_retained_source_git_blobs_rehashed": 36,
+  "bulk13_candidate_sources_reserved_after_bulk14": 2097,
+  "rounds": [
+    {
+      "bulk": 13,
+      "status": "INDEPENDENT_RECOVERY_FROM_AUDITED_SOURCES_ORIGINAL_ARCHIVE_UNAVAILABLE",
+      "baseline_sha256": "eff754904abfb20265991153005935ba11cc0afff759ba639dfcf4cfb9901ae4",
+      "result_sha256": "1496856f020e3f8f522e57342b6a60fd1b59e1a387771fbc84fec93f91bd7cc9",
+      "total": 3815547,
+      "reviewed_baseline_positions": 440259,
+      "new": 21087,
+      "identified": 3396375,
+      "remaining": 419172,
+      "new_by_stage": {
+        "1-3": 4812,
+        "1-4": 2604,
+        "1-2": 13671
+      },
+      "reviewed_by_stage": {
+        "1-3": 64227,
+        "1-4": 10073,
+        "1-5": 1863,
+        "1-1": 102166,
+        "1-2": 261930
+      },
+      "new_by_contract": {
+        "ARCHIVED_MOD_OPTION": 4812,
+        "MOD_NATIVE_FACE": 2604,
+        "VANILLA_F_ARCHIVE": 5930,
+        "VANILLA_FACE": 7741
+      },
+      "held_by_reason": {
+        "remaining after independently corroborated Bulk13 subset": 419172
+      },
+      "sqlite_version": "3.55.0",
+      "database_bytes": 3191435264,
+      "cumulative_rate_percent": 89.0141,
+      "number_of_sources_with_new_addresses": 8,
+      "verification": {
+        "complete": true,
+        "integrity_check": "ok",
+        "foreign_key_violations": 0,
+        "schema_objects_preserved": 237,
+        "pages": {
+          "identical_existing_non_schema_pages": 776933,
+          "old_schema_tree_pages": 23,
+          "page_size": 4096,
+          "modified_existing_data_pages": 0
+        },
+        "duplicate_new": 0,
+        "overlap_previous": 0,
+        "remaining": 419172,
+        "identified": 3396375,
+        "database_sha256": "1496856f020e3f8f522e57342b6a60fd1b59e1a387771fbc84fec93f91bd7cc9",
+        "before_after_values_verified": 21087,
+        "new_relations_verified": 21087
+      },
+      "replay": {
+        "clean_replay_sha256": "1496856f020e3f8f522e57342b6a60fd1b59e1a387771fbc84fec93f91bd7cc9",
+        "matches_result": true
+      },
+      "private_backup": {
+        "sha256": "d5edb2a1411c9e92a0f1f6c731b43ad857613b1c65c8189b5a5398ce927d6d5c",
+        "bytes": 336465,
+        "drive": "verified_private"
+      }
+    },
+    {
+      "bulk": 14,
+      "status": "BULK14_CHECKPOINT_ON_INDEPENDENTLY_RECOVERED_BULK13",
+      "baseline_sha256": "1496856f020e3f8f522e57342b6a60fd1b59e1a387771fbc84fec93f91bd7cc9",
+      "result_sha256": "af7717d03db2d136f9c5122e680a0403cc35631c7e9c0fa4315659a2e1c3af55",
+      "total": 3815547,
+      "reviewed_baseline_positions": 419172,
+      "new": 100960,
+      "identified": 3497335,
+      "remaining": 318212,
+      "new_by_stage": {
+        "1-3": 21256,
+        "1-4": 1924,
+        "1-5": 720,
+        "1-1": 23087,
+        "1-2": 53973
+      },
+      "reviewed_by_stage": {
+        "1-3": 59415,
+        "1-4": 7469,
+        "1-5": 1863,
+        "1-1": 102166,
+        "1-2": 248259
+      },
+      "new_by_contract": {
+        "ARCHIVED_MOD_OPTION": 6744,
+        "MOD_NATIVE_FACE": 16260,
+        "NATIVE_SNAPSHOT_ROW": 8728,
+        "RETAINED_ENGINE_CAPTURE": 720,
+        "VANILLA_STATIC_FACE": 16978,
+        "RETAINED_TABULAR_ROW": 8802,
+        "VANILLA_F_ARCHIVE": 26981,
+        "VANILLA_STATE_OPTION": 1602,
+        "VANILLA_STAGE_C": 10084,
+        "VANILLA_FACE": 4061
+      },
+      "held_by_reason": {
+        "no pinned parent object and pointer counterpart": 54775,
+        "no corroborating record for the subject and exact field value": 260284,
+        "no agreed native table primary key and complete row in a second revision": 1056,
+        "Bulk13 original candidate archive unavailable; preserve residual candidate-source addresses": 2097
+      },
+      "sqlite_version": "3.55.0",
+      "database_bytes": 3223089152,
+      "cumulative_rate_percent": 91.6601,
+      "number_of_sources_with_new_addresses": 94,
+      "verification": {
+        "complete": true,
+        "integrity_check": "ok",
+        "foreign_key_violations": 0,
+        "schema_objects_preserved": 242,
+        "pages": {
+          "identical_existing_non_schema_pages": 779135,
+          "old_schema_tree_pages": 24,
+          "page_size": 4096,
+          "modified_existing_data_pages": 0
+        },
+        "duplicate_new": 0,
+        "overlap_previous": 0,
+        "remaining": 318212,
+        "identified": 3497335,
+        "universe": 3815547,
+        "remaining_csv_verified": true,
+        "database_sha256": "af7717d03db2d136f9c5122e680a0403cc35631c7e9c0fa4315659a2e1c3af55",
+        "before_after_values_verified": 100960,
+        "new_relations_verified": 100960
+      },
+      "replay": {
+        "clean_replay_sha256": "af7717d03db2d136f9c5122e680a0403cc35631c7e9c0fa4315659a2e1c3af55",
+        "matches_result": true
+      },
+      "private_backup": {
+        "sha256": "b3de5e219e26fe3bb4a455c6a1fa5d56878ee9ec2df27e6dbb8089aca5d343f6",
+        "bytes": 1974642,
+        "drive": "verified_private"
+      }
+    }
+  ]
+}

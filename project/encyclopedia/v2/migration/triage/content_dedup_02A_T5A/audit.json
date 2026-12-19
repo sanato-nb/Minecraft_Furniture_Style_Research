@@ -1,0 +1,43 @@
+{
+  "revision": "MC-ENC-MIGRATION-QUEUE-02A-T5A",
+  "baseline_commit": "0a1b8e645e337dd2641ba32c10e0a42956c2f4df",
+  "method": "Full UTF-8 bytes verified by independently computed Git blob SHA-1 and byte size; same complete column set and exact cell string multiset including multiplicity.",
+  "attempted_files": 13,
+  "verified_files": 13,
+  "compared_parts": 11,
+  "results_by_status": {
+    "FULL_ROW_MULTISET_SUBSET": 11
+  },
+  "new_aliases": 11,
+  "alias_rows": 927,
+  "groups": [
+    {
+      "group": "F12_AUTHORED",
+      "target": "research/furniture_mods/v12/handcrafted_authored_120_total.csv",
+      "target_rows": 120,
+      "parts": 8,
+      "same_schema_parts": 8,
+      "combined_rows": 120,
+      "combined_extra_rows": 0,
+      "combined_target_missing_rows": 0,
+      "combined_exact_partition": true
+    },
+    {
+      "group": "F19_UV",
+      "target": "research/furniture_mods/v19/another_33_leaf_807_face_uv_rects.csv",
+      "target_rows": 807,
+      "parts": 3,
+      "same_schema_parts": 3,
+      "combined_rows": 807,
+      "combined_extra_rows": 0,
+      "combined_target_missing_rows": 0,
+      "combined_exact_partition": true
+    }
+  ],
+  "failures": [],
+  "limitations": [
+    "Only v12 authored and v19 UV; other groups remain",
+    "Aliases reduce reads, not encyclopedia migration approval; source path and context retained",
+    "No deletion or canonical change"
+  ]
+}

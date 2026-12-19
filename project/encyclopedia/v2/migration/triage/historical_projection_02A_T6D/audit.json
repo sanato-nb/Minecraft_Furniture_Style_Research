@@ -1,0 +1,76 @@
+{
+  "revision": "MC-ENC-MIGRATION-QUEUE-02A-T6D",
+  "baseline_commit": "a373d22167ea84ff01bd4a34e1e69655bfbfccb0",
+  "verified_blobs": [
+    {
+      "path": "research/vanilla_models/v60/07_P1_544_EVIDENCE_LEDGER.csv",
+      "sha": "d2b29b77605ee949dfd23e82f13b5bb45e2487aa",
+      "bytes": "1543138",
+      "rows": 544,
+      "columns": 279
+    },
+    {
+      "path": "research/vanilla_models/v61/07_P1_544_EVIDENCE_LEDGER.csv",
+      "sha": "24ac44ffd173cf76bc833b70207a2391dad74eb3",
+      "bytes": "1559847",
+      "rows": 544,
+      "columns": 297
+    },
+    {
+      "path": "research/vanilla_models/v62/04_SOURCE_REVIEW_LEDGER_544.csv",
+      "sha": "e6a264425f391c0c479a8a2502aa048da8eb8f73",
+      "bytes": "278551",
+      "rows": 544,
+      "columns": 24
+    },
+    {
+      "path": "research/vanilla_models/v69/07_P1_544_EVIDENCE_LEDGER.csv",
+      "sha": "97beb828fad8c77f6871dcaba56b19fb4c5740f9",
+      "bytes": "1801134",
+      "rows": 544,
+      "columns": 393
+    },
+    {
+      "path": "research/vanilla_models/v69/04_SOURCE_REVIEW_LEDGER_544.csv",
+      "sha": "875c9770bae5e405471e05a0d5193abae54e0370",
+      "bytes": "398286",
+      "rows": 544,
+      "columns": 70
+    }
+  ],
+  "sources": 3,
+  "targets": 2,
+  "source_rows": 1632,
+  "exact_rows": 1632,
+  "residual_rows": 0,
+  "equal_cells": 326400,
+  "different_cells": 0,
+  "absent_cells": 0,
+  "unmatched_cells": 0,
+  "full_source_projections": 3,
+  "new_read_aliases": 2,
+  "cumulative_primary_exclusions": 68,
+  "primary_reads_remaining": 2507,
+  "scope_correction": "v64-v68 source-review already covered by T3; v63 by T6A; v62 source-review was previously fully projected in T2 and was rechecked in T6D. Only v60/v61 P1 are new exclusions.",
+  "method": "Independent full UTF-8 Git blob SHA-1 and inventory byte size; exact source_path + source_git_blob_sha key, unique in both tables; every original field by unchanged header and exact string.",
+  "limitations": [
+    "Not canonical migration or semantic revalidation.",
+    "All source files preserved."
+  ],
+  "repeated_source_paths": [
+    "research/vanilla_models/v62/04_SOURCE_REVIEW_LEDGER_544.csv"
+  ],
+  "coverage_audit": {
+    "total_research_files": 2911,
+    "unique_content_compared_files": 94,
+    "unique_source_files": 78,
+    "unique_target_files": 16,
+    "additional_exact_blob_check_files": 11,
+    "unique_files_with_content_or_hash_comparison": 105,
+    "primary_queue_initial": 2575,
+    "unique_primary_read_exclusions": 68,
+    "primary_queue_remaining": 2507,
+    "basis": "Union of path+SHA from T2/T3, T4/T5 comparison CSVs, T6A-D manifests and 02A projection audit; T5C paths already included; T1 identical-blob group paths counted separately. Verified all reported file paths and SHA against current research tree. Exclusion union crosschecked with actual read_aliases.csv; v62 overlap T2/T6D counted once. Not total historical research audit coverage or canonical migration rate.",
+    "report": "triage/historical_projection_02A_T6D/audit.json"
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "batch": "MC-ENC-06A-VANILLA-PRIMARY-r1",
+  "revision": "MC-ENC-06B-VANILLA-PRIMARY-1",
+  "manifest_blob": "a45167a08f9b639a0844a37402763a40c3438ecb",
+  "approval_ref": "results/MC_ENC/06B/approval.json",
+  "candidate_digest_sha256": "1617aa8ab433a5c864a68c1b0d19b2ba3c162b221107b927ce0face48aae6198",
+  "candidate_count": 56714,
+  "published_counts": {
+    "application": 19440,
+    "asset": 1168,
+    "exception": 86,
+    "face": 23090,
+    "model": 2390,
+    "observation": 150,
+    "runtime": 86,
+    "state": 9193,
+    "texture": 1111
+  },
+  "held": [],
+  "readback": {
+    "counts": {
+      "application": 19440,
+      "asset": 1168,
+      "exception": 86,
+      "face": 23090,
+      "model": 2390,
+      "observation": 150,
+      "runtime": 86,
+      "state": 9193,
+      "texture": 1111
+    },
+    "items": 56714,
+    "evidence": 65220,
+    "relations": 92989,
+    "topics": 82416,
+    "source_files": 33,
+    "locators": 56027,
+    "sealed_batches": 1,
+    "synthesis_publications": 0,
+    "integrity": "ok",
+    "fk_violations": 0
+  },
+  "conversion": {
+    "integer": 118750,
+    "boolean": 79770,
+    "null_preserved": 70130,
+    "status_tokens_preserved": 1801,
+    "array": 74898,
+    "number": 2227
+  },
+  "published_digest_sha256": "0cef6766941b67c0610afb52704c1b67f246a48a65589d67123aa17f4a90fc37",
+  "examples": {
+    "oak_slab": {
+      "id": "model:d8787a7ac3528a1c2bf36cf377170a71",
+      "fields": {
+        "B": {},
+        "F_style": {},
+        "geometry": {
+          "effective_element_instances": 1,
+          "effective_face_declaration_refs": 6,
+          "raw_bbox_max": [
+            16,
+            8,
+            16
+          ],
+          "raw_bbox_min": [
+            0,
+            0,
+            0
+          ],
+          "runtime_verified": false
+        },
+        "inventory": {}
+      },
+      "evidence": 4
+    },
+    "oak_planks": {
+      "id": "texture:5fdffc93cd11f670516cd40679f3d080",
+      "fields": {
+        "inventory": {},
+        "png_audit": {
+          "height": 16,
+          "width": 16
+        }
+      },
+      "evidence": 2
+    },
+    "material": {
+      "id": "observation:5f1830310e0e60ab9123b6c86f1a079b",
+      "fields": {
+        "material_measurement": {
+          "direction_ratio_vertical_over_horizontal": 3.7203,
+          "height": 16,
+          "luma_std": 24.809,
+          "mean_luma": 133.7241,
+          "width": 16
+        },
+        "material_scope": {
+          "actual_ingame_verified": false
+        }
+      },
+      "evidence": 2
+    }
+  },
+  "checks": {
+    "exact_candidate_digest": true,
+    "draft_hidden": true,
+    "sealed_mutation_rejected": true,
+    "all_published_items_have_evidence": true,
+    "historical_db_unchanged": true,
+    "no_raw_assets_copied": true
+  },
+  "limits": "Published record primary basis is not an all-field validation. Historical SOURCE/CALCULATED/OBSERVED and explicit tokens retained. Untyped/ambiguous values remain source strings. Actual source evidence rows are linked by group; no new game/visual research. No global license certification.",
+  "physical_storage": {
+    "without_rowid": [
+      "mc_item_evidence",
+      "mc_relation",
+      "mc_item_topic"
+    ],
+    "removed_redundant_index": "mc_locator_lookup",
+    "page_size": 8192,
+    "largest_btrees": [
+      {
+        "name": "mc_item",
+        "bytes": 70860800
+      },
+      {
+        "name": "mc_relation_reverse",
+        "bytes": 12320768
+      },
+      {
+        "name": "mc_relation",
+        "bytes": 12279808
+      },
+      {
+        "name": "sqlite_autoindex_mc_item_2",
+        "bytes": 10027008
+      },
+      {
+        "name": "mc_source_locator",
+        "bytes": 9404416
+      },
+      {
+        "name": "sqlite_autoindex_mc_source_locator_1",
+        "bytes": 9379840
+      },
+      {
+        "name": "mc_item_topic",
+        "bytes": 7118848
+      },
+      {
+        "name": "mc_item_topic_lookup",
+        "bytes": 7102464
+      },
+      {
+        "name": "mc_item_evidence",
+        "bytes": 5423104
+      },
+      {
+        "name": "sqlite_autoindex_mc_item_1",
+        "bytes": 4415488
+      },
+      {
+        "name": "mc_item_kind",
+        "bytes": 3850240
+      },
+      {
+        "name": "sqlite_schema",
+        "bytes": 73728
+      },
+      {
+        "name": "field_def",
+        "bytes": 40960
+      },
+      {
+        "name": "sqlite_autoindex_field_def_1",
+        "bytes": 32768
+      },
+      {
+        "name": "sqlite_autoindex_link_endpoint_1",
+        "bytes": 24576
+      }
+    ]
+  },
+  "published_blob": "c88aac52687b575e793a6cb58ccc5ec50d8838cb",
+  "published_sha256": "cdf04fd7a434d1baa30fb869a3ac36843c95c9a709b812477e0ee517866531db",
+  "published_bytes": 153042944,
+  "historical_blob": "c6d014bc13e50f9836f8910acb1eb3ca80095aad",
+  "baseline_blob": "473df36e82bbdb9e641494dc21d1397a338fd5c3",
+  "execution_run": "47829862666",
+  "execution_head": "9ad261b5ada90f748f8d78620d550fe9ae987634",
+  "status": "SEALED_APPROVED_PRIMARY_BATCH",
+  "repository_transport": "data/minecraft_encyclopedia.sqlite.xz",
+  "logical_database": "data/minecraft_encyclopedia.sqlite",
+  "packed_blob": "8b92737040b64893e512bddb2af49edac7ce0fd2",
+  "packed_sha256": "1623d2475fc90a34af7ad0be083cc8aef3fdfa8f176815d512f72c51422b4ab2",
+  "packed_bytes": 9083288,
+  "lossless_restore_verified": true,
+  "prior_failed_runs": [
+    47828809141,
+    47829084157
+  ]
+}

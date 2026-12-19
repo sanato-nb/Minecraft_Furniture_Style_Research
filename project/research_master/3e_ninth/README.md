@@ -1,0 +1,12 @@
+# 3-E ninth — D blockstate rule, assembly and B/C crosswalk review
+2026-12-19 KST. Prior branch head 2ae39c762cd3a8106942c40a1b1e7755320721bd (PR #140). Source identity pinned to 176f7f34de2336eb7984c4734e97b6eb156c19f4.
+- 39,657 additive review records from 47 pinned historical source files: 7,592 D rule options (976 match byte-SHA-verified embedded original JSON; 6,616 compare recorded raw_apply projection only), 9,193 state assemblies (condition-domain only, runtime unverified), 19,440 state-to-model links (18,006 direct, 1,256 via exact state identity where entry2 link lacks blockstate SHA columns, 178 E-preserved), 2,274 model crosswalk occurrences (2,169 general B/C, 105 E-preserved), 1,158 texture links (1,149 match prior slot/PNG evidence, 9 unresolved preserved).
+- All recorded state options have a corresponding link; no mismatch in compared fields. The reviewed state set is not a proof of registered game states or exhaustive game property validity. Records overlap, not additional research values. Source rule snapshots authenticated by recorded Git blob SHA, not fresh game asset extraction.
+- Four D texture ledgers (SID 1659, 1708, 1739, 1770) and original source batches for entries 3–6 not available in existing local cache. These are not considered independently source-verified; continue with those in next round. No new B/C or RGBA measurements; no E or 3-I work.
+- Exact 8th integrated DB restored from prior deltas (SHA-256 matched eighth receipt). Added only new ninth tables and verified navigation views, checked row equality, source registry IDs, prior B/C evidence and preserved 11 closure holds / 163,773 3-I holds. SQLite integrity ok; zero foreign key violations. Existing 347/419 direct document links, 1,869 document/dataset pairs and 1,459 targets unchanged.
+- Original research, official encyclopedia, main and existing values unchanged.
+## Reproduction
+Use prior checkpoint folders and 32nd integrated base. Run:
+    python link_ninth.py /path/to/prior_workspace /path/to/stage3e_ninth
+    python apply_ninth.py /path/to/prior_workspace /path/to/stage3e_ninth/linked_3e_ninth.sqlite /path/to/integrated_3e_ninth.sqlite
+For link regeneration move old ninth delta aside; source_ninth.csv records exact historical bytes. The checkpoint includes the actual applied delta, not another duplicate full-size DB. The reproducible full SQLite was verified in temporary workspace.

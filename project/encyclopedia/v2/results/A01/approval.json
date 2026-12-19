@@ -1,0 +1,68 @@
+{
+  "unit_id": "A01",
+  "status": "PASS",
+  "executed": true,
+  "approval": {
+    "user_quote": "그럼 이제 시작해보자",
+    "date_kst": "2026-12-06",
+    "scope": "V2 개편 실행 활성화 및 A01 이후 승인 범위의 연구 지식 통합",
+    "approved_baseline": "208f9793bbcd55abd6487ce5958500079704ce40",
+    "production_authorized": false,
+    "main_merge_authorized": false,
+    "private_asset_publication_authorized": false
+  },
+  "audit": {
+    "subject_sha": "3d390ed02bbdff1fcf91d7d621d9edd3b76d020e",
+    "verdict": "READY_WITH_CONDITIONS",
+    "mandatory_remediation": "V2-01 contract amended and 10 synthetic cases self-tested",
+    "independent_reaudit_after_patch": false,
+    "source_integrity": "Both supplied audit files matched recorded SHA256 and byte lengths in current attachment runtime",
+    "remaining": [
+      {
+        "id": "V2-02",
+        "timing": "BEFORE_AFFECTED_TASK",
+        "status": "OPEN_REQUIRED",
+        "before": "first D03/D05 scope lock / representative D-to-E publication",
+        "required": "Approved topic/batch subsets, C05 independent draft vs canonical record, E06 early pilot access, global coverage separate."
+      },
+      {
+        "id": "V2-03",
+        "timing": "BEFORE_AFFECTED_TASK",
+        "status": "OPEN_REQUIRED",
+        "before": "D02/D04 extraction and E03-E05 migration",
+        "required": "Actual source reading, individual catalog self-contained explanations or justified blanks, bidirectional part/method links; F01/F03 source-free judgment and evidence trace."
+      },
+      {
+        "id": "V2-04",
+        "timing": "BEFORE_AFFECTED_TASK",
+        "status": "OPEN_REQUIRED",
+        "before": "H01/H02 or other authorized new analysis preflight",
+        "required": "Verify only affected harness paths, unresolved defects, approved alternatives, production approval, rights and checkpoint."
+      },
+      {
+        "id": "V2-05",
+        "timing": "OPTIONAL",
+        "status": "NOT_REQUIRED_FOR_ACTIVATION",
+        "note": "DESIGN_CHECK initial 32 core/56 edges historical; audited 29 core/55 edges current."
+      }
+    ]
+  },
+  "verification": {
+    "checks": {
+      "exact_head": true,
+      "unique_units": true,
+      "all_v1_ids_mapped": true,
+      "dag_acyclic": true,
+      "edge_counts": true,
+      "status_matches": true,
+      "core_support_production_counts": true,
+      "no_core_harness_dependency": true,
+      "audit_disposition": true,
+      "blocked_path_record": true,
+      "contract_rights_and_production": true
+    },
+    "method": "GitHub pinned reads; V1 TASKS vs crosswalk set comparison, DFS, mode/edge counts, existing blocked-path evidence review; Codex checked all 33 unit mappings at prior audited SHA, subsequent diff changes only A01 acceptance/local_hold, no mapping changes.",
+    "limitations": "A01 governance PASS only. No raw archive restore, source rights confirmation, SQLite implementation, furniture research or production execution."
+  },
+  "next": "A02"
+}

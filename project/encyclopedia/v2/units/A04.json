@@ -1,0 +1,19 @@
+{
+  "id": "A04",
+  "name": "VAN 실제 중단점 및 보존 인계",
+  "v1_ids": [
+    "ENC-00-D",
+    "ENC-00-H"
+  ],
+  "requires_pass": [
+    "A02"
+  ],
+  "requires_disposition": [
+    "A03"
+  ],
+  "inputs": "V1 van_resume, 고정 PR139 계획/승인, 새로 발견한 private checkpoint 메타데이터",
+  "output": "results/A04/",
+  "deliverable": "고정 역사 지점/추가 후보/실제 입증 최신 지점·승인·다음 후보를 분리한 인계",
+  "acceptance": "기존 0/275는 고정 스냅샷; 이후 checkpoint 후보는 내용·실행 기록 대조 전 완료 승격 금지; main·PR139 불변",
+  "local_hold": "실제 다음 배치 불명은 VAN 재개만 HOLD"
+}

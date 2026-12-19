@@ -1,0 +1,29 @@
+{
+  "unit_id": "E06",
+  "scope": "D03-FURNITURE-01 / first approved batch",
+  "input_head": "b5421cf339cc9e3b36058cf5051495e3067bacda",
+  "input_blobs": {
+    "data/encyclopedia.sqlite": "b6111c21e6c48f37473ababc4135ac2e7b39e7f2",
+    "results/C03/toc_links.json": "db2ba13ea0780809d50ecd55288aad04ab7420e1",
+    "results/E04/commit_receipt.json": "7c1abec0a29dfa54eb1995b7723c6a29f4f86e1b",
+    "results/E05/commit_receipt.json": "3d8e704d15d6162e7184fb7f88bf1db5efcdcd2b"
+  },
+  "entry_point": "db/read_encyclopedia.py",
+  "test_command_from_v2": "python -m unittest discover -s db -p 'test_*.py' -v",
+  "fixtures": {
+    "current_pages": 15,
+    "equivalent_e04_pages": 6,
+    "chapters": 12,
+    "approved_batch_migration": [162, 162],
+    "unknown_fields": 594,
+    "current_queries": {
+      "Another Furniture": "pilot:mod:af-chair",
+      "쿠션": "catalog:mod:hc-chair",
+      "center": "catalog:mod:s13"
+    },
+    "negative_query": "nonexistent-e06-000",
+    "unknown_numeric_value": "never substitute 0 for null"
+  },
+  "pass_condition": "All 12 chapters accessible; compare page sections, records, slots, source claims, methods, comparison values and limits to SQL, including all 6 E04 snapshots. Verify read-only hash, JSON+Markdown, empty queries, literal search and unsupported revision rejection.",
+  "limits": "Only sealed revisions and C03 headings; no new knowledge, raw content, game or production execution."
+}

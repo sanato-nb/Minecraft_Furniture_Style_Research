@@ -1,0 +1,180 @@
+{
+  "unit_id": "A04",
+  "status": "PASS",
+  "executed": true,
+  "scope": "Historical stop and subsequent documented research reconciliation; no new production or restoration",
+  "date_kst": "2026-12-06",
+  "input_head": "d76f0c8b339f2f87b7f6ac0587bfe5eec52757ec",
+  "public_historical": {
+    "ref": "a5b1827b5e6779c066f714c595877a8d390fc17d",
+    "van_resume_blob": "f46388413d370bbbce9b241c65957538408fea23",
+    "plan_blob": "766a11bb4b09f42c525904ea4ab9148c5dd436c1",
+    "approval_blob": "5539367abffdd2529e4abc402ce889a7789e81d8",
+    "review_blob": "9d44bf385a8cd3b896e66f4feb1186ba97e2ea68",
+    "status": "11-A COMPLETE_WITH_LIMITATIONS",
+    "production_batches": [
+      0,
+      275
+    ],
+    "source_batches": [
+      0,
+      41
+    ],
+    "note": "Fixed PR139 historical point, not current progress."
+  },
+  "later_evidence": {
+    "source_alias": "USER_AUTHORIZED_PRIVATE_STORAGE",
+    "snapshot_ref": "14f81897c7162db5995d35449496e3829e0f894c",
+    "access": "read-only private Git metadata and factual closure reports; no locator or private raw data copied",
+    "report_fingerprints": [
+      {
+        "label": "Current status ledger",
+        "blob": "e5594c6f9070e402abf04ab3a9fe44591f55dec9"
+      },
+      {
+        "label": "11-B closure verification",
+        "blob": "c34f16a945bc5a72c2e20bc7451cf30b2fc5b5c3"
+      },
+      {
+        "label": "11-B final review",
+        "blob": "0b1ad632d812e25c3b5a8b0caa4a12a2fa7c4c1a"
+      },
+      {
+        "label": "11-C receipt closure review",
+        "blob": "cee596742bab42c9d55b62cd3979940f375653b8"
+      },
+      {
+        "label": "11-D final closure review",
+        "blob": "f110c42c1e35359240e86e1435e990d455afc5e2"
+      },
+      {
+        "label": "11-E base final closure review",
+        "blob": "72543e4c1643bae612a40994297d3a33890844df"
+      },
+      {
+        "label": "11-E furniture final review",
+        "blob": "49b1885b177fe74465e2707ad8fa02c3bdeee416"
+      },
+      {
+        "label": "11-E furniture independent audit",
+        "blob": "8664d9d4eb9ad0517c1781fe21ab3928d5d0dcbb"
+      },
+      {
+        "label": "Historical initial production authorization",
+        "blob": "13634f1d91e90d0dfdb7214de85299a2f6d785f3"
+      }
+    ],
+    "run_metadata": "Direct successful run metadata read for SOURCE final 2026-12-03, MODEL/TEXTURE receipt closure and STATE lexical closure 2026-12-04, base render final audit and final residual diagnostic 2026-12-05. Private run identifiers kept at original private report references.",
+    "checks": "Private status and source closure counts/plan/producer-consumer hashes match; latest Release provider digest matches documented archive hash; integrated render audit and ledger match. Historical verification claims retained as such, no independent re-execution in A04.",
+    "access_limit": "Release summary asset endpoint returned metadata only; direct download returned 404. Subsequent private Git ledger and closure documents were readable; no archive payload rehash."
+  },
+  "latest_documented": {
+    "minecraft": "Java 1.21.11",
+    "official_units": [
+      10308,
+      32750
+    ],
+    "official_batches": [
+      41,
+      275
+    ],
+    "source": {
+      "status": "PASS",
+      "units": [
+        10308,
+        10308
+      ],
+      "batches": [
+        41,
+        41
+      ],
+      "checkpoints": 645,
+      "documented_independent_consumer_restore": true,
+      "full_mixed_restore": "HOLD"
+    },
+    "model_texture": {
+      "official": "HOLD",
+      "model": [
+        2390,
+        2390
+      ],
+      "texture_and_sidecar": [
+        1210,
+        1210
+      ],
+      "receipt_units": [
+        3600,
+        3600
+      ],
+      "receipt_batches": [
+        57,
+        57
+      ],
+      "model_local_pass": 2197,
+      "model_partial": 193,
+      "texture_source_checks_only": 1210
+    },
+    "state": {
+      "official": "HOLD",
+      "receipt_units": [
+        1168,
+        1168
+      ],
+      "receipt_batches": [
+        19,
+        19
+      ],
+      "lexical_occurrences": 18211,
+      "exception_rows": 1843,
+      "oracle_hold_units": 173
+    },
+    "render": {
+      "official": "HOLD",
+      "candidate_slots": [
+        15284,
+        15284
+      ],
+      "candidate_batches": [
+        120,
+        120
+      ],
+      "rendered_unique": 12843,
+      "candidate_pass": 12557,
+      "dispositions": {
+        "PASS_BOUNDED": 1407,
+        "PASS_EXACT": 11150,
+        "HOLD": 2721,
+        "FAIL": 6
+      },
+      "scope_excluded_within_hold": 530,
+      "furniture_remaining_hold": 2191,
+      "furniture_remaining_fail": 6,
+      "official_slots": [
+        0,
+        15284
+      ],
+      "limits": "Candidate accuracy is not actual game equivalence, complete backend admission, or mixed DB restore. Preserve upstream HOLD and original scope."
+    },
+    "later_steps": "11-F not started; 11-G/H not established as executed"
+  },
+  "resume": {
+    "official_queue_next": "MODEL-0001",
+    "latest_actual_research": "11-E furniture supplement audited with unresolved accuracy",
+    "latest_disposition": "HOLD_UNRESOLVED_FURNITURE_ACCURACY",
+    "authorization": "Historical initial authorization and prior actual runs recorded; no active batch or new render approval; V2 H02 separately unapproved.",
+    "recommended": "Do not restart SOURCE or rerun successful candidate batches. Existing research integration continues through B01-D/E with source/claim/rights checks. H01 must reconcile official MODEL queue with completed receipts, outstanding accuracy and restore conditions; choose narrowly needed revalidation only after scope-specific user approval and V2-04. No new VAN analysis now."
+  },
+  "checks": {
+    "active_and_ready": true,
+    "same_plan_and_scope": true,
+    "source_closed": true,
+    "source_checkpoint_metadata_match": true,
+    "official_total_preserved": true,
+    "formal_hold": true,
+    "render_reconciliation": true,
+    "scope_exclusions": true,
+    "unapproved": true,
+    "protected_refs": true
+  },
+  "next": "B01"
+}

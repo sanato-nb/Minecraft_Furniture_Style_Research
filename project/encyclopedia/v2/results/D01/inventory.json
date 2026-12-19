@@ -1,0 +1,1017 @@
+{
+  "unit_id": "D01",
+  "batch_id": "D01-PINNED-DELTA-01",
+  "status": "PASS",
+  "executed": true,
+  "input_head": "c49dae95d5d0b97503e78322555da52bf6bf649a",
+  "date_kst": "2026-12-06",
+  "scope": "기존 W01 원장에 위임한 역사 참조와 1차 판독·보존 판정에 직접 필요한 경로/실행의 추가 메타데이터. 자료의 의미·정확성·원본 권리·복원과 전체 경로 커버리지는 별도.",
+  "input_pins": {
+    "units/D01.json": "279db2961334e424ee1731603d8723e2f4d6c445",
+    "results/A02/preservation.json": "0dc3d579ff75387d2a98a67bef0f254e5917ec1f",
+    "results/A03/access_dispositions.json": "523214535831ac7910a6bb526ac5617df21d0285",
+    "results/A04/van_reconciliation.json": "11e050f77e6af585b2ed492c820989031f775763",
+    "results/C05/DESIGN_LOCK.json": "f10257e371731333a1391cf8dbfcc633167c30d3",
+    "results/C05/design_overlay.json": "67a32a4bda63c7715f8e4e9ddbe04b66063ea157"
+  },
+  "inherited": {
+    "v1_pin": "a5b1827b5e6779c066f714c595877a8d390fc17d",
+    "ref_count": 147,
+    "pr_count": 140,
+    "run_count": 12187,
+    "run_shards": 16,
+    "run_cursor": "W01 pages 1–123, inherited row-level checks; 16 shard SHA/size checked as tree metadata",
+    "known_query_limit": "Filtered PR139 branch query reported 2500 then returned empty after page 10; unfiltered repository enumeration labels 6832 rows with that head_branch. Counts are query-specific and inconsistent; do not infer exact historical PR-associated run count from branch filter; unfiltered records and earlier snapshots retained.",
+    "historical_artifacts": {
+      "count": 21,
+      "earliest_observed_expiry": "2026-12-29T02:17:57Z",
+      "record": "project/encyclopedia/results/ENC-00/resume_manifest.json"
+    }
+  },
+  "work": {
+    "environment": "ChatGPT Work code-mode JavaScript with authenticated GitHub REST GET connector",
+    "method": "Resolve each input ref as Git commit; memoize nonrecursive git/trees/{sha}; walk only selected path segments with exact name match. Dedupe by (ref,path), compare expected blob and any inherited byte size. For the two selected runs GET jobs filter=all and artifacts with per_page=100&page=1 and check listings against total_count.",
+    "config": {
+      "recursive": false,
+      "payload_download": false,
+      "scope_basis": [
+        "A02 historical status pins",
+        "W01 inventory and shard pins",
+        "C05 design and sample source pins",
+        "Latest C05 Actions CI trace",
+        "W01 earliest expiry transport sentinel"
+      ],
+      "protected_refs": {
+        "main": "176f7f34de2336eb7984c4734e97b6eb156c19f4",
+        "pr139": "b1fdd65483eb23b2b881a800eb1466529d427c63"
+      }
+    }
+  },
+  "design": {
+    "overlay_ids": [
+      "C05-FIX-01",
+      "C05-FIX-02",
+      "C05-FIX-03",
+      "C05-FIX-04",
+      "C05-FIX-05"
+    ],
+    "c05_pages": "NONCANONICAL_DRAFT_SAMPLE",
+    "approved_migration_scope": null
+  },
+  "tree": {
+    "commit_to_tree": {
+      "176f7f34de2336eb7984c4734e97b6eb156c19f4": "4c60fe0fd44695821e518ad0b60a531dc57e6da9",
+      "a3bb8b5a656972aa315c1a7c3bcf25753313ac6c": "e198246e249afd25cf3c656a96bb662f67b2342c",
+      "98c29aa824d5192c786adc8255f9287958163db3": "5b62cba9d322a828b7b843bf8ce6313acf4ae7df",
+      "7c386b9686b0c8f37628c73759b5779c89b4229e": "36896b4f6524ce97ea616186da8839f6deb5c838",
+      "83e310f58f55eb8bae91c1820a83635c800a8177": "88cd881446126385072dfd42daab0dc976b98d8a",
+      "492a146bd2b70b9e6c0c7346088570f4a0378c29": "c7647ea5771e3c0e01b6abe234151b07561365b6",
+      "b1fdd65483eb23b2b881a800eb1466529d427c63": "230aefbf0b5b14906b033df72ee92bc80e39f42a",
+      "677a327895ae2cc325b95e212a374dc24a89c561": "0786c23ba80e4a8210df9d40c7f38edd895528cc",
+      "a5b1827b5e6779c066f714c595877a8d390fc17d": "1f53539411c351705289d0aa8942bf435e8dd604",
+      "0961f9de051933ff6bd244c206d78688931d4d77": "31a7d649d0a68af2e6036703652259bcff788e4f",
+      "c49dae95d5d0b97503e78322555da52bf6bf649a": "7a534f045d11a944f7d2a422d53a25052758328b"
+    },
+    "directories": {
+      "4c60fe0fd44695821e518ad0b60a531dc57e6da9": {
+        "entries": 23,
+        "truncated": false
+      },
+      "26795d36d9b1165f8f1fc07e6af3af79e124539b": {
+        "entries": 14,
+        "truncated": false
+      },
+      "115feb09844d42562853a742c3e5398298a0cc39": {
+        "entries": 18,
+        "truncated": false
+      },
+      "8376f54580c68aefef9300209a3f144abb2a91a8": {
+        "entries": 6,
+        "truncated": false
+      },
+      "3d4d280d9629d64e0f6809ba8435028dd6b90fd2": {
+        "entries": 55,
+        "truncated": false
+      },
+      "819e9187af313b86b58abc147ce97a7535295c4d": {
+        "entries": 3,
+        "truncated": false
+      },
+      "9c0b9f2d0c007324c188737ee5e2a0b248075b15": {
+        "entries": 17,
+        "truncated": false
+      },
+      "9e331fc9403fd53a5d3b22341cf02b3a9861894a": {
+        "entries": 9,
+        "truncated": false
+      },
+      "c24df9f30afa4cab379df35c24d1812108ab1dde": {
+        "entries": 6,
+        "truncated": false
+      },
+      "1504623b33263ba8480cd16d885524953550a696": {
+        "entries": 8,
+        "truncated": false
+      },
+      "a49dcb7c78f7082d9f179ef3f01d846baf9149e9": {
+        "entries": 5,
+        "truncated": false
+      },
+      "a2ba6b60ab3118aa887e727560557fe0dce64345": {
+        "entries": 7,
+        "truncated": false
+      },
+      "b0b1c69088769bb0d012f8f117960f1aa65c3fef": {
+        "entries": 5,
+        "truncated": false
+      },
+      "e198246e249afd25cf3c656a96bb662f67b2342c": {
+        "entries": 23,
+        "truncated": false
+      },
+      "0a6a92786dfc609e3c31c3b9c608bc7c3cf69f36": {
+        "entries": 9,
+        "truncated": false
+      },
+      "985a4e9774cea38bee745e330971f840094aa43a": {
+        "entries": 8,
+        "truncated": false
+      },
+      "5b62cba9d322a828b7b843bf8ce6313acf4ae7df": {
+        "entries": 23,
+        "truncated": false
+      },
+      "75b4881ac079dc47171e3e445b49de274a6e5335": {
+        "entries": 9,
+        "truncated": false
+      },
+      "366feffda6b5bbc35594d96eff3adca4f1d16eb3": {
+        "entries": 32,
+        "truncated": false
+      },
+      "36896b4f6524ce97ea616186da8839f6deb5c838": {
+        "entries": 23,
+        "truncated": false
+      },
+      "27c99014e78899c449e191fc42b48a1718597970": {
+        "entries": 9,
+        "truncated": false
+      },
+      "11d3b379353dcc8d66a8000ebff1be9ba912809f": {
+        "entries": 57,
+        "truncated": false
+      },
+      "88cd881446126385072dfd42daab0dc976b98d8a": {
+        "entries": 24,
+        "truncated": false
+      },
+      "1a779f5ab90b40d00ec8051211f27f4022de65fa": {
+        "entries": 9,
+        "truncated": false
+      },
+      "cf9c70e9d16bfbde5d99862ca631a06e4bc4917e": {
+        "entries": 331,
+        "truncated": false
+      },
+      "c7647ea5771e3c0e01b6abe234151b07561365b6": {
+        "entries": 24,
+        "truncated": false
+      },
+      "8bb5600905ba50fc67322b756ed4eb8206be3cbb": {
+        "entries": 9,
+        "truncated": false
+      },
+      "7a28f484da4f8437056e566c65ac19cbcdd0f7b6": {
+        "entries": 415,
+        "truncated": false
+      },
+      "230aefbf0b5b14906b033df72ee92bc80e39f42a": {
+        "entries": 23,
+        "truncated": false
+      },
+      "d5b55d897ec7b4aabc74ef870fe377e1ac62b32f": {
+        "entries": 10,
+        "truncated": false
+      },
+      "7a1426c1d1eded5809eb094f493eb670fc4eafbf": {
+        "entries": 1,
+        "truncated": false
+      },
+      "de1126bd2ef26f470485bac5c9e31e4bacebb6bd": {
+        "entries": 1,
+        "truncated": false
+      },
+      "d10ae3bb2e2739cf295b9dfd76798a903bbc759d": {
+        "entries": 221,
+        "truncated": false
+      },
+      "141a450d133668e3661a34b7ff8cab5fa930864b": {
+        "entries": 13,
+        "truncated": false
+      },
+      "c4ca25949b27e14d002e4381b5a4b167a9539036": {
+        "entries": 7,
+        "truncated": false
+      },
+      "a0cfa47d276bfef943150dadc8c7a8b22a730ba8": {
+        "entries": 11,
+        "truncated": false
+      },
+      "e30c361429af31fe750fd4a57fe80aefc8f55766": {
+        "entries": 7,
+        "truncated": false
+      },
+      "6b0204144c440ffbd70db12d57df321de2cfe50d": {
+        "entries": 20,
+        "truncated": false
+      },
+      "b9e7face47f9c880660fa178ce062a1a5aac5266": {
+        "entries": 11,
+        "truncated": false
+      },
+      "0786c23ba80e4a8210df9d40c7f38edd895528cc": {
+        "entries": 23,
+        "truncated": false
+      },
+      "a262a822f54b9bcd9c5054aa9b9e2841b65af819": {
+        "entries": 9,
+        "truncated": false
+      },
+      "31ddff70b4f0e6631f8499ae3bea5aa2264527b9": {
+        "entries": 13,
+        "truncated": false
+      },
+      "fe8e46671a221bd370deb4738697a96a3b3d736a": {
+        "entries": 16,
+        "truncated": false
+      },
+      "d63f6a27c8001c376f8209223eb21fbd3f173ecb": {
+        "entries": 11,
+        "truncated": false
+      },
+      "7f81c5511c117458550258139ba9c673dab6bf63": {
+        "entries": 2,
+        "truncated": false
+      },
+      "1f53539411c351705289d0aa8942bf435e8dd604": {
+        "entries": 23,
+        "truncated": false
+      },
+      "5f0ad19143988c8832dc604d0b5017bcdf35a6db": {
+        "entries": 9,
+        "truncated": false
+      },
+      "846e150c88bd642c8840b4a13428910adc63b7df": {
+        "entries": 12,
+        "truncated": false
+      },
+      "78ece976cc7ff2c52f18d68fdc90b58ca0c743e2": {
+        "entries": 1,
+        "truncated": false
+      },
+      "c2e34158171378b2af366e5361fa053cce5ffdba": {
+        "entries": 11,
+        "truncated": false
+      },
+      "31a7d649d0a68af2e6036703652259bcff788e4f": {
+        "entries": 23,
+        "truncated": false
+      },
+      "a94a7fa2b08fdfb9c29c46e445eaf4be95c18456": {
+        "entries": 9,
+        "truncated": false
+      },
+      "9447c0bc81b0d55a0cfea7ed5b1d10c2099031dc": {
+        "entries": 13,
+        "truncated": false
+      },
+      "a75e11451d4d8f6e85572f31d0daad81d155418d": {
+        "entries": 16,
+        "truncated": false
+      },
+      "ff2057fd09bdfd3bd0f4a2ca8c806eaf4a37d221": {
+        "entries": 12,
+        "truncated": false
+      },
+      "897d5e5f25c2f479aadfd602f9986415e0a96e10": {
+        "entries": 2,
+        "truncated": false
+      },
+      "a5d4b7d25aecc0cc4960017d5f988ef5c49a63ac": {
+        "entries": 2,
+        "truncated": false
+      },
+      "9ed1f34a479af1f801c16158ed49cf375fd0af6e": {
+        "entries": 2,
+        "truncated": false
+      },
+      "c8aeec3fba55e1c10249c28cc820650616d06559": {
+        "entries": 3,
+        "truncated": false
+      },
+      "3cbb747f9e4c19f08ca2e85ce349cfb94a52d07c": {
+        "entries": 6,
+        "truncated": false
+      },
+      "7a534f045d11a944f7d2a422d53a25052758328b": {
+        "entries": 23,
+        "truncated": false
+      },
+      "6b29234b4748ac3ca7d7a3b59d8bde750a3dd467": {
+        "entries": 16,
+        "truncated": false
+      }
+    },
+    "unique_confirmed": 53,
+    "duplicate_ref_path_rows_removed": 1,
+    "remaining_selected_paths": [],
+    "entries": [
+      {
+        "ref": "176f7f34de2336eb7984c4734e97b6eb156c19f4",
+        "path": "docs/vanilla_texture_1-1/CURRENT_STATUS.md",
+        "expected_blob": "db60dc1b25703fcdb775e4768298138a3310d1ae",
+        "sha": "db60dc1b25703fcdb775e4768298138a3310d1ae",
+        "mode": "100644",
+        "type": "blob",
+        "size": 4854,
+        "parent_tree": "115feb09844d42562853a742c3e5398298a0cc39"
+      },
+      {
+        "ref": "176f7f34de2336eb7984c4734e97b6eb156c19f4",
+        "path": "research/vanilla_models/phase_1-2-review/REPORT.md",
+        "expected_blob": "b8baa21ebeb0471fef0b78ce94aa1727baa89642",
+        "sha": "b8baa21ebeb0471fef0b78ce94aa1727baa89642",
+        "mode": "100644",
+        "type": "blob",
+        "size": 4486,
+        "parent_tree": "819e9187af313b86b58abc147ce97a7535295c4d"
+      },
+      {
+        "ref": "176f7f34de2336eb7984c4734e97b6eb156c19f4",
+        "path": "research/furniture_mods/phase_1-3/G/1-3_FINAL_REPORT.md",
+        "expected_blob": "c196349e7fe8a264b96a630cabce501ce7000bbe",
+        "sha": "c196349e7fe8a264b96a630cabce501ce7000bbe",
+        "mode": "100644",
+        "type": "blob",
+        "size": 3652,
+        "parent_tree": "c24df9f30afa4cab379df35c24d1812108ab1dde"
+      },
+      {
+        "ref": "176f7f34de2336eb7984c4734e97b6eb156c19f4",
+        "path": "research/furniture_mods/phase_1-4/F/REPORT.md",
+        "expected_blob": "beb4a7f0954393666b7e32f9f353834cd0df6289",
+        "sha": "beb4a7f0954393666b7e32f9f353834cd0df6289",
+        "mode": "100644",
+        "type": "blob",
+        "size": 3372,
+        "parent_tree": "a49dcb7c78f7082d9f179ef3f01d846baf9149e9"
+      },
+      {
+        "ref": "176f7f34de2336eb7984c4734e97b6eb156c19f4",
+        "path": "research/furniture_mods/phase_1-5/F/REPORT.md",
+        "expected_blob": "bfd62c668e1d4eac973071e1cec1185cac9ad958",
+        "sha": "bfd62c668e1d4eac973071e1cec1185cac9ad958",
+        "mode": "100644",
+        "type": "blob",
+        "size": 3878,
+        "parent_tree": "b0b1c69088769bb0d012f8f117960f1aa65c3fef"
+      },
+      {
+        "ref": "a3bb8b5a656972aa315c1a7c3bcf25753313ac6c",
+        "path": "project/integration/INT1_REPORT.md",
+        "expected_blob": "dfe2776fdf23bae4ac7ac25f26ab816967d2b4f0",
+        "sha": "dfe2776fdf23bae4ac7ac25f26ab816967d2b4f0",
+        "mode": "100644",
+        "type": "blob",
+        "size": 5363,
+        "parent_tree": "985a4e9774cea38bee745e330971f840094aa43a"
+      },
+      {
+        "ref": "98c29aa824d5192c786adc8255f9287958163db3",
+        "path": "project/integration/INT2_1_4_FULL_LINKS_REPORT.md",
+        "expected_blob": "f2f870144bb99625ff40cdc62b9641e8c3b13764",
+        "sha": "f2f870144bb99625ff40cdc62b9641e8c3b13764",
+        "mode": "100644",
+        "type": "blob",
+        "size": 6914,
+        "parent_tree": "366feffda6b5bbc35594d96eff3adca4f1d16eb3"
+      },
+      {
+        "ref": "7c386b9686b0c8f37628c73759b5779c89b4229e",
+        "path": "project/integration/INT4_CHAIR_PROVENANCE_AUDIT_RESULT.json",
+        "expected_blob": "c64d51597ded7a7ec9fea4ff6290346b79c413f0",
+        "sha": "c64d51597ded7a7ec9fea4ff6290346b79c413f0",
+        "mode": "100644",
+        "type": "blob",
+        "size": 1799,
+        "parent_tree": "11d3b379353dcc8d66a8000ebff1be9ba912809f"
+      },
+      {
+        "ref": "83e310f58f55eb8bae91c1820a83635c800a8177",
+        "path": "project/integration/INT4_H03_H05_MODELING_SCOPED_EXIT_REPORT_V1.md",
+        "expected_blob": "46c12d6068f1e4e7b31e58957c39fca0ea84333b",
+        "sha": "46c12d6068f1e4e7b31e58957c39fca0ea84333b",
+        "mode": "100644",
+        "type": "blob",
+        "size": 4872,
+        "parent_tree": "cf9c70e9d16bfbde5d99862ca631a06e4bc4917e"
+      },
+      {
+        "ref": "492a146bd2b70b9e6c0c7346088570f4a0378c29",
+        "path": "project/integration/INT5_B31_B32_B33_THREE_PARALLEL_ORIGINAL_RESEARCH_REPORT_V1.md",
+        "expected_blob": "ca2e0d75d1a3f3f9f54b289eee648bc4bd4e2ff9",
+        "sha": "ca2e0d75d1a3f3f9f54b289eee648bc4bd4e2ff9",
+        "mode": "100644",
+        "type": "blob",
+        "size": 8331,
+        "parent_tree": "7a28f484da4f8437056e566c65ac19cbcdd0f7b6"
+      },
+      {
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "path": "project/STATUS.md",
+        "expected_blob": "45c4e0b7e60ec34845bb2a740029ce55866c9a21",
+        "sha": "45c4e0b7e60ec34845bb2a740029ce55866c9a21",
+        "mode": "100644",
+        "type": "blob",
+        "size": 5296,
+        "parent_tree": "d5b55d897ec7b4aabc74ef870fe377e1ac62b32f"
+      },
+      {
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "path": "project/research_scope/vanilla/VAN001/LEGACY_REUSE_REVIEW.md",
+        "expected_blob": "dbfd1547786ae40e21d9280a17e8f07a96e2d5d1",
+        "sha": "dbfd1547786ae40e21d9280a17e8f07a96e2d5d1",
+        "mode": "100644",
+        "type": "blob",
+        "size": 8605,
+        "parent_tree": "d10ae3bb2e2739cf295b9dfd76798a903bbc759d"
+      },
+      {
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "path": "project/audits/tv001/TV001_T4_T8_CLOSURE_2026-11-28.md",
+        "expected_blob": "4e503a8cad455f2775d7f2da140b4ca8812a1a68",
+        "sha": "4e503a8cad455f2775d7f2da140b4ca8812a1a68",
+        "mode": "100644",
+        "type": "blob",
+        "size": 8385,
+        "parent_tree": "c4ca25949b27e14d002e4381b5a4b167a9539036"
+      },
+      {
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "path": "project/research_scope/vanilla/VAN001/PREFLIGHT_11A_FINAL_REVIEW_V1_2.json",
+        "expected_blob": "9d44bf385a8cd3b896e66f4feb1186ba97e2ea68",
+        "sha": "9d44bf385a8cd3b896e66f4feb1186ba97e2ea68",
+        "mode": "100644",
+        "type": "blob",
+        "size": 10321,
+        "parent_tree": "d10ae3bb2e2739cf295b9dfd76798a903bbc759d"
+      },
+      {
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "path": "research/furniture_mods/phase_1-5/B/CASES.csv",
+        "expected_blob": "aebf449326b1e015c91b40417dde6e3e2dddd4f3",
+        "sha": "aebf449326b1e015c91b40417dde6e3e2dddd4f3",
+        "mode": "100644",
+        "type": "blob",
+        "size": 9010,
+        "parent_tree": "a0cfa47d276bfef943150dadc8c7a8b22a730ba8"
+      },
+      {
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "path": "research/furniture_mods/phase_1-5/B/APPLICATIONS.csv",
+        "expected_blob": "56e6f4c21c50714b97079ec61f7219bea845f179",
+        "sha": "56e6f4c21c50714b97079ec61f7219bea845f179",
+        "mode": "100644",
+        "type": "blob",
+        "size": 42187,
+        "parent_tree": "a0cfa47d276bfef943150dadc8c7a8b22a730ba8"
+      },
+      {
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "path": "research/furniture_mods/phase_1-5/B/ELEMENTS.csv",
+        "expected_blob": "d33bae64c9ea3d3e4a491b4e8f531af3a0d037d3",
+        "sha": "d33bae64c9ea3d3e4a491b4e8f531af3a0d037d3",
+        "mode": "100644",
+        "type": "blob",
+        "size": 15082,
+        "parent_tree": "a0cfa47d276bfef943150dadc8c7a8b22a730ba8"
+      },
+      {
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "path": "research/furniture_mods/phase_1-5/B/REPORT.md",
+        "expected_blob": "624bab732591721da098fef28966a148be34469c",
+        "sha": "624bab732591721da098fef28966a148be34469c",
+        "mode": "100644",
+        "type": "blob",
+        "size": 3172,
+        "parent_tree": "a0cfa47d276bfef943150dadc8c7a8b22a730ba8"
+      },
+      {
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "path": "research/furniture_mods/phase_1-5/C/CROSS_CATEGORY_FINDINGS.csv",
+        "expected_blob": "6c4964c64dc738fe89f859982c17308f2359e2b0",
+        "sha": "6c4964c64dc738fe89f859982c17308f2359e2b0",
+        "mode": "100644",
+        "type": "blob",
+        "size": 15584,
+        "parent_tree": "e30c361429af31fe750fd4a57fe80aefc8f55766"
+      },
+      {
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "path": "research/furniture_mods/phase_1-5/C/REPORT.md",
+        "expected_blob": "70d8dc45834c8120079149b4e6ed90eb37913357",
+        "sha": "70d8dc45834c8120079149b4e6ed90eb37913357",
+        "mode": "100644",
+        "type": "blob",
+        "size": 4592,
+        "parent_tree": "e30c361429af31fe750fd4a57fe80aefc8f55766"
+      },
+      {
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "path": "research/furniture_mods/phase_1-5/runtime_followup/REPORT.md",
+        "expected_blob": "e52be567bd08324e4d9e0dcf893e3e59a5b970af",
+        "sha": "e52be567bd08324e4d9e0dcf893e3e59a5b970af",
+        "mode": "100644",
+        "type": "blob",
+        "size": 8778,
+        "parent_tree": "6b0204144c440ffbd70db12d57df321de2cfe50d"
+      },
+      {
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "path": "research/furniture_mods/phase_1-4/entry04/1-5_TEXTURE_UV_HANDOFF.csv",
+        "expected_blob": "b80e2fc0bbae365a3cfe90e9acbdf23333b88501",
+        "sha": "b80e2fc0bbae365a3cfe90e9acbdf23333b88501",
+        "mode": "100644",
+        "type": "blob",
+        "size": 12327,
+        "parent_tree": "b9e7face47f9c880660fa178ce062a1a5aac5266"
+      },
+      {
+        "ref": "677a327895ae2cc325b95e212a374dc24a89c561",
+        "path": "project/encyclopedia/v2/results/B02/experience_requirements.json",
+        "expected_blob": "02440c961a1dc982db553291df40a27e8d2aa228",
+        "sha": "02440c961a1dc982db553291df40a27e8d2aa228",
+        "mode": "100644",
+        "type": "blob",
+        "size": 17632,
+        "parent_tree": "7f81c5511c117458550258139ba9c673dab6bf63"
+      },
+      {
+        "ref": "a5b1827b5e6779c066f714c595877a8d390fc17d",
+        "path": "project/encyclopedia/results/ENC-00/repo_refs.json",
+        "expected_blob": "6234b7b8f31f911359d4bd9ae8b0c370fa140a3f",
+        "sha": "6234b7b8f31f911359d4bd9ae8b0c370fa140a3f",
+        "mode": "100644",
+        "type": "blob",
+        "size": 39946,
+        "parent_tree": "c2e34158171378b2af366e5361fa053cce5ffdba"
+      },
+      {
+        "ref": "a5b1827b5e6779c066f714c595877a8d390fc17d",
+        "path": "project/encyclopedia/results/ENC-00/pr_runs.json",
+        "expected_blob": "c3f679b247fbad75cf4bef513414a3908dbaaa5e",
+        "sha": "c3f679b247fbad75cf4bef513414a3908dbaaa5e",
+        "mode": "100644",
+        "type": "blob",
+        "size": 68221,
+        "parent_tree": "c2e34158171378b2af366e5361fa053cce5ffdba"
+      },
+      {
+        "ref": "a5b1827b5e6779c066f714c595877a8d390fc17d",
+        "path": "project/encyclopedia/results/ENC-00/legacy_limits.json",
+        "expected_blob": "2d3cc2c8a0ba0467f567c8ed0b713f6b76c5ff27",
+        "sha": "2d3cc2c8a0ba0467f567c8ed0b713f6b76c5ff27",
+        "mode": "100644",
+        "type": "blob",
+        "size": 4170,
+        "parent_tree": "c2e34158171378b2af366e5361fa053cce5ffdba"
+      },
+      {
+        "ref": "0961f9de051933ff6bd244c206d78688931d4d77",
+        "path": "project/encyclopedia/v2/results/C01/field_catalog_1.json",
+        "expected_blob": "31b53ebf78cb2878a3e91323e5cc138eeae6c3e1",
+        "sha": "31b53ebf78cb2878a3e91323e5cc138eeae6c3e1",
+        "mode": "100644",
+        "type": "blob",
+        "size": 71848,
+        "parent_tree": "897d5e5f25c2f479aadfd602f9986415e0a96e10"
+      },
+      {
+        "ref": "0961f9de051933ff6bd244c206d78688931d4d77",
+        "path": "project/encyclopedia/v2/results/C02/field_catalog_2.json",
+        "expected_blob": "31c5c7fb495d7e4829ffa8274445ca875be873c7",
+        "sha": "31c5c7fb495d7e4829ffa8274445ca875be873c7",
+        "mode": "100644",
+        "type": "blob",
+        "size": 224638,
+        "parent_tree": "a5d4b7d25aecc0cc4960017d5f988ef5c49a63ac"
+      },
+      {
+        "ref": "0961f9de051933ff6bd244c206d78688931d4d77",
+        "path": "project/encyclopedia/v2/results/C03/toc_links.json",
+        "expected_blob": "db2ba13ea0780809d50ecd55288aad04ab7420e1",
+        "sha": "db2ba13ea0780809d50ecd55288aad04ab7420e1",
+        "mode": "100644",
+        "type": "blob",
+        "size": 167212,
+        "parent_tree": "9ed1f34a479af1f801c16158ed49cf375fd0af6e"
+      },
+      {
+        "ref": "0961f9de051933ff6bd244c206d78688931d4d77",
+        "path": "project/encyclopedia/v2/results/C04/templates.json",
+        "expected_blob": "68bd8657f9ffd4f7db830963dcfbf1becb01ba49",
+        "sha": "68bd8657f9ffd4f7db830963dcfbf1becb01ba49",
+        "mode": "100644",
+        "type": "blob",
+        "size": 303804,
+        "parent_tree": "c8aeec3fba55e1c10249c28cc820650616d06559"
+      },
+      {
+        "ref": "0961f9de051933ff6bd244c206d78688931d4d77",
+        "path": "project/encyclopedia/v2/results/C04/page_templates.md",
+        "expected_blob": "4875af72cb585c39b8bbf1ae98119a87bcabd4b0",
+        "sha": "4875af72cb585c39b8bbf1ae98119a87bcabd4b0",
+        "mode": "100644",
+        "type": "blob",
+        "size": 32077,
+        "parent_tree": "c8aeec3fba55e1c10249c28cc820650616d06559"
+      },
+      {
+        "ref": "0961f9de051933ff6bd244c206d78688931d4d77",
+        "path": "project/encyclopedia/v2/results/C05/design_overlay.json",
+        "expected_blob": "67a32a4bda63c7715f8e4e9ddbe04b66063ea157",
+        "sha": "67a32a4bda63c7715f8e4e9ddbe04b66063ea157",
+        "mode": "100644",
+        "type": "blob",
+        "size": 2246,
+        "parent_tree": "3cbb747f9e4c19f08ca2e85ce349cfb94a52d07c"
+      },
+      {
+        "ref": "a5b1827b5e6779c066f714c595877a8d390fc17d",
+        "path": "project/encyclopedia/results/ENC-00/resume_manifest.json",
+        "expected_blob": "3f64d89aebb29092e4d64fee7cf65fb90f6609ce",
+        "sha": "3f64d89aebb29092e4d64fee7cf65fb90f6609ce",
+        "mode": "100644",
+        "type": "blob",
+        "size": 17680,
+        "parent_tree": "c2e34158171378b2af366e5361fa053cce5ffdba"
+      },
+      {
+        "ref": "c49dae95d5d0b97503e78322555da52bf6bf649a",
+        "path": "AGENTS.md",
+        "expected_blob": null,
+        "sha": "61dcd024d7ad4af4146df62a6db308a24c4aa644",
+        "mode": "100644",
+        "type": "blob",
+        "size": 1242,
+        "parent_tree": "7a534f045d11a944f7d2a422d53a25052758328b"
+      },
+      {
+        "ref": "a5b1827b5e6779c066f714c595877a8d390fc17d",
+        "path": "project/encyclopedia/results/ENC-00/runs/run_pages_001_008.json",
+        "expected_blob": "82bfbf5dc6b1cd0f315a6261378cf8ac293a1e25",
+        "sha": "82bfbf5dc6b1cd0f315a6261378cf8ac293a1e25",
+        "mode": "100644",
+        "type": "blob",
+        "size": 169748,
+        "parent_tree": "6b29234b4748ac3ca7d7a3b59d8bde750a3dd467"
+      },
+      {
+        "ref": "a5b1827b5e6779c066f714c595877a8d390fc17d",
+        "path": "project/encyclopedia/results/ENC-00/runs/run_pages_009_016.json",
+        "expected_blob": "d0461f4f49518f73adeaf05739beaf7d91ef9738",
+        "sha": "d0461f4f49518f73adeaf05739beaf7d91ef9738",
+        "mode": "100644",
+        "type": "blob",
+        "size": 170404,
+        "parent_tree": "6b29234b4748ac3ca7d7a3b59d8bde750a3dd467"
+      },
+      {
+        "ref": "a5b1827b5e6779c066f714c595877a8d390fc17d",
+        "path": "project/encyclopedia/results/ENC-00/runs/run_pages_017_024.json",
+        "expected_blob": "fe535cbf51c16bd0bf133c1e48f2ed6576efbed1",
+        "sha": "fe535cbf51c16bd0bf133c1e48f2ed6576efbed1",
+        "mode": "100644",
+        "type": "blob",
+        "size": 171045,
+        "parent_tree": "6b29234b4748ac3ca7d7a3b59d8bde750a3dd467"
+      },
+      {
+        "ref": "a5b1827b5e6779c066f714c595877a8d390fc17d",
+        "path": "project/encyclopedia/results/ENC-00/runs/run_pages_025_032.json",
+        "expected_blob": "60eaeb1cab9c3d9670551cf7c4c192b4a629c12c",
+        "sha": "60eaeb1cab9c3d9670551cf7c4c192b4a629c12c",
+        "mode": "100644",
+        "type": "blob",
+        "size": 171100,
+        "parent_tree": "6b29234b4748ac3ca7d7a3b59d8bde750a3dd467"
+      },
+      {
+        "ref": "a5b1827b5e6779c066f714c595877a8d390fc17d",
+        "path": "project/encyclopedia/results/ENC-00/runs/run_pages_033_040.json",
+        "expected_blob": "30c749370ff8124d21875d502c8541d3dd30608e",
+        "sha": "30c749370ff8124d21875d502c8541d3dd30608e",
+        "mode": "100644",
+        "type": "blob",
+        "size": 170647,
+        "parent_tree": "6b29234b4748ac3ca7d7a3b59d8bde750a3dd467"
+      },
+      {
+        "ref": "a5b1827b5e6779c066f714c595877a8d390fc17d",
+        "path": "project/encyclopedia/results/ENC-00/runs/run_pages_041_048.json",
+        "expected_blob": "95df91e835e1caa0a371d7b47128c98742d97979",
+        "sha": "95df91e835e1caa0a371d7b47128c98742d97979",
+        "mode": "100644",
+        "type": "blob",
+        "size": 170326,
+        "parent_tree": "6b29234b4748ac3ca7d7a3b59d8bde750a3dd467"
+      },
+      {
+        "ref": "a5b1827b5e6779c066f714c595877a8d390fc17d",
+        "path": "project/encyclopedia/results/ENC-00/runs/run_pages_049_056.json",
+        "expected_blob": "2fcc2a529bdb640532baed7dcf0272d8b1b1fbe1",
+        "sha": "2fcc2a529bdb640532baed7dcf0272d8b1b1fbe1",
+        "mode": "100644",
+        "type": "blob",
+        "size": 170783,
+        "parent_tree": "6b29234b4748ac3ca7d7a3b59d8bde750a3dd467"
+      },
+      {
+        "ref": "a5b1827b5e6779c066f714c595877a8d390fc17d",
+        "path": "project/encyclopedia/results/ENC-00/runs/run_pages_057_064.json",
+        "expected_blob": "de7643e07103b26091c8f57742b5f0177c173f45",
+        "sha": "de7643e07103b26091c8f57742b5f0177c173f45",
+        "mode": "100644",
+        "type": "blob",
+        "size": 168430,
+        "parent_tree": "6b29234b4748ac3ca7d7a3b59d8bde750a3dd467"
+      },
+      {
+        "ref": "a5b1827b5e6779c066f714c595877a8d390fc17d",
+        "path": "project/encyclopedia/results/ENC-00/runs/run_pages_065_072.json",
+        "expected_blob": "1b967f9f2814be412ee094cd1c24644a643bf264",
+        "sha": "1b967f9f2814be412ee094cd1c24644a643bf264",
+        "mode": "100644",
+        "type": "blob",
+        "size": 181830,
+        "parent_tree": "6b29234b4748ac3ca7d7a3b59d8bde750a3dd467"
+      },
+      {
+        "ref": "a5b1827b5e6779c066f714c595877a8d390fc17d",
+        "path": "project/encyclopedia/results/ENC-00/runs/run_pages_073_080.json",
+        "expected_blob": "bf0dd76ddcde526a6c170ea5ff81f2984cd59318",
+        "sha": "bf0dd76ddcde526a6c170ea5ff81f2984cd59318",
+        "mode": "100644",
+        "type": "blob",
+        "size": 194050,
+        "parent_tree": "6b29234b4748ac3ca7d7a3b59d8bde750a3dd467"
+      },
+      {
+        "ref": "a5b1827b5e6779c066f714c595877a8d390fc17d",
+        "path": "project/encyclopedia/results/ENC-00/runs/run_pages_081_088.json",
+        "expected_blob": "abb7ce8c8f0f174e5610ccb92112241e702b2155",
+        "sha": "abb7ce8c8f0f174e5610ccb92112241e702b2155",
+        "mode": "100644",
+        "type": "blob",
+        "size": 187315,
+        "parent_tree": "6b29234b4748ac3ca7d7a3b59d8bde750a3dd467"
+      },
+      {
+        "ref": "a5b1827b5e6779c066f714c595877a8d390fc17d",
+        "path": "project/encyclopedia/results/ENC-00/runs/run_pages_089_096.json",
+        "expected_blob": "f09ae46d174af103b9968ee7d1a4e8bbedbdcd3e",
+        "sha": "f09ae46d174af103b9968ee7d1a4e8bbedbdcd3e",
+        "mode": "100644",
+        "type": "blob",
+        "size": 190008,
+        "parent_tree": "6b29234b4748ac3ca7d7a3b59d8bde750a3dd467"
+      },
+      {
+        "ref": "a5b1827b5e6779c066f714c595877a8d390fc17d",
+        "path": "project/encyclopedia/results/ENC-00/runs/run_pages_097_104.json",
+        "expected_blob": "e271fbec8947307eefe03d941b1c7ea7a683f691",
+        "sha": "e271fbec8947307eefe03d941b1c7ea7a683f691",
+        "mode": "100644",
+        "type": "blob",
+        "size": 190672,
+        "parent_tree": "6b29234b4748ac3ca7d7a3b59d8bde750a3dd467"
+      },
+      {
+        "ref": "a5b1827b5e6779c066f714c595877a8d390fc17d",
+        "path": "project/encyclopedia/results/ENC-00/runs/run_pages_105_112.json",
+        "expected_blob": "cecb4e2e6e158f2e3f14fc86c4f197837c4c51f3",
+        "sha": "cecb4e2e6e158f2e3f14fc86c4f197837c4c51f3",
+        "mode": "100644",
+        "type": "blob",
+        "size": 187999,
+        "parent_tree": "6b29234b4748ac3ca7d7a3b59d8bde750a3dd467"
+      },
+      {
+        "ref": "a5b1827b5e6779c066f714c595877a8d390fc17d",
+        "path": "project/encyclopedia/results/ENC-00/runs/run_pages_113_120.json",
+        "expected_blob": "21c8ebfa2456ea39982c4034581c7e553908138c",
+        "sha": "21c8ebfa2456ea39982c4034581c7e553908138c",
+        "mode": "100644",
+        "type": "blob",
+        "size": 181733,
+        "parent_tree": "6b29234b4748ac3ca7d7a3b59d8bde750a3dd467"
+      },
+      {
+        "ref": "a5b1827b5e6779c066f714c595877a8d390fc17d",
+        "path": "project/encyclopedia/results/ENC-00/runs/run_pages_121_123.json",
+        "expected_blob": "7d5296d58eb188dfbe500073e305b6781ff50da9",
+        "sha": "7d5296d58eb188dfbe500073e305b6781ff50da9",
+        "mode": "100644",
+        "type": "blob",
+        "size": 39672,
+        "parent_tree": "6b29234b4748ac3ca7d7a3b59d8bde750a3dd467"
+      },
+      {
+        "ref": "a5b1827b5e6779c066f714c595877a8d390fc17d",
+        "path": "project/encyclopedia/results/ENC-00/legacy_status.json",
+        "expected_blob": "4a2cfb9a18aa3af6c56d64f9fe5487b4bfef042e",
+        "sha": "4a2cfb9a18aa3af6c56d64f9fe5487b4bfef042e",
+        "mode": "100644",
+        "type": "blob",
+        "size": 8425,
+        "parent_tree": "c2e34158171378b2af366e5361fa053cce5ffdba"
+      },
+      {
+        "ref": "a5b1827b5e6779c066f714c595877a8d390fc17d",
+        "path": "project/encyclopedia/results/ENC-00/legacy_contracts.json",
+        "expected_blob": "00e1aea295a9baf1e0fa3de252f6c8c6a6b87669",
+        "sha": "00e1aea295a9baf1e0fa3de252f6c8c6a6b87669",
+        "mode": "100644",
+        "type": "blob",
+        "size": 3796,
+        "parent_tree": "c2e34158171378b2af366e5361fa053cce5ffdba"
+      },
+      {
+        "ref": "a5b1827b5e6779c066f714c595877a8d390fc17d",
+        "path": "project/encyclopedia/SOURCE_LOCK.json",
+        "expected_blob": "ab723d1bfdec621b3dabbde251998dd2550ee181",
+        "sha": "ab723d1bfdec621b3dabbde251998dd2550ee181",
+        "mode": "100644",
+        "type": "blob",
+        "size": 21115,
+        "parent_tree": "846e150c88bd642c8840b4a13428910adc63b7df"
+      }
+    ],
+    "lfs": {
+      "root_attribute_checks": [
+        {
+          "ref": "c49dae95d5d0b97503e78322555da52bf6bf649a",
+          "status": "ABSENT_AT_PIN"
+        },
+        {
+          "ref": "a5b1827b5e6779c066f714c595877a8d390fc17d",
+          "status": "ABSENT_AT_PIN"
+        },
+        {
+          "ref": "176f7f34de2336eb7984c4734e97b6eb156c19f4",
+          "status": "ABSENT_AT_PIN"
+        },
+        {
+          "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+          "status": "ABSENT_AT_PIN"
+        }
+      ],
+      "scope": "Root .gitattributes absent at the four checked pins. Nested rules, pointer contents and LFS object storage not checked by Git tree listing; size refers to Git blob only. Any future payload must be classified before use."
+    }
+  },
+  "actions": {
+    "snapshots": [
+      {
+        "id": 47643341039,
+        "head_sha": "c49dae95d5d0b97503e78322555da52bf6bf649a",
+        "event": "pull_request",
+        "workflow": ".github/workflows/harness-foundation-ci.yml",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "requests": {
+          "per_page": 100,
+          "page": 1,
+          "jobs_filter": "all",
+          "jobs_total": 1,
+          "artifacts_total": 1,
+          "pages_complete_for_observed_totals": true
+        },
+        "jobs": [
+          {
+            "id": 146062497894,
+            "name": "foundation",
+            "run_attempt": 1,
+            "conclusion": "success"
+          }
+        ],
+        "artifacts": [
+          {
+            "id": 15984419666,
+            "size_in_bytes": 2165099,
+            "digest": "sha256:543ee6d884dd9eb61895b4f904eb40f0ba244a95107a2c746230112cf70e0ad2",
+            "expired": false,
+            "expires_at": "2027-01-05T11:21:25Z",
+            "payload": "NOT_READ"
+          }
+        ]
+      },
+      {
+        "id": 46215117212,
+        "head_sha": "1bb8dacd4b6fb74bb4455af0658f06c93aae8efb",
+        "event": "pull_request",
+        "workflow": ".github/workflows/van001-scope-census.yml",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "requests": {
+          "per_page": 100,
+          "page": 1,
+          "jobs_filter": "all",
+          "jobs_total": 1,
+          "artifacts_total": 1,
+          "pages_complete_for_observed_totals": true
+        },
+        "jobs": [
+          {
+            "id": 141197346888,
+            "name": "scope",
+            "run_attempt": 1,
+            "conclusion": "success"
+          }
+        ],
+        "artifacts": [
+          {
+            "id": 15290564154,
+            "size_in_bytes": 1731472,
+            "digest": "sha256:6dfdeffb90490f1a017d661574303c716f3a067730bb91d937d669e75a7725a1",
+            "expired": false,
+            "expires_at": "2026-12-29T02:17:57Z",
+            "payload": "NOT_READ"
+          }
+        ]
+      }
+    ],
+    "denominator": "2 targeted runs; separate from the fixed W01 12,187-run denominator",
+    "direct_artifact_endpoint": "Connector rejected this endpoint shape, so used run-scoped /artifacts and verified ID/digest and observed expiry. No artifact payload request."
+  },
+  "dispositions": [
+    {
+      "id": "D01-PUBLIC-REPORT-METADATA",
+      "status": "PASS",
+      "ids_source": "tree.entries",
+      "use": "Metadata; parse authorized report bytes only for a selected D02 batch."
+    },
+    {
+      "id": "D01-RESTRICTED-PAYLOAD",
+      "status": "HOLD",
+      "source": "A03/A04 and W01",
+      "reason": "Item-level rights, usable bytes and restoration unverified; VAN private archive metadata reused, documented download 404. Private locator/bytes omitted.",
+      "resume": "Only if a later approved topic needs the item, confirm item rights, exact bytes/digest and restoration on the authorized route."
+    },
+    {
+      "id": "D01-TV-ARTIFACTS",
+      "status": "HOLD",
+      "rows": [
+        {
+          "run": 45986960067,
+          "expected_artifact": 15192365353,
+          "returned_count": 0,
+          "disposition": "HOLD_NOT_LISTED_CAUSE_UNKNOWN"
+        },
+        {
+          "run": 46032645107,
+          "expected_artifact": 15214863071,
+          "returned_count": 0,
+          "disposition": "HOLD_NOT_LISTED_CAUSE_UNKNOWN"
+        }
+      ],
+      "reason": "Inherited empty listing, cause unknown; no new dependency warrants a refresh.",
+      "resume": "Recheck on concrete downstream need or new access evidence."
+    },
+    {
+      "id": "D01-GLOBAL-TAIL",
+      "status": "NOT_ENUMERATED",
+      "reason": "Additional refs/path trees and job/artifact rows outside current direct need are tracked as residual. D01 records the targeted extension only.",
+      "resume": "Use the W01 index and request exact missing pins for each later in-scope batch."
+    }
+  ],
+  "cursor": {
+    "completed": [
+      "D01-PINNED-DELTA-01/tree",
+      "D01-PINNED-DELTA-01/actions"
+    ],
+    "confirmed_path_metadata": 53,
+    "confirmed_run_records": 2,
+    "isolated_paths": [],
+    "held": [
+      "D01-RESTRICTED-PAYLOAD",
+      "D01-TV-ARTIFACTS"
+    ],
+    "remaining": [
+      "D01-GLOBAL-TAIL"
+    ],
+    "next": "V2-03_CONTRACT_THEN_D02",
+    "output_hash_record": "checkpoint.json"
+  }
+}

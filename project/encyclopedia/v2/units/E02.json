@@ -1,0 +1,19 @@
+{
+  "id": "E02",
+  "name": "DB 구현·무결성·복원 시험",
+  "v1_ids": [
+    "ENC-07-L",
+    "ENC-07-M",
+    "ENC-07-N"
+  ],
+  "requires_pass": [
+    "E01"
+  ],
+  "requires_disposition": [],
+  "inputs": "E01 확정 schema·실제 실행 도구",
+  "output": "results/E02/",
+  "deliverable": "실제 writer/query/migration 코드, SQLite 및 재현 테스트",
+  "acceptance": "등록/조회/개정/FK/중복/rollback/backup restore, 독립 명세 대조; 실제 실행 evidence",
+  "local_hold": "테스트 못 하면 PASS 금지",
+  "mode": "execution"
+}

@@ -1,0 +1,55 @@
+name: Encyclopedia V2 E03 canonical pilot
+on:
+  push:
+    branches: [work/enc-encyclopedia-20261206]
+    paths:
+      - 'project/encyclopedia/v2/db/migrate_pilot.py'
+      - 'project/encyclopedia/v2/db/pilot_read.py'
+      - '.github/workflows/encyclopedia-v2-e03.yml'
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Regression E02
+        run: python -m unittest discover -s project/encyclopedia/v2/db -p 'test_*.py' -v
+      - name: Resolve exact historical refs if needed
+        run: |
+          python - <<'PY'
+          import json,subprocess
+          p=json.load(open('project/encyclopedia/v2/results/E03/pilot_plan.json'))
+          for ref in sorted({x['ref'] for k in ('input_pins','source_pins','external_pins') for x in p[k]}):
+              if subprocess.run(['git','cat-file','-e',ref+'^{commit}']).returncode:
+                  subprocess.check_call(['git','fetch','--no-tags','origin',ref])
+          PY
+      - name: Execute canonical migration and DB-only readback
+        run: python project/encyclopedia/v2/db/migrate_pilot.py --execute
+      - uses: actions/upload-artifact@v4
+        with:
+          name: e03-pilot-output
+          path: |
+            project/encyclopedia/v2/data/encyclopedia.sqlite
+            project/encyclopedia/v2/data/views/
+            project/encyclopedia/v2/results/E03/query_receipt.json
+          retention-days: 14
+      - name: Emit exact generated files for Git blob transfer
+        run: |
+          python - <<'PY'
+          import base64,hashlib,pathlib
+          root=pathlib.Path('project/encyclopedia/v2')
+          for p in [root/'data/encyclopedia.sqlite',root/'results/E03/query_receipt.json',*sorted((root/'data/views').glob('*'))]:
+              b=p.read_bytes()
+              print('E03_FILE_BEGIN '+str(p)+' '+hashlib.sha256(b).hexdigest()+' '+str(len(b)),flush=True)
+              x=base64.b64encode(b).decode()
+              for i in range(0,len(x),4096):print('E03_B64 '+x[i:i+4096])
+              print('E03_FILE_END',flush=True)
+          PY

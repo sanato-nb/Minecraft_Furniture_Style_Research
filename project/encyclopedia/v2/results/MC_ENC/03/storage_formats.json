@@ -1,0 +1,451 @@
+{
+  "unit": "MC-ENC-03",
+  "status": "DESIGN_COMPLETE_WORKING_BASELINE",
+  "input_head": "bfef3077c5d32b3885087f43272e6a691110d5fa",
+  "date_kst": "2026-12-07",
+  "scope": "논리 저장 양식 및 열람 구조; 실제 DB/원본/기존 판정 수정 없음",
+  "existing_template_count": 36,
+  "existing_template_catalog": "project/encyclopedia/v2/results/C04/templates.json",
+  "chapters": [
+    {
+      "chapter": "01",
+      "title": "기본 환경",
+      "kind": "환경 설명",
+      "existing_templates": [
+        "release",
+        "environment",
+        "coordinate",
+        "asset",
+        "reference",
+        "model"
+      ],
+      "content": "게임/모드/로더·릴리스, 좌표 기준, 단위, 원본·부모·참조, 형식 및 지원 범위",
+      "boundary": "원본 릴리스와 실행 릴리스 구분"
+    },
+    {
+      "chapter": "02",
+      "title": "바닐라 도감",
+      "kind": "바닐라 개별 도감",
+      "existing_templates": [
+        "furniture",
+        "model",
+        "asset",
+        "reference",
+        "state",
+        "state-application",
+        "element",
+        "bounds-count",
+        "face",
+        "texture",
+        "placement",
+        "function",
+        "render"
+      ],
+      "content": "등록 ID·모델/부모·상태, 실제 구조·면·재질·시각자료, 기능/한계",
+      "boundary": "모델 자산과 등록 블록 및 상태 별도 식별; 미선택 템플릿도 보존"
+    },
+    {
+      "chapter": "03",
+      "title": "가구 모드 도감",
+      "kind": "모드 개별 도감",
+      "existing_templates": [
+        "release",
+        "furniture",
+        "assembly-member",
+        "model",
+        "asset",
+        "reference",
+        "state",
+        "state-application",
+        "element",
+        "bounds-count",
+        "part",
+        "connection",
+        "face",
+        "texture",
+        "placement",
+        "function",
+        "render",
+        "method-application"
+      ],
+      "content": "모드·릴리스·등록 ID·변형, 부품별 기하·재질, UV·상태·기능·기법, 이미지",
+      "boundary": "모드 소스와 실행 배포 버전 구분; 역할 추론 별도"
+    },
+    {
+      "chapter": "04",
+      "title": "재질·텍스처 백과",
+      "kind": "재질/텍스처 주제 및 개별 PNG",
+      "existing_templates": [
+        "material-concept",
+        "material-assignment",
+        "texture",
+        "texture-frame",
+        "atlas-region",
+        "asset",
+        "knowledge"
+      ],
+      "content": "재질 분류, PNG 크기·색상/명암/알파·패턴·방향·규모, 프레임/측정 조건, 비교·활용",
+      "boundary": "원본 픽셀 측정과 권장 제작값 분리; 파일 경로와 시각 근거 권리 분리"
+    },
+    {
+      "chapter": "05",
+      "title": "형상·부품 구조 백과",
+      "kind": "형상/부품 주제",
+      "existing_templates": [
+        "coordinate",
+        "element",
+        "bounds-count",
+        "part",
+        "connection",
+        "knowledge"
+      ],
+      "content": "실제 부품 역할/요소, 좌표·치수·접합·틈·회전·비율, 근거/적용 조건",
+      "boundary": "좌표는 요소 소유; 의미는 part; 0 두께와 UNKNOWN 구분"
+    },
+    {
+      "chapter": "06",
+      "title": "UV·텍스처 매핑 백과",
+      "kind": "UV/면 매핑 주제",
+      "existing_templates": [
+        "face",
+        "texture-frame",
+        "atlas-region",
+        "reference",
+        "state-application",
+        "coordinate",
+        "knowledge"
+      ],
+      "content": "선언·해석 UV, 회전·반전, 실제 프레임 픽셀, 축별 밀도, 연속성 및 예외",
+      "boundary": "같은 원본 면과 상태별 적용 면 구분; 미지원/누락/범위 외 분리"
+    },
+    {
+      "chapter": "07",
+      "title": "가구 유형별 비교 백과",
+      "kind": "유형별 비교",
+      "existing_templates": [
+        "knowledge",
+        "style-comparison",
+        "furniture",
+        "bounds-count",
+        "part",
+        "connection",
+        "material-assignment",
+        "method"
+      ],
+      "content": "비교 대상/조건/실제 값, 공통점/모드별 차이, 판단과 반례, 선택 지식",
+      "boundary": "단일 사례를 보편 규칙으로 확정하지 않음"
+    },
+    {
+      "chapter": "08",
+      "title": "Minecraft 디자인·스타일 백과",
+      "kind": "디자인/스타일",
+      "existing_templates": [
+        "style-profile",
+        "style-comparison",
+        "knowledge",
+        "observation",
+        "bounds-count",
+        "material-assignment",
+        "face",
+        "performance"
+      ],
+      "content": "실루엣·비율·디테일·형상/표면 분담, 관측 비교 및 제한",
+      "boundary": "Minecraft 연구 대상만; 관측과 해석 분리"
+    },
+    {
+      "chapter": "09",
+      "title": "제작 기법 백과",
+      "kind": "제작 기법",
+      "existing_templates": [
+        "method",
+        "method-application",
+        "knowledge",
+        "coordinate",
+        "element",
+        "face",
+        "reference"
+      ],
+      "content": "원리·단계·파라미터·조건·제한·대안·실제 적용/검증",
+      "boundary": "새 기법 개방형; 실제 적용값과 예시 설명 구분"
+    },
+    {
+      "chapter": "10",
+      "title": "게임 적용 백과",
+      "kind": "게임 적용",
+      "existing_templates": [
+        "state",
+        "state-application",
+        "placement",
+        "function",
+        "observation",
+        "environment",
+        "render",
+        "validation"
+      ],
+      "content": "상태 조립, 설치·기준점·점유, 충돌·선택·착석 등, 실제 게임 측정",
+      "boundary": "정적 선언/엔진 조회/월드 관측 및 실행 버전 분리"
+    },
+    {
+      "chapter": "11",
+      "title": "연구 비교·반례 및 한계",
+      "kind": "비교/반례/한계",
+      "existing_templates": [
+        "knowledge",
+        "style-comparison",
+        "claim",
+        "validation",
+        "render",
+        "performance",
+        "observation",
+        "revision"
+      ],
+      "content": "비교 질문, 표본·조건, 결과·예외·근거, 실제 검증 범위, 미확인",
+      "boundary": "행정·PZ 재현 시험은 외부 이력; 과거 테스트를 신규 실행으로 간주 금지"
+    },
+    {
+      "chapter": "12",
+      "title": "검색·연결 색인",
+      "kind": "파생 검색",
+      "existing_templates": [
+        "index"
+      ],
+      "content": "별칭·대상 ID·범주·버전·주제, 정본 및 정확한 근거 참조",
+      "boundary": "독립 지식 아님; 현재 정본에서 파생"
+    }
+  ],
+  "identity": {
+    "release": "게임 버전+모드/로더/릴리스+원본 식별",
+    "asset": "릴리스+리소스 종류+namespace/path; blob은 동일 bytes 증거",
+    "registered_object": "릴리스+등록 ID (등록 확인 상태 별도)",
+    "model_element_face": "모델 제공자+요소/면 ID; 적용 인스턴스 별도",
+    "state_application": "상태/규칙/옵션/변환 및 적용 범위",
+    "knowledge": "안정 주제 ID+개정; 분류번호와 분리",
+    "unresolved": "미확정 identity는 원장에 후보로 남기고 임의 등록 ID 생성 금지"
+  },
+  "field_policy": {
+    "field_id": "catalog field ID",
+    "applicability": "APPLICABLE | NOT_APPLICABLE | UNDETERMINED",
+    "research_state": "NOT_RESEARCHED | IN_PROGRESS | RESEARCHED | BLOCKED",
+    "value_status": "KNOWN | UNKNOWN | NOT_APPLICABLE",
+    "value": "typed value or null",
+    "claim_refs": "list of evidence claim IDs",
+    "reason": "required for unknown, excluded, blocked, N/A or unresolved applicability",
+    "resume_condition": "required for blocked or unresolved applicable evidence",
+    "source_presence": "PRESENT | OMITTED | NOT_INSPECTED | NOT_RELEVANT",
+    "review_state": "NOT_REVIEWED | ACCEPTED_FOR_SCOPE | REJECTED | HOLD"
+  },
+  "evidence_policy": {
+    "reuse": "C04 claim/rights/asset/render/observation/validation 및 기존 field slots",
+    "locator_identity": [
+      "repository",
+      "ref",
+      "path",
+      "blob",
+      "locator_kind",
+      "exact_locator"
+    ],
+    "locator_rule": "파일 단위 중복 제거와 행/셀/레코드 단위 근거를 구분. 서로 다른 locator는 동일 파일이어도 별도 근거 위치.",
+    "value": "원본/계산/관찰/추론 및 검증 범위 별도. UNKNOWN null + 이유; N/A 근거; 0/false/빈 집합 보존.",
+    "rights": "원본·비공개 자료 및 권리 불명 이미지 복제 금지; 공개 파생 이관 승인 별도"
+  },
+  "visual_reference": {
+    "reuse_templates": [
+      "asset",
+      "render",
+      "observation",
+      "reference",
+      "rights",
+      "claim"
+    ],
+    "logical_required": [
+      "image_asset_ref",
+      "subject_ref",
+      "release_ref",
+      "view_or_state",
+      "image_kind",
+      "exact_file_locator",
+      "blob_or_content_hash",
+      "capture_render_conditions",
+      "rights_and_visibility",
+      "evidence_claim_refs"
+    ],
+    "notes": "원본 텍스처·실제 연구 렌더·인게임 이미지·접촉시트만; 미확인 촬영 조건 null/UNKNOWN. 이미지 참조와 내용 관찰 구분. 이번 실제 이미지 바이트 미열람. 05에서 기존 필드 또는 필요한 최소 확장 결정, 09에서 권리 확인된 실제 이미지 연결."
+  },
+  "examples": [
+    {
+      "chapter": "02",
+      "title": "참나무 하단 반 블록 V02",
+      "locator": "CASES.csv: case=V02",
+      "source": "research/furniture_mods/phase_1-5/B/CASES.csv",
+      "values": {
+        "minecraft": "1.21.11",
+        "block": "oak_slab",
+        "bounds_xyz": [
+          0,
+          0,
+          0,
+          16,
+          8,
+          16
+        ],
+        "elements": 1,
+        "faces": 6,
+        "faces_at_density_1x1": 6
+      },
+      "note": "기존 실제 비교 구성. 1개 상태를 블록 전체에 일반화하지 않음."
+    },
+    {
+      "chapter": "02",
+      "title": "아카시아 버튼 인벤토리 모델",
+      "locator": "MODEL_GEOMETRY_ALL_2360.csv: full_source_path=1.21.11/assets/minecraft/models/block/acacia_button_inventory.json",
+      "source": "research/vanilla_models/phase_1-2-B/entry10/MODEL_GEOMETRY_ALL_2360.csv",
+      "values": {
+        "provider": "minecraft:block/button_inventory",
+        "leaf_elements": 0,
+        "effective_elements": 1,
+        "effective_faces": 6,
+        "raw_bbox_min": [
+          5,
+          6,
+          6
+        ],
+        "raw_bbox_max": [
+          11,
+          10,
+          10
+        ],
+        "runtime_verified": false
+      },
+      "note": "자체 요소 0과 상속된 실제 요소 1을 별도 보존. 인벤토리 모델을 등록 블록으로 세지 않음."
+    },
+    {
+      "chapter": "03",
+      "title": "Another Furniture S01",
+      "locator": "af-chair.json: records.s01-b, records.s01-e4",
+      "source": "project/encyclopedia/v2/data/views/af-chair.json",
+      "values": {
+        "bounds_min": [
+          2,
+          0,
+          2
+        ],
+        "bounds_max": [
+          14,
+          16,
+          14
+        ],
+        "elements": 10,
+        "faces": 46,
+        "element4_size": [
+          12,
+          2,
+          12
+        ],
+        "raw_pivot": null
+      },
+      "note": "이전 승인 열람본의 구조 측정 예시. 원본 pivot은 UNKNOWN."
+    },
+    {
+      "chapter": "04",
+      "title": "참나무 판자 텍스처",
+      "locator": "TEXTURE_150_SCOPE_LEDGER.csv: item_id=1-1-01-001",
+      "source": "research/vanilla_textures/integrations/v42_INT-1-1-11steps_150_SOURCE_COMPLETE/TEXTURE_150_SCOPE_LEDGER.csv",
+      "values": {
+        "texture_id": "oak_planks",
+        "material_family": "목재·원목",
+        "revision": "TEX01-R008",
+        "actual_ingame_verified": false,
+        "source_scope_complete": true
+      },
+      "note": "이 원장 행은 표본 신원과 상태만 뒷받침. PNG 해상도·픽셀 통계는 원 측정 파일에서 추후 연결."
+    },
+    {
+      "chapter": "07/09",
+      "title": "HC 쿠션 교체 사례 C03",
+      "locator": "CROSS_CATEGORY_FINDINGS.csv: finding_id=C03",
+      "source": "research/furniture_mods/phase_1-5/C/CROSS_CATEGORY_FINDINGS.csv",
+      "values": {
+        "cases": [
+          "S06",
+          "S07"
+        ],
+        "changed_resource_and_rgba_faces": 6,
+        "element_index": 12,
+        "changed_uv_faces": 0
+      },
+      "note": "동일 UV에서 요소 12의 6면 표면만 변경된 특정 사례; 모든 가구에 적용된다고 단정 금지."
+    },
+    {
+      "chapter": "10/11",
+      "title": "흰색 침대 V11 및 S37/S38",
+      "locator": "REPORT.md: 1-5-B · 흰색 침대",
+      "source": "research/furniture_mods/phase_1-5/runtime_followup/REPORT.md",
+      "values": {
+        "vanilla_render_height_blocks": 0.5625,
+        "hc_render_height_blocks": 1,
+        "hc_observed_collision_stop_above_floor": 0.5625,
+        "vanilla_special_quads": 36,
+        "hc_quads": 78
+      },
+      "note": "동일 북향 비교; 렌더와 충돌을 별도 측정. 실제 게임 관측과 정적 JSON 요소수 구분."
+    }
+  ],
+  "source_pins": [
+    {
+      "path": "project/encyclopedia/v2/results/MC_ENC/02/taxonomy.json",
+      "ref": "bfef3077c5d32b3885087f43272e6a691110d5fa",
+      "blob": "d8eb29aa344d3cb12849c9b2d11c3481f01ed099",
+      "read_scope": "document read"
+    },
+    {
+      "path": "project/encyclopedia/v2/results/C04/templates.json",
+      "ref": "bfef3077c5d32b3885087f43272e6a691110d5fa",
+      "blob": "68bd8657f9ffd4f7db830963dcfbf1becb01ba49",
+      "read_scope": "document read"
+    },
+    {
+      "path": "docs/PHASE_1_SUMMARY.md",
+      "ref": "bfef3077c5d32b3885087f43272e6a691110d5fa",
+      "blob": "d8fca1fcb4707c72f43fa7feac4ad6edf36bc38f",
+      "read_scope": "document read"
+    },
+    {
+      "path": "research/vanilla_textures/integrations/v42_INT-1-1-11steps_150_SOURCE_COMPLETE/TEXTURE_150_SCOPE_LEDGER.csv",
+      "ref": "bfef3077c5d32b3885087f43272e6a691110d5fa",
+      "blob": "1ccf1c79911bc433de7f703b6e90a7e1b7e3eb06",
+      "read_scope": "lines 1-3 sample"
+    },
+    {
+      "path": "research/vanilla_models/phase_1-2-B/entry10/MODEL_GEOMETRY_ALL_2360.csv",
+      "ref": "bfef3077c5d32b3885087f43272e6a691110d5fa",
+      "blob": "922bad87469c5687011ef4c40a50f7ec10730484",
+      "read_scope": "lines 1-3 sample"
+    },
+    {
+      "path": "research/furniture_mods/phase_1-5/B/CASES.csv",
+      "ref": "bfef3077c5d32b3885087f43272e6a691110d5fa",
+      "blob": "aebf449326b1e015c91b40417dde6e3e2dddd4f3",
+      "read_scope": "document read"
+    },
+    {
+      "path": "research/furniture_mods/phase_1-5/C/CROSS_CATEGORY_FINDINGS.csv",
+      "ref": "bfef3077c5d32b3885087f43272e6a691110d5fa",
+      "blob": "6c4964c64dc738fe89f859982c17308f2359e2b0",
+      "read_scope": "document read"
+    },
+    {
+      "path": "research/furniture_mods/phase_1-5/runtime_followup/REPORT.md",
+      "ref": "bfef3077c5d32b3885087f43272e6a691110d5fa",
+      "blob": "e52be567bd08324e4d9e0dcf893e3e59a5b970af",
+      "read_scope": "document read"
+    },
+    {
+      "path": "project/encyclopedia/v2/data/views/af-chair.json",
+      "ref": "bfef3077c5d32b3885087f43272e6a691110d5fa",
+      "blob": "e4ffda8f40cf1ee56884b9462daa7ada2c30d105",
+      "read_scope": "document read"
+    }
+  ],
+  "scope_policy": "PZ 원본/개별 목표/재현 시험·사용자 제작 피드백은 별도 기록. 역사 V2 보존. 기존 연구에 근거한 일반 지식만 새 본문. 후보 수록과 실제 승인 이관 구분.",
+  "next": "MC-ENC-04 기존 연구 자료 전수 대조 (두 저장소의 접근 가능한 원장/DB/보고서 인벤토리와 대상별 이관 대응, 누락 및 권리 분리). 기존 15개 경로를 시작점으로 사용하되 전체 범위로 착각 금지."
+}

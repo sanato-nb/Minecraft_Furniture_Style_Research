@@ -1,0 +1,28 @@
+{
+  "id": "E01",
+  "name": "SQLite 설계 및 기존 DB 재사용",
+  "v1_ids": [
+    "ENC-07-A",
+    "ENC-07-B",
+    "ENC-07-C",
+    "ENC-07-D",
+    "ENC-07-E",
+    "ENC-07-F",
+    "ENC-07-G",
+    "ENC-07-H",
+    "ENC-07-I",
+    "ENC-07-J",
+    "ENC-07-K"
+  ],
+  "requires_pass": [
+    "C05",
+    "D05"
+  ],
+  "requires_disposition": [],
+  "inputs": "설계 lock, 기존 DB 목록, 매핑",
+  "output": "results/E01/",
+  "deliverable": "논리/물리 schema·DDL·키·관계·이력·검색·분모·참조 계약",
+  "acceptance": "기존 DB 무변경, field↔DDL 전수 대응, 다대다·신규 분류·null·immutable evidence",
+  "local_hold": "실제 DDL/경로 확정 전 구현 금지",
+  "mode": "design"
+}

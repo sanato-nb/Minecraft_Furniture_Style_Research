@@ -1,0 +1,166 @@
+{
+  "unit_id": "F02",
+  "status": "PASS",
+  "executed": true,
+  "date_kst": "2026-12-07",
+  "scope": "Fixed synthetic scratch integration on actual E05 published DB; not generic production registration or new research.",
+  "input_head": "4b9d7f3971983b072482e13f54c0f4f8779857cb",
+  "execution_head": "dab43e76a8f59210d67d201a36298384df0f9532",
+  "pins": {
+    "unit": "d9109e61decfcef8489a6293fc5f1525c15293da",
+    "fixture": "5379b0bb371e3016f030d87cb12aa74e025ff122",
+    "code": "453ac9565ee6655109393e4ef1c5f0b16df32f33",
+    "workflow": "856d4f08cbd676e6b729ca942e8631f2a8f8a2fe",
+    "canonical_db": "b6111c21e6c48f37473ababc4135ac2e7b39e7f2"
+  },
+  "actions": {
+    "run": 47668597309,
+    "job": 146142192450,
+    "conclusion": "success",
+    "command": "python project/encyclopedia/v2/db/audit_f02.py",
+    "regression_command": "python -m unittest discover -s project/encyclopedia/v2/db -p 'test_*.py' -v",
+    "exit_status": 0,
+    "regression_count": 17,
+    "regression_log": [
+      "2026-12-06T15:43:10.8766706Z Ran 17 tests in 8.116s",
+      "2026-12-06T15:43:10.8767446Z OK"
+    ]
+  },
+  "observed": {
+    "canonical_sha256": "a71e0be767e2af643a6823f1582a17634f24fcf8bfa6ff35810ce01e41e5c6bd",
+    "canonical_unchanged": true,
+    "fixture_sha256": "fa106d40103e7cc67fd7f7bc66efa5c8afa7302cb2a26827a994cc34a9c9c3a0",
+    "python": "3.12.16",
+    "scope": "Synthetic scratch SQL update path only; no new production writer authorization, no canonical migration, no research claims or external audit.",
+    "sqlite": "3.46.1",
+    "tests": {
+      "T01_baseline": {
+        "counts": {
+          "directions": 176,
+          "known": 1070,
+          "links": 88,
+          "na": 0,
+          "pages": 15,
+          "records": 162,
+          "slots": 1664,
+          "unknown": 594
+        },
+        "historical_revisions": [
+          "E03-FURNITURE-01-PILOT-1",
+          "E04-FURNITURE-01-CATALOG-1",
+          "E05-FURNITURE-01-DICTIONARY-1"
+        ],
+        "status": "PASS"
+      },
+      "T02_registration": {
+        "counts": {
+          "directions": 182,
+          "known": 1096,
+          "links": 91,
+          "na": 1,
+          "pages": 16,
+          "records": 166,
+          "slots": 1705,
+          "unknown": 608
+        },
+        "status": "PASS"
+      },
+      "T03_idempotence": {
+        "fingerprint": "112f37eb722f2a1a1aa0f99039600a21fb5bf2010014fdcf4a580408e0bdae35",
+        "status": "PASS"
+      },
+      "T04_revision_history": {
+        "new": "F02 SYNTHETIC revised offset title",
+        "old": "상태별 요소 이동",
+        "preserved": 4,
+        "status": "PASS"
+      },
+      "T05_new_method_variant_links": {
+        "directed": 182,
+        "new_links": 3,
+        "new_method": "F02-method",
+        "new_variant": "F02-variant",
+        "status": "PASS"
+      },
+      "T06_states": {
+        "known": 1096,
+        "na_sql_null": true,
+        "not_applicable": 1,
+        "status": "PASS",
+        "unknown": 608,
+        "unknown_sql_null": true
+      },
+      "T07_denominators": {
+        "approved": [
+          162,
+          162,
+          1
+        ],
+        "scratch": [
+          166,
+          166,
+          1
+        ],
+        "status": "PASS"
+      },
+      "T08_atomic_failure": {
+        "injections": [
+          "RuntimeError: F02 injected after rows, before seal/publication",
+          "RuntimeError: F02 injected after rows, before seal/publication"
+        ],
+        "status": "PASS",
+        "unchanged_fingerprints": [
+          "b9a5fe28a3119a46b009152a1ca2091edae154687561edd173b364f9f27c751f",
+          "112f37eb722f2a1a1aa0f99039600a21fb5bf2010014fdcf4a580408e0bdae35"
+        ]
+      },
+      "T09_invalid_tamper": {
+        "reasons": [
+          "AssertionError: fixture digest mismatch",
+          "Invalid: input differs from approved package",
+          "IntegrityError: sealed snapshot",
+          "IntegrityError: sealed snapshot",
+          "IntegrityError: approval member set frozen at first revision",
+          "IntegrityError: field type/enum/range",
+          "IntegrityError: field type/enum/range",
+          "IntegrityError: unresolved field reference"
+        ],
+        "rejected": 8,
+        "status": "PASS"
+      },
+      "T10_backup_restore": {
+        "backup_sha256": "1a5cbd333c158559b319233599222db72b68d818b4ebeb7a4794108e577429af",
+        "fingerprint": "2e46ecda11d18d44e367c283eef2ebef16b27e65a9cb8a4f586c0364e8a6c0fa",
+        "foreign_key_violations": 0,
+        "integrity": "ok",
+        "restored_sha256": "1a5cbd333c158559b319233599222db72b68d818b4ebeb7a4794108e577429af",
+        "status": "PASS"
+      },
+      "T11_reader_export": {
+        "current_pages": 16,
+        "historical_pages": 15,
+        "json": true,
+        "markdown": true,
+        "status": "PASS"
+      }
+    },
+    "unit_id": "F02"
+  },
+  "acceptance": {
+    "existing_evidence_preserved": "T01/T04; 3 canonical revisions and first scratch revision",
+    "duplicates": "T03/T04, identical logical fingerprint after same-current replay",
+    "denominators": "T07; approved 162/162 remains separate from synthetic 166/166",
+    "atomicity": "T08 two explicit failure injections and unchanged logical fingerprints",
+    "tamper_rejected": "T09 eight negative cases",
+    "restoration": "T10 actual file backup/restoration with same bytes and logical fingerprint",
+    "reader": "T11 plus existing E02/E06 17 tests"
+  },
+  "limits": [
+    "New update path is fixture-specific SQL in audit_f02.py, not a general-purpose writer or approved new canonical importer.",
+    "The synthetic approval, provenance and reused rights row exist only inside the deleted scratch DB; not user approval or actual research evidence.",
+    "Revision test edits one existing method title in scratch and preserves old revisions. No broad future-field semantic certification; 35 structured subtypes remain blocked in original validator.",
+    "Same-assistant integration test, not external audit. No design judgment, editor, game, or user verification.",
+    "F01 remains PARTIAL and its gaps remain open; no new source claims or changed canonical bytes. Search relevance limitation not addressed by F02."
+  ],
+  "next": "F03"
+}

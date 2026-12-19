@@ -1,0 +1,468 @@
+{
+  "unit_id": "F03",
+  "scope": "single limited V2 acceptance prototype, not production or canonical migration",
+  "input_head": "576a265f5a2c43ea86408d6befca5df1fb0c29fd",
+  "unit_blob": "9ab7f46bfa72b4619f593cff96055b2e9c50c387",
+  "revision": "E05-FURNITURE-01-DICTIONARY-1",
+  "db_sha256": "a71e0be767e2af643a6823f1582a17634f24fcf8bfa6ff35810ce01e41e5c6bd",
+  "db_blob": "b6111c21e6c48f37473ababc4135ac2e7b39e7f2",
+  "dictionary_blob": "e50712a421aab39dd86c934f23e936bd5592053d",
+  "target": {
+    "repository": "sanato-nb/PZ_Tile_Analysis",
+    "ref": "85c3252fa01d12f4637d44d01430130e9760f785",
+    "group": "FUR-2AA95200E478E93E",
+    "sprite": "carpentry_02/5",
+    "wiki_ids": [
+      "PZW-0231",
+      "PZW-0474"
+    ],
+    "name": "Medium Table",
+    "observation": "One existing contact sheet visually read: brown plank-like tabletop, dark apron, visibly separate legs, three visible leg portions; fourth leg/hidden rails inferred. No physical 3D measurements or opposite views.",
+    "source_pins": [
+      {
+        "path": "analysis/furniture_full_b42/2026-11-04/shared_wiki_v6/V6_71_GROUP_RESULTS.csv",
+        "blob": "3a0b396e04d041462c7c5fa835c9e6d2e671e1cf",
+        "location": "line 9; game identity NO"
+      },
+      {
+        "path": "analysis/furniture_full_b42/2026-11-04/shared_wiki_v6/V6_178_WIKI_TO_TILE_REFERENCES.csv",
+        "blob": "f54cbfbf5781913e10514bb917e02ba79241d21e",
+        "location": "lines 18–19; S, desk 7"
+      },
+      {
+        "path": "analysis/furniture_full_b42/2026-11-04/shared_wiki_v6/V6_146_WIKI_FUNCTION_PROPERTIES.csv",
+        "blob": "76b65764db972387599b1c428713248508567486",
+        "location": "lines 18–19; wiki size 1"
+      },
+      {
+        "path": "analysis/furniture_full_b42/2026-11-04/shared_wiki_v6/V6_89_PNG_EVIDENCE.csv",
+        "blob": "81129e655ea894431ca80a4013756d58364d015c",
+        "location": "line 10; historical crop hash only"
+      },
+      {
+        "path": "analysis/furniture_full_b42/2026-11-04/shared_wiki_v6/ORIGINAL_71_IMAGES/08_FUR-2AA95200E478E93E.jpg",
+        "blob": "26ab18f7774d350f8a37c5728e5c717c03e4814f",
+        "location": "visual contact sheet; two alias panels same sprite"
+      }
+    ]
+  },
+  "protocol": "Decisions fixed using approved derived dictionary and PZ target evidence; same assistant with historical familiarity, not blinded. After locking, verify live SQLite fields/search and trace only referenced source anchors. No original asset bytes copied. Target observations not historical MC research. Numerical geometry and palette are explicitly trial author decisions, not source measurements.",
+  "boxes": [
+    [
+      "top",
+      [
+        1,
+        10,
+        1
+      ],
+      [
+        15,
+        12,
+        15
+      ]
+    ],
+    [
+      "leg_nw",
+      [
+        2,
+        0,
+        2
+      ],
+      [
+        4,
+        10,
+        4
+      ]
+    ],
+    [
+      "leg_ne",
+      [
+        12,
+        0,
+        2
+      ],
+      [
+        14,
+        10,
+        4
+      ]
+    ],
+    [
+      "leg_sw",
+      [
+        2,
+        0,
+        12
+      ],
+      [
+        4,
+        10,
+        14
+      ]
+    ],
+    [
+      "leg_se",
+      [
+        12,
+        0,
+        12
+      ],
+      [
+        14,
+        10,
+        14
+      ]
+    ],
+    [
+      "rail_n",
+      [
+        4,
+        8,
+        2
+      ],
+      [
+        12,
+        10,
+        4
+      ]
+    ],
+    [
+      "rail_s",
+      [
+        4,
+        8,
+        12
+      ],
+      [
+        12,
+        10,
+        14
+      ]
+    ],
+    [
+      "rail_w",
+      [
+        2,
+        8,
+        4
+      ],
+      [
+        4,
+        10,
+        12
+      ]
+    ],
+    [
+      "rail_e",
+      [
+        12,
+        8,
+        4
+      ],
+      [
+        14,
+        10,
+        12
+      ]
+    ]
+  ],
+  "atlas": 64,
+  "palette": {
+    "top": [
+      116,
+      82,
+      46
+    ],
+    "rail": [
+      89,
+      59,
+      32
+    ],
+    "leg": [
+      101,
+      69,
+      40
+    ]
+  },
+  "expected": {
+    "bounds": [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        15,
+        12,
+        15
+      ]
+    ],
+    "elements": 9,
+    "faces": 54,
+    "positive_face_contacts": 16,
+    "positive_volume_overlaps": 0,
+    "texels_per_unit": [
+      1,
+      1
+    ],
+    "png_size": [
+      64,
+      64
+    ],
+    "render_views": [
+      "iso",
+      "north",
+      "south",
+      "east",
+      "west",
+      "up"
+    ]
+  },
+  "decisions": [
+    {
+      "id": "B03-J01",
+      "query": "format and environment",
+      "decision": "Java block JSON candidate; 16 model units/block. Minecraft 1.21.11 reference from approved V02, not verified target version/loader; no actual BB session.",
+      "status": "HOLD",
+      "record": "frame",
+      "field": "geometry.unit_scale",
+      "page": "dict:method:plate",
+      "claim": "AF-DELTA"
+    },
+    {
+      "id": "B03-J02",
+      "query": "target identity",
+      "decision": "PZ Medium Table candidate, carpentry_02/5, S recorded. One contact sheet shows brown square-like plank surface, frame and separated legs. Opposite views and game identity not verified.",
+      "status": "PARTIAL",
+      "record": "knowledge-style",
+      "field": "synthesis.application_guidance",
+      "page": "dict:style:transfer",
+      "claim": "STYLE-GUIDANCE"
+    },
+    {
+      "id": "B03-J03",
+      "query": "parts",
+      "decision": "Protect visible top/frame/legs as separate geometry; four legs and four rails are candidate reconstruction including occluded parts, not PZ fact.",
+      "status": "PARTIAL",
+      "record": "knowledge-af",
+      "field": "synthesis.application_guidance",
+      "page": "dict:part:structure",
+      "claim": "AF-PARTS"
+    },
+    {
+      "id": "B03-J04",
+      "query": "dimensions",
+      "decision": "14x12x14 trial bounds (model units); top 14x2x14 at Y=10–12. V02 16x8x16 vs S13 16x2x16 motivates independent thickness choice; no universal size.",
+      "status": "PARTIAL",
+      "record": "knowledge-v02",
+      "field": "synthesis.application_guidance",
+      "page": "dict:type:tables",
+      "claim": "V02-S13"
+    },
+    {
+      "id": "B03-J05",
+      "query": "placement",
+      "decision": "Candidate centered X/Z in one 16-unit cell with floor Y=0. Anchor/pivot/actual occupancy, orientation and game transforms remain unknown.",
+      "status": "PARTIAL",
+      "record": "knowledge-style",
+      "field": "synthesis.summary",
+      "page": "dict:style:transfer",
+      "claim": "STYLE-GUIDANCE"
+    },
+    {
+      "id": "B03-J06",
+      "query": "technique",
+      "decision": "Axis-aligned cuboids for rectilinear visual features; no curve/rotation in trial; choose plate over mandatory slab thickness.",
+      "status": "PARTIAL",
+      "record": "plate",
+      "field": "method.principle",
+      "page": "dict:method:plate",
+      "claim": "V02-S13"
+    },
+    {
+      "id": "B03-J07",
+      "query": "connection",
+      "decision": "Top underside Y=10 equals legs and rail top. Rails meet legs at side faces. Test positive face contact, no volume overlap. Hidden original joins unknown.",
+      "status": "PARTIAL",
+      "record": "plate",
+      "field": "method.steps",
+      "page": "dict:method:plate",
+      "claim": "V02-S13"
+    },
+    {
+      "id": "B03-J08",
+      "query": "geometry vs texture",
+      "decision": "Separate top, apron and legs; surface plank grain as pixels instead of geometry. Central pedestal of S12 not copied because target image has legs.",
+      "status": "PARTIAL",
+      "record": "knowledge-v02",
+      "field": "synthesis.application_guidance",
+      "page": "dict:type:tables",
+      "claim": "V02-S13"
+    },
+    {
+      "id": "B03-J09",
+      "query": "material",
+      "decision": "Original image suggests brown wood; palette and grain procedural candidate, not sampled or original texture. Encyclopedia lacks exact wood pattern and palette.",
+      "status": "PARTIAL",
+      "record": "knowledge-uv",
+      "field": "synthesis.comparison",
+      "page": "dict:material:surface",
+      "claim": "UV-RULE"
+    },
+    {
+      "id": "B03-J10",
+      "query": "UV",
+      "decision": "Candidate 64x64 atlas with 1 texel/model unit, per-face explicit rectangles; normalized 0–16 UV. Independent count and density check; no general density rule or pattern continuity guarantee.",
+      "status": "PARTIAL",
+      "record": "knowledge-uv",
+      "field": "synthesis.application_guidance",
+      "page": "dict:uv:frame",
+      "claim": "UV-RULE"
+    },
+    {
+      "id": "B03-J11",
+      "query": "style",
+      "decision": "Compare actual visible identity separately from Minecraft style; bounded low-complexity cuboid/pixel choice. No same-scale PZ and MC reference measurement; no user approval.",
+      "status": "PARTIAL",
+      "record": "knowledge-style",
+      "field": "synthesis.summary",
+      "page": "dict:style:transfer",
+      "claim": "STYLE-GUIDANCE"
+    },
+    {
+      "id": "B03-J12",
+      "query": "technical/editor",
+      "decision": "Actual generated model and atlas, static checks; Blockbench open/edit/save/export HOLD until real editor session.",
+      "status": "HOLD",
+      "record": "knowledge-uv",
+      "field": "synthesis.application_guidance",
+      "page": "dict:uv:frame",
+      "claim": "UV-RULE"
+    },
+    {
+      "id": "B03-J13",
+      "query": "revision approval",
+      "decision": "Isolated F03 output; not canonical knowledge or new production; user evaluation not performed.",
+      "status": "HOLD",
+      "record": null,
+      "field": null,
+      "page": null,
+      "claim": null
+    },
+    {
+      "id": "B03-J14",
+      "query": "runtime",
+      "decision": "No game test; block/item registration, placement and actual rendering HOLD.",
+      "status": "HOLD",
+      "record": null,
+      "field": null,
+      "page": null,
+      "claim": null
+    },
+    {
+      "id": "B03-J15",
+      "query": "function",
+      "decision": "Historical metadata desk capacity 7; no source game identity verified. No inventory/interaction/actual collision implemented.",
+      "status": "HOLD",
+      "record": null,
+      "field": null,
+      "page": null,
+      "claim": null
+    },
+    {
+      "id": "B03-J16",
+      "query": "special rendering",
+      "decision": "Opaque trial texture and axis-aligned static model only; target actual special features unknown.",
+      "status": "PARTIAL",
+      "record": null,
+      "field": null,
+      "page": null,
+      "claim": null
+    },
+    {
+      "id": "B03-J17",
+      "query": "performance",
+      "decision": "9 cuboids, 54 declared faces; actual repeated placement performance not measured.",
+      "status": "HOLD",
+      "record": null,
+      "field": null,
+      "page": null,
+      "claim": null
+    },
+    {
+      "id": "B03-J18",
+      "query": "extras",
+      "decision": "No recipes/GUI/sound in geometry trial; actual target need unknown.",
+      "status": "HOLD",
+      "record": null,
+      "field": null,
+      "page": null,
+      "claim": null
+    }
+  ],
+  "repeat_C05": [
+    {
+      "id": "Q1-1",
+      "status": "PARTIAL",
+      "answer": "Do not infer wooden seat/padded back assignment from AF. Current book lacks specific protection and material evidence."
+    },
+    {
+      "id": "Q1-2",
+      "status": "PASS",
+      "answer": "AF seat candidate 12×2×12; back plane 8×9×0; roles inferred."
+    },
+    {
+      "id": "Q1-3",
+      "status": "PARTIAL",
+      "answer": "AF Y=5 contact supports comparison; intentional gap/alignment details missing."
+    },
+    {
+      "id": "Q1-4",
+      "status": "PARTIAL",
+      "answer": "UV conversion formula present, wood/cloth pattern/continuity and 46/46 density not provided."
+    },
+    {
+      "id": "Q1-5",
+      "status": "PASS",
+      "answer": "Target palette/UV/pose/runtime/user unknown; method offset/swap historical only."
+    },
+    {
+      "id": "Q2-1",
+      "status": "PARTIAL",
+      "answer": "Separate footprint and physical bounds; detailed pivot/front/transform procedure missing."
+    },
+    {
+      "id": "Q2-2",
+      "status": "PASS",
+      "answer": "V02 16×8×16, 0.5 block high, one block deep; comparison not desk dimensions."
+    },
+    {
+      "id": "Q2-3",
+      "status": "PASS",
+      "answer": "AF endpoints Z−9, 12 depth and 46 faces invariant; placement unverified."
+    },
+    {
+      "id": "Q2-4",
+      "status": "PARTIAL",
+      "answer": "Common scale/camera and game verification principles only, exact procedure incomplete."
+    },
+    {
+      "id": "Q2-5",
+      "status": "PASS",
+      "answer": "Actual desk size, anchor, version/format and runtime unknown."
+    }
+  ],
+  "limits": [
+    "No canonical write, original assets, actual game registration, new VAN or main merge.",
+    "F03 output restricted to newly authored validation prototype only; no reuse in production absent approval.",
+    "Real Blockbench and Minecraft not available in this workflow. Renderer evidence only offline; no style/user PASS from render generation."
+  ],
+  "preflight_correction": {
+    "previous_head": "1fd783e39a7afe800f346a3997840b063a0bf0ea",
+    "previous_blob": "12fb358fa423da2e7729da2d4d2d7b61b22234c1",
+    "run": 47671291810,
+    "job": 146150777452,
+    "observed": "KeyError frame at read_and_trace, after generate and static checks, no final result or render",
+    "change": "B03-J01 page pointer only: dict:type:tables -> dict:method:plate; same field, claim, geometry, expected values and decisions unchanged"
+  }
+}

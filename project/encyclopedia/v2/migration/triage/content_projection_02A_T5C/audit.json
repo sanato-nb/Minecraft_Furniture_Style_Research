@@ -1,0 +1,122 @@
+{
+  "revision": "MC-ENC-MIGRATION-QUEUE-02A-T5C",
+  "baseline_commit": "729e1925af4d1dc6564974bebbaf6bb37808956f",
+  "verified_git_blobs": 9,
+  "source_files": 7,
+  "target_files": 2,
+  "source_rows": 72,
+  "target_rows": [
+    53,
+    214
+  ],
+  "source_keys_matched": 72,
+  "source_fields": 807,
+  "field_status_counts": {
+    "EXACT_FIELD": 419,
+    "ABSENT_KEEP_SOURCE": 187,
+    "DERIVED_MATCH_KEEP_SOURCE": 29,
+    "NORMALIZED_MATCH_KEEP_SOURCE": 86,
+    "CORROBORATED_KEEP_SOURCE": 86
+  },
+  "exact_fields": 419,
+  "residual_fields": 388,
+  "full_source_files_excluded": 0,
+  "new_read_aliases": 0,
+  "primary_unique_content_reads_after_overlays": 2530,
+  "source_summary": [
+    {
+      "source": "research/furniture_mods/v19/another_remaining_png_batch_1_of_3.csv",
+      "sha": "cbbf31cfe64d37abbcaeae8f9b5a88555967f26c",
+      "rows": 10,
+      "fields": 130,
+      "status_counts": {
+        "EXACT_FIELD": 100,
+        "ABSENT_KEEP_SOURCE": 20,
+        "DERIVED_MATCH_KEEP_SOURCE": 10
+      },
+      "action": "KEEP_ACTIVE_REVIEW_NONEXACT_FIELDS"
+    },
+    {
+      "source": "research/furniture_mods/v19/another_remaining_png_batch_2_of_3.csv",
+      "sha": "3cc438649726ea9405c310d5f9c4f446759de687",
+      "rows": 10,
+      "fields": 130,
+      "status_counts": {
+        "EXACT_FIELD": 100,
+        "ABSENT_KEEP_SOURCE": 20,
+        "DERIVED_MATCH_KEEP_SOURCE": 10
+      },
+      "action": "KEEP_ACTIVE_REVIEW_NONEXACT_FIELDS"
+    },
+    {
+      "source": "research/furniture_mods/v19/another_remaining_png_batch_3_of_3.csv",
+      "sha": "b33f99715e65aff7e55a8a0be7f71eb68f248c0e",
+      "rows": 9,
+      "fields": 117,
+      "status_counts": {
+        "EXACT_FIELD": 90,
+        "ABSENT_KEEP_SOURCE": 18,
+        "DERIVED_MATCH_KEEP_SOURCE": 9
+      },
+      "action": "KEEP_ACTIVE_REVIEW_NONEXACT_FIELDS"
+    },
+    {
+      "source": "research/furniture_mods/v22/shutter_43_leaf_orig_batch_1_of_4.csv",
+      "sha": "38f27d8639f23ce08e8fc43815418c6a15e2e2ba",
+      "rows": 11,
+      "fields": 110,
+      "status_counts": {
+        "NORMALIZED_MATCH_KEEP_SOURCE": 22,
+        "EXACT_FIELD": 33,
+        "ABSENT_KEEP_SOURCE": 33,
+        "CORROBORATED_KEEP_SOURCE": 22
+      },
+      "action": "KEEP_ACTIVE_REVIEW_NONEXACT_FIELDS"
+    },
+    {
+      "source": "research/furniture_mods/v22/shutter_43_leaf_orig_batch_2_of_4.csv",
+      "sha": "43274fc70070b7c84f6f4a0ea14e95abfc7696ea",
+      "rows": 11,
+      "fields": 110,
+      "status_counts": {
+        "NORMALIZED_MATCH_KEEP_SOURCE": 22,
+        "EXACT_FIELD": 33,
+        "ABSENT_KEEP_SOURCE": 33,
+        "CORROBORATED_KEEP_SOURCE": 22
+      },
+      "action": "KEEP_ACTIVE_REVIEW_NONEXACT_FIELDS"
+    },
+    {
+      "source": "research/furniture_mods/v22/shutter_43_leaf_orig_batch_3_of_4.csv",
+      "sha": "529490de1243d5ba27b3360f62be3129ab083d5f",
+      "rows": 11,
+      "fields": 110,
+      "status_counts": {
+        "NORMALIZED_MATCH_KEEP_SOURCE": 22,
+        "EXACT_FIELD": 33,
+        "ABSENT_KEEP_SOURCE": 33,
+        "CORROBORATED_KEEP_SOURCE": 22
+      },
+      "action": "KEEP_ACTIVE_REVIEW_NONEXACT_FIELDS"
+    },
+    {
+      "source": "research/furniture_mods/v22/shutter_43_leaf_orig_batch_4_of_4.csv",
+      "sha": "2ff8773c18286846e9039329907c3d906166ac9d",
+      "rows": 10,
+      "fields": 100,
+      "status_counts": {
+        "NORMALIZED_MATCH_KEEP_SOURCE": 20,
+        "EXACT_FIELD": 30,
+        "ABSENT_KEEP_SOURCE": 30,
+        "CORROBORATED_KEEP_SOURCE": 20
+      },
+      "action": "KEEP_ACTIVE_REVIEW_NONEXACT_FIELDS"
+    }
+  ],
+  "method": "Full CSV bytes independently SHA-1 checked in first pass; repeated pinned same blob IDs and reproduced counts. Explicit exact string mappings; unanimous face values; retain derived and indirect matches as residual.",
+  "limitations": [
+    "Only two selected targets; residual not evidence of absence from entire encyclopedia.",
+    "No canonical/private DB comparison or migration approval.",
+    "All seven originals retained."
+  ]
+}

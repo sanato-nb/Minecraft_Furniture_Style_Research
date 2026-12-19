@@ -1,0 +1,115 @@
+{
+  "unit_id": "E06",
+  "status": "PASS",
+  "date_kst": "2026-12-06",
+  "executed": true,
+  "scope": "D03-FURNITURE-01 / first approved batch",
+  "input_head": "b5421cf339cc9e3b36058cf5051495e3067bacda",
+  "input_blobs": {
+    "data/encyclopedia.sqlite": "b6111c21e6c48f37473ababc4135ac2e7b39e7f2",
+    "results/C03/toc_links.json": "db2ba13ea0780809d50ecd55288aad04ab7420e1",
+    "results/E04/commit_receipt.json": "7c1abec0a29dfa54eb1995b7723c6a29f4f86e1b",
+    "results/E05/commit_receipt.json": "3d8e704d15d6162e7184fb7f88bf1db5efcdcd2b"
+  },
+  "verification": "Implementation acceptance by the implementing assistant; independent F01 still pending.",
+  "environment": {
+    "python": "3.12.16",
+    "sqlite": "3.53.1",
+    "system": "Linux"
+  },
+  "entry_point": "db/read_encyclopedia.py",
+  "revision": "E05-FURNITURE-01-DICTIONARY-1",
+  "db_sha256_before_and_after": "a71e0be767e2af643a6823f1582a17634f24fcf8bfa6ff35810ce01e41e5c6bd",
+  "observed": {
+    "chapters": 12,
+    "with_published_pages": 8,
+    "current_pages": 15,
+    "e04_equivalent_pages": 6,
+    "current_page_section_memberships": 982,
+    "e04_page_section_memberships": 311,
+    "current_distinct_displayed_records": 162,
+    "e04_distinct_displayed_records": 161,
+    "approved_records": [
+      162,
+      162
+    ],
+    "field_states": {
+      "KNOWN": 1070,
+      "UNKNOWN": 594
+    },
+    "integrity_check": "ok",
+    "foreign_key_violations": 0
+  },
+  "regression": {
+    "command": "python -m unittest discover -s db -p 'test_*.py' -v",
+    "exit_status": 0,
+    "e02_pass": 12,
+    "e06_pass": 5,
+    "suite_pass": 17,
+    "log": "results/E06/verification.log",
+    "log_sha256": "7d1bb99d65bf68604d6025a8c33e03d5bd1e76baf3b9f60ef1c0cbc15f46eab4"
+  },
+  "sample_commands": [
+    {
+      "argv": [
+        "python",
+        "db/read_encyclopedia.py",
+        "index"
+      ],
+      "exit_status": 0,
+      "stdout_sha256": "226a42013f22924d2cf96c16233ebbc40a3828782dd689d3583fafdd28bd31b4"
+    },
+    {
+      "argv": [
+        "python",
+        "db/read_encyclopedia.py",
+        "search",
+        "쿠션",
+        "--chapter",
+        "04"
+      ],
+      "exit_status": 0,
+      "stdout_sha256": "0736f578f4c021350fdcf8ce820ce662ba52cdf8ca74481be1ade7db0bdb7b45"
+    },
+    {
+      "argv": [
+        "python",
+        "db/read_encyclopedia.py",
+        "page",
+        "pilot:mod:af-chair"
+      ],
+      "exit_status": 0,
+      "stdout_sha256": "16584cd500c9eba8d8ede83d631871c7786a8e2f13effb77d9c82e3fea23574e"
+    },
+    {
+      "argv": [
+        "python",
+        "db/read_encyclopedia.py",
+        "--format",
+        "md",
+        "page",
+        "pilot:mod:af-chair"
+      ],
+      "exit_status": 0,
+      "stdout_sha256": "2411625a950d2099adc84e17e37b126cfc7adb32a9a16ec2234958b2f0d12ab0"
+    },
+    {
+      "argv": [
+        "python",
+        "db/read_encyclopedia.py",
+        "--revision",
+        "E04-FURNITURE-01-CATALOG-1",
+        "page",
+        "catalog:mod:hc-chair"
+      ],
+      "exit_status": 0,
+      "stdout_sha256": "b1124fb6cbafd11598f358a8c6ed2cfcdc3b6891c13a6b7bda7c0213d445ac89"
+    }
+  ],
+  "limits": [
+    "Four chapter entries have no approved published page; chapter 12 is served by the shared index/search.",
+    "162/162 means the first approved import only and is not an overall knowledge coverage measurement.",
+    "C05 judgment coverage remains 5 PASS/5 PARTIAL; no F01 audit, game test or new production accomplished."
+  ],
+  "next": "F01"
+}

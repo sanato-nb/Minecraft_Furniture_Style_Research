@@ -1,0 +1,368 @@
+doc_sid,summary_sid,pointer,expected,actual,ledger_sids,method,status
+1400,1402,/B_scope/B_first_owner,2360,2360,[1405],count B_first_owner_scope=B_FIRST_2360,verified
+1400,1402,/B_scope/P1_B,514,514,[1405],B-first priority=P1,verified
+1400,1402,/B_scope/P2,1039,1039,[1405],B-first priority=P2,verified
+1400,1402,/B_scope/P3,807,807,[1405],B-first priority=P3,verified
+1400,1402,/B_scope/P1_E_first_excluded,30,30,[1405],count E_FIRST_P1_30_DEFERRED,verified
+1400,1402,/entry2/leaf_models,120,120,[1408],unique entry model paths,verified
+1400,1402,/entry2/priority/P1,24,24,[1408],entry model priority=P1,verified
+1400,1402,/entry2/priority/P2,48,48,[1408],entry model priority=P2,verified
+1400,1402,/entry2/priority/P3,48,48,[1408],entry model priority=P3,verified
+1400,1402,/entry2/parent_source_files_newly_read,43,43,[1409],new parent source ledger row count,verified
+1400,1402,/entry2/geometry_own_leaf,27,27,[1408],"geometry_state in ['own', 'own_elements']",verified
+1400,1402,/entry2/geometry_inherited_leaf,90,90,[1408],"geometry_state in ['inherited', 'inherited_elements']",verified
+1400,1402,/entry2/no_elements_source_only,3,3,[1408],"geometry_state in ['no_elements', 'no_elements_in_full_source_chain', 'no_general_elements']",verified
+1400,1402,/entry2/effective_element_instances,333,333,[1406],element ledger rows,verified
+1400,1402,/entry2/effective_face_refs,1300,1300,[1406],sum(source_face_declarations),verified
+1400,1402,/entry2/zero_thickness_instances,122,122,[1406],count nonempty zero_thickness_axes,verified
+1400,1402,/entry2/rotated_element_instances,92,92,[1406],count rotation_present=true,verified
+1400,1402,/entry2/effective_provider_paths_unique,71,71,[1408],distinct nonempty geometry_provider_path,verified
+1400,1402,/cumulative_B/B_first_direct_leaf,134,134,[1405],B-first and verified=true,verified
+1400,1402,/cumulative_B/P1_B_direct_leaf,27,27,[1405],B-first priority=P1 and verified=True,verified
+1400,1402,/cumulative_B/P2_direct_leaf,56,56,[1405],B-first priority=P2 and verified=True,verified
+1400,1402,/cumulative_B/P3_direct_leaf,51,51,[1405],B-first priority=P3 and verified=True,verified
+1400,1402,/cumulative_B/P2P3_ancestry_checked,107,107,[1405],B-first P2/P3 ancestor verdict not unknown,verified
+1400,1402,/cumulative_B/P2P3_ancestry_no_P1_ancestor,107,107,[1405],"B-first P2/P3 ancestor verdict in ['NO_P1_ANCESTOR_SOURCE_CHECKED', 'no']",verified
+1400,1402,/cumulative_B/P2P3_ancestry_unknown,1739,1739,[1405],B-first P2/P3 ancestor verdict in ['unknown'],verified
+1400,1402,/cumulative_B/B_first_not_source_checked,2226,2226,[1405],B-first and verified=false,verified
+1400,1402,/cumulative_B/source_geometry_present,131,131,[1405],verified B-first excluding no-general-element status,verified
+1400,1402,/cumulative_B/no_elements_3,3,3,[1405],verified B-first and source status NO_ELEMENTS or NO_GENERAL_ELEMENTS,verified
+1412,1414,/B_scope/all_models,2390,2390,[1417],unique full_source_path count all scope,verified
+1412,1414,/B_scope/B_first,2360,2360,[1417],count B_first_owner_scope=B_FIRST_2360,verified
+1412,1414,/B_scope/E_first_30,30,30,[1417],count E_FIRST_P1_30_DEFERRED,verified
+1412,1414,/B_scope/P1_B_first,514,514,[1417],B-first priority=P1,verified
+1412,1414,/B_scope/P2,1039,1039,[1417],B-first priority=P2,verified
+1412,1414,/B_scope/P3,807,807,[1417],B-first priority=P3,verified
+1412,1414,/Entry3/new_direct_leaf,180,180,[1421],unique entry model paths,verified
+1412,1414,/Entry3/by_priority/P1,36,36,[1421],entry model priority=P1,verified
+1412,1414,/Entry3/by_priority/P2,72,72,[1421],entry model priority=P2,verified
+1412,1414,/Entry3/by_priority/P3,72,72,[1421],entry model priority=P3,verified
+1412,1414,/Entry3/new_parent_template_paths_33,33,33,[1422],new parent source ledger row count,verified
+1412,1414,/Entry3/own_elements_leaf,24,24,[1421],"geometry_state in ['own', 'own_elements']",verified
+1412,1414,/Entry3/inherited_elements_leaf,152,152,[1421],"geometry_state in ['inherited', 'inherited_elements']",verified
+1412,1414,/Entry3/no_elements_leaf,4,4,[1421],"geometry_state in ['no_elements', 'no_elements_in_full_source_chain', 'no_general_elements']",verified
+1412,1414,/Entry3/effective_element_instances,381,381,[1419],element ledger rows,verified
+1412,1414,/Entry3/effective_face_declaration_refs,1548,1548,[1419],sum(declared_faces),verified
+1412,1414,/Entry3/zero_thickness_instances,143,143,[1419],count nonempty zero_thickness_axes,verified
+1412,1414,/Entry3/rotated_instances,105,105,[1419],count rotation_declared=true,verified
+1412,1414,/Entry3/unique_geometry_providers_within_entry3,79,79,[1421],distinct nonempty geometry_provider_path,verified
+1412,1414,/Entry3/P2P3_P1ancestor_no,144,144,[1421],P2/P3 P1_ancestor_dependency=no,verified
+1412,1414,/Cumulative_B/source_leaf_checked,314,314,[1417],B-first and verified=true,verified
+1412,1414,/Cumulative_B/source_leaf_remaining,2046,2046,[1417],B-first and verified=false,verified
+1412,1414,/Cumulative_B/P1_B_checked,63,63,[1417],B-first priority=P1 and verified=True,verified
+1412,1414,/Cumulative_B/P1_B_remaining,451,451,[1417],B-first priority=P1 and verified=False,verified
+1412,1414,/Cumulative_B/P2_checked,128,128,[1417],B-first priority=P2 and verified=True,verified
+1412,1414,/Cumulative_B/P2_remaining,911,911,[1417],B-first priority=P2 and verified=False,verified
+1412,1414,/Cumulative_B/P3_checked,123,123,[1417],B-first priority=P3 and verified=True,verified
+1412,1414,/Cumulative_B/P3_remaining,684,684,[1417],B-first priority=P3 and verified=False,verified
+1412,1414,/Cumulative_B/P2P3_checked,251,251,[1417],B-first P2/P3 ancestor verdict not unknown,verified
+1412,1414,/Cumulative_B/P2P3_unknown,1595,1595,[1417],B-first P2/P3 ancestor verdict in ['unknown'],verified
+1412,1414,/Cumulative_B/P2P3_P1ancestor_no,251,251,[1417],"B-first P2/P3 ancestor verdict in ['NO_P1_ANCESTOR_SOURCE_CHECKED', 'no']",verified
+1412,1414,/Cumulative_B/geometry_source_present,307,307,[1417],verified B-first excluding no-general-element status,verified
+1412,1414,/Cumulative_B/no_elements_source_only,7,7,[1417],verified B-first and source status NO_ELEMENTS or NO_GENERAL_ELEMENTS,verified
+1425,1427,/scope/total,2390,2390,[1430],unique full_source_path count all scope,verified
+1425,1427,/scope/B_first,2360,2360,[1430],count B_first_owner_scope=B_FIRST_2360,verified
+1425,1427,/scope/P1_B,514,514,[1430],B-first priority=P1,verified
+1425,1427,/scope/P2,1039,1039,[1430],B-first priority=P2,verified
+1425,1427,/scope/P3,807,807,[1430],B-first priority=P3,verified
+1425,1427,/scope/E_first_P1,30,30,[1430],count E_FIRST_P1_30_DEFERRED,verified
+1425,1427,/entry4/leaf,210,210,[1435],unique entry model paths,verified
+1425,1427,/entry4/P1,42,42,[1435],entry model priority=P1,verified
+1425,1427,/entry4/P2,84,84,[1435],entry model priority=P2,verified
+1425,1427,/entry4/P3,84,84,[1435],entry model priority=P3,verified
+1425,1427,/entry4/new_parent_original_JSON,19,19,[1436],new parent source ledger row count,verified
+1425,1427,/entry4/source_declared_geometry_own,24,24,[1435],"source_geometry_status in ['own', 'own_elements']",verified
+1425,1427,/entry4/source_geometry_inherited,181,181,[1435],"source_geometry_status in ['inherited', 'inherited_elements']",verified
+1425,1427,/entry4/no_general_elements_source,5,5,[1435],"source_geometry_status in ['no_elements', 'no_elements_in_full_source_chain', 'no_general_elements']",verified
+1425,1427,/entry4/effective_element_instances,493,493,[1432],element ledger rows,verified
+1425,1427,/entry4/face_declaration_refs,1867,1867,[1432],sum(declared_faces),verified
+1425,1427,/entry4/flat_element_instances,201,201,[1432],count nonempty zero_thickness_axes,verified
+1425,1427,/entry4/element_rotation_instances,149,149,[1432],count rotation_present=true,verified
+1425,1427,/entry4/cullface_declaration_refs,735,735,[1432],sum(cullface_refs),verified
+1425,1427,/entry4/geometry_provider_paths,90,90,[1435],distinct nonempty geometry_provider_path,verified
+1425,1427,/entry4/inverted_coordinate_instances,2,2,[1432],count nonempty negative_dimension_axes_source,verified
+1425,1427,/entry4/out_of_0_16_source_element_instances,57,57,[1432],count out_of_0_16_source_coordinates=true,verified
+1425,1427,/cumulative_B/verified,524,524,[1430],B-first and verified=true,verified
+1425,1427,/cumulative_B/pending,1836,1836,[1430],B-first and verified=false,verified
+1425,1427,/cumulative_B/P1_B_verified,105,105,[1430],B-first priority=P1 and verified=True,verified
+1425,1427,/cumulative_B/P1_B_pending,409,409,[1430],B-first priority=P1 and verified=False,verified
+1425,1427,/cumulative_B/P2_verified,212,212,[1430],B-first priority=P2 and verified=True,verified
+1425,1427,/cumulative_B/P2_pending,827,827,[1430],B-first priority=P2 and verified=False,verified
+1425,1427,/cumulative_B/P3_verified,207,207,[1430],B-first priority=P3 and verified=True,verified
+1425,1427,/cumulative_B/P3_pending,600,600,[1430],B-first priority=P3 and verified=False,verified
+1425,1427,/cumulative_B/P2P3_parent_ancestry_checked,419,419,[1430],B-first P2/P3 ancestor verdict not unknown,verified
+1425,1427,/cumulative_B/P2P3_ancestry_unknown,1427,1427,[1430],B-first P2/P3 ancestor verdict in ['unknown'],verified
+1425,1427,/cumulative_B/P2P3_ancestry_P1_no,419,419,[1430],"B-first P2/P3 ancestor verdict in ['NO_P1_ANCESTOR_SOURCE_CHECKED', 'no']",verified
+1425,1427,/cumulative_B/geometry_present,512,512,[1430],verified B-first excluding no-general-element status,verified
+1425,1427,/cumulative_B/no_general_elements_source,12,12,[1430],verified B-first and source status NO_ELEMENTS or NO_GENERAL_ELEMENTS,verified
+1441,1444,/population/all_models,2390,2390,[1447],unique full_source_path count all scope,verified
+1441,1444,/population/B_first_owner,2360,2360,[1447],count B_first_owner_scope=B_FIRST_2360,verified
+1441,1444,/population/E_first_owner_P1,30,30,[1447],count E_FIRST_P1_30_DEFERRED,verified
+1441,1444,/population/P1_B,514,514,[1447],B-first priority=P1,verified
+1441,1444,/population/P2,1039,1039,[1447],B-first priority=P2,verified
+1441,1444,/population/P3,807,807,[1447],B-first priority=P3,verified
+1441,1444,/entry5/new_B_first_direct_leaf,240,240,[1452],unique entry model paths,verified
+1441,1444,/entry5/priority/P1,48,48,[1452],entry model priority=P1,verified
+1441,1444,/entry5/priority/P2,96,96,[1452],entry model priority=P2,verified
+1441,1444,/entry5/priority/P3,96,96,[1452],entry model priority=P3,verified
+1441,1444,/entry5/new_parent_source,12,12,[1453],new parent source ledger row count,verified
+1441,1444,/entry5/own_elements,33,33,[1452],"source_geometry_state in ['own', 'own_elements']",verified
+1441,1444,/entry5/inherited_elements,201,201,[1452],"source_geometry_state in ['inherited', 'inherited_elements']",verified
+1441,1444,/entry5/no_elements,6,6,[1452],"source_geometry_state in ['no_elements', 'no_elements_in_full_source_chain', 'no_general_elements']",verified
+1441,1444,/entry5/effective_element_instances,550,550,[1449],element ledger rows,verified
+1441,1444,/entry5/original_face_declaration_refs,2306,2306,[1449],sum(declared_face_count),verified
+1441,1444,/entry5/cullface_refs,980,980,[1449],sum(explicit_cullface_face_count),verified
+1441,1444,/entry5/flat_element_instances,172,172,[1449],count nonempty source_zero_thickness_axes,verified
+1441,1444,/entry5/rotated_instances,145,145,[1449],count rotation_declared=true,verified
+1441,1444,/entry5/outside_0_16_source_instances,36,36,[1449],count outside_0_16=true,verified
+1441,1444,/entry5/inverted_coordinate_instances,4,4,[1449],count nonempty source_negative_dimension_axes,verified
+1441,1444,/entry5/geometry_provider_paths_unique,108,108,[1452],distinct nonempty geometry_provider_path,verified
+1441,1444,/cumulative_B/B_first_checked,764,764,[1447],B-first and verified=true,verified
+1441,1444,/cumulative_B/B_first_pending,1596,1596,[1447],B-first and verified=false,verified
+1441,1444,/cumulative_B/P1_checked,153,153,[1447],B-first priority=P1 and verified=True,verified
+1441,1444,/cumulative_B/P1_pending,361,361,[1447],B-first priority=P1 and verified=False,verified
+1441,1444,/cumulative_B/P2_checked,308,308,[1447],B-first priority=P2 and verified=True,verified
+1441,1444,/cumulative_B/P2_pending,731,731,[1447],B-first priority=P2 and verified=False,verified
+1441,1444,/cumulative_B/P3_checked,303,303,[1447],B-first priority=P3 and verified=True,verified
+1441,1444,/cumulative_B/P3_pending,504,504,[1447],B-first priority=P3 and verified=False,verified
+1441,1444,/cumulative_B/P2P3_P1parent_ancestry_checked,611,611,[1447],B-first P2/P3 ancestor verdict not unknown,verified
+1441,1444,/cumulative_B/P2P3_ancestry_no,611,611,[1447],"B-first P2/P3 ancestor verdict in ['NO_P1_ANCESTOR_SOURCE_CHECKED', 'no']",verified
+1441,1444,/cumulative_B/P2P3_ancestry_unknown,1235,1235,[1447],B-first P2/P3 ancestor verdict in ['unknown'],verified
+1441,1444,/cumulative_B/geometry_source_present,746,746,[1447],verified B-first excluding no-general-element status,verified
+1441,1444,/cumulative_B/no_general_elements_source,18,18,[1447],verified B-first and source status NO_ELEMENTS or NO_GENERAL_ELEMENTS,verified
+1456,1458,/population/block_models,2390,2390,[1461],unique full_source_path count all scope,verified
+1456,1458,/population/B_first,2360,2360,[1461],count B_first_owner_scope=B_FIRST_2360,verified
+1456,1458,/population/E_first_P1,30,30,[1461],count E_FIRST_P1_30_DEFERRED,verified
+1456,1458,/population/P1_B,514,514,[1461],B-first priority=P1,verified
+1456,1458,/population/P2,1039,1039,[1461],B-first priority=P2,verified
+1456,1458,/population/P3,807,807,[1461],B-first priority=P3,verified
+1456,1458,/Entry6/leaf_original_SHA_direct_verified,240,240,[1466],unique entry model paths,verified
+1456,1458,/Entry6/priority/P1,48,48,[1466],entry model priority=P1,verified
+1456,1458,/Entry6/priority/P2,96,96,[1466],entry model priority=P2,verified
+1456,1458,/Entry6/priority/P3,96,96,[1466],entry model priority=P3,verified
+1456,1458,/Entry6/new_parent_original_SHA_direct_verified,7,7,[1467],new parent source ledger row count,verified
+1456,1458,/Entry6/source_geometry_own,30,30,[1466],"source_geometry_status in ['own', 'own_elements']",verified
+1456,1458,/Entry6/source_geometry_inherited,204,204,[1466],"source_geometry_status in ['inherited', 'inherited_elements']",verified
+1456,1458,/Entry6/source_no_general_elements,6,6,[1466],"source_geometry_status in ['no_elements', 'no_elements_in_full_source_chain', 'no_general_elements']",verified
+1456,1458,/Entry6/element_instances,552,552,[1463],element ledger rows,verified
+1456,1458,/Entry6/face_declaration_refs,2239,2239,[1463],sum(face_count),verified
+1456,1458,/Entry6/cullface_refs,948,948,[1463],sum(cullface_refs),verified
+1456,1458,/Entry6/flat_element_instances,194,194,[1463],count nonempty zero_thickness_axes,verified
+1456,1458,/Entry6/rotated_element_instances,154,154,[1463],count rotation_present=true,verified
+1456,1458,/Entry6/out_of_bounds_instances,47,47,[1463],count outside_0_16=true,verified
+1456,1458,/Entry6/inverted_coordinate_instances,1,1,[1463],count nonempty negative_dimension_axes,verified
+1456,1458,/Entry6/geometry_provider_unique_paths,101,101,[1466],distinct nonempty geometry_provider_path,verified
+1456,1458,/Cumulative_B/leaf_ancestry_verified,1004,1004,[1461],B-first and verified=true,verified
+1456,1458,/Cumulative_B/leaf_ancestry_unverified,1356,1356,[1461],B-first and verified=false,verified
+1456,1458,/Cumulative_B/P1_verified,201,201,[1461],B-first priority=P1 and verified=True,verified
+1456,1458,/Cumulative_B/P1_unverified,313,313,[1461],B-first priority=P1 and verified=False,verified
+1456,1458,/Cumulative_B/P2_verified,404,404,[1461],B-first priority=P2 and verified=True,verified
+1456,1458,/Cumulative_B/P2_unverified,635,635,[1461],B-first priority=P2 and verified=False,verified
+1456,1458,/Cumulative_B/P3_verified,399,399,[1461],B-first priority=P3 and verified=True,verified
+1456,1458,/Cumulative_B/P3_unverified,408,408,[1461],B-first priority=P3 and verified=False,verified
+1456,1458,/Cumulative_B/P2P3_ancestry_verified,803,803,[1461],B-first P2/P3 ancestor verdict not unknown,verified
+1456,1458,/Cumulative_B/P2P3_ancestry_no,803,803,[1461],"B-first P2/P3 ancestor verdict in ['NO_P1_ANCESTOR_SOURCE_CHECKED', 'no']",verified
+1456,1458,/Cumulative_B/P2P3_ancestry_unknown,1043,1043,[1461],B-first P2/P3 ancestor verdict in ['unknown'],verified
+1456,1458,/Cumulative_B/source_geometry_present,980,980,[1461],verified B-first excluding no-general-element status,verified
+1456,1458,/Cumulative_B/no_general_elements_source,24,24,[1461],verified B-first and source status NO_ELEMENTS or NO_GENERAL_ELEMENTS,verified
+1470,1472,/population/total,2390,2390,[1475],unique full_source_path count all scope,verified
+1470,1472,/population/B_first,2360,2360,[1475],count B_first_owner_scope=B_FIRST_2360,verified
+1470,1472,/population/E_first_P1,30,30,[1475],count E_FIRST_P1_30_DEFERRED,verified
+1470,1472,/population/P1_B,514,514,[1475],B-first priority=P1,verified
+1470,1472,/population/P2,1039,1039,[1475],B-first priority=P2,verified
+1470,1472,/population/P3,807,807,[1475],B-first priority=P3,verified
+1470,1472,/entry7/new_model_source_verified,240,240,[1480],unique entry model paths,verified
+1470,1472,/entry7/priority/P1,48,48,[1480],entry model priority=P1,verified
+1470,1472,/entry7/priority/P2,96,96,[1480],entry model priority=P2,verified
+1470,1472,/entry7/priority/P3,96,96,[1480],entry model priority=P3,verified
+1470,1472,/entry7/new_parent_originals_direct,5,5,[1481],new parent source ledger row count,verified
+1470,1472,/entry7/geometry_own,40,40,[1480],"source_geometry_status in ['own', 'own_elements']",verified
+1470,1472,/entry7/geometry_inherited,195,195,[1480],"source_geometry_status in ['inherited', 'inherited_elements']",verified
+1470,1472,/entry7/no_general_elements,5,5,[1480],"source_geometry_status in ['no_elements', 'no_elements_in_full_source_chain', 'no_general_elements']",verified
+1470,1472,/entry7/effective_element_instances,615,615,[1477],element ledger rows,verified
+1470,1472,/entry7/face_declaration_refs,2583,2583,[1477],sum(source_face_count),verified
+1470,1472,/entry7/cullface_refs,1005,1005,[1477],sum(source_cullface_refs),verified
+1470,1472,/entry7/zero_thickness_elements,203,203,[1477],count nonempty zero_thickness_axes,verified
+1470,1472,/entry7/rotation_declared,165,165,[1477],count rotation_present=true,verified
+1470,1472,/entry7/outside_0_16_source_elements,43,43,[1477],count outside_0_16=true,verified
+1470,1472,/entry7/inverted_coordinate_elements,3,3,[1477],count nonempty negative_dimension_axes,verified
+1470,1472,/entry7/geometry_provider_unique_paths,100,100,[1480],distinct nonempty geometry_provider_path,verified
+1470,1472,/cumulative/B_verified,1244,1244,[1475],B-first and verified=true,verified
+1470,1472,/cumulative/B_pending,1116,1116,[1475],B-first and verified=false,verified
+1470,1472,/cumulative/P1_verified,249,249,[1475],B-first priority=P1 and verified=True,verified
+1470,1472,/cumulative/P1_pending,265,265,[1475],B-first priority=P1 and verified=False,verified
+1470,1472,/cumulative/P2_verified,500,500,[1475],B-first priority=P2 and verified=True,verified
+1470,1472,/cumulative/P2_pending,539,539,[1475],B-first priority=P2 and verified=False,verified
+1470,1472,/cumulative/P3_verified,495,495,[1475],B-first priority=P3 and verified=True,verified
+1470,1472,/cumulative/P3_pending,312,312,[1475],B-first priority=P3 and verified=False,verified
+1470,1472,/cumulative/P2P3_P1_ancestor_direct_verified,995,995,[1475],B-first P2/P3 ancestor verdict not unknown,verified
+1470,1472,/cumulative/P2P3_P1_ancestor_no,995,995,[1475],"B-first P2/P3 ancestor verdict in ['NO_P1_ANCESTOR_SOURCE_CHECKED', 'no']",verified
+1470,1472,/cumulative/P2P3_P1_ancestor_unknown,851,851,[1475],B-first P2/P3 ancestor verdict in ['unknown'],verified
+1470,1472,/cumulative/source_general_geometry_present,1215,1215,[1475],verified B-first excluding no-general-element status,verified
+1470,1472,/cumulative/source_general_elements_absent,29,29,[1475],verified B-first and source status NO_ELEMENTS or NO_GENERAL_ELEMENTS,verified
+1484,1486,/populations/total,2390,2390,[1489],unique full_source_path count all scope,verified
+1484,1486,/populations/B_first,2360,2360,[1489],count B_first_owner_scope=B_FIRST_2360,verified
+1484,1486,/populations/E_first_P1,30,30,[1489],count E_FIRST_P1_30_DEFERRED,verified
+1484,1486,/populations/P1_B,514,514,[1489],B-first priority=P1,verified
+1484,1486,/populations/P2,1039,1039,[1489],B-first priority=P2,verified
+1484,1486,/populations/P3,807,807,[1489],B-first priority=P3,verified
+1484,1486,/entry8/P1,48,48,[1494],entry model priority=P1,verified
+1484,1486,/entry8/P2,96,96,[1494],entry model priority=P2,verified
+1484,1486,/entry8/P3,96,96,[1494],entry model priority=P3,verified
+1484,1486,/entry8/own,29,29,[1494],"source_geometry_status in ['own', 'own_elements']",verified
+1484,1486,/entry8/inherited,204,204,[1494],"source_geometry_status in ['inherited', 'inherited_elements']",verified
+1484,1486,/entry8/no_elements,7,7,[1494],"source_geometry_status in ['no_elements', 'no_elements_in_full_source_chain', 'no_general_elements']",verified
+1484,1486,/entry8/element_instances,561,561,[1491],element ledger rows,verified
+1484,1486,/entry8/face_refs,2242,2242,[1491],sum(face_count),verified
+1484,1486,/entry8/cullface_refs,904,904,[1491],sum(cullface_refs),verified
+1484,1486,/entry8/zero_thickness_elements,210,210,[1491],count nonempty zero_thickness_axes,verified
+1484,1486,/entry8/rotated_elements,173,173,[1491],count rotation_present=true,verified
+1484,1486,/entry8/outside_0_16_elements,40,40,[1491],count outside_0_16=true,verified
+1484,1486,/entry8/inverted_elements,2,2,[1491],count nonempty negative_axes,verified
+1484,1486,/entry8/P2P3_P1_ancestor_no,192,192,[1494],P2/P3 P1_parent_ancestry=no,verified
+1484,1486,/entry8/new_leaf,240,240,[1494],unique entry model paths,verified
+1484,1486,/entry8/new_parent,3,3,[1495],new parent source ledger row count,verified
+1484,1486,/entry8/geometry_providers,100,100,[1494],distinct nonempty geometry_provider_path,verified
+1484,1486,/cumulative/B_verified,1484,1484,[1489],B-first and verified=true,verified
+1484,1486,/cumulative/B_pending,876,876,[1489],B-first and verified=false,verified
+1484,1486,/cumulative/P1_verified,297,297,[1489],B-first priority=P1 and verified=True,verified
+1484,1486,/cumulative/P1_pending,217,217,[1489],B-first priority=P1 and verified=False,verified
+1484,1486,/cumulative/P2_verified,596,596,[1489],B-first priority=P2 and verified=True,verified
+1484,1486,/cumulative/P2_pending,443,443,[1489],B-first priority=P2 and verified=False,verified
+1484,1486,/cumulative/P3_verified,591,591,[1489],B-first priority=P3 and verified=True,verified
+1484,1486,/cumulative/P3_pending,216,216,[1489],B-first priority=P3 and verified=False,verified
+1484,1486,/cumulative/P2P3_ancestry_checked,1187,1187,[1489],B-first P2/P3 ancestor verdict not unknown,verified
+1484,1486,/cumulative/P2P3_ancestry_no,1187,1187,[1489],"B-first P2/P3 ancestor verdict in ['NO_P1_ANCESTOR_SOURCE_CHECKED', 'no']",verified
+1484,1486,/cumulative/P2P3_ancestry_unknown,659,659,[1489],B-first P2/P3 ancestor verdict in ['unknown'],verified
+1484,1486,/cumulative/source_geometry_present,1448,1448,[1489],verified B-first excluding no-general-element status,verified
+1484,1486,/cumulative/no_general_elements,36,36,[1489],verified B-first and source status NO_ELEMENTS or NO_GENERAL_ELEMENTS,verified
+1499,1501,/populations/total,2390,2390,[1504],unique full_source_path count all scope,verified
+1499,1501,/populations/B_first,2360,2360,[1504],count B_first_owner_scope=B_FIRST_2360,verified
+1499,1501,/populations/E_first_P1,30,30,[1504],count E_FIRST_P1_30_DEFERRED,verified
+1499,1501,/populations/P1_B,514,514,[1504],B-first priority=P1,verified
+1499,1501,/populations/P2,1039,1039,[1504],B-first priority=P2,verified
+1499,1501,/populations/P3,807,807,[1504],B-first priority=P3,verified
+1499,1501,/entry9/P1,48,48,[1509],entry model priority=P1,verified
+1499,1501,/entry9/P2,96,96,[1509],entry model priority=P2,verified
+1499,1501,/entry9/P3,96,96,[1509],entry model priority=P3,verified
+1499,1501,/entry9/leafs,240,240,[1509],unique entry model paths,verified
+1499,1501,/entry9/direct_parents,93,93,[1510],direct parent source rows; not net new paths,verified
+1499,1501,/entry9/geometry_providers,110,110,[1509],distinct nonempty geometry_provider_path,verified
+1499,1501,/entry9/own,34,34,[1509],"source_geometry_status in ['own', 'own_elements']",verified
+1499,1501,/entry9/inherited,199,199,[1509],"source_geometry_status in ['inherited', 'inherited_elements']",verified
+1499,1501,/entry9/no_elements,7,7,[1509],"source_geometry_status in ['no_elements', 'no_elements_in_full_source_chain', 'no_general_elements']",verified
+1499,1501,/entry9/element_instances,585,585,[1507],element ledger rows,verified
+1499,1501,/entry9/face_refs,2379,2379,[1507],sum(face_count),verified
+1499,1501,/entry9/cullface_refs,889,889,[1507],sum(cullface_refs),verified
+1499,1501,/entry9/zero_thickness_elements,215,215,[1507],count nonempty zero_thickness_axes,verified
+1499,1501,/entry9/rotated_elements,163,163,[1507],count rotation_present=true,verified
+1499,1501,/entry9/outside_0_16_elements,59,59,[1507],count outside_0_16=true,verified
+1499,1501,/entry9/inverted_elements,3,3,[1507],count nonempty negative_axes,verified
+1499,1501,/entry9/p2p3_p1_ancestor_no,192,192,[1509],P2/P3 P1_parent_ancestry=no,verified
+1499,1501,/entry9/distinct_parent_sources,93,93,[1510],direct parent source rows; not net new paths,verified
+1499,1501,/entry9/distinct_geometry_providers,110,110,[1509],distinct nonempty geometry_provider_path,verified
+1499,1501,/cumulative/B_verified,1724,1724,[1504],B-first and verified=true,verified
+1499,1501,/cumulative/B_pending,636,636,[1504],B-first and verified=false,verified
+1499,1501,/cumulative/P1_verified,345,345,[1504],B-first priority=P1 and verified=True,verified
+1499,1501,/cumulative/P1_pending,169,169,[1504],B-first priority=P1 and verified=False,verified
+1499,1501,/cumulative/P2_verified,692,692,[1504],B-first priority=P2 and verified=True,verified
+1499,1501,/cumulative/P2_pending,347,347,[1504],B-first priority=P2 and verified=False,verified
+1499,1501,/cumulative/P3_verified,687,687,[1504],B-first priority=P3 and verified=True,verified
+1499,1501,/cumulative/P3_pending,120,120,[1504],B-first priority=P3 and verified=False,verified
+1499,1501,/cumulative/P2P3_ancestry_checked,1379,1379,[1504],B-first P2/P3 ancestor verdict not unknown,verified
+1499,1501,/cumulative/P2P3_ancestry_no,1379,1379,[1504],"B-first P2/P3 ancestor verdict in ['NO_P1_ANCESTOR_SOURCE_CHECKED', 'no']",verified
+1499,1501,/cumulative/P2P3_ancestry_unknown,467,467,[1504],B-first P2/P3 ancestor verdict in ['unknown'],verified
+1499,1501,/cumulative/geometry_present,1681,1681,[1504],verified B-first excluding no-general-element status,verified
+1499,1501,/cumulative/no_general_elements,43,43,[1504],verified B-first and source status NO_ELEMENTS or NO_GENERAL_ELEMENTS,verified
+1375,1377,/entry10/new_B_first_leaf,636,636,[1393],unique entry model paths,verified
+1375,1377,/entry10/new_P1,169,169,[1393],entry model priority=P1,verified
+1375,1377,/entry10/new_P2,347,347,[1393],entry model priority=P2,verified
+1375,1377,/entry10/new_P3,120,120,[1393],entry model priority=P3,verified
+1375,1377,/entry10/direct_source_leaf_blobs,636,636,[1393],unique entry model paths,verified
+1375,1377,/entry10/count,636,636,[1393],unique entry model paths,verified
+1375,1377,/entry10/own,85,85,[1393],"source_geometry_status in ['own', 'own_elements']",verified
+1375,1377,/entry10/inherited,538,538,[1393],"source_geometry_status in ['inherited', 'inherited_elements']",verified
+1375,1377,/entry10/no_elements,13,13,[1393],"source_geometry_status in ['no_elements', 'no_elements_in_full_source_chain', 'no_general_elements']",verified
+1375,1377,/entry10/elements,1602,1602,[1385],element ledger rows,verified
+1375,1377,/entry10/faces,6542,6542,[1385],sum(face_count),verified
+1375,1377,/entry10/cullfaces,2338,2338,[1385],sum(cullface_refs),verified
+1375,1377,/entry10/flat,502,502,[1385],count nonempty zero_thickness_axes,verified
+1375,1377,/entry10/rotated,402,402,[1385],count rotation_present=true,verified
+1375,1377,/entry10/outside,75,75,[1385],count outside_0_16=true,verified
+1375,1377,/entry10/inverted,2,2,[1385],count nonempty negative_axes,verified
+1375,1377,/entry10/P1_ancestor_no,467,467,[1393],P2/P3 P1_parent_ancestry=no,verified
+1375,1377,/entry10/max_depth,4,4,[1393],max(parent_chain_depth),verified
+1375,1377,/cumulative/B_first_total,2360,2360,[1383],count B_first_owner_scope=B_FIRST_2360,verified
+1375,1377,/cumulative/B_verified,2360,2360,[1383],B-first and verified=true,verified
+1375,1377,/cumulative/B_pending,0,0,[1383],B-first and verified=false,verified
+1375,1377,/cumulative/E_first_P1_separate,30,30,[1383],count E_FIRST_P1_30_DEFERRED,verified
+1375,1377,/cumulative/P1_verified,514,514,[1383],B-first priority=P1 and verified=True,verified
+1375,1377,/cumulative/P2_verified,1039,1039,[1383],B-first priority=P2 and verified=True,verified
+1375,1377,/cumulative/P3_verified,807,807,[1383],B-first priority=P3 and verified=True,verified
+1375,1377,/cumulative/P2P3_P1_ancestry_no,1846,1846,[1383],"B-first P2/P3 ancestor verdict in ['NO_P1_ANCESTOR_SOURCE_CHECKED', 'no']",verified
+1375,1377,/cumulative/P2P3_ancestry_unknown,0,0,[1383],B-first P2/P3 ancestor verdict in ['unknown'],verified
+1375,1377,/cumulative/general_geometry_present,2304,2304,[1383],verified B-first excluding no-general-element status,verified
+1375,1377,/cumulative/no_general_elements_E_deferred,56,56,[1383],verified B-first and source status NO_ELEMENTS or NO_GENERAL_ELEMENTS,verified
+1375,1377,/cumulative/source_geometry_element_instances,5689,5689,"[1386, 1387, 1388]",sum of three cumulative priority element row counts,verified
+1375,1377,/cumulative/face_declaration_refs,23090,23090,"[1386, 1387, 1388]",sum face_count across cumulative P1/P2/P3 elements,verified
+1375,1377,/cumulative/source_parent_templates,181,181,[1396],cumulative parent source path rows,verified
+1375,1377,/cumulative/source_geometry_providers,327,327,[1389],cumulative geometry provider reuse ledger rows,verified
+2619,2622,/ledger/v53_original_columns_preserved,169,169,[2571],prior P1 ledger header columns,verified
+2619,2622,/ledger/v54_new_columns,16,16,"[2571, 2603]",current minus prior header columns,verified
+2619,2622,/ledger/v54_total_columns,185,185,[2603],current P1 ledger header columns,verified
+2619,2622,/ledger/rows,544,544,[2603],P1 ledger data rows,verified
+2650,2653,/ledger/rows,544,544,[2648],P1 ledger data rows,verified
+2650,2653,/ledger/columns_v55_preserved,198,198,[2630],prior P1 ledger header columns,verified
+2650,2653,/ledger/added_v56_columns,11,11,"[2630, 2648]",current minus prior header columns,verified
+2650,2653,/ledger/total_columns,209,209,[2648],current P1 ledger header columns,verified
+2667,2669,/ledger/rows,544,544,[2664],P1 ledger data rows,verified
+2667,2669,/ledger/columns,225,225,[2664],current P1 ledger header columns,verified
+2667,2669,/ledger/added_columns,16,16,"[2648, 2664]",current minus prior header columns,verified
+2681,2684,/ledger/rows,544,544,[2679],P1 ledger data rows,verified
+2681,2684,/ledger/columns,242,242,[2679],current P1 ledger header columns,verified
+2681,2684,/ledger/new_columns,17,17,"[2664, 2679]",current minus prior header columns,verified
+2697,2700,/ledger/rows,544,544,[2695],P1 ledger data rows,verified
+2697,2700,/ledger/columns,259,259,[2695],current P1 ledger header columns,verified
+2697,2700,/ledger/new_columns,17,17,"[2679, 2695]",current minus prior header columns,verified
+2728,2731,/ledger/rows,544,544,[2726],P1 ledger data rows,verified
+2728,2731,/ledger/columns,279,279,[2726],current P1 ledger header columns,verified
+2728,2731,/ledger/new_columns,20,20,"[2695, 2726]",current minus prior header columns,verified
+2743,2746,/ledger/rows,544,544,[2741],P1 ledger data rows,verified
+2743,2746,/ledger/cols,297,297,[2741],current P1 ledger header columns,verified
+2743,2746,/ledger/new_cols,18,18,"[2726, 2741]",current minus prior header columns,verified
+2743,2746,/ledger/old_cols_preserved,279,279,[2726],prior P1 ledger header columns,verified
+2743,2746,/ledger/old_544_data_rows_cells_preserved,151776,151776,"[2726, 2741]",exact equal old cells joined by source_path and field name,verified
+2757,2760,/ledgers/old_P1_rows,544,544,[2741],prior P1 ledger data rows,verified
+2757,2760,/ledgers/old_P1_columns,297,297,[2741],prior P1 ledger header columns,verified
+2757,2760,/ledgers/new_P1_columns,310,310,[2755],current P1 ledger header columns,verified
+2757,2760,/ledgers/new_P1_columns_added,13,13,"[2741, 2755]",current minus prior header columns,verified
+2757,2760,/ledgers/all_old_data_cells_identical,161568,161568,"[2741, 2755]",exact equal old cells joined by source_path and field name,verified
+2776,2779,/ledgers/P1_rows,544,544,[2774],P1 ledger data rows,verified
+2776,2779,/ledgers/old_P1_columns,310,310,[2755],prior P1 ledger header columns,verified
+2776,2779,/ledgers/new_P1_columns,325,325,[2774],current P1 ledger header columns,verified
+2776,2779,/ledgers/added_P1_columns,15,15,"[2755, 2774]",current minus prior header columns,verified
+2776,2779,/ledgers/old_P1_data_cells_preserved,168640,168640,"[2755, 2774]",exact equal old cells joined by source_path and field name,verified
+2794,2797,/ledger/P1_rows,544,544,[2792],P1 ledger data rows,verified
+2794,2797,/ledger/old_P1_columns,325,325,[2774],prior P1 ledger header columns,verified
+2794,2797,/ledger/new_P1_columns,330,330,[2792],current P1 ledger header columns,verified
+2794,2797,/ledger/old_P1_data_cells_preserved,176800,176800,"[2774, 2792]",exact equal old cells joined by source_path and field name,verified
+2818,2821,/ledgers/P1_rows,544,544,[2816],P1 ledger data rows,verified
+2818,2821,/ledgers/old_P1_columns,330,330,[2792],prior P1 ledger header columns,verified
+2818,2821,/ledgers/new_P1_columns,337,337,[2816],current P1 ledger header columns,verified
+2818,2821,/ledgers/prior_P1_data_cells_preserved,179520,179520,"[2792, 2816]",exact equal old cells joined by source_path and field name,verified
+2836,2839,/ledgers/P1_rows,544,544,[2834],P1 ledger data rows,verified
+2836,2839,/ledgers/prior_P1_columns,337,337,[2816],prior P1 ledger header columns,verified
+2836,2839,/ledgers/current_P1_columns,351,351,[2834],current P1 ledger header columns,verified
+2836,2839,/ledgers/prior_P1_original_data_cells_all_identical,183328,183328,"[2816, 2834]",exact equal old cells joined by source_path and field name,verified
+2851,2854,/ledgers/P1_rows,544,544,[2849],P1 ledger data rows,verified
+2851,2854,/ledgers/previous_columns,351,351,[2834],prior P1 ledger header columns,verified
+2851,2854,/ledgers/new_columns,365,365,[2849],current P1 ledger header columns,verified
+2851,2854,/ledgers/previous_cells_preserved,190944,190944,"[2834, 2849]",exact equal old cells joined by source_path and field name,verified
+2865,2868,/ledgers/P1_rows,544,544,[2863],P1 ledger data rows,verified
+2865,2868,/ledgers/P1_previous_cols,365,365,[2849],prior P1 ledger header columns,verified
+2865,2868,/ledgers/P1_new_cols,379,379,[2863],current P1 ledger header columns,verified
+2865,2868,/ledgers/old_data_cells_preserved,198560,198560,"[2849, 2863]",exact equal old cells joined by source_path and field name,verified
+2879,2882,/ledgers/P1_rows,544,544,[2877],P1 ledger data rows,verified
+2879,2882,/ledgers/P1_previous_cols,379,379,[2863],prior P1 ledger header columns,verified
+2879,2882,/ledgers/P1_new_cols,393,393,[2877],current P1 ledger header columns,verified
+2879,2882,/ledgers/P1_prior_data_cells_preserved,206176,206176,"[2863, 2877]",exact equal old cells joined by source_path and field name,verified

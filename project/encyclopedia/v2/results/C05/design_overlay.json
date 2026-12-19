@@ -1,0 +1,37 @@
+{
+  "status": "C05_TESTED_CLARIFICATION",
+  "base_candidate": "C04-CANDIDATE-1",
+  "changes": [
+    {
+      "id": "C05-FIX-01",
+      "issue": "Source asset referenced from catalog but omitted from common identity section",
+      "change": "COMMON-1 identity record_templates includes asset; display only referenced authorized source metadata. No new semantic field."
+    },
+    {
+      "id": "C05-FIX-02",
+      "issue": "Evidence bookkeeping would recurse if every known claim metadata field required another domain claim",
+      "change": "Identity/control and claim/rights administrative metadata may use explicit record provenance and no recursive claim_refs. Domain factual fields must cite evidence claim; multi-claim prose must carry all supporting claim refs. No self-claim."
+    },
+    {
+      "id": "C05-FIX-03",
+      "issue": "State asset occurrence was duplicated across S01/S02",
+      "change": "Reuse release + source path + reported digest kind within scoped identity; distinct state and application records remain. Alias removed from sample; preserve historical initial sample commit."
+    },
+    {
+      "id": "C05-FIX-04",
+      "issue": "Method and catalog views needed actual shared references",
+      "change": "Show exact method and application records in chair page and subject/parts in method page; inverse derived from typed links. Scope revision in envelope. No duplicated definition."
+    },
+    {
+      "id": "C05-FIX-05",
+      "issue": "Historical UV lock/weight summary not literal source declaration",
+      "change": "source_presence means the inspected source evidence level; effective summary not promoted to explicit source declaration. Keep unknown literal until raw source read. Same principle for raw geometry vs applied bounds."
+    }
+  ],
+  "lock_scope": "342 semantic fields, 36 record templates, 23 page kinds, 25 link kinds and C04 status/denominators, plus these clarifications. Scope logical candidate baseline for D/E; physical types/FKs and complete actual coverage still E01/C05 followup as needed. Amend by versioned review, never silently.",
+  "sample_fix": {
+    "removed_duplicate": "sample:asset:state:S02",
+    "reused": "sample:asset:state:S01",
+    "unchanged_answer_facts": true
+  }
+}

@@ -1,0 +1,506 @@
+{
+  "unit": "MC-ENC-04A",
+  "status": "PARTIAL_CONTENT_INVENTORY_COMPLETE_FILE_LEVEL",
+  "input_head": "6dcb863db616db05786122479224e8abc9f9d825",
+  "date_kst": "2026-12-07",
+  "scope": "public existing research inventory and direct source-ledger mapping; not migration or permission grant",
+  "public_tree": {
+    "truncated": false,
+    "entries": 32655,
+    "blobs": 31653,
+    "research_files": 2911,
+    "rootCounts": {
+      ".github": 17,
+      ".gitignore": 1,
+      "1.21.11": 28163,
+      "AGENTS.md": 1,
+      "FILE_MANIFEST_SHA256.csv": 1,
+      "HANDOFF.md": 1,
+      "PROGRESS.md": 1,
+      "README.md": 1,
+      "README_2026-11-19.md": 1,
+      "SOURCES_AND_LIMITS.md": 1,
+      "UPLOAD_GUIDE.md": 1,
+      "data": 2,
+      "docs": 106,
+      "handoff": 1,
+      "harness": 6,
+      "inbox": 2,
+      "project": 354,
+      "registry": 3,
+      "requirements.txt": 1,
+      "research": 2911,
+      "scripts": 54,
+      "src": 18,
+      "tests": 6
+    },
+    "research_groups": {
+      "other": {
+        "files": 3,
+        "bytes": 1109,
+        "classes": {
+          "REPORT_OR_DOCUMENT_CANDIDATE": 3
+        }
+      },
+      "1-3": {
+        "files": 414,
+        "bytes": 18746942,
+        "classes": {
+          "REPORT_OR_DOCUMENT_CANDIDATE": 45,
+          "LEDGER_OR_METADATA_CANDIDATE": 346,
+          "CODE_OR_SCHEMA_REFERENCE": 17,
+          "DATABASE_CANDIDATE": 1,
+          "OTHER_UNCLASSIFIED": 1,
+          "VISUAL_REFERENCE_CANDIDATE": 4
+        }
+      },
+      "1-4": {
+        "files": 75,
+        "bytes": 2399766,
+        "classes": {
+          "LEDGER_OR_METADATA_CANDIDATE": 50,
+          "CODE_OR_SCHEMA_REFERENCE": 16,
+          "REPORT_OR_DOCUMENT_CANDIDATE": 7,
+          "DATABASE_CANDIDATE": 2
+        }
+      },
+      "1-5": {
+        "files": 79,
+        "bytes": 1597141,
+        "classes": {
+          "LEDGER_OR_METADATA_CANDIDATE": 41,
+          "REPORT_OR_DOCUMENT_CANDIDATE": 7,
+          "CODE_OR_SCHEMA_REFERENCE": 16,
+          "DATABASE_CANDIDATE": 1,
+          "VISUAL_REFERENCE_CANDIDATE": 14
+        }
+      },
+      "1-2": {
+        "files": 1585,
+        "bytes": 183216652,
+        "classes": {
+          "LEDGER_OR_METADATA_CANDIDATE": 1308,
+          "REPORT_OR_DOCUMENT_CANDIDATE": 196,
+          "OTHER_UNCLASSIFIED": 2,
+          "CODE_OR_SCHEMA_REFERENCE": 34,
+          "VISUAL_REFERENCE_CANDIDATE": 41,
+          "DATABASE_CANDIDATE": 4
+        }
+      },
+      "1-1": {
+        "files": 755,
+        "bytes": 10010631,
+        "classes": {
+          "LEDGER_OR_METADATA_CANDIDATE": 537,
+          "REPORT_OR_DOCUMENT_CANDIDATE": 155,
+          "CODE_OR_SCHEMA_REFERENCE": 48,
+          "OTHER_UNCLASSIFIED": 4,
+          "VISUAL_REFERENCE_CANDIDATE": 11
+        }
+      }
+    },
+    "raw_scope": {
+      "models": 2390,
+      "states": 1168,
+      "textures": 1111,
+      "sidecars": 99
+    },
+    "other_raw_files": 23395
+  },
+  "vanilla_crosscheck": {
+    "rows": 4669,
+    "unique": 4669,
+    "tree_path_blob_size_mismatch": 0,
+    "source_bytes_rehashed": false,
+    "sidecar_ledger_rows": 99
+  },
+  "full_ledger_checks": [
+    {
+      "path": "research/vanilla_textures/integrations/v42_INT-1-1-11steps_150_SOURCE_COMPLETE/TEXTURE_150_SCOPE_LEDGER.csv",
+      "blob": "1ccf1c79911bc433de7f703b6e90a7e1b7e3eb06",
+      "bytes": 87626,
+      "stage": "1-1",
+      "key": "item_id",
+      "expected": 150,
+      "actual_rows": 150,
+      "unique_keys": 150,
+      "chapters": [
+        "04",
+        "02",
+        "06"
+      ],
+      "read": "FULL_CSV_KEY_AND_WIDTH_CHECK"
+    },
+    {
+      "path": "research/vanilla_models/phase_1-2-G/final/G_FINAL_SOURCE_SHA_4669.csv",
+      "blob": "e762ccb33e1e06b8aa0b5a33ce78f761efd5054f",
+      "bytes": 607477,
+      "stage": "1-2",
+      "key": "path",
+      "expected": 4669,
+      "actual_rows": 4669,
+      "unique_keys": 4669,
+      "chapters": [
+        "02",
+        "04",
+        "10"
+      ],
+      "read": "FULL_CSV_KEY_AND_WIDTH_CHECK"
+    },
+    {
+      "path": "research/vanilla_models/phase_1-2-G/final/G_FINAL_MCMETA_99.csv",
+      "blob": "2805890305772b30354cf9653b6aec0a7efd5c44",
+      "bytes": 17774,
+      "stage": "1-2",
+      "key": "mcmeta_path",
+      "expected": 99,
+      "actual_rows": 99,
+      "unique_keys": 99,
+      "chapters": [
+        "04",
+        "06",
+        "10"
+      ],
+      "read": "FULL_CSV_KEY_AND_WIDTH_CHECK"
+    },
+    {
+      "path": "research/vanilla_models/phase_1-2-B/entry10/B_SCOPE_2390_STATUS.csv",
+      "blob": "1c4a44bce97603215e8026a0bf5a2f61f2075756",
+      "bytes": 1096766,
+      "stage": "1-2",
+      "key": "full_source_path",
+      "expected": 2390,
+      "actual_rows": 2390,
+      "unique_keys": 2390,
+      "chapters": [
+        "02",
+        "05",
+        "11"
+      ],
+      "read": "FULL_CSV_KEY_AND_WIDTH_CHECK"
+    },
+    {
+      "path": "research/vanilla_models/phase_1-2-D/D_FIXED_SCOPE_1168.csv",
+      "blob": "a9e25893465810bf1386dddf4cf7a4f755b28fa1",
+      "bytes": 433198,
+      "stage": "1-2",
+      "key": "source_path",
+      "expected": 1168,
+      "actual_rows": 1168,
+      "unique_keys": 1168,
+      "chapters": [
+        "02",
+        "10"
+      ],
+      "read": "FULL_CSV_KEY_AND_WIDTH_CHECK"
+    },
+    {
+      "path": "research/vanilla_models/phase_1-2-E/E_FIXED_SCOPE_86.csv",
+      "blob": "6e6c5c7e92de8a7006f125697573e9202b50a75e",
+      "bytes": 35360,
+      "stage": "1-2",
+      "key": "model_path",
+      "expected": 86,
+      "actual_rows": 86,
+      "unique_keys": 86,
+      "chapters": [
+        "02",
+        "10",
+        "11"
+      ],
+      "read": "FULL_CSV_KEY_AND_WIDTH_CHECK"
+    },
+    {
+      "path": "research/furniture_mods/phase_1-3/F/1-3_TEXTURE_UV_HANDOFF.csv",
+      "blob": "1c2c403cb723a7c121a04e17bb851621edad4cfa",
+      "bytes": 588837,
+      "stage": "1-3",
+      "key": "texture_id",
+      "expected": 2256,
+      "actual_rows": 2256,
+      "unique_keys": 2256,
+      "chapters": [
+        "03",
+        "04",
+        "06",
+        "11"
+      ],
+      "read": "FULL_CSV_KEY_AND_WIDTH_CHECK"
+    },
+    {
+      "path": "research/furniture_mods/phase_1-5/B/CASES.csv",
+      "blob": "aebf449326b1e015c91b40417dde6e3e2dddd4f3",
+      "bytes": 9010,
+      "stage": "1-5",
+      "key": "case",
+      "expected": 62,
+      "actual_rows": 62,
+      "unique_keys": 62,
+      "chapters": [
+        "02",
+        "03",
+        "05",
+        "06",
+        "07"
+      ],
+      "read": "FULL_CSV_KEY_AND_WIDTH_CHECK"
+    },
+    {
+      "path": "research/furniture_mods/phase_1-5/C/CROSS_CATEGORY_FINDINGS.csv",
+      "blob": "6c4964c64dc738fe89f859982c17308f2359e2b0",
+      "bytes": 15584,
+      "stage": "1-5",
+      "key": "finding_id",
+      "expected": 21,
+      "actual_rows": 21,
+      "unique_keys": 21,
+      "chapters": [
+        "07",
+        "08",
+        "09",
+        "11"
+      ],
+      "read": "FULL_CSV_KEY_AND_WIDTH_CHECK"
+    },
+    {
+      "path": "research/furniture_mods/phase_1-5/E/PHASE2_HANDOFF.csv",
+      "blob": "466d5abcd56c93d397fbe5b51223e2dfb6d026db",
+      "bytes": 18304,
+      "stage": "1-5",
+      "key": "finding_id",
+      "expected": 21,
+      "actual_rows": 21,
+      "unique_keys": 21,
+      "chapters": [
+        "07",
+        "08",
+        "09",
+        "11"
+      ],
+      "read": "FULL_CSV_KEY_AND_WIDTH_CHECK"
+    },
+    {
+      "path": "research/furniture_mods/phase_1-5/runtime_followup/RUNTIME_VERIFICATION.csv",
+      "blob": "4eecddae0cab54e6d6e1f06f57f947f04bb6bdd6",
+      "bytes": 1870,
+      "stage": "1-5",
+      "key": "test_id",
+      "expected": 10,
+      "actual_rows": 10,
+      "unique_keys": 10,
+      "chapters": [
+        "10",
+        "11"
+      ],
+      "read": "FULL_CSV_KEY_AND_WIDTH_CHECK"
+    },
+    {
+      "path": "research/furniture_mods/phase_1-5/runtime_followup/R10_TEXTURE_DISPLAY.csv",
+      "blob": "25f395d70cf76437dafd89424b77e36dc50d61d2",
+      "bytes": 11987,
+      "stage": "1-5",
+      "key": "texture_id",
+      "expected": 77,
+      "actual_rows": 77,
+      "unique_keys": 77,
+      "chapters": [
+        "04",
+        "06",
+        "10"
+      ],
+      "read": "FULL_CSV_KEY_AND_WIDTH_CHECK"
+    }
+  ],
+  "other_read_receipts": [
+    {
+      "path": "research/vanilla_models/phase_1-2-B/entry10/MODEL_GEOMETRY_ALL_2360.csv",
+      "blob": "922bad87469c5687011ef4c40a50f7ec10730484",
+      "bytes": 1520861,
+      "stage": "1-2",
+      "data_lines": 2360,
+      "chapters": [
+        "02",
+        "05"
+      ],
+      "read": "FULL_TEXT_LINE_COUNT_NOT_ROW_KEY_AUDIT"
+    },
+    {
+      "path": "research/vanilla_models/phase_1-2-C/entry5/FACE_UV_EVIDENCE.csv",
+      "blob": "b5a999bf430f5ae9c17a3cad348b2bcf0914cc9c",
+      "bytes": 3210430,
+      "stage": "1-2",
+      "data_lines": 7622,
+      "chapters": [
+        "02",
+        "06"
+      ],
+      "read": "FULL_TEXT_LINE_COUNT_NOT_ROW_KEY_AUDIT"
+    },
+    {
+      "path": "research/vanilla_models/phase_1-2-F/entry6/F_MODEL_SOURCE_STATUS.csv",
+      "blob": "9c8f35994eaa798cbdce2d13f2e8e867073c593d",
+      "bytes": 301762,
+      "stage": "1-2",
+      "data_lines": 378,
+      "chapters": [
+        "02",
+        "08",
+        "11"
+      ],
+      "read": "FULL_TEXT_LINE_COUNT_NOT_ROW_KEY_AUDIT"
+    },
+    {
+      "path": "research/vanilla_models/phase_1-2-F/entry6/F_TEXTURE_VISUAL_EVIDENCE.csv",
+      "blob": "fdc1c2330839d2f88506eb582ef5c976060a2bc7",
+      "bytes": 730936,
+      "stage": "1-2",
+      "data_lines": 378,
+      "chapters": [
+        "04",
+        "08",
+        "11"
+      ],
+      "read": "FULL_TEXT_LINE_COUNT_NOT_ROW_KEY_AUDIT"
+    },
+    {
+      "path": "research/furniture_mods/phase_1-4/entry04/1-5_TEXTURE_UV_HANDOFF.csv",
+      "blob": "b80e2fc0bbae365a3cfe90e9acbdf23333b88501",
+      "bytes": 12327,
+      "stage": "1-4",
+      "data_lines": 52,
+      "chapters": [
+        "06",
+        "07"
+      ],
+      "read": "FULL_CSV_WIDTH_CHECK"
+    }
+  ],
+  "report_and_schema_pins": [
+    {
+      "path": "docs/PHASE_1_SUMMARY.md",
+      "blob": "d8fca1fcb4707c72f43fa7feac4ad6edf36bc38f",
+      "bytes": 5145
+    },
+    {
+      "path": "research/vanilla_textures/integrations/v42_INT-1-1-11steps_150_SOURCE_COMPLETE/REPORT.md",
+      "blob": "3666a289585755633ffac9732a1928ad3b216121",
+      "bytes": 3269
+    },
+    {
+      "path": "research/vanilla_models/phase_1-2-G/final/G_FINAL_EXIT_REPORT.md",
+      "blob": "a24f09b4c521e219421f77379e24f47077c5f257",
+      "bytes": 5401
+    },
+    {
+      "path": "research/vanilla_models/phase_1-2-D/entry6/D_FINAL_CLOSURE.md",
+      "blob": "c3c71766e5b7b4e1211df737ed6df89f1c5f2d3b",
+      "bytes": 2017
+    },
+    {
+      "path": "research/furniture_mods/phase_1-3/G/1-3_FINAL_REPORT.md",
+      "blob": "c196349e7fe8a264b96a630cabce501ce7000bbe",
+      "bytes": 3652
+    },
+    {
+      "path": "research/furniture_mods/phase_1-3/F/schema.sql",
+      "blob": "90fa7f2fe2141507605a9d3e326f740a79de484d",
+      "bytes": 4833
+    },
+    {
+      "path": "research/furniture_mods/phase_1-3/F/DB_VALIDATION.json",
+      "blob": "f83ffe2941afc8a007b325fd29a2d7063f129fdc",
+      "bytes": 5079
+    },
+    {
+      "path": "research/furniture_mods/phase_1-4/F/REPORT.md",
+      "blob": "beb4a7f0954393666b7e32f9f353834cd0df6289",
+      "bytes": 3372
+    },
+    {
+      "path": "research/furniture_mods/phase_1-4/F/EXIT_AUDIT.json",
+      "blob": "06c3fc583f9d7d8a0073b46e1b0cf56165479dd0",
+      "bytes": 1364
+    },
+    {
+      "path": "research/furniture_mods/phase_1-4/entry04/schema.sql",
+      "blob": "66ba773af0406ba4173b5546a5eedc72b65fef4d",
+      "bytes": 2877
+    },
+    {
+      "path": "research/furniture_mods/phase_1-5/F/REPORT.md",
+      "blob": "bfd62c668e1d4eac973071e1cec1185cac9ad958",
+      "bytes": 3878
+    },
+    {
+      "path": "research/furniture_mods/phase_1-5/F/EXIT_AUDIT.json",
+      "blob": "871c15d8f03aa1ea02c51678807a49056e1aabd2",
+      "bytes": 1726
+    },
+    {
+      "path": "research/furniture_mods/phase_1-5/E/schema.sql",
+      "blob": "ebd3d66ade11cb60a59a7d395c6bbe252c529033",
+      "bytes": 7625
+    }
+  ],
+  "compressed_db_candidates": [
+    {
+      "path": "research/furniture_mods/phase_1-3/F/furniture_research.sqlite.xz",
+      "blob": "e54839615278dba39cadb463b9988e0371d37ea9",
+      "bytes": 1796236,
+      "disposition": "SCHEMA_AND_HISTORICAL_AUDIT_READ_BINARY_NOT_OPENED"
+    },
+    {
+      "path": "research/furniture_mods/phase_1-4/E_followup/research_texture_uv_runtime.sqlite.xz",
+      "blob": "bab0ea7f6bbfd41651e3997096b52e71ff2e82c8",
+      "bytes": 238548,
+      "disposition": "SCHEMA_AND_HISTORICAL_AUDIT_READ_BINARY_NOT_OPENED"
+    },
+    {
+      "path": "research/furniture_mods/phase_1-5/E/comparison.sqlite.xz",
+      "blob": "2c83a9e119ca84eec0cd0924447278e2d7d314a3",
+      "bytes": 105028,
+      "disposition": "SCHEMA_AND_HISTORICAL_AUDIT_READ_BINARY_NOT_OPENED"
+    }
+  ],
+  "stage_mapping": [
+    {
+      "stage": "1-1",
+      "basis": "v42 150 fixed texture samples, 11 material groups; latest per-stage revisions",
+      "chapters": "04,02,06,08,11",
+      "next": "link each sample to actual measurement ledger, do not treat sample identity as pixel metric"
+    },
+    {
+      "stage": "1-2",
+      "basis": "G final 4669 source assets +99 sidecars; B geometry; C UV; D state entry outputs; E exceptions; F per-entry visual/style; runtime followup",
+      "chapters": "02,01,04,05,06,07,08,09,10,11",
+      "next": "complete detailed per-entry ledger links and source scope vs runtime"
+    },
+    {
+      "stage": "1-3",
+      "basis": "F DB/source index, C/D model/state, E sample, G exit; prior v11-v24 historical evidence",
+      "chapters": "03,01,05,07,08,09,10,11",
+      "next": "open compressed DB/source index, keep original 9760 faces vs 592312 applied faces and 7 additional provider models separate"
+    },
+    {
+      "stage": "1-4",
+      "basis": "texture UV DB and C followup/region evidence, F exit",
+      "chapters": "06,03,04,08,09,10,11",
+      "next": "open compressed DB/UV support and preserve 6343 unsupported faces"
+    },
+    {
+      "stage": "1-5",
+      "basis": "62 cases, 21 findings and handoff, 10 runtime tests, 77 display cases; E DB and runtime limited findings",
+      "chapters": "07,02,03,04,05,06,08,09,10,11",
+      "next": "exact case/application/face keys and runtime override, no duplicate findings"
+    }
+  ],
+  "private_storage": "Separate access-controlled repository inspected for inventory and historical review; its manifest, detailed receipts and contents are not copied here. No authorization to publish private derived material or restart VAN production. Private evidence availability/use remains separately scoped.",
+  "remaining": [
+    "1-1 actual metric source row join for all samples",
+    "1-2 detailed geometry/UV/state and visual ledgers across all entries, not only latest entry",
+    "1-3/1-4/1-5 compressed databases and supporting row-level join; previous reports not fresh execution",
+    "private material access/rights and historical vs candidate scope, no production approval",
+    "old pilot record/field coverage mapping not yet calculated; global knowledge percentage UNKNOWN"
+  ],
+  "next": "MC-ENC-04B targeted remaining primary ledger/DB mapping and existing pilot coverage; no new research, no render, no broad validation harness; then 05."
+}

@@ -1,0 +1,108 @@
+{
+  "unit_id": "E03",
+  "status": "PARTIAL",
+  "scope": "C05 exact original two questions, ten unchanged criteria. Query receipt only, not original report or C05 answers; same-assistant retrieval/use and grading, not blind independent audit.",
+  "query_receipt": {
+    "path": "project/encyclopedia/v2/results/E03/query_receipt.json",
+    "ref": "819db9041d43af350316dcf3dfa0a60187422a34",
+    "blob": "e917a48270d98d8bdd0d669b9530547a770e4472"
+  },
+  "question_plan": {
+    "path": "project/encyclopedia/v2/results/E03/pilot_plan.json",
+    "blob": "60d26d0b3cd05e6b937713423104e2d10c2b900d"
+  },
+  "answers": [
+    {
+      "id": "B03-Q01",
+      "answer": "정본의 AF 의자에서 좌판 후보 요소 4는 12×2×12, 등받이 면 후보 요소 7은 8×9×0 모델 단위이며, 다리 후보 요소 0–3은 2×5×2이다. 좌판 밑면 Y=5와 다리 상단의 접합을 비교하고, 등받이 면과 기둥의 크기를 대조한다. 이 부품 의미는 추론이며 AF의 목재·패딩 재질 배정은 확인되지 않았다. 주어진 대상의 식별 가능한 부품과 재질 경계를 보호하고, UV는 실제 PNG 프레임 텍셀을 대응 로컬 면 길이로 나누며 90/270도 회전 축 교환을 반영한다. AF의 46면 PNG/UV/RGBA 서명 불변은 역사 비교 결과이며 개별 UV는 미확인이다. offset 기법은 동일 형상의 위치 변경에만 제한된다. 정확한 목재/천 패턴 선택, 보호 범위, 개별 팔레트/UV, 착석 pose, 의도적 틈과 접촉 허용 기준, RW-389 구체 교정 사례 및 46/46 1:1 밀도는 이번 DB 조회 결과로 확정할 수 없다. 실제 PZ 대상과 편집기/게임/사용자 검증은 별개다.",
+      "criteria": [
+        {
+          "id": "Q1-1",
+          "verdict": "PARTIAL",
+          "refs": "knowledge-style / STYLE-GUIDANCE",
+          "reason": "식별 가능한 부품 보호 및 재질 경계는 있으나 RW-389 구체 사례와 보호 목재 좌판/하부의 근거가 이관되지 않음."
+        },
+        {
+          "id": "Q1-2",
+          "verdict": "PASS",
+          "refs": "s01-e4 / s01-e7 / seat / back / AF-PARTS / AF-DELTA",
+          "reason": "두 구체 치수와 추론된 역할 확인."
+        },
+        {
+          "id": "Q1-3",
+          "verdict": "PARTIAL",
+          "refs": "knowledge-af / s01-e4-b / knowledge-style",
+          "reason": "Y=5 접합과 접점 검사 있음; 의도적 틈·역사 허용오차 조건의 구체 근거 부족."
+        },
+        {
+          "id": "Q1-4",
+          "verdict": "PARTIAL",
+          "refs": "knowledge-uv / UV-RULE / AF-FACES",
+          "reason": "축별 밀도 계산과 회전 보존; 재질별 무늬·연속성 및 46/46 1:1 관측값 부족."
+        },
+        {
+          "id": "Q1-5",
+          "verdict": "PASS",
+          "refs": "knowledge-af / knowledge-uv / offset / AF-VERSION / knowledge-style",
+          "reason": "개별 PNG/UV·재질/pose와 실제 편집·게임·사용자 검증 미확인 명시."
+        }
+      ]
+    },
+    {
+      "id": "B03-Q02",
+      "answer": "점유 두 칸과 실제 깊이, 설치 기준점은 분리하여 결정한다. 정본의 V02 반 블록은 16×8×16 모델 단위이고 16단위=1블록이므로 높이 0.5블록, 깊이 1블록인 판재 사례일 뿐 책상 규격이 아니다. Macaw 비교 사례도 같은 폭과 깊이의 두께가 2단위일 수 있음을 보인다. AF S01의 Z 경계 2~14가 S02의 -7~5로 이동하며 깊이 12와 46면이 유지되고, 역사 비교에서 로컬 PNG/UV/RGBA 서명도 불변이었다. 이는 외형 위치와 크기를 분리하는 예시이지 실제 배치 anchor 인증은 아니다. 동일 축척에서 정면·접점·실루엣을 비교하고 실제 게임 배치를 별도 검증한다. 목표 책상의 실제 치수와 anchor/원점, pivot, 정확한 정면 벡터 및 변환 규칙, 대상 게임/출력 형식·runtime은 확인되지 않았고, 카메라 설정과 이전 책상 시안의 구체 비교값은 이번 조회에 없다. 원본/목표 확인 전 임의 치수나 설치를 확정하지 않는다.",
+      "criteria": [
+        {
+          "id": "Q2-1",
+          "verdict": "PARTIAL",
+          "refs": "knowledge-style / frame / STYLE-GUIDANCE",
+          "reason": "점유·외형·anchor 분리는 있으나 pivot/정면 벡터/변환 절차를 뒷받침하는 구체 설명 미이관."
+        },
+        {
+          "id": "Q2-2",
+          "verdict": "PASS",
+          "refs": "v02-b / frame / V02-S13",
+          "reason": "16×8×16, 0.5 높이·1 깊이 환산 정확; 책상 규격 아님."
+        },
+        {
+          "id": "Q2-3",
+          "verdict": "PASS",
+          "refs": "s01-b / s02-b / AF-DELTA / AF-FACES",
+          "reason": "Z -9, 동일 깊이 12, 46면 서명 유지 역사 범위."
+        },
+        {
+          "id": "Q2-4",
+          "verdict": "PARTIAL",
+          "refs": "knowledge-style / knowledge-af / AF-VERSION",
+          "reason": "동일 축척·실제 게임 분리는 확인; 동일 카메라/과거 시안 기준의 구체 설명 부족."
+        },
+        {
+          "id": "Q2-5",
+          "verdict": "PASS",
+          "refs": "knowledge-style / knowledge-v02 / AF-VERSION / frame",
+          "reason": "대상 치수·anchor·환경 미확인 및 실제 배치 미실행을 명시."
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "pass": 5,
+    "partial": 5,
+    "total": 10
+  },
+  "missing_knowledge": [
+    {
+      "topic": "B02 RW-389 concrete protected material case, contact/intentional gaps and historical tolerance, wood/fabric pattern/continuity",
+      "action": "Existing source-derived evidence requires scoped D02-D05 mapping and explicit authorization for additions outside existing approved manifest before canonical import. Do not silently promote C05 sample."
+    },
+    {
+      "topic": "AF 46/46 local 1:1 density (distinct from face signature invariance)",
+      "action": "Reconcile historical report measurement and map as scoped candidate; current DB does not support this value."
+    },
+    {
+      "topic": "Concrete pivot/front/transform and camera comparison procedure; target-specific dimensions/pose/runtime",
+      "action": "Map existing supported historical procedures via authorized scope and keep target facts unknown until actual target evidence. F01/F03 re-test."
+    }
+  ],
+  "decision": "E03 execution acceptance requires actual representative migration and 2–3 question re-test, not complete answer coverage; executed migration PASS, question sufficiency PARTIAL. No broad integration completeness or F01/F03 pass."
+}

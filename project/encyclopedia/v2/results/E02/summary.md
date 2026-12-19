@@ -1,0 +1,5 @@
+# E02 — executed SQLite foundation
+
+PASS for the first approved research scope. GitHub Actions run 47651811204 / job 146089345065: 12/12 tests executed successfully, SQLite 3.46.1. Actual temporary round-trip 162 records, 1664 slots (1070 known, 594 unknown), 88 typed links. Full scratch backup/restore fingerprint unchanged; actual FK/duplicate/rollback/seal/role/page tests. Empty canonical database at approved path verified exact Git blob and SHA256, 342 field definitions, 36 templates, 23 page kinds, 25 link rules, zero research records. All canonical research imports remain NOT_ATTEMPTED.
+
+3 required unknowns retained (frame origin; S01/S02 registered state status). Future 35 structured subtypes are fail-closed, not certified. The scratch writer only supports the exact approved package; real migration selection and authorization/path/source-anchor checks E03. Synthetic page/role/type tests do not prove production knowledge completeness. No original asset transfer, current game/Blockbench, or external audit. execution.json contains exact job evidence, pins, limitations and acceptance comparison.

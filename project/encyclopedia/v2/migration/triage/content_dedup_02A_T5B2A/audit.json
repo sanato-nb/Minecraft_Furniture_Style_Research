@@ -1,0 +1,44 @@
+{
+  "revision": "MC-ENC-MIGRATION-QUEUE-02A-T5B2A",
+  "baseline_commit": "dae25b856f7358832183d4a23f29071ed3546f96",
+  "method": "Independent Git blob SHA-1 + byte size, full CSV schema and exact cell strings, multiset multiplicity.",
+  "attempted_files": 11,
+  "verified_files": 11,
+  "compared_parts": 9,
+  "results_by_status": {
+    "SCHEMA_DIFFERENCE": 4,
+    "FULL_ROW_MULTISET_SUBSET": 5
+  },
+  "new_aliases": 5,
+  "alias_rows": 214,
+  "groups": [
+    {
+      "group": "F22_LEAF",
+      "target": "research/furniture_mods/v22/shutter_43_leaf_resolved_source_face_uv.csv",
+      "target_rows": 214,
+      "parts": 4,
+      "same_schema_parts": 0,
+      "combined_rows": 0,
+      "combined_extra_rows": 0,
+      "combined_target_missing_rows": 214,
+      "combined_exact_partition": false
+    },
+    {
+      "group": "F22_RGBA",
+      "target": "research/furniture_mods/v22/shutter_214_face_uv_original_rgba.csv",
+      "target_rows": 214,
+      "parts": 5,
+      "same_schema_parts": 5,
+      "combined_rows": 214,
+      "combined_extra_rows": 0,
+      "combined_target_missing_rows": 0,
+      "combined_exact_partition": true
+    }
+  ],
+  "failures": [],
+  "limitations": [
+    "v22 leaf/RGBA only; PNG next",
+    "Schema differences retained; aliases reduce reads, not migration approval",
+    "No deletion or canonical change"
+  ]
+}

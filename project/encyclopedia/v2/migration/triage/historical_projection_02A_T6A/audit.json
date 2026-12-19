@@ -1,0 +1,81 @@
+{
+  "revision": "MC-ENC-MIGRATION-QUEUE-02A-T6A",
+  "baseline_commit": "509ab31d9806bc55540e897ef3e4bf6a61101222",
+  "verified_blobs": [
+    {
+      "path": "research/vanilla_models/v47/01_P1_544_EVIDENCE_LEDGER.csv",
+      "sha": "1d670aef92c63f650e8bdccaa288fb416914bdf3",
+      "bytes": "651139",
+      "rows": 544,
+      "columns": 69
+    },
+    {
+      "path": "research/vanilla_models/v48/01_P1_544_EVIDENCE_LEDGER.csv",
+      "sha": "f1490b11fc45369108d7c2c6a524872236986d89",
+      "bytes": "757775",
+      "rows": 544,
+      "columns": 82
+    },
+    {
+      "path": "research/vanilla_models/v49/01_P1_544_EVIDENCE_LEDGER.csv",
+      "sha": "10a8accf2b814c118c703df915d00b6770f06a3d",
+      "bytes": "847318",
+      "rows": 544,
+      "columns": 95
+    },
+    {
+      "path": "research/vanilla_models/v50/01_P1_544_EVIDENCE_LEDGER.csv",
+      "sha": "b0764f030dd8d340d0c31453a6b0dc15cdeea9a4",
+      "bytes": "1003736",
+      "rows": 544,
+      "columns": 114
+    },
+    {
+      "path": "research/vanilla_models/v51/01_P1_544_EVIDENCE_LEDGER.csv",
+      "sha": "be56f59245d22a35af63c56526b3a00e2dbd85c6",
+      "bytes": "1155642",
+      "rows": 544,
+      "columns": 132
+    },
+    {
+      "path": "research/vanilla_models/v63/04_SOURCE_REVIEW_LEDGER_544.csv",
+      "sha": "f2e9cf7ac87c6968830f290cfb7556df1de6fb35",
+      "bytes": "318361",
+      "rows": 544,
+      "columns": 30
+    },
+    {
+      "path": "research/vanilla_models/v69/07_P1_544_EVIDENCE_LEDGER.csv",
+      "sha": "97beb828fad8c77f6871dcaba56b19fb4c5740f9",
+      "bytes": "1801134",
+      "rows": 544,
+      "columns": 393
+    },
+    {
+      "path": "research/vanilla_models/v69/04_SOURCE_REVIEW_LEDGER_544.csv",
+      "sha": "875c9770bae5e405471e05a0d5193abae54e0370",
+      "bytes": "398286",
+      "rows": 544,
+      "columns": 70
+    }
+  ],
+  "sources": 6,
+  "targets": 2,
+  "source_rows": 3264,
+  "exact_rows": 3264,
+  "residual_rows": 0,
+  "equal_cells": 283968,
+  "different_cells": 0,
+  "absent_cells": 0,
+  "unmatched_cells": 0,
+  "full_source_projections": 6,
+  "new_read_aliases": 6,
+  "cumulative_primary_exclusions": 51,
+  "primary_reads_remaining": 2524,
+  "method": "Independent full UTF-8 Git blob SHA-1 and inventory byte size; exact source_path + source_git_blob_sha key, unique in both tables; compare every original field by unchanged header and exact string; preserve historical values and path provenance.",
+  "limitations": [
+    "Selected v47-v51 P1 and v63 source-review only; not canonical migration or semantics revalidation.",
+    "Newer target-only fields not part of old-source completeness test.",
+    "All source files preserved."
+  ]
+}

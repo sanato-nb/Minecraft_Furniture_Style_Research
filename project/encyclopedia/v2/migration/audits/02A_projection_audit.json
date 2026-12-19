@@ -1,0 +1,136 @@
+{
+  "revision": "MC-ENC-MIGRATION-QUEUE-02A",
+  "base_commit": "783f3ff2a1ae996c089d5600ea45cfccba60c9e8",
+  "canonical_revision": "MC-ENC-06B-VANILLA-PRIMARY-1",
+  "source_count": 4,
+  "source_rows": 888,
+  "method": "Pinned public source projections compared with 06A approved input. No direct canonical DB readback this run. Matches apply only to stated fields, not whole files; unresolved fields retained.",
+  "files": [
+    {
+      "source": "research/vanilla_models/phase_1-2-F/entry1/F_TEXTURE_VISUAL_EVIDENCE.csv",
+      "source_sha": "2ad9e03325d9a1967470b45b0fc2f2caadd306a8",
+      "primary_source": "research/vanilla_models/phase_1-2-F/entry1/STYLE_OBSERVATIONS.csv",
+      "primary_sha": "b26e174a365ce0392e906395ef24477b6af72f9f",
+      "source_rows": 150,
+      "model_identity_matches": 150,
+      "inventory_identity_matches": 150,
+      "all_selected_projections_match": 150,
+      "stats": {
+        "F_direct_source_PNG_paths": {
+          "target": "F_direct_source_PNG_paths",
+          "match": 150,
+          "different": 0,
+          "unavailable": 0
+        },
+        "F_direct_source_PNG_count": {
+          "target": "F_direct_source_PNG_count",
+          "match": 150,
+          "different": 0,
+          "unavailable": 0
+        }
+      },
+      "uncompared_fields": [
+        "C_model_assignment",
+        "C_prior_declared_slot_rows",
+        "C_prior_slot_rows_joined",
+        "C_slot_count_agrees",
+        "C_prior_resolved_texture_refs",
+        "C_prior_face_png_ledger_hits",
+        "C_prior_face_png_unique",
+        "C_prior_png_not_in_face_ledger_refs",
+        "F_original_PNG_image_directly_seen",
+        "F_texture_detail_style",
+        "F_style_confidence"
+      ],
+      "verdict": "PARTIAL_PROJECTION_REVIEWED"
+    },
+    {
+      "source": "research/vanilla_models/phase_1-2-F/entry2/F_TEXTURE_VISUAL_EVIDENCE.csv",
+      "source_sha": "ae2300c599709f2f7949d59160a8bce5d93bb136",
+      "primary_source": "research/vanilla_models/phase_1-2-F/entry2/STYLE_OBSERVATIONS.csv",
+      "primary_sha": "9b21c27718aef75682dd42ddb524462272341b22",
+      "source_rows": 494,
+      "model_identity_matches": 494,
+      "inventory_identity_matches": 494,
+      "all_selected_projections_match": 494,
+      "stats": {
+        "C_prior_binding_rows": {
+          "target": "C_prior_binding_rows",
+          "match": 494,
+          "different": 0,
+          "unavailable": 0
+        },
+        "C_prior_face_rows": {
+          "target": "C_prior_face_rows",
+          "match": 494,
+          "different": 0,
+          "unavailable": 0
+        },
+        "F_original_PNG_paths_json": {
+          "target": "source_PNG_paths_json",
+          "match": 494,
+          "different": 0,
+          "unavailable": 0
+        },
+        "F_first_frame_direct_visual_observed": {
+          "target": "F_PNG_first_frame_observed",
+          "match": 494,
+          "different": 0,
+          "unavailable": 0
+        },
+        "F_observed_first_PNG_note": {
+          "target": "F_visual_source_note",
+          "match": 494,
+          "different": 0,
+          "unavailable": 0
+        },
+        "detail_vs_geometry": {
+          "target": "F_visual_vs_geometry",
+          "match": 494,
+          "different": 0,
+          "unavailable": 0
+        }
+      },
+      "uncompared_fields": [
+        "F_PNG_unique_count",
+        "source_confidence",
+        "runtime_renderer_verified"
+      ],
+      "verdict": "PARTIAL_PROJECTION_REVIEWED"
+    },
+    {
+      "source": "research/vanilla_textures/by_stage/1-1-11/TEX11-R002/LEAF_SHA_CENSUS.csv",
+      "source_sha": "fb43ab0919369922f7c9103bbc1ef33d5ba4df79",
+      "primary_source": "research/vanilla_models/phase_1-2-G/final/G_FINAL_SOURCE_SHA_4669.csv",
+      "primary_sha": "e762ccb33e1e06b8aa0b5a33ce78f761efd5054f",
+      "source_rows": 120,
+      "inventory_identity_matches": 120,
+      "tree_identity_matches": 120,
+      "parsed": 12,
+      "not_parsed": 108,
+      "parent_match_true": 12,
+      "verdict": "IDENTITY_ONLY_KEEP_PARENT_SLOT_EVIDENCE"
+    },
+    {
+      "source": "research/vanilla_models/phase_1-2-G/entry5/G_ENTRY5_UNRESOLVED_SCOPE.csv",
+      "source_sha": "0ca2c9a7f18e7dc803c16935e0db5a4c48104ae1",
+      "primary_source": "research/vanilla_models/phase_1-2-G/final/G_FINAL_SOURCE_SHA_4669.csv",
+      "primary_sha": "e762ccb33e1e06b8aa0b5a33ce78f761efd5054f",
+      "source_rows": 124,
+      "inventory_identity_matches": 121,
+      "tree_identity_matches": 121,
+      "issue_counts": {
+        "FACE_TEXTURE_ALIAS_UNBOUND": 94,
+        "E_SPECIAL_RENDERER_UNAUTHENTICATED": 24,
+        "PNG_OUTSIDE_PRIOR_C_VERIFIED_SET": 3,
+        "F_PRIOR_VISUAL_REUSE": 1,
+        "OFFICIAL_JAR_RUNTIME_NOT_AUTHENTICATED": 1,
+        "ANIMATION_PLAYBACK_UNVERIFIED": 1
+      },
+      "verdict": "IDENTITY_ONLY_KEEP_EXCEPTION_SCOPE"
+    }
+  ],
+  "fully_migrated_certified": 0,
+  "canonical_modified": false,
+  "original_files_deleted": 0
+}

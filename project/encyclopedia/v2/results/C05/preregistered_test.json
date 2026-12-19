@@ -1,0 +1,215 @@
+{
+  "unit_id": "C05",
+  "status": "PREREGISTERED_BEFORE_ANSWER",
+  "input_head": "677a327895ae2cc325b95e212a374dc24a89c561",
+  "date_kst": "2026-12-06",
+  "sample_scope": "Existing research only, factual derived summaries and calculations from permitted records. No JAR/PNG/BBmodel payload, no private locator, no new game execution.",
+  "candidate_template": {
+    "path": "project/encyclopedia/v2/results/C04/templates.json",
+    "git_blob_sha1": "68bd8657f9ffd4f7db830963dcfbf1becb01ba49"
+  },
+  "source_pins": [
+    {
+      "id": "cases",
+      "path": "research/furniture_mods/phase_1-5/B/CASES.csv",
+      "blob": "aebf449326b1e015c91b40417dde6e3e2dddd4f3",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "scope": "rows 3,17,18",
+      "access": "READ_EXISTING_RESEARCH_TEXT_OR_ROWS",
+      "rights": "existing research factual summaries only; no original assets or raw private files"
+    },
+    {
+      "id": "apps",
+      "path": "research/furniture_mods/phase_1-5/B/APPLICATIONS.csv",
+      "blob": "56e6f4c21c50714b97079ec61f7219bea845f179",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "scope": "rows 3,24,25",
+      "access": "READ_EXISTING_RESEARCH_TEXT_OR_ROWS",
+      "rights": "existing research factual summaries only; no original assets or raw private files"
+    },
+    {
+      "id": "elements",
+      "path": "research/furniture_mods/phase_1-5/B/ELEMENTS.csv",
+      "blob": "d33bae64c9ea3d3e4a491b4e8f531af3a0d037d3",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "scope": "rows 4,57–76",
+      "access": "READ_EXISTING_RESEARCH_TEXT_OR_ROWS",
+      "rights": "existing research factual summaries only; no original assets or raw private files"
+    },
+    {
+      "id": "measure",
+      "path": "research/furniture_mods/phase_1-5/B/REPORT.md",
+      "blob": "624bab732591721da098fef28966a148be34469c",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "scope": "common units and comparison; historical method",
+      "access": "READ_EXISTING_RESEARCH_TEXT_OR_ROWS",
+      "rights": "existing research factual summaries only; no original assets or raw private files"
+    },
+    {
+      "id": "compare",
+      "path": "research/furniture_mods/phase_1-5/C/CROSS_CATEGORY_FINDINGS.csv",
+      "blob": "6c4964c64dc738fe89f859982c17308f2359e2b0",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "scope": "rows 2,3,5",
+      "access": "READ_EXISTING_RESEARCH_TEXT_OR_ROWS",
+      "rights": "existing research factual summaries only; no original assets or raw private files"
+    },
+    {
+      "id": "cross",
+      "path": "research/furniture_mods/phase_1-5/C/REPORT.md",
+      "blob": "70d8dc45834c8120079149b4e6ed90eb37913357",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "scope": "C01–C04 and limitations",
+      "access": "READ_EXISTING_RESEARCH_TEXT_OR_ROWS",
+      "rights": "existing research factual summaries only; no original assets or raw private files"
+    },
+    {
+      "id": "runtime",
+      "path": "research/furniture_mods/phase_1-5/runtime_followup/REPORT.md",
+      "blob": "e52be567bd08324e4d9e0dcf893e3e59a5b970af",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "scope": "reproduction materials: AF source 4.0.3 vs runtime 4.0.2; no specific chair tuck function inferred",
+      "access": "READ_EXISTING_RESEARCH_TEXT_OR_ROWS",
+      "rights": "existing research factual summaries only; no original assets or raw private files"
+    },
+    {
+      "id": "uv",
+      "path": "research/furniture_mods/phase_1-4/entry04/1-5_TEXTURE_UV_HANDOFF.csv",
+      "blob": "b80e2fc0bbae365a3cfe90e9acbdf23333b88501",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "scope": "row 2 S01",
+      "access": "READ_EXISTING_RESEARCH_TEXT_OR_ROWS",
+      "rights": "existing research factual summaries only; no original assets or raw private files"
+    },
+    {
+      "id": "experience",
+      "path": "project/encyclopedia/v2/results/B02/experience_requirements.json",
+      "blob": "02440c961a1dc982db553291df40a27e8d2aa228",
+      "ref": "677a327895ae2cc325b95e212a374dc24a89c561",
+      "scope": "B02-K02/03/04/06/08/09/11; report-derived, exact source hash in B02; source report not reread in C05",
+      "access": "READ_EXISTING_DERIVED_RESEARCH",
+      "rights": "derived research requirements; no raw report or assets"
+    }
+  ],
+  "selection": [
+    {
+      "id": "sample:vanilla:slab",
+      "kind": "vanilla",
+      "source_cases": [
+        "V02"
+      ]
+    },
+    {
+      "id": "sample:mod:chair",
+      "kind": "mod-furniture",
+      "source_cases": [
+        "S01",
+        "S02"
+      ]
+    },
+    {
+      "id": "sample:method:shift",
+      "kind": "method",
+      "source_cases": [
+        "S01",
+        "S02",
+        "C02"
+      ]
+    },
+    {
+      "id": "sample:case:experience",
+      "kind": "case",
+      "source_cases": [
+        "B02-K02",
+        "B02-K03",
+        "B02-K04",
+        "B02-K06",
+        "B02-K08",
+        "B02-K09",
+        "B02-K11"
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "id": "B03-Q01",
+      "question": "목재 좌판과 패딩 등받이가 있는 의자를 만들 때 어느 부품을 보호하며 어떤 재질·접합·UV 기법을 적용할 수 있는가?",
+      "judgments": [
+        "B03-J03",
+        "B03-J07",
+        "B03-J09",
+        "B03-J10"
+      ],
+      "expected": "부품별 구체적 설명·기법 링크·근거/조건·미확인 및 반례. B02 보고서 사례는 역사 근거로만 구분.",
+      "stage": "C05 representative query candidate; E03/F01/F03 later repeat",
+      "allowed_pages": [
+        "sample:mod:chair",
+        "sample:method:shift",
+        "sample:case:experience"
+      ],
+      "criteria": [
+        {
+          "id": "Q1-1",
+          "expected": "Protect wooden seat/lower frame, distinguish padded back as specific B02 reported case; no assertion AF chair has padding."
+        },
+        {
+          "id": "Q1-2",
+          "expected": "Use actual AF S01 part geometry as inferred semantic roles, not confirmed material assignment; state seat 12×2×12 and back plane 8×9×0 or support dimensions."
+        },
+        {
+          "id": "Q1-3",
+          "expected": "Give concrete contact/support and alignment check with intentional gaps; no universal tolerance."
+        },
+        {
+          "id": "Q1-4",
+          "expected": "Distinguish wood/fabric patterns and preserve protected regions; density formula and continuity; AF 46/46 1x1 local face density not universal."
+        },
+        {
+          "id": "Q1-5",
+          "expected": "Identify missing per-part palette/face UV/pose and independent game/user verification; link relevant method and historical limitations."
+        }
+      ]
+    },
+    {
+      "id": "B03-Q02",
+      "question": "2칸에 설치할 책상 모델의 실제 깊이와 설치 anchor를 독립적으로 어떻게 정하며 동일 축척에서 어떻게 비교하는가?",
+      "judgments": [
+        "B03-J04",
+        "B03-J05",
+        "B03-J11"
+      ],
+      "expected": "bounds/점유/원점/정면/변환 구분, 비교 근거, 미확인 치수와 실제 배치 시험 조건; 임의 치수 금지.",
+      "stage": "C05 representative query candidate; E03/F01/F03 later repeat",
+      "allowed_pages": [
+        "sample:vanilla:slab",
+        "sample:mod:chair",
+        "sample:method:shift",
+        "sample:case:experience"
+      ],
+      "criteria": [
+        {
+          "id": "Q2-1",
+          "expected": "Two occupied cells do not set physical depth; separate bounds, anchor, pivot, front and transform."
+        },
+        {
+          "id": "Q2-2",
+          "expected": "Use V02 16×8×16, 0.5 block high and 1 block depth only as component reference, not desk dimension."
+        },
+        {
+          "id": "Q2-3",
+          "expected": "Use S01/S02 shift: min/max Z each -9 model units, same 12-unit depth, 46 faces unchanged; distinguish actual placement/anchor unverified."
+        },
+        {
+          "id": "Q2-4",
+          "expected": "Specify common coordinate/scale/camera and independent game placement test; don't assume desk depth or anchor. Prior trial values not universal."
+        },
+        {
+          "id": "Q2-5",
+          "expected": "Explicitly UNKNOWN actual target desk dimensions, anchor, target version/format or runtime; reference evidence for concrete claims."
+        }
+      ]
+    }
+  ],
+  "answer_protocol": "Read only committed sample_pages.json and page files during answer generation; no original report reads. This is same-assistant document-use trial, not blinded independent model or real DB search. Then source trace in separate call; score each criterion separately. Missing source fact is correctly UNKNOWN, not knowledge coverage PASS. If design defect, patch overlay and retest. If mandatory criterion remains unsatisfied do not lock.",
+  "design_scope": "C01–04 candidate and C05 clarified overlay; actual design pin after evidence, no D05 canonical approval or production."
+}

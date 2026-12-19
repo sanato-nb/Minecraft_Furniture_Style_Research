@@ -1,0 +1,95 @@
+{
+  "source_commit": "a5b1827b5e6779c066f714c595877a8d390fc17d",
+  "audit_execution": "USER_SUPPLIED_COMPLETED",
+  "original_plan_verdict": "PARTIAL",
+  "counts": {
+    "HIGH": 4,
+    "MEDIUM": 5,
+    "LOW": 1
+  },
+  "reports": [
+    {
+      "name": "ENC_PRE_I_CODEX_INDEPENDENT_AUDIT.md",
+      "sha256": "c6d72941a522a98e5931abb98d33211f51a7ab4ecf58d41549719d067258440a",
+      "bytes": 37608
+    },
+    {
+      "name": "ENC_PRE_I_CODEX_FINDINGS.json",
+      "sha256": "5f0df3f23fd94025a9175d32bdc641a4073337bfdeff7e93513999ac704c2203",
+      "bytes": 24481
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-01",
+      "targets": "A03/A04/B01/D01/D05/H01",
+      "change": "필수 PASS와 처분 의존 분리; archive 접근은 실제 소비 지점에서 강제",
+      "design_disposition": "ADDRESSED_IN_DRAFT",
+      "actual_validation": "PENDING_TARGETED_REVIEW_OR_EXECUTION"
+    },
+    {
+      "id": "F-02",
+      "targets": "A01/E02/E03/F04",
+      "change": "감사 수행·판정·조치·활성화 승인 분리; V1 역사 예외 유지, V2 새 gate",
+      "design_disposition": "ADDRESSED_IN_DRAFT",
+      "actual_validation": "PENDING_TARGETED_REVIEW_OR_EXECUTION"
+    },
+    {
+      "id": "F-03",
+      "targets": "E01-E06/F01-F03/G01-G03/H02",
+      "change": "실제 구현·실행 증거 계약; 실제 경로/명령/fixture 실행 전 확정",
+      "design_disposition": "ADDRESSED_IN_DRAFT",
+      "actual_validation": "PENDING_TARGETED_REVIEW_OR_EXECUTION"
+    },
+    {
+      "id": "F-04",
+      "targets": "H01-H03/F04",
+      "change": "생산 H02 별도 승인·분모; 조건부 인계 허용",
+      "design_disposition": "ADDRESSED_IN_DRAFT",
+      "actual_validation": "PENDING_TARGETED_REVIEW_OR_EXECUTION"
+    },
+    {
+      "id": "F-05",
+      "targets": "A02/D01-D03",
+      "change": "W01 재사용 및 부족한 tree/job/artifact만 보완",
+      "design_disposition": "ADDRESSED_IN_DRAFT",
+      "actual_validation": "PENDING_TARGETED_REVIEW_OR_EXECUTION"
+    },
+    {
+      "id": "F-06",
+      "targets": "INDEX/units/CONTRACT",
+      "change": "개별 계약 조회, batch cursor와 hash 기록",
+      "design_disposition": "ADDRESSED_IN_DRAFT",
+      "actual_validation": "PENDING_TARGETED_REVIEW_OR_EXECUTION"
+    },
+    {
+      "id": "F-07",
+      "targets": "C05/E03/E06/F03/G03",
+      "change": "조기 제작 질문, 얇은 검색, 기존 watcher 한정",
+      "design_disposition": "ADDRESSED_IN_DRAFT",
+      "actual_validation": "PENDING_TARGETED_REVIEW_OR_EXECUTION"
+    },
+    {
+      "id": "F-08",
+      "targets": "C04/D04-D05/E01/E05/F02-F03",
+      "change": "증거 지위·판정 범위·분모 분리",
+      "design_disposition": "ADDRESSED_IN_DRAFT",
+      "actual_validation": "PENDING_TARGETED_REVIEW_OR_EXECUTION"
+    },
+    {
+      "id": "F-09",
+      "targets": "V2 BACKLOG",
+      "change": "기존 중복 ID는 V2 단일 canonical 항목+역사 참조; V1 원본 보존",
+      "design_disposition": "ADDRESSED_IN_DRAFT",
+      "actual_validation": "PENDING_TARGETED_REVIEW_OR_EXECUTION"
+    },
+    {
+      "id": "F-10",
+      "targets": "B02/D02/D05/E05",
+      "change": "이전 제작 경험 보고서 원문 pin·권리·원본 검증 구분",
+      "design_disposition": "ADDRESSED_IN_DRAFT",
+      "actual_validation": "PENDING_TARGETED_REVIEW_OR_EXECUTION"
+    }
+  ],
+  "limit": "Original report not copied to public repo; V2 is same-author redesign, not independent PASS. Targeted review of revised contract and actual execution evidence still required."
+}

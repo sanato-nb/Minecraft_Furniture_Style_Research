@@ -1,0 +1,20 @@
+{
+  "id": "E03",
+  "name": "변환 구현·대표 소규모 이관",
+  "v1_ids": [
+    "ENC-08-A",
+    "ENC-08-B",
+    "ENC-08-C"
+  ],
+  "requires_pass": [
+    "E02",
+    "D05"
+  ],
+  "requires_disposition": [],
+  "inputs": "승인 매핑·입력 pin 및 schema",
+  "output": "results/E03/",
+  "deliverable": "변환 코드, 대표 DB 이관 및 질의 결과",
+  "acceptance": "D05 동일 승인 scope/revision의 소규모 정본 이관. 바닐라/가구 각 1 이상, 값·단위·근거·버전 대조, 재실행 중복 0, C05 질의 2~3개 재시험. E06 조기 열람에 전달할 SQL/출력 기준 및 실제 이관 분모 기록.",
+  "local_hold": "입력 변경/권리 불명 격리; 실제 결과 미검증 시 대량 이관 금지",
+  "mode": "execution"
+}

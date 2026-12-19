@@ -1,0 +1,187 @@
+{
+  "unit_id": "B01",
+  "status": "PASS",
+  "executed": true,
+  "date_kst": "2026-12-06",
+  "input_head": "df6ff56c9a891785aed1190c2526f42698f05ee8",
+  "scope": "목적·비목표·도구 역할·조건부 기능 경계 확정. 사용자 합의 구체화, 신규 연구 또는 도구 실행 인증 아님.",
+  "source_pins": [
+    {
+      "repo": "sanato-nb/Minecraft_Furniture_Style_Research",
+      "ref": "a5b1827b5e6779c066f714c595877a8d390fc17d",
+      "path": "project/encyclopedia/MASTER_PLAN.md",
+      "blob": "53a78b97e61e8667b527676c7729f7bab3f04d69"
+    },
+    {
+      "repo": "sanato-nb/Minecraft_Furniture_Style_Research",
+      "ref": "a5b1827b5e6779c066f714c595877a8d390fc17d",
+      "path": "project/encyclopedia/TASKS.json",
+      "blob": "83c38f896a504e29641f9d253e9e812559e684ae",
+      "scope": "ENC-01-A/E/H only"
+    },
+    {
+      "repo": "sanato-nb/Minecraft_Furniture_Style_Research",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "path": "docs/research_governance/PROJECT_AGREEMENTS_2026-11-27_FULL.md",
+      "blob": "a290568e80060aaa44e769abe3808ad53f649fc7",
+      "scope": "sections 1–8 historical; later V2 overrides conflicting harness rules"
+    },
+    {
+      "repo": "sanato-nb/Minecraft_Furniture_Style_Research",
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "path": "project/research_scope/vanilla/VAN001/PREFLIGHT_11A_FINAL_REVIEW_V1_2.json",
+      "blob": "9d44bf385a8cd3b896e66f4feb1186ba97e2ea68",
+      "scope": "r3 bounded tools"
+    },
+    {
+      "repo": "sanato-nb/Minecraft_Furniture_Style_Research",
+      "ref": "df6ff56c9a891785aed1190c2526f42698f05ee8",
+      "path": "project/encyclopedia/v2/CONTRACT.md",
+      "blob": "170c350a41b86bb1f1d7ba451517b1321e36f795"
+    },
+    {
+      "repo": "sanato-nb/Minecraft_Furniture_Style_Research",
+      "ref": "df6ff56c9a891785aed1190c2526f42698f05ee8",
+      "path": "project/encyclopedia/v2/USER_DECISION_20261206.json",
+      "blob": "de8438e6a1b0717be750f128bd2d080ddfbd8250"
+    },
+    {
+      "repo": "sanato-nb/PZ_Tile_Analysis",
+      "ref": "f1f8fdce9824d3634037486def88fa59943a324e",
+      "path": "analysis/furniture_b42/current/README.md",
+      "blob": "bf9d118721bdb499098cc2ba8a192bffa56d2fb6",
+      "scope": "candidate identity/parts/storage boundaries",
+      "access": "Successful initial pinned read in B01; subsequent identical ref fetch returned 404, not asserted currently reaccessible."
+    }
+  ],
+  "goals": [
+    {
+      "id": "B01-G1",
+      "name": "PZ 원본의 식별성",
+      "requirement": "가구와 부품·방향·조합을 근거로 식별하고 알아볼 수 있는 실루엣·구성·대표 색/재질·배치 특징을 유지한다. 가려진 부분과 깊이는 추정으로 분리하며 정확한 3D 원본으로 주장하지 않는다.",
+      "basis": "MASTER_PLAN R01; PZ candidate README; user goal"
+    },
+    {
+      "id": "B01-G2",
+      "name": "Minecraft 디자인 조화",
+      "requirement": "바닐라와 가구 모드 실제 사례에서 형상·비율·디테일·픽셀 패턴·UV·재질 표현·구성 방식의 선택 근거를 얻는다. 특정 큐브 수, 치수, 텍셀 밀도, 곡면 기법을 조사 전에 보편 정답으로 고정하지 않는다.",
+      "basis": "MASTER_PLAN R02/R06/R07; governance sections 1,4,5"
+    },
+    {
+      "id": "B01-G3",
+      "name": "Blockbench 편집 가능성",
+      "requirement": "선택된 Minecraft 대상 형식에 맞는 편집 가능한 모델과 텍스처를 목표로 한다. 실제 프로젝트 열기/수정/저장 및 내보내기 호환은 F03에서 별도 확인한다. 이미지나 렌더만으로 편집 가능성을 인정하지 않는다.",
+      "basis": "MASTER_PLAN purpose; governance sections 1,8; V2 F03"
+    },
+    {
+      "id": "B01-G4",
+      "name": "Minecraft 실제 적용",
+      "requirement": "목표 게임 버전·로더/리소스팩·모델 형식, 블록상태·방향·설치·참조·필요한 물리/기능 동작을 대상별로 결정하고 지원 및 적용 근거를 분리한다. 정적 분석/오프라인 렌더는 인게임 작동 인증이 아니다. 승인된 제한 제작 시험에서 실제 적용을 검증한다.",
+      "basis": "user goal; governance sections 2,4,8; V2 F03"
+    }
+  ],
+  "tools": [
+    {
+      "name": "AI (ChatGPT/Codex)",
+      "role": "원문 판독·지식 추출·비교·종합·예외 해석·제작 판단",
+      "state": "RESEARCH_ROLE_CONFIRMED",
+      "limit": "AI 설명은 자체로 원본/실행 증거가 아님; B02 제작 경험 원문 별도"
+    },
+    {
+      "name": "Blockbench",
+      "role": "편집 모델 제작·검토·호환성 확인",
+      "state": "HISTORICAL_VISUAL_STRUCTURE_REVIEW_5.2.4; CURRENT_AUTOMATION_NOT_VERIFIED",
+      "limit": "과거 시각/구조 검토 범위만 인정. 현재 MCP/GUI/웹 조작/플러그인/내보내기 경로 미시험; 대량 연구 필수 아님"
+    },
+    {
+      "name": "Python 및 기존 분석 스크립트",
+      "role": "파싱·계산·참조 해소·무결성 검사",
+      "state": "HISTORICAL_BOUNDED_EVIDENCE",
+      "limit": "정적 계산과 관찰 구분; 기존 통합에 하네스 강제 금지"
+    },
+    {
+      "name": "Blender",
+      "role": "오프라인 비교 렌더",
+      "state": "HISTORICAL_PINNED_4.0.2_OCI_BOUNDED",
+      "limit": "기존 독립 oracle 및 검증 기능 범위만; 실제 게임/편집 등가 아님"
+    },
+    {
+      "name": "Block-model-renderer",
+      "role": "기존 검증 범위 내 보조 렌더 후보",
+      "state": "HISTORICAL_3.3.0_BOUNDED",
+      "limit": "8개 사례 제한 유지; 지원 수와 정확성 분리; 자동 fallback 금지"
+    },
+    {
+      "name": "Minecraft Java",
+      "role": "게임 설치·표현·상태/기능 시험",
+      "state": "FINAL_TARGET; CURRENT_GAME_ACCESS_NOT_VERIFIED",
+      "limit": "전수 연구 필수 실행 아님; F03 게임 미실행 해당 판정 HOLD. 목표 제작 버전 미확정, 1.21.11 강제 금지"
+    },
+    {
+      "name": "SQLite / JSON / Markdown",
+      "role": "지식 정본과 파생 열람·검색",
+      "state": "AGREED_ARCHITECTURE; V2_IMPLEMENTATION_NOT_STARTED",
+      "limit": "DB 복사·파일 나열은 지식 통합 아님; E단계 구현"
+    },
+    {
+      "name": "GitHub / Actions",
+      "role": "근거·원장·이력 및 필요한 분석/재현 시험",
+      "state": "CURRENT_GITHUB_READ_WRITE_CONFIRMED; HISTORICAL_ACTIONS",
+      "limit": "B01 workflow 미실행. 권리 보호, main 병합 금지"
+    },
+    {
+      "name": "기존 하네스",
+      "role": "승인된 신규 분석·반복 처리·재개 지원",
+      "state": "EXISTING; NEW_RESEARCH_FIT_NOT_VERIFIED",
+      "limit": "기존 A~F 비종속; 신규 분석 기존 기능 우선, 실제 문제만 수정·회귀 시험"
+    }
+  ],
+  "scope_definition": {
+    "in_scope": [
+      "기존 바닐라·가구 모드·제작 경험·검증 결과의 실제 지식 추출 및 종합",
+      "필요한 PZ 가구 타일/배치/부품/정체 근거 참조",
+      "고정 12부 백과사전과 개방형 제작 기법 사전",
+      "검증 범위 재사용; 미확인 정보는 빈칸/조건/반례",
+      "F03 제한 제작 시험 및 별도 검증; 신규 생산 별도 승인"
+    ],
+    "conditional": [
+      "설치 크기·다중 블록·회전·충돌/선택 상자",
+      "앉기·수납·문/서랍 개폐·침대·상호작용",
+      "발광·애니메이션·특수 렌더·상태 전환",
+      "모드 코드/데이터팩/리소스팩은 실제 필요·지원·승인에 따라 선택"
+    ],
+    "out_of_scope": [
+      "PZ 전체 맵 재분석/변환 또는 가구 대량 제작",
+      "신규 모드/버전 조사 자동 시작",
+      "특정 버전/로더/기법 강제",
+      "새 엔진·렌더러·서비스/GUI 개발, 유료 AI API, 하네스 전면 재개발",
+      "권리 불명 원본 공개/전송/삭제, main 병합, 무승인 VAN 생산"
+    ],
+    "verification_axes": [
+      "원본 식별성",
+      "MC 디자인 조화",
+      "기술 구조·UV·참조 정확성",
+      "Blockbench 실제 편집/내보내기",
+      "Minecraft 실제 배치 및 동작",
+      "사용자 시각적 수용"
+    ],
+    "user_review": "사용자는 원본 유사성·MC 조화 등 시각 판단 중심; 모든 기술 기법을 사전 정의하도록 요구하지 않는다. 기술 검증은 별도 증거로 판단."
+  },
+  "source_interpretation": "PZ catalog README initially read: 2,197 candidates (not unique verified furniture), 34 held without images. Source storage attributes/candidate names are not runtime evidence. No raw assets imported.",
+  "decisions": "Verification axes and tool-role wording are operational choices derived from approved aims; no numerical design standards or target version selected. B02/B03 separate; current tool support unverified where indicated.",
+  "limitations": [
+    "PZ fixed ref read succeeded initially; repeat lookup returned 404. Preserve observed source identity and recheck on actual asset consumption; no claim of current repeatable access.",
+    "No tool runtime test or production; PASS applies to B01 definition only."
+  ],
+  "checks": {
+    "ready": true,
+    "four_goals": true,
+    "scope_split": true,
+    "tool_limits": true,
+    "harness_rule": true,
+    "no_production": true,
+    "verification_separated": true,
+    "future_tasks_not_claimed": true
+  },
+  "next": "B02"
+}

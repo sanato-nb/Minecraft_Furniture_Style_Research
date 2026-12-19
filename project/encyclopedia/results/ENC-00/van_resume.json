@@ -1,0 +1,111 @@
+{
+  "input_commit": "44cce27573d451f1b21de9e1a355717e3ef749cd",
+  "legacy_main": "176f7f34de2336eb7984c4734e97b6eb156c19f4",
+  "legacy_pr139": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+  "date_kst": "2026-12-06",
+  "method": "Read-only source reports at pinned refs; historical claims preserved, no new original research or production execution.",
+  "task": "ENC-00-D",
+  "status": "PASS",
+  "sources": [
+    {
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "path": "project/research_scope/vanilla/VAN001/SCOPE_LOCK_V1.json",
+      "blob": "f062658c88c404393befbe3cb7a796f6fb94a0f0"
+    },
+    {
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "path": "project/research_scope/vanilla/VAN001/EXECUTION_PLAN_V1_2.json",
+      "blob": "766a11bb4b09f42c525904ea4ab9148c5dd436c1"
+    },
+    {
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "path": "project/research_scope/vanilla/VAN001/PREFLIGHT_11A_FINAL_REVIEW_V1_2.json",
+      "blob": "9d44bf385a8cd3b896e66f4feb1186ba97e2ea68"
+    },
+    {
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "path": "project/research_scope/vanilla/VAN001/PREFLIGHT_11A_FINAL_REVIEW_V1_2.md",
+      "blob": "15d08913491320110f0d13e495b89f2b5c49a12b"
+    },
+    {
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "path": "project/research_scope/vanilla/VAN001/APPROVALS_V1.json",
+      "blob": "5539367abffdd2529e4abc402ce889a7789e81d8"
+    },
+    {
+      "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+      "path": "project/research_scope/vanilla/VAN001/LEGACY_REUSE_REVIEW.md",
+      "blob": "dbfd1547786ae40e21d9280a17e8f07a96e2d5d1"
+    }
+  ],
+  "last_proven": "11-A final v1.2 R1-R4 review, 2026-12-03 KST",
+  "official_v1": {
+    "P01": "PASS",
+    "P02": "PASS_PREFLIGHT_ONLY",
+    "P03": "PARTIAL",
+    "P04": "PASS_PREFLIGHT_ONLY",
+    "P05": "PARTIAL_READ_ONLY",
+    "P06": "HOLD",
+    "passed": 3,
+    "total": 6
+  },
+  "v1_2": "COMPLETE_WITH_LIMITATIONS",
+  "production_authorized": false,
+  "production_batches": {
+    "completed": 0,
+    "total": 275,
+    "source_completed": 0,
+    "source_total": 41
+  },
+  "next_legacy_step": "11-B SOURCE-0001 only after separate approval; not part of ENC work",
+  "denominators": {
+    "source": 10308,
+    "core": 4768,
+    "model": 2390,
+    "png": 1111,
+    "sidecar": 99,
+    "blockstate": 1168,
+    "options": 7592,
+    "syntactic_states": 9193,
+    "applications": 19440,
+    "render": 15284,
+    "areas": 14,
+    "tables": 51,
+    "batches": 275,
+    "units": 32750
+  },
+  "lanes": {
+    "SOURCE": 41,
+    "MODEL": 38,
+    "TEXTURE": 19,
+    "STATE": 19,
+    "RENDER": 120,
+    "SEMANTIC": 38
+  },
+  "checkpoint": {
+    "r2": "PASS_R2_BOUNDED_METADATA_ONLY",
+    "criteria": [
+      8,
+      8
+    ],
+    "source_rows": 2,
+    "tables": 51,
+    "cursor": [
+      1,
+      2
+    ],
+    "duplicates": 0,
+    "zip_bytes": 37077,
+    "zip_sha256": "86dcf632cd403c2a232a9fa2a7358da949e276dce392155b8a03ceeb436c3578",
+    "whole_mixed_archive_restored": false
+  },
+  "constraints": [
+    "No production execution or new scope; current private archive access unverified in ENC00-G; keep exact plan and legacy evidence.",
+    "Production-scale source DB restore deferred to 11-B; render limitations deferred to 11-E; restricted material excluded; owner/collaborator/access confirmation before transfer."
+  ],
+  "verification": {
+    "plan_and_approval_agree": true,
+    "production_started": false,
+    "checkpoint_is_preflight_not_production": true
+  }
+}

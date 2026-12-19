@@ -1,0 +1,25 @@
+name: Encyclopedia V2 F02 isolated update audit
+on:
+  push:
+    branches: [work/enc-encyclopedia-20261206]
+    paths:
+      - 'project/encyclopedia/v2/db/audit_f02.py'
+      - 'project/encyclopedia/v2/results/F02/preflight.json'
+      - '.github/workflows/encyclopedia-v2-f02.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: F02 scratch integration
+        run: python project/encyclopedia/v2/db/audit_f02.py
+      - name: Existing regression tests
+        run: python -m unittest discover -s project/encyclopedia/v2/db -p 'test_*.py' -v
+      - name: Confirm tracked files unchanged
+        run: git diff --exit-code

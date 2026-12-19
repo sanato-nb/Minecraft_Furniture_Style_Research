@@ -1,0 +1,3674 @@
+{
+  "unit_id": "C03",
+  "status": "PASS",
+  "executed": true,
+  "date_kst": "2026-12-06",
+  "input_head": "3a2576932a345d60de3760c01a93e2f04608b2b4",
+  "scope": "12부 논리 목차, 페이지 종류/ID, 정본 필드 배치 및 관계·검색 설계. 실제 백과사전 페이지 생성 및 DB 구현 아님.",
+  "source_pins": [
+    {
+      "ref": "3a2576932a345d60de3760c01a93e2f04608b2b4",
+      "path": "project/encyclopedia/v2/results/C01/field_catalog_1.json",
+      "blob": "31b53ebf78cb2878a3e91323e5cc138eeae6c3e1"
+    },
+    {
+      "ref": "3a2576932a345d60de3760c01a93e2f04608b2b4",
+      "path": "project/encyclopedia/v2/results/C02/field_catalog_2.json",
+      "blob": "31c5c7fb495d7e4829ffa8274445ca875be873c7"
+    },
+    {
+      "ref": "a5b1827b5e6779c066f714c595877a8d390fc17d",
+      "path": "project/encyclopedia/MASTER_PLAN.md",
+      "blob": "53a78b97e61e8667b527676c7729f7bab3f04d69",
+      "scope": "12부 목차 및 원칙"
+    },
+    {
+      "ref": "a5b1827b5e6779c066f714c595877a8d390fc17d",
+      "path": "project/encyclopedia/TASKS.json",
+      "blob": "83c38f896a504e29641f9d253e9e812559e684ae",
+      "scope": "ENC-03-A–J only"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "01",
+      "title": "기본 환경",
+      "purpose": "출처·버전·좌표·형식·사용 권리의 공통 설명",
+      "page_kinds": [
+        "env",
+        "release",
+        "coordinate",
+        "format-guide"
+      ]
+    },
+    {
+      "id": "02",
+      "title": "Minecraft 디자인·스타일",
+      "purpose": "바닐라와 각 모드의 스타일, 비율·단순화·비교",
+      "page_kinds": [
+        "style",
+        "comparison"
+      ]
+    },
+    {
+      "id": "03",
+      "title": "바닐라 도감",
+      "purpose": "버전별 바닐라 블록/가구의 구조와 실제 표현",
+      "page_kinds": [
+        "vanilla",
+        "vanilla-variant"
+      ]
+    },
+    {
+      "id": "04",
+      "title": "가구 모드 도감",
+      "purpose": "모드·릴리스별 개별 가구/변형의 구조와 실제 표현",
+      "page_kinds": [
+        "mod-furniture",
+        "mod-variant"
+      ]
+    },
+    {
+      "id": "05",
+      "title": "가구 유형별 지식",
+      "purpose": "의자·테이블·수납 등 유형 및 하위 구조의 종합 설명",
+      "page_kinds": [
+        "type",
+        "subtype"
+      ]
+    },
+    {
+      "id": "06",
+      "title": "부품 사전",
+      "purpose": "좌판·다리·등받이·손잡이 등 공통 역할과 연결",
+      "page_kinds": [
+        "part-guide",
+        "connection-guide"
+      ]
+    },
+    {
+      "id": "07",
+      "title": "재질·텍스처 사전",
+      "purpose": "재질의 표현과 텍스처/UV 관련 비교 지식",
+      "page_kinds": [
+        "material-guide",
+        "texture-guide"
+      ]
+    },
+    {
+      "id": "08",
+      "title": "제작 방식 사전",
+      "purpose": "독립 기법의 원리·절차·적용 조건·대안·반례",
+      "page_kinds": [
+        "method",
+        "method-category"
+      ]
+    },
+    {
+      "id": "09",
+      "title": "게임 적용",
+      "purpose": "설치·회전·블록상태·충돌·기능·실제 적용 방식",
+      "page_kinds": [
+        "game-guide"
+      ]
+    },
+    {
+      "id": "10",
+      "title": "성공·실패 사례",
+      "purpose": "구체적 사례의 문제·원인·변경·결과·승인 범위",
+      "page_kinds": [
+        "case"
+      ]
+    },
+    {
+      "id": "11",
+      "title": "품질 검증",
+      "purpose": "검사 방법·평가 축·예외·실행 증거·성능",
+      "page_kinds": [
+        "qa-guide",
+        "test-record"
+      ]
+    },
+    {
+      "id": "12",
+      "title": "검색·색인",
+      "purpose": "정본에서 파생한 유형/부품/재질/기법/환경 검색",
+      "page_kinds": [
+        "index"
+      ]
+    }
+  ],
+  "page_kinds": [
+    {
+      "kind": "env",
+      "chapter": "01",
+      "identity_basis": "environment profile ID",
+      "content_role": "CANONICAL_EXPLANATION_OR_SCOPED_RECORD",
+      "revision": "stable page identity, immutable revision separately; do not embed mutable title or category in stable key"
+    },
+    {
+      "kind": "release",
+      "chapter": "01",
+      "identity_basis": "source release ID",
+      "content_role": "CANONICAL_EXPLANATION_OR_SCOPED_RECORD",
+      "revision": "stable page identity, immutable revision separately; do not embed mutable title or category in stable key"
+    },
+    {
+      "kind": "coordinate",
+      "chapter": "01",
+      "identity_basis": "coordinate convention ID",
+      "content_role": "CANONICAL_EXPLANATION_OR_SCOPED_RECORD",
+      "revision": "stable page identity, immutable revision separately; do not embed mutable title or category in stable key"
+    },
+    {
+      "kind": "format-guide",
+      "chapter": "01",
+      "identity_basis": "format and applicable environment profile",
+      "content_role": "CANONICAL_EXPLANATION_OR_SCOPED_RECORD",
+      "revision": "stable page identity, immutable revision separately; do not embed mutable title or category in stable key"
+    },
+    {
+      "kind": "style",
+      "chapter": "02",
+      "identity_basis": "style profile ID",
+      "content_role": "CANONICAL_EXPLANATION_OR_SCOPED_RECORD",
+      "revision": "stable page identity, immutable revision separately; do not embed mutable title or category in stable key"
+    },
+    {
+      "kind": "comparison",
+      "chapter": "02",
+      "identity_basis": "comparison case ID",
+      "content_role": "CANONICAL_EXPLANATION_OR_SCOPED_RECORD",
+      "revision": "stable page identity, immutable revision separately; do not embed mutable title or category in stable key"
+    },
+    {
+      "kind": "vanilla",
+      "chapter": "03",
+      "identity_basis": "release ID + registered block/resource identity",
+      "content_role": "CANONICAL_EXPLANATION_OR_SCOPED_RECORD",
+      "revision": "stable page identity, immutable revision separately; do not embed mutable title or category in stable key"
+    },
+    {
+      "kind": "vanilla-variant",
+      "chapter": "03",
+      "identity_basis": "vanilla parent identity + stable variant identity",
+      "content_role": "CANONICAL_EXPLANATION_OR_SCOPED_RECORD",
+      "revision": "stable page identity, immutable revision separately; do not embed mutable title or category in stable key"
+    },
+    {
+      "kind": "mod-furniture",
+      "chapter": "04",
+      "identity_basis": "mod release ID + furniture identity",
+      "content_role": "CANONICAL_EXPLANATION_OR_SCOPED_RECORD",
+      "revision": "stable page identity, immutable revision separately; do not embed mutable title or category in stable key"
+    },
+    {
+      "kind": "mod-variant",
+      "chapter": "04",
+      "identity_basis": "parent furniture identity + variant identity",
+      "content_role": "CANONICAL_EXPLANATION_OR_SCOPED_RECORD",
+      "revision": "stable page identity, immutable revision separately; do not embed mutable title or category in stable key"
+    },
+    {
+      "kind": "type",
+      "chapter": "05",
+      "identity_basis": "extensible taxonomy concept ID",
+      "content_role": "CANONICAL_EXPLANATION_OR_SCOPED_RECORD",
+      "revision": "stable page identity, immutable revision separately; do not embed mutable title or category in stable key"
+    },
+    {
+      "kind": "subtype",
+      "chapter": "05",
+      "identity_basis": "extensible taxonomy concept ID",
+      "content_role": "CANONICAL_EXPLANATION_OR_SCOPED_RECORD",
+      "revision": "stable page identity, immutable revision separately; do not embed mutable title or category in stable key"
+    },
+    {
+      "kind": "part-guide",
+      "chapter": "06",
+      "identity_basis": "part-role concept ID",
+      "content_role": "CANONICAL_EXPLANATION_OR_SCOPED_RECORD",
+      "revision": "stable page identity, immutable revision separately; do not embed mutable title or category in stable key"
+    },
+    {
+      "kind": "connection-guide",
+      "chapter": "06",
+      "identity_basis": "connection concept ID",
+      "content_role": "CANONICAL_EXPLANATION_OR_SCOPED_RECORD",
+      "revision": "stable page identity, immutable revision separately; do not embed mutable title or category in stable key"
+    },
+    {
+      "kind": "material-guide",
+      "chapter": "07",
+      "identity_basis": "material concept ID",
+      "content_role": "CANONICAL_EXPLANATION_OR_SCOPED_RECORD",
+      "revision": "stable page identity, immutable revision separately; do not embed mutable title or category in stable key"
+    },
+    {
+      "kind": "texture-guide",
+      "chapter": "07",
+      "identity_basis": "texture/UV topic concept ID",
+      "content_role": "CANONICAL_EXPLANATION_OR_SCOPED_RECORD",
+      "revision": "stable page identity, immutable revision separately; do not embed mutable title or category in stable key"
+    },
+    {
+      "kind": "method",
+      "chapter": "08",
+      "identity_basis": "method identity, not category",
+      "content_role": "CANONICAL_EXPLANATION_OR_SCOPED_RECORD",
+      "revision": "stable page identity, immutable revision separately; do not embed mutable title or category in stable key"
+    },
+    {
+      "kind": "method-category",
+      "chapter": "08",
+      "identity_basis": "extensible taxonomy concept ID",
+      "content_role": "CANONICAL_EXPLANATION_OR_SCOPED_RECORD",
+      "revision": "stable page identity, immutable revision separately; do not embed mutable title or category in stable key"
+    },
+    {
+      "kind": "game-guide",
+      "chapter": "09",
+      "identity_basis": "function/placement/state topic ID",
+      "content_role": "CANONICAL_EXPLANATION_OR_SCOPED_RECORD",
+      "revision": "stable page identity, immutable revision separately; do not embed mutable title or category in stable key"
+    },
+    {
+      "kind": "case",
+      "chapter": "10",
+      "identity_basis": "specific case identity, revision and scope",
+      "content_role": "CANONICAL_EXPLANATION_OR_SCOPED_RECORD",
+      "revision": "stable page identity, immutable revision separately; do not embed mutable title or category in stable key"
+    },
+    {
+      "kind": "qa-guide",
+      "chapter": "11",
+      "identity_basis": "test criterion/concept ID",
+      "content_role": "CANONICAL_EXPLANATION_OR_SCOPED_RECORD",
+      "revision": "stable page identity, immutable revision separately; do not embed mutable title or category in stable key"
+    },
+    {
+      "kind": "test-record",
+      "chapter": "11",
+      "identity_basis": "actual test identity",
+      "content_role": "CANONICAL_EXPLANATION_OR_SCOPED_RECORD",
+      "revision": "stable page identity, immutable revision separately; do not embed mutable title or category in stable key"
+    },
+    {
+      "kind": "index",
+      "chapter": "12",
+      "identity_basis": "derived index definition ID",
+      "content_role": "DERIVED_INDEX",
+      "revision": "stable page identity, immutable revision separately; do not embed mutable title or category in stable key"
+    }
+  ],
+  "identity": {
+    "identity": "Internal stable ID registry. Namespace separates entity kind; opaque stable identifier assigned once after identity checks. Natural lookup keys (release+resource, source occurrence, parent+variant, topic concept) have explicit uniqueness scope. Never use mutable title, category, file basename, or content hash alone as page ID.",
+    "release_rule": "Vanilla block identity and model asset identity are different. Mod releases remain separate; cross-version similarity or same digest gives relation, not automatic identity merge.",
+    "examples": [
+      {
+        "page_id": "fixture:vanilla:001",
+        "natural_key": [
+          "fixture:release:vanilla-1",
+          "minecraft:oak_slab"
+        ],
+        "kind": "vanilla"
+      },
+      {
+        "page_id": "fixture:mod:001",
+        "natural_key": [
+          "fixture:release:mod-A-1",
+          "fixture:furniture:chair"
+        ],
+        "kind": "mod-furniture"
+      },
+      {
+        "page_id": "fixture:mod:002",
+        "natural_key": [
+          "fixture:release:mod-A-2",
+          "fixture:furniture:chair"
+        ],
+        "kind": "mod-furniture"
+      },
+      {
+        "page_id": "fixture:method:001",
+        "natural_key": [
+          "fixture:method-concept:001"
+        ],
+        "kind": "method"
+      }
+    ],
+    "notes": "Synthetic identifiers only; not actual encyclopedia pages or registered discoveries."
+  },
+  "record_ownership": {
+    "source": [
+      "01",
+      "source-record",
+      "release/asset occurrence registry; individual catalog pages reference"
+    ],
+    "evidence": [
+      "11",
+      "claim-rights-record",
+      "claim/rights record shared by all pages; public view redaction"
+    ],
+    "environment": [
+      "01",
+      "environment-record",
+      "environment profile record"
+    ],
+    "format": [
+      "01",
+      "model-record",
+      "source model and geometry-provider identity; catalog renders values"
+    ],
+    "observation": [
+      "CATALOG",
+      "observation-record",
+      "scoped observation belongs to subject; non-catalog observation routed to owning case/test"
+    ],
+    "assembly": [
+      "CATALOG",
+      "furniture-record",
+      "release-specific furniture and variant/membership records"
+    ],
+    "geometry": [
+      "CATALOG",
+      "geometry-record",
+      "coordinate definitions shared 01, concrete geometry scoped to model/application/assembly"
+    ],
+    "part": [
+      "CATALOG",
+      "part-record",
+      "actual part belongs to specific furniture; 06 is common explanation only"
+    ],
+    "connection": [
+      "CATALOG",
+      "connection-record",
+      "actual scoped connections; 06 explains common connection concepts"
+    ],
+    "material": [
+      "07",
+      "material-record",
+      "concept 07; specific assignment owned by target catalog record"
+    ],
+    "texture": [
+      "07",
+      "texture-record",
+      "source texture occurrence/frame/atlas record; pages show linked actual values"
+    ],
+    "uv": [
+      "CATALOG",
+      "face-record",
+      "face occurrence belongs to model/application/special provider; 07 explains UV principles"
+    ],
+    "reference": [
+      "01",
+      "reference-edge",
+      "one scoped reference edge graph; catalog presents linked resolution"
+    ],
+    "state": [
+      "09",
+      "state-record",
+      "version/state/rule/application record shared with catalog pages"
+    ],
+    "placement": [
+      "09",
+      "placement-record",
+      "target/context-specific placement and collision, catalog links"
+    ],
+    "function": [
+      "09",
+      "function-record",
+      "target/version specific applicability, declarations and observations"
+    ],
+    "method": [
+      "08",
+      "method-record",
+      "independent method definition and version; actual applications owned by target"
+    ],
+    "style": [
+      "02",
+      "style-record",
+      "style/comparison record; other pages reference"
+    ],
+    "render": [
+      "11",
+      "render-record",
+      "actual render slot/run record; observation/camera reference"
+    ],
+    "validation": [
+      "11",
+      "validation-record",
+      "one axis/scope/test record; no result replication"
+    ],
+    "revision": [
+      "10",
+      "revision-record",
+      "actual revision/event records shared with subject; representative resolved by ID"
+    ],
+    "performance": [
+      "11",
+      "performance-record",
+      "actual measurement/test record"
+    ],
+    "synthesis": [
+      "SUBJECT",
+      "knowledge-record",
+      "one subject/topic-specific explanation and claim set; routed to subject chapter, not duplicated"
+    ],
+    "search": [
+      "12",
+      "index-record",
+      "derived from canonical current revision; not source of truth"
+    ]
+  },
+  "context_routes": {
+    "CATALOG": {
+      "rule": "03 for vanilla release; 04 for registered mod release; noncatalog source observations attached to case(10)/test(11) or related subject, never forced into vanilla/mod",
+      "allowed": [
+        "03",
+        "04",
+        "10",
+        "11"
+      ]
+    },
+    "SUBJECT": {
+      "rule": "topic ref determines primary page kind/chapter; each topic/scope/revision has one synthesis record. Multiple chapter links are views only.",
+      "allowed": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11"
+      ]
+    }
+  },
+  "field_ownership": [
+    {
+      "field_id": "source.release_id",
+      "owner_group": "source",
+      "record_kind": "source-record",
+      "chapter_route": "01",
+      "ownership_rule": "release/asset occurrence registry; individual catalog pages reference",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "source.target_id",
+      "owner_group": "source",
+      "record_kind": "source-record",
+      "chapter_route": "01",
+      "ownership_rule": "release/asset occurrence registry; individual catalog pages reference",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "source.source_kind",
+      "owner_group": "source",
+      "record_kind": "source-record",
+      "chapter_route": "01",
+      "ownership_rule": "release/asset occurrence registry; individual catalog pages reference",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "source.source_version",
+      "owner_group": "source",
+      "record_kind": "source-record",
+      "chapter_route": "01",
+      "ownership_rule": "release/asset occurrence registry; individual catalog pages reference",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "source.minecraft_version",
+      "owner_group": "source",
+      "record_kind": "source-record",
+      "chapter_route": "01",
+      "ownership_rule": "release/asset occurrence registry; individual catalog pages reference",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "source.loader",
+      "owner_group": "source",
+      "record_kind": "source-record",
+      "chapter_route": "01",
+      "ownership_rule": "release/asset occurrence registry; individual catalog pages reference",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "source.release_pin",
+      "owner_group": "source",
+      "record_kind": "source-record",
+      "chapter_route": "01",
+      "ownership_rule": "release/asset occurrence registry; individual catalog pages reference",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "source.asset_id",
+      "owner_group": "source",
+      "record_kind": "source-record",
+      "chapter_route": "01",
+      "ownership_rule": "release/asset occurrence registry; individual catalog pages reference",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "source.resource_id",
+      "owner_group": "source",
+      "record_kind": "source-record",
+      "chapter_route": "01",
+      "ownership_rule": "release/asset occurrence registry; individual catalog pages reference",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "source.source_path",
+      "owner_group": "source",
+      "record_kind": "source-record",
+      "chapter_route": "01",
+      "ownership_rule": "release/asset occurrence registry; individual catalog pages reference",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "source.asset_kind",
+      "owner_group": "source",
+      "record_kind": "source-record",
+      "chapter_route": "01",
+      "ownership_rule": "release/asset occurrence registry; individual catalog pages reference",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "source.content_digest",
+      "owner_group": "source",
+      "record_kind": "source-record",
+      "chapter_route": "01",
+      "ownership_rule": "release/asset occurrence registry; individual catalog pages reference",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "source.byte_count",
+      "owner_group": "source",
+      "record_kind": "source-record",
+      "chapter_route": "01",
+      "ownership_rule": "release/asset occurrence registry; individual catalog pages reference",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "source.access_status",
+      "owner_group": "source",
+      "record_kind": "source-record",
+      "chapter_route": "01",
+      "ownership_rule": "release/asset occurrence registry; individual catalog pages reference",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "source.rights_ref",
+      "owner_group": "source",
+      "record_kind": "source-record",
+      "chapter_route": "01",
+      "ownership_rule": "release/asset occurrence registry; individual catalog pages reference",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "source.occurrence_context",
+      "owner_group": "source",
+      "record_kind": "source-record",
+      "chapter_route": "01",
+      "ownership_rule": "release/asset occurrence registry; individual catalog pages reference",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "evidence.claim_id",
+      "owner_group": "evidence",
+      "record_kind": "claim-rights-record",
+      "chapter_route": "11",
+      "ownership_rule": "claim/rights record shared by all pages; public view redaction",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "evidence.subject_field_ref",
+      "owner_group": "evidence",
+      "record_kind": "claim-rights-record",
+      "chapter_route": "11",
+      "ownership_rule": "claim/rights record shared by all pages; public view redaction",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "evidence.evidence_kind",
+      "owner_group": "evidence",
+      "record_kind": "claim-rights-record",
+      "chapter_route": "11",
+      "ownership_rule": "claim/rights record shared by all pages; public view redaction",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "evidence.evidence_refs",
+      "owner_group": "evidence",
+      "record_kind": "claim-rights-record",
+      "chapter_route": "11",
+      "ownership_rule": "claim/rights record shared by all pages; public view redaction",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "evidence.actor",
+      "owner_group": "evidence",
+      "record_kind": "claim-rights-record",
+      "chapter_route": "11",
+      "ownership_rule": "claim/rights record shared by all pages; public view redaction",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "evidence.observed_at",
+      "owner_group": "evidence",
+      "record_kind": "claim-rights-record",
+      "chapter_route": "11",
+      "ownership_rule": "claim/rights record shared by all pages; public view redaction",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "evidence.applicable_scope",
+      "owner_group": "evidence",
+      "record_kind": "claim-rights-record",
+      "chapter_route": "11",
+      "ownership_rule": "claim/rights record shared by all pages; public view redaction",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "evidence.method_ref",
+      "owner_group": "evidence",
+      "record_kind": "claim-rights-record",
+      "chapter_route": "11",
+      "ownership_rule": "claim/rights record shared by all pages; public view redaction",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "evidence.certainty",
+      "owner_group": "evidence",
+      "record_kind": "claim-rights-record",
+      "chapter_route": "11",
+      "ownership_rule": "claim/rights record shared by all pages; public view redaction",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "evidence.historical_status",
+      "owner_group": "evidence",
+      "record_kind": "claim-rights-record",
+      "chapter_route": "11",
+      "ownership_rule": "claim/rights record shared by all pages; public view redaction",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "evidence.rights_id",
+      "owner_group": "evidence",
+      "record_kind": "claim-rights-record",
+      "chapter_route": "11",
+      "ownership_rule": "claim/rights record shared by all pages; public view redaction",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "evidence.allowed_action",
+      "owner_group": "evidence",
+      "record_kind": "claim-rights-record",
+      "chapter_route": "11",
+      "ownership_rule": "claim/rights record shared by all pages; public view redaction",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "evidence.destination_scope",
+      "owner_group": "evidence",
+      "record_kind": "claim-rights-record",
+      "chapter_route": "11",
+      "ownership_rule": "claim/rights record shared by all pages; public view redaction",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "evidence.rights_status",
+      "owner_group": "evidence",
+      "record_kind": "claim-rights-record",
+      "chapter_route": "11",
+      "ownership_rule": "claim/rights record shared by all pages; public view redaction",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "evidence.rights_basis",
+      "owner_group": "evidence",
+      "record_kind": "claim-rights-record",
+      "chapter_route": "11",
+      "ownership_rule": "claim/rights record shared by all pages; public view redaction",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "evidence.missing_reason",
+      "owner_group": "evidence",
+      "record_kind": "claim-rights-record",
+      "chapter_route": "11",
+      "ownership_rule": "claim/rights record shared by all pages; public view redaction",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "evidence.resume_condition",
+      "owner_group": "evidence",
+      "record_kind": "claim-rights-record",
+      "chapter_route": "11",
+      "ownership_rule": "claim/rights record shared by all pages; public view redaction",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "evidence.value_status",
+      "owner_group": "evidence",
+      "record_kind": "claim-rights-record",
+      "chapter_route": "11",
+      "ownership_rule": "claim/rights record shared by all pages; public view redaction",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "environment.environment_id",
+      "owner_group": "environment",
+      "record_kind": "environment-record",
+      "chapter_route": "01",
+      "ownership_rule": "environment profile record",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "environment.purpose",
+      "owner_group": "environment",
+      "record_kind": "environment-record",
+      "chapter_route": "01",
+      "ownership_rule": "environment profile record",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "environment.game_edition",
+      "owner_group": "environment",
+      "record_kind": "environment-record",
+      "chapter_route": "01",
+      "ownership_rule": "environment profile record",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "environment.game_version",
+      "owner_group": "environment",
+      "record_kind": "environment-record",
+      "chapter_route": "01",
+      "ownership_rule": "environment profile record",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "environment.mod_release_refs",
+      "owner_group": "environment",
+      "record_kind": "environment-record",
+      "chapter_route": "01",
+      "ownership_rule": "environment profile record",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "environment.loader_version",
+      "owner_group": "environment",
+      "record_kind": "environment-record",
+      "chapter_route": "01",
+      "ownership_rule": "environment profile record",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "environment.resource_configuration",
+      "owner_group": "environment",
+      "record_kind": "environment-record",
+      "chapter_route": "01",
+      "ownership_rule": "environment profile record",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "environment.tool_versions",
+      "owner_group": "environment",
+      "record_kind": "environment-record",
+      "chapter_route": "01",
+      "ownership_rule": "environment profile record",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "environment.environment_pin",
+      "owner_group": "environment",
+      "record_kind": "environment-record",
+      "chapter_route": "01",
+      "ownership_rule": "environment profile record",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "format.model_id",
+      "owner_group": "format",
+      "record_kind": "model-record",
+      "chapter_route": "01",
+      "ownership_rule": "source model and geometry-provider identity; catalog renders values",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "format.asset_ref",
+      "owner_group": "format",
+      "record_kind": "model-record",
+      "chapter_route": "01",
+      "ownership_rule": "source model and geometry-provider identity; catalog renders values",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "format.model_format",
+      "owner_group": "format",
+      "record_kind": "model-record",
+      "chapter_route": "01",
+      "ownership_rule": "source model and geometry-provider identity; catalog renders values",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "format.format_version",
+      "owner_group": "format",
+      "record_kind": "model-record",
+      "chapter_route": "01",
+      "ownership_rule": "source model and geometry-provider identity; catalog renders values",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "format.parent_edge_ref",
+      "owner_group": "format",
+      "record_kind": "model-record",
+      "chapter_route": "01",
+      "ownership_rule": "source model and geometry-provider identity; catalog renders values",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "format.geometry_provider_ref",
+      "owner_group": "format",
+      "record_kind": "model-record",
+      "chapter_route": "01",
+      "ownership_rule": "source model and geometry-provider identity; catalog renders values",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "format.geometry_kind",
+      "owner_group": "format",
+      "record_kind": "model-record",
+      "chapter_route": "01",
+      "ownership_rule": "source model and geometry-provider identity; catalog renders values",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "format.declared_element_count",
+      "owner_group": "format",
+      "record_kind": "model-record",
+      "chapter_route": "01",
+      "ownership_rule": "source model and geometry-provider identity; catalog renders values",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "format.resolved_element_count",
+      "owner_group": "format",
+      "record_kind": "model-record",
+      "chapter_route": "01",
+      "ownership_rule": "source model and geometry-provider identity; catalog renders values",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "format.display_transforms",
+      "owner_group": "format",
+      "record_kind": "model-record",
+      "chapter_route": "01",
+      "ownership_rule": "source model and geometry-provider identity; catalog renders values",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "format.rotation_support",
+      "owner_group": "format",
+      "record_kind": "model-record",
+      "chapter_route": "01",
+      "ownership_rule": "source model and geometry-provider identity; catalog renders values",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "format.codec_profile_ref",
+      "owner_group": "format",
+      "record_kind": "model-record",
+      "chapter_route": "01",
+      "ownership_rule": "source model and geometry-provider identity; catalog renders values",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "format.special_renderer_ref",
+      "owner_group": "format",
+      "record_kind": "model-record",
+      "chapter_route": "01",
+      "ownership_rule": "source model and geometry-provider identity; catalog renders values",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "observation.observation_id",
+      "owner_group": "observation",
+      "record_kind": "observation-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "scoped observation belongs to subject; non-catalog observation routed to owning case/test",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "observation.subject_ref",
+      "owner_group": "observation",
+      "record_kind": "observation-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "scoped observation belongs to subject; non-catalog observation routed to owning case/test",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "observation.view_kind",
+      "owner_group": "observation",
+      "record_kind": "observation-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "scoped observation belongs to subject; non-catalog observation routed to owning case/test",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "observation.view_status",
+      "owner_group": "observation",
+      "record_kind": "observation-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "scoped observation belongs to subject; non-catalog observation routed to owning case/test",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "observation.source_image_ref",
+      "owner_group": "observation",
+      "record_kind": "observation-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "scoped observation belongs to subject; non-catalog observation routed to owning case/test",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "observation.projection",
+      "owner_group": "observation",
+      "record_kind": "observation-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "scoped observation belongs to subject; non-catalog observation routed to owning case/test",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "observation.camera_frame",
+      "owner_group": "observation",
+      "record_kind": "observation-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "scoped observation belongs to subject; non-catalog observation routed to owning case/test",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "observation.scale_basis",
+      "owner_group": "observation",
+      "record_kind": "observation-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "scoped observation belongs to subject; non-catalog observation routed to owning case/test",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "observation.occlusion",
+      "owner_group": "observation",
+      "record_kind": "observation-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "scoped observation belongs to subject; non-catalog observation routed to owning case/test",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "observation.map_context",
+      "owner_group": "observation",
+      "record_kind": "observation-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "scoped observation belongs to subject; non-catalog observation routed to owning case/test",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "assembly.furniture_id",
+      "owner_group": "assembly",
+      "record_kind": "furniture-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "release-specific furniture and variant/membership records",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "assembly.candidate_ref",
+      "owner_group": "assembly",
+      "record_kind": "furniture-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "release-specific furniture and variant/membership records",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "assembly.variant_id",
+      "owner_group": "assembly",
+      "record_kind": "furniture-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "release-specific furniture and variant/membership records",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "assembly.base_furniture_ref",
+      "owner_group": "assembly",
+      "record_kind": "furniture-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "release-specific furniture and variant/membership records",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "assembly.category_ref",
+      "owner_group": "assembly",
+      "record_kind": "furniture-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "release-specific furniture and variant/membership records",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "assembly.member_ref",
+      "owner_group": "assembly",
+      "record_kind": "furniture-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "release-specific furniture and variant/membership records",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "assembly.member_offset",
+      "owner_group": "assembly",
+      "record_kind": "furniture-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "release-specific furniture and variant/membership records",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "assembly.member_role",
+      "owner_group": "assembly",
+      "record_kind": "furniture-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "release-specific furniture and variant/membership records",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "assembly.association_status",
+      "owner_group": "assembly",
+      "record_kind": "furniture-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "release-specific furniture and variant/membership records",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "assembly.assembly_frame_ref",
+      "owner_group": "assembly",
+      "record_kind": "furniture-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "release-specific furniture and variant/membership records",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "assembly.member_owner_ref",
+      "owner_group": "assembly",
+      "record_kind": "furniture-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "release-specific furniture and variant/membership records",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "geometry.frame_id",
+      "owner_group": "geometry",
+      "record_kind": "coordinate-record",
+      "chapter_route": "01",
+      "ownership_rule": "coordinate definitions shared 01, concrete geometry scoped to model/application/assembly",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "geometry.axis_convention",
+      "owner_group": "geometry",
+      "record_kind": "coordinate-record",
+      "chapter_route": "01",
+      "ownership_rule": "coordinate definitions shared 01, concrete geometry scoped to model/application/assembly",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "geometry.unit_scale",
+      "owner_group": "geometry",
+      "record_kind": "coordinate-record",
+      "chapter_route": "01",
+      "ownership_rule": "coordinate definitions shared 01, concrete geometry scoped to model/application/assembly",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "geometry.frame_origin",
+      "owner_group": "geometry",
+      "record_kind": "coordinate-record",
+      "chapter_route": "01",
+      "ownership_rule": "coordinate definitions shared 01, concrete geometry scoped to model/application/assembly",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "geometry.element_id",
+      "owner_group": "geometry",
+      "record_kind": "geometry-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "coordinate definitions shared 01, concrete geometry scoped to model/application/assembly",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "geometry.provider_element_index",
+      "owner_group": "geometry",
+      "record_kind": "geometry-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "coordinate definitions shared 01, concrete geometry scoped to model/application/assembly",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "geometry.raw_from",
+      "owner_group": "geometry",
+      "record_kind": "geometry-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "coordinate definitions shared 01, concrete geometry scoped to model/application/assembly",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "geometry.raw_to",
+      "owner_group": "geometry",
+      "record_kind": "geometry-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "coordinate definitions shared 01, concrete geometry scoped to model/application/assembly",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "geometry.rotation_origin",
+      "owner_group": "geometry",
+      "record_kind": "geometry-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "coordinate definitions shared 01, concrete geometry scoped to model/application/assembly",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "geometry.rotation_raw",
+      "owner_group": "geometry",
+      "record_kind": "geometry-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "coordinate definitions shared 01, concrete geometry scoped to model/application/assembly",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "geometry.transform_ref",
+      "owner_group": "geometry",
+      "record_kind": "geometry-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "coordinate definitions shared 01, concrete geometry scoped to model/application/assembly",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "geometry.local_size",
+      "owner_group": "geometry",
+      "record_kind": "geometry-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "coordinate definitions shared 01, concrete geometry scoped to model/application/assembly",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "geometry.zero_axes",
+      "owner_group": "geometry",
+      "record_kind": "geometry-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "coordinate definitions shared 01, concrete geometry scoped to model/application/assembly",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "geometry.bounds_min",
+      "owner_group": "geometry",
+      "record_kind": "geometry-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "coordinate definitions shared 01, concrete geometry scoped to model/application/assembly",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "geometry.bounds_max",
+      "owner_group": "geometry",
+      "record_kind": "geometry-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "coordinate definitions shared 01, concrete geometry scoped to model/application/assembly",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "geometry.bounds_scope",
+      "owner_group": "geometry",
+      "record_kind": "geometry-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "coordinate definitions shared 01, concrete geometry scoped to model/application/assembly",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "geometry.bounds_frame_ref",
+      "owner_group": "geometry",
+      "record_kind": "geometry-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "coordinate definitions shared 01, concrete geometry scoped to model/application/assembly",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "geometry.width",
+      "owner_group": "geometry",
+      "record_kind": "geometry-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "coordinate definitions shared 01, concrete geometry scoped to model/application/assembly",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "geometry.depth",
+      "owner_group": "geometry",
+      "record_kind": "geometry-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "coordinate definitions shared 01, concrete geometry scoped to model/application/assembly",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "geometry.height",
+      "owner_group": "geometry",
+      "record_kind": "geometry-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "coordinate definitions shared 01, concrete geometry scoped to model/application/assembly",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "geometry.face_count",
+      "owner_group": "geometry",
+      "record_kind": "geometry-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "coordinate definitions shared 01, concrete geometry scoped to model/application/assembly",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "geometry.element_count",
+      "owner_group": "geometry",
+      "record_kind": "geometry-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "coordinate definitions shared 01, concrete geometry scoped to model/application/assembly",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "geometry.count_kind",
+      "owner_group": "geometry",
+      "record_kind": "geometry-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "coordinate definitions shared 01, concrete geometry scoped to model/application/assembly",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "geometry.element_owner_ref",
+      "owner_group": "geometry",
+      "record_kind": "geometry-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "coordinate definitions shared 01, concrete geometry scoped to model/application/assembly",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "geometry.element_frame_ref",
+      "owner_group": "geometry",
+      "record_kind": "geometry-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "coordinate definitions shared 01, concrete geometry scoped to model/application/assembly",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "geometry.bounds_subject_ref",
+      "owner_group": "geometry",
+      "record_kind": "geometry-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "coordinate definitions shared 01, concrete geometry scoped to model/application/assembly",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "part.part_id",
+      "owner_group": "part",
+      "record_kind": "part-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "actual part belongs to specific furniture; 06 is common explanation only",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "part.owner_ref",
+      "owner_group": "part",
+      "record_kind": "part-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "actual part belongs to specific furniture; 06 is common explanation only",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "part.role",
+      "owner_group": "part",
+      "record_kind": "part-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "actual part belongs to specific furniture; 06 is common explanation only",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "part.role_status",
+      "owner_group": "part",
+      "record_kind": "part-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "actual part belongs to specific furniture; 06 is common explanation only",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "part.element_refs",
+      "owner_group": "part",
+      "record_kind": "part-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "actual part belongs to specific furniture; 06 is common explanation only",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "part.material_assignment_refs",
+      "owner_group": "part",
+      "record_kind": "part-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "actual part belongs to specific furniture; 06 is common explanation only",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "part.symmetry_group",
+      "owner_group": "part",
+      "record_kind": "part-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "actual part belongs to specific furniture; 06 is common explanation only",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "part.protected_scope",
+      "owner_group": "part",
+      "record_kind": "part-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "actual part belongs to specific furniture; 06 is common explanation only",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "part.semantic_evidence_ref",
+      "owner_group": "part",
+      "record_kind": "part-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "actual part belongs to specific furniture; 06 is common explanation only",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "connection.connection_id",
+      "owner_group": "connection",
+      "record_kind": "connection-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "actual scoped connections; 06 explains common connection concepts",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "connection.from_part_ref",
+      "owner_group": "connection",
+      "record_kind": "connection-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "actual scoped connections; 06 explains common connection concepts",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "connection.to_subject_ref",
+      "owner_group": "connection",
+      "record_kind": "connection-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "actual scoped connections; 06 explains common connection concepts",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "connection.relation_kind",
+      "owner_group": "connection",
+      "record_kind": "connection-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "actual scoped connections; 06 explains common connection concepts",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "connection.contact_geometry",
+      "owner_group": "connection",
+      "record_kind": "connection-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "actual scoped connections; 06 explains common connection concepts",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "connection.frame_ref",
+      "owner_group": "connection",
+      "record_kind": "connection-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "actual scoped connections; 06 explains common connection concepts",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "connection.gap_distance",
+      "owner_group": "connection",
+      "record_kind": "connection-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "actual scoped connections; 06 explains common connection concepts",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "connection.intent_status",
+      "owner_group": "connection",
+      "record_kind": "connection-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "actual scoped connections; 06 explains common connection concepts",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "connection.tolerance_ref",
+      "owner_group": "connection",
+      "record_kind": "connection-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "actual scoped connections; 06 explains common connection concepts",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "connection.connection_evidence_ref",
+      "owner_group": "connection",
+      "record_kind": "connection-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "actual scoped connections; 06 explains common connection concepts",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "material.material_id",
+      "owner_group": "material",
+      "record_kind": "material-record",
+      "chapter_route": "07",
+      "ownership_rule": "concept 07; specific assignment owned by target catalog record",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "material.material_family",
+      "owner_group": "material",
+      "record_kind": "material-record",
+      "chapter_route": "07",
+      "ownership_rule": "concept 07; specific assignment owned by target catalog record",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "material.assignment_id",
+      "owner_group": "material",
+      "record_kind": "material-assignment",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "concept 07; specific assignment owned by target catalog record",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "material.subject_ref",
+      "owner_group": "material",
+      "record_kind": "material-assignment",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "concept 07; specific assignment owned by target catalog record",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "material.assignment_status",
+      "owner_group": "material",
+      "record_kind": "material-assignment",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "concept 07; specific assignment owned by target catalog record",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "material.texture_refs",
+      "owner_group": "material",
+      "record_kind": "material-assignment",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "concept 07; specific assignment owned by target catalog record",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "material.palette",
+      "owner_group": "material",
+      "record_kind": "material-assignment",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "concept 07; specific assignment owned by target catalog record",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "material.contrast",
+      "owner_group": "material",
+      "record_kind": "material-assignment",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "concept 07; specific assignment owned by target catalog record",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "material.pattern_kind",
+      "owner_group": "material",
+      "record_kind": "material-assignment",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "concept 07; specific assignment owned by target catalog record",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "material.pattern_direction",
+      "owner_group": "material",
+      "record_kind": "material-assignment",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "concept 07; specific assignment owned by target catalog record",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "material.pattern_scale",
+      "owner_group": "material",
+      "record_kind": "material-assignment",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "concept 07; specific assignment owned by target catalog record",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "material.surface_treatment",
+      "owner_group": "material",
+      "record_kind": "material-assignment",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "concept 07; specific assignment owned by target catalog record",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "material.alpha_mode",
+      "owner_group": "material",
+      "record_kind": "material-assignment",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "concept 07; specific assignment owned by target catalog record",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "texture.texture_id",
+      "owner_group": "texture",
+      "record_kind": "texture-record",
+      "chapter_route": "07",
+      "ownership_rule": "source texture occurrence/frame/atlas record; pages show linked actual values",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "texture.asset_ref",
+      "owner_group": "texture",
+      "record_kind": "texture-record",
+      "chapter_route": "07",
+      "ownership_rule": "source texture occurrence/frame/atlas record; pages show linked actual values",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "texture.decoded_width",
+      "owner_group": "texture",
+      "record_kind": "texture-record",
+      "chapter_route": "07",
+      "ownership_rule": "source texture occurrence/frame/atlas record; pages show linked actual values",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "texture.decoded_height",
+      "owner_group": "texture",
+      "record_kind": "texture-record",
+      "chapter_route": "07",
+      "ownership_rule": "source texture occurrence/frame/atlas record; pages show linked actual values",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "texture.decode_status",
+      "owner_group": "texture",
+      "record_kind": "texture-record",
+      "chapter_route": "07",
+      "ownership_rule": "source texture occurrence/frame/atlas record; pages show linked actual values",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "texture.declared_dimensions",
+      "owner_group": "texture",
+      "record_kind": "texture-record",
+      "chapter_route": "07",
+      "ownership_rule": "source texture occurrence/frame/atlas record; pages show linked actual values",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "texture.alpha_counts",
+      "owner_group": "texture",
+      "record_kind": "texture-record",
+      "chapter_route": "07",
+      "ownership_rule": "source texture occurrence/frame/atlas record; pages show linked actual values",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "texture.sidecar_ref",
+      "owner_group": "texture",
+      "record_kind": "texture-record",
+      "chapter_route": "07",
+      "ownership_rule": "source texture occurrence/frame/atlas record; pages show linked actual values",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "texture.frame_index",
+      "owner_group": "texture",
+      "record_kind": "texture-record",
+      "chapter_route": "07",
+      "ownership_rule": "source texture occurrence/frame/atlas record; pages show linked actual values",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "texture.frame_rect",
+      "owner_group": "texture",
+      "record_kind": "texture-record",
+      "chapter_route": "07",
+      "ownership_rule": "source texture occurrence/frame/atlas record; pages show linked actual values",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "texture.frame_timing",
+      "owner_group": "texture",
+      "record_kind": "texture-record",
+      "chapter_route": "07",
+      "ownership_rule": "source texture occurrence/frame/atlas record; pages show linked actual values",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "texture.atlas_ref",
+      "owner_group": "texture",
+      "record_kind": "texture-record",
+      "chapter_route": "07",
+      "ownership_rule": "source texture occurrence/frame/atlas record; pages show linked actual values",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "texture.atlas_kind",
+      "owner_group": "texture",
+      "record_kind": "texture-record",
+      "chapter_route": "07",
+      "ownership_rule": "source texture occurrence/frame/atlas record; pages show linked actual values",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "texture.atlas_dimensions",
+      "owner_group": "texture",
+      "record_kind": "texture-record",
+      "chapter_route": "07",
+      "ownership_rule": "source texture occurrence/frame/atlas record; pages show linked actual values",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "texture.atlas_region",
+      "owner_group": "texture",
+      "record_kind": "texture-record",
+      "chapter_route": "07",
+      "ownership_rule": "source texture occurrence/frame/atlas record; pages show linked actual values",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "texture.fallback_status",
+      "owner_group": "texture",
+      "record_kind": "texture-record",
+      "chapter_route": "07",
+      "ownership_rule": "source texture occurrence/frame/atlas record; pages show linked actual values",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "texture.frame_texture_ref",
+      "owner_group": "texture",
+      "record_kind": "texture-record",
+      "chapter_route": "07",
+      "ownership_rule": "source texture occurrence/frame/atlas record; pages show linked actual values",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "uv.face_id",
+      "owner_group": "uv",
+      "record_kind": "face-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "face occurrence belongs to model/application/special provider; 07 explains UV principles",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "uv.element_ref",
+      "owner_group": "uv",
+      "record_kind": "face-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "face occurrence belongs to model/application/special provider; 07 explains UV principles",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "uv.face_direction",
+      "owner_group": "uv",
+      "record_kind": "face-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "face occurrence belongs to model/application/special provider; 07 explains UV principles",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "uv.texture_edge_ref",
+      "owner_group": "uv",
+      "record_kind": "face-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "face occurrence belongs to model/application/special provider; 07 explains UV principles",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "uv.uv_declared",
+      "owner_group": "uv",
+      "record_kind": "face-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "face occurrence belongs to model/application/special provider; 07 explains UV principles",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "uv.uv_origin_kind",
+      "owner_group": "uv",
+      "record_kind": "face-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "face occurrence belongs to model/application/special provider; 07 explains UV principles",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "uv.uv_resolved",
+      "owner_group": "uv",
+      "record_kind": "face-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "face occurrence belongs to model/application/special provider; 07 explains UV principles",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "uv.uv_space",
+      "owner_group": "uv",
+      "record_kind": "face-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "face occurrence belongs to model/application/special provider; 07 explains UV principles",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "uv.uv_rotation",
+      "owner_group": "uv",
+      "record_kind": "face-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "face occurrence belongs to model/application/special provider; 07 explains UV principles",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "uv.cullface",
+      "owner_group": "uv",
+      "record_kind": "face-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "face occurrence belongs to model/application/special provider; 07 explains UV principles",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "uv.tint_index",
+      "owner_group": "uv",
+      "record_kind": "face-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "face occurrence belongs to model/application/special provider; 07 explains UV principles",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "uv.surface_dimensions",
+      "owner_group": "uv",
+      "record_kind": "face-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "face occurrence belongs to model/application/special provider; 07 explains UV principles",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "uv.sample_pixel_region",
+      "owner_group": "uv",
+      "record_kind": "face-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "face occurrence belongs to model/application/special provider; 07 explains UV principles",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "uv.region_kind",
+      "owner_group": "uv",
+      "record_kind": "face-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "face occurrence belongs to model/application/special provider; 07 explains UV principles",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "uv.uvlock_application_ref",
+      "owner_group": "uv",
+      "record_kind": "face-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "face occurrence belongs to model/application/special provider; 07 explains UV principles",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "uv.density_axes",
+      "owner_group": "uv",
+      "record_kind": "face-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "face occurrence belongs to model/application/special provider; 07 explains UV principles",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "uv.density_status",
+      "owner_group": "uv",
+      "record_kind": "face-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "face occurrence belongs to model/application/special provider; 07 explains UV principles",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "uv.pattern_continuity",
+      "owner_group": "uv",
+      "record_kind": "face-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "face occurrence belongs to model/application/special provider; 07 explains UV principles",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "uv.face_owner_ref",
+      "owner_group": "uv",
+      "record_kind": "face-record",
+      "chapter_route": "CATALOG",
+      "ownership_rule": "face occurrence belongs to model/application/special provider; 07 explains UV principles",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "reference.edge_id",
+      "owner_group": "reference",
+      "record_kind": "reference-edge",
+      "chapter_route": "01",
+      "ownership_rule": "one scoped reference edge graph; catalog presents linked resolution",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "reference.from_ref",
+      "owner_group": "reference",
+      "record_kind": "reference-edge",
+      "chapter_route": "01",
+      "ownership_rule": "one scoped reference edge graph; catalog presents linked resolution",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "reference.edge_kind",
+      "owner_group": "reference",
+      "record_kind": "reference-edge",
+      "chapter_route": "01",
+      "ownership_rule": "one scoped reference edge graph; catalog presents linked resolution",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "reference.literal_target",
+      "owner_group": "reference",
+      "record_kind": "reference-edge",
+      "chapter_route": "01",
+      "ownership_rule": "one scoped reference edge graph; catalog presents linked resolution",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "reference.resolved_target_ref",
+      "owner_group": "reference",
+      "record_kind": "reference-edge",
+      "chapter_route": "01",
+      "ownership_rule": "one scoped reference edge graph; catalog presents linked resolution",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "reference.provider_ref",
+      "owner_group": "reference",
+      "record_kind": "reference-edge",
+      "chapter_route": "01",
+      "ownership_rule": "one scoped reference edge graph; catalog presents linked resolution",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "reference.resolution_context",
+      "owner_group": "reference",
+      "record_kind": "reference-edge",
+      "chapter_route": "01",
+      "ownership_rule": "one scoped reference edge graph; catalog presents linked resolution",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "reference.resolution_status",
+      "owner_group": "reference",
+      "record_kind": "reference-edge",
+      "chapter_route": "01",
+      "ownership_rule": "one scoped reference edge graph; catalog presents linked resolution",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "reference.resolution_chain",
+      "owner_group": "reference",
+      "record_kind": "reference-edge",
+      "chapter_route": "01",
+      "ownership_rule": "one scoped reference edge graph; catalog presents linked resolution",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "state.state_id",
+      "owner_group": "state",
+      "record_kind": "state-record",
+      "chapter_route": "09",
+      "ownership_rule": "version/state/rule/application record shared with catalog pages",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "state.state_asset_ref",
+      "owner_group": "state",
+      "record_kind": "state-record",
+      "chapter_route": "09",
+      "ownership_rule": "version/state/rule/application record shared with catalog pages",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "state.block_id",
+      "owner_group": "state",
+      "record_kind": "state-record",
+      "chapter_route": "09",
+      "ownership_rule": "version/state/rule/application record shared with catalog pages",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "state.properties",
+      "owner_group": "state",
+      "record_kind": "state-record",
+      "chapter_route": "09",
+      "ownership_rule": "version/state/rule/application record shared with catalog pages",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "state.rule_kind",
+      "owner_group": "state",
+      "record_kind": "state-record",
+      "chapter_route": "09",
+      "ownership_rule": "version/state/rule/application record shared with catalog pages",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "state.condition_raw",
+      "owner_group": "state",
+      "record_kind": "state-record",
+      "chapter_route": "09",
+      "ownership_rule": "version/state/rule/application record shared with catalog pages",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "state.rule_index",
+      "owner_group": "state",
+      "record_kind": "state-record",
+      "chapter_route": "09",
+      "ownership_rule": "version/state/rule/application record shared with catalog pages",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "state.option_index",
+      "owner_group": "state",
+      "record_kind": "state-record",
+      "chapter_route": "09",
+      "ownership_rule": "version/state/rule/application record shared with catalog pages",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "state.application_id",
+      "owner_group": "state",
+      "record_kind": "state-record",
+      "chapter_route": "09",
+      "ownership_rule": "version/state/rule/application record shared with catalog pages",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "state.model_edge_ref",
+      "owner_group": "state",
+      "record_kind": "state-record",
+      "chapter_route": "09",
+      "ownership_rule": "version/state/rule/application record shared with catalog pages",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "state.weight",
+      "owner_group": "state",
+      "record_kind": "state-record",
+      "chapter_route": "09",
+      "ownership_rule": "version/state/rule/application record shared with catalog pages",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "state.state_rotation",
+      "owner_group": "state",
+      "record_kind": "state-record",
+      "chapter_route": "09",
+      "ownership_rule": "version/state/rule/application record shared with catalog pages",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "state.uvlock_declared",
+      "owner_group": "state",
+      "record_kind": "state-record",
+      "chapter_route": "09",
+      "ownership_rule": "version/state/rule/application record shared with catalog pages",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "state.applied_transform_ref",
+      "owner_group": "state",
+      "record_kind": "state-record",
+      "chapter_route": "09",
+      "ownership_rule": "version/state/rule/application record shared with catalog pages",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "state.registered_state_status",
+      "owner_group": "state",
+      "record_kind": "state-record",
+      "chapter_route": "09",
+      "ownership_rule": "version/state/rule/application record shared with catalog pages",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "state.application_state_ref",
+      "owner_group": "state",
+      "record_kind": "state-record",
+      "chapter_route": "09",
+      "ownership_rule": "version/state/rule/application record shared with catalog pages",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "placement.placement_id",
+      "owner_group": "placement",
+      "record_kind": "placement-record",
+      "chapter_route": "09",
+      "ownership_rule": "target/context-specific placement and collision, catalog links",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "placement.subject_ref",
+      "owner_group": "placement",
+      "record_kind": "placement-record",
+      "chapter_route": "09",
+      "ownership_rule": "target/context-specific placement and collision, catalog links",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "placement.frame_ref",
+      "owner_group": "placement",
+      "record_kind": "placement-record",
+      "chapter_route": "09",
+      "ownership_rule": "target/context-specific placement and collision, catalog links",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "placement.anchor",
+      "owner_group": "placement",
+      "record_kind": "placement-record",
+      "chapter_route": "09",
+      "ownership_rule": "target/context-specific placement and collision, catalog links",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "placement.pivot",
+      "owner_group": "placement",
+      "record_kind": "placement-record",
+      "chapter_route": "09",
+      "ownership_rule": "target/context-specific placement and collision, catalog links",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "placement.front_vector",
+      "owner_group": "placement",
+      "record_kind": "placement-record",
+      "chapter_route": "09",
+      "ownership_rule": "target/context-specific placement and collision, catalog links",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "placement.occupied_cells",
+      "owner_group": "placement",
+      "record_kind": "placement-record",
+      "chapter_route": "09",
+      "ownership_rule": "target/context-specific placement and collision, catalog links",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "placement.bounds_ref",
+      "owner_group": "placement",
+      "record_kind": "placement-record",
+      "chapter_route": "09",
+      "ownership_rule": "target/context-specific placement and collision, catalog links",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "placement.support_faces",
+      "owner_group": "placement",
+      "record_kind": "placement-record",
+      "chapter_route": "09",
+      "ownership_rule": "target/context-specific placement and collision, catalog links",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "placement.placement_transform_ref",
+      "owner_group": "placement",
+      "record_kind": "placement-record",
+      "chapter_route": "09",
+      "ownership_rule": "target/context-specific placement and collision, catalog links",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "placement.collision_boxes",
+      "owner_group": "placement",
+      "record_kind": "placement-record",
+      "chapter_route": "09",
+      "ownership_rule": "target/context-specific placement and collision, catalog links",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "placement.selection_boxes",
+      "owner_group": "placement",
+      "record_kind": "placement-record",
+      "chapter_route": "09",
+      "ownership_rule": "target/context-specific placement and collision, catalog links",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "placement.world_context",
+      "owner_group": "placement",
+      "record_kind": "placement-record",
+      "chapter_route": "09",
+      "ownership_rule": "target/context-specific placement and collision, catalog links",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "placement.shape_measure_refs",
+      "owner_group": "placement",
+      "record_kind": "placement-record",
+      "chapter_route": "09",
+      "ownership_rule": "target/context-specific placement and collision, catalog links",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "function.function_id",
+      "owner_group": "function",
+      "record_kind": "function-record",
+      "chapter_route": "09",
+      "ownership_rule": "target/version specific applicability, declarations and observations",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "function.subject_ref",
+      "owner_group": "function",
+      "record_kind": "function-record",
+      "chapter_route": "09",
+      "ownership_rule": "target/version specific applicability, declarations and observations",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "function.function_kind",
+      "owner_group": "function",
+      "record_kind": "function-record",
+      "chapter_route": "09",
+      "ownership_rule": "target/version specific applicability, declarations and observations",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "function.applicability",
+      "owner_group": "function",
+      "record_kind": "function-record",
+      "chapter_route": "09",
+      "ownership_rule": "target/version specific applicability, declarations and observations",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "function.declared_parameters",
+      "owner_group": "function",
+      "record_kind": "function-record",
+      "chapter_route": "09",
+      "ownership_rule": "target/version specific applicability, declarations and observations",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "function.intended_behavior",
+      "owner_group": "function",
+      "record_kind": "function-record",
+      "chapter_route": "09",
+      "ownership_rule": "target/version specific applicability, declarations and observations",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "function.interaction_anchor",
+      "owner_group": "function",
+      "record_kind": "function-record",
+      "chapter_route": "09",
+      "ownership_rule": "target/version specific applicability, declarations and observations",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "function.pose_ref",
+      "owner_group": "function",
+      "record_kind": "function-record",
+      "chapter_route": "09",
+      "ownership_rule": "target/version specific applicability, declarations and observations",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "function.state_transition_refs",
+      "owner_group": "function",
+      "record_kind": "function-record",
+      "chapter_route": "09",
+      "ownership_rule": "target/version specific applicability, declarations and observations",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "function.observed_behavior",
+      "owner_group": "function",
+      "record_kind": "function-record",
+      "chapter_route": "09",
+      "ownership_rule": "target/version specific applicability, declarations and observations",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "function.runtime_environment_ref",
+      "owner_group": "function",
+      "record_kind": "function-record",
+      "chapter_route": "09",
+      "ownership_rule": "target/version specific applicability, declarations and observations",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "function.support_status",
+      "owner_group": "function",
+      "record_kind": "function-record",
+      "chapter_route": "09",
+      "ownership_rule": "target/version specific applicability, declarations and observations",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "method.method_id",
+      "owner_group": "method",
+      "record_kind": "method-record",
+      "chapter_route": "08",
+      "ownership_rule": "independent method definition and version; actual applications owned by target",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "method.title",
+      "owner_group": "method",
+      "record_kind": "method-record",
+      "chapter_route": "08",
+      "ownership_rule": "independent method definition and version; actual applications owned by target",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "method.category_refs",
+      "owner_group": "method",
+      "record_kind": "method-record",
+      "chapter_route": "08",
+      "ownership_rule": "independent method definition and version; actual applications owned by target",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "method.principle",
+      "owner_group": "method",
+      "record_kind": "method-record",
+      "chapter_route": "08",
+      "ownership_rule": "independent method definition and version; actual applications owned by target",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "method.steps",
+      "owner_group": "method",
+      "record_kind": "method-record",
+      "chapter_route": "08",
+      "ownership_rule": "independent method definition and version; actual applications owned by target",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "method.prerequisites",
+      "owner_group": "method",
+      "record_kind": "method-record",
+      "chapter_route": "08",
+      "ownership_rule": "independent method definition and version; actual applications owned by target",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "method.parameters",
+      "owner_group": "method",
+      "record_kind": "method-record",
+      "chapter_route": "08",
+      "ownership_rule": "independent method definition and version; actual applications owned by target",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "method.applicability",
+      "owner_group": "method",
+      "record_kind": "method-record",
+      "chapter_route": "08",
+      "ownership_rule": "independent method definition and version; actual applications owned by target",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "method.limitations",
+      "owner_group": "method",
+      "record_kind": "method-record",
+      "chapter_route": "08",
+      "ownership_rule": "independent method definition and version; actual applications owned by target",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "method.counterexample_refs",
+      "owner_group": "method",
+      "record_kind": "method-record",
+      "chapter_route": "08",
+      "ownership_rule": "independent method definition and version; actual applications owned by target",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "method.alternative_refs",
+      "owner_group": "method",
+      "record_kind": "method-record",
+      "chapter_route": "08",
+      "ownership_rule": "independent method definition and version; actual applications owned by target",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "method.source_case_refs",
+      "owner_group": "method",
+      "record_kind": "method-record",
+      "chapter_route": "08",
+      "ownership_rule": "independent method definition and version; actual applications owned by target",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "method.implementation_refs",
+      "owner_group": "method",
+      "record_kind": "method-record",
+      "chapter_route": "08",
+      "ownership_rule": "independent method definition and version; actual applications owned by target",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "method.validation_refs",
+      "owner_group": "method",
+      "record_kind": "method-record",
+      "chapter_route": "08",
+      "ownership_rule": "independent method definition and version; actual applications owned by target",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "method.knowledge_status",
+      "owner_group": "method",
+      "record_kind": "method-record",
+      "chapter_route": "08",
+      "ownership_rule": "independent method definition and version; actual applications owned by target",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "method.application_id",
+      "owner_group": "method",
+      "record_kind": "method-application",
+      "chapter_route": "SUBJECT",
+      "ownership_rule": "independent method definition and version; actual applications owned by target",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "method.subject_ref",
+      "owner_group": "method",
+      "record_kind": "method-application",
+      "chapter_route": "SUBJECT",
+      "ownership_rule": "independent method definition and version; actual applications owned by target",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "method.application_method_ref",
+      "owner_group": "method",
+      "record_kind": "method-application",
+      "chapter_route": "SUBJECT",
+      "ownership_rule": "independent method definition and version; actual applications owned by target",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "method.application_parameters",
+      "owner_group": "method",
+      "record_kind": "method-application",
+      "chapter_route": "SUBJECT",
+      "ownership_rule": "independent method definition and version; actual applications owned by target",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "method.application_result_refs",
+      "owner_group": "method",
+      "record_kind": "method-application",
+      "chapter_route": "SUBJECT",
+      "ownership_rule": "independent method definition and version; actual applications owned by target",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "method.tradeoff",
+      "owner_group": "method",
+      "record_kind": "method-application",
+      "chapter_route": "SUBJECT",
+      "ownership_rule": "independent method definition and version; actual applications owned by target",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "style.profile_id",
+      "owner_group": "style",
+      "record_kind": "style-record",
+      "chapter_route": "02",
+      "ownership_rule": "style/comparison record; other pages reference",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "style.profile_kind",
+      "owner_group": "style",
+      "record_kind": "style-record",
+      "chapter_route": "02",
+      "ownership_rule": "style/comparison record; other pages reference",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "style.profile_scope",
+      "owner_group": "style",
+      "record_kind": "style-record",
+      "chapter_route": "02",
+      "ownership_rule": "style/comparison record; other pages reference",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "style.profile_source_refs",
+      "owner_group": "style",
+      "record_kind": "style-record",
+      "chapter_route": "02",
+      "ownership_rule": "style/comparison record; other pages reference",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "style.comparison_id",
+      "owner_group": "style",
+      "record_kind": "style-record",
+      "chapter_route": "02",
+      "ownership_rule": "style/comparison record; other pages reference",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "style.subject_refs",
+      "owner_group": "style",
+      "record_kind": "style-record",
+      "chapter_route": "02",
+      "ownership_rule": "style/comparison record; other pages reference",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "style.comparison_basis",
+      "owner_group": "style",
+      "record_kind": "style-record",
+      "chapter_route": "02",
+      "ownership_rule": "style/comparison record; other pages reference",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "style.ratio_metrics",
+      "owner_group": "style",
+      "record_kind": "style-record",
+      "chapter_route": "02",
+      "ownership_rule": "style/comparison record; other pages reference",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "style.symmetry_observation",
+      "owner_group": "style",
+      "record_kind": "style-record",
+      "chapter_route": "02",
+      "ownership_rule": "style/comparison record; other pages reference",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "style.silhouette_notes",
+      "owner_group": "style",
+      "record_kind": "style-record",
+      "chapter_route": "02",
+      "ownership_rule": "style/comparison record; other pages reference",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "style.detail_strategy",
+      "owner_group": "style",
+      "record_kind": "style-record",
+      "chapter_route": "02",
+      "ownership_rule": "style/comparison record; other pages reference",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "style.appearance_refs",
+      "owner_group": "style",
+      "record_kind": "style-record",
+      "chapter_route": "02",
+      "ownership_rule": "style/comparison record; other pages reference",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "style.complexity_refs",
+      "owner_group": "style",
+      "record_kind": "style-record",
+      "chapter_route": "02",
+      "ownership_rule": "style/comparison record; other pages reference",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "style.comparison_findings",
+      "owner_group": "style",
+      "record_kind": "style-record",
+      "chapter_route": "02",
+      "ownership_rule": "style/comparison record; other pages reference",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "style.scope_limits",
+      "owner_group": "style",
+      "record_kind": "style-record",
+      "chapter_route": "02",
+      "ownership_rule": "style/comparison record; other pages reference",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "style.counterexample_refs",
+      "owner_group": "style",
+      "record_kind": "style-record",
+      "chapter_route": "02",
+      "ownership_rule": "style/comparison record; other pages reference",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "style.judgment_refs",
+      "owner_group": "style",
+      "record_kind": "style-record",
+      "chapter_route": "02",
+      "ownership_rule": "style/comparison record; other pages reference",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "render.render_id",
+      "owner_group": "render",
+      "record_kind": "render-record",
+      "chapter_route": "11",
+      "ownership_rule": "actual render slot/run record; observation/camera reference",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "render.subject_ref",
+      "owner_group": "render",
+      "record_kind": "render-record",
+      "chapter_route": "11",
+      "ownership_rule": "actual render slot/run record; observation/camera reference",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "render.environment_ref",
+      "owner_group": "render",
+      "record_kind": "render-record",
+      "chapter_route": "11",
+      "ownership_rule": "actual render slot/run record; observation/camera reference",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "render.observation_ref",
+      "owner_group": "render",
+      "record_kind": "render-record",
+      "chapter_route": "11",
+      "ownership_rule": "actual render slot/run record; observation/camera reference",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "render.render_settings",
+      "owner_group": "render",
+      "record_kind": "render-record",
+      "chapter_route": "11",
+      "ownership_rule": "actual render slot/run record; observation/camera reference",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "render.render_path",
+      "owner_group": "render",
+      "record_kind": "render-record",
+      "chapter_route": "11",
+      "ownership_rule": "actual render slot/run record; observation/camera reference",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "render.input_pins",
+      "owner_group": "render",
+      "record_kind": "render-record",
+      "chapter_route": "11",
+      "ownership_rule": "actual render slot/run record; observation/camera reference",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "render.output_asset_refs",
+      "owner_group": "render",
+      "record_kind": "render-record",
+      "chapter_route": "11",
+      "ownership_rule": "actual render slot/run record; observation/camera reference",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "render.generation_status",
+      "owner_group": "render",
+      "record_kind": "render-record",
+      "chapter_route": "11",
+      "ownership_rule": "actual render slot/run record; observation/camera reference",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "render.accuracy_validation_refs",
+      "owner_group": "render",
+      "record_kind": "render-record",
+      "chapter_route": "11",
+      "ownership_rule": "actual render slot/run record; observation/camera reference",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "render.failure_reason",
+      "owner_group": "render",
+      "record_kind": "render-record",
+      "chapter_route": "11",
+      "ownership_rule": "actual render slot/run record; observation/camera reference",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "render.scope_limit",
+      "owner_group": "render",
+      "record_kind": "render-record",
+      "chapter_route": "11",
+      "ownership_rule": "actual render slot/run record; observation/camera reference",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "validation.validation_id",
+      "owner_group": "validation",
+      "record_kind": "validation-record",
+      "chapter_route": "11",
+      "ownership_rule": "one axis/scope/test record; no result replication",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "validation.subject_ref",
+      "owner_group": "validation",
+      "record_kind": "validation-record",
+      "chapter_route": "11",
+      "ownership_rule": "one axis/scope/test record; no result replication",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "validation.axis",
+      "owner_group": "validation",
+      "record_kind": "validation-record",
+      "chapter_route": "11",
+      "ownership_rule": "one axis/scope/test record; no result replication",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "validation.test_kind",
+      "owner_group": "validation",
+      "record_kind": "validation-record",
+      "chapter_route": "11",
+      "ownership_rule": "one axis/scope/test record; no result replication",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "validation.scope_ref",
+      "owner_group": "validation",
+      "record_kind": "validation-record",
+      "chapter_route": "11",
+      "ownership_rule": "one axis/scope/test record; no result replication",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "validation.environment_ref",
+      "owner_group": "validation",
+      "record_kind": "validation-record",
+      "chapter_route": "11",
+      "ownership_rule": "one axis/scope/test record; no result replication",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "validation.criterion",
+      "owner_group": "validation",
+      "record_kind": "validation-record",
+      "chapter_route": "11",
+      "ownership_rule": "one axis/scope/test record; no result replication",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "validation.fixture_refs",
+      "owner_group": "validation",
+      "record_kind": "validation-record",
+      "chapter_route": "11",
+      "ownership_rule": "one axis/scope/test record; no result replication",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "validation.expected",
+      "owner_group": "validation",
+      "record_kind": "validation-record",
+      "chapter_route": "11",
+      "ownership_rule": "one axis/scope/test record; no result replication",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "validation.tolerance",
+      "owner_group": "validation",
+      "record_kind": "validation-record",
+      "chapter_route": "11",
+      "ownership_rule": "one axis/scope/test record; no result replication",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "validation.oracle_ref",
+      "owner_group": "validation",
+      "record_kind": "validation-record",
+      "chapter_route": "11",
+      "ownership_rule": "one axis/scope/test record; no result replication",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "validation.actual",
+      "owner_group": "validation",
+      "record_kind": "validation-record",
+      "chapter_route": "11",
+      "ownership_rule": "one axis/scope/test record; no result replication",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "validation.execution_ref",
+      "owner_group": "validation",
+      "record_kind": "validation-record",
+      "chapter_route": "11",
+      "ownership_rule": "one axis/scope/test record; no result replication",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "validation.executed",
+      "owner_group": "validation",
+      "record_kind": "validation-record",
+      "chapter_route": "11",
+      "ownership_rule": "one axis/scope/test record; no result replication",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "validation.verdict",
+      "owner_group": "validation",
+      "record_kind": "validation-record",
+      "chapter_route": "11",
+      "ownership_rule": "one axis/scope/test record; no result replication",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "validation.verifier",
+      "owner_group": "validation",
+      "record_kind": "validation-record",
+      "chapter_route": "11",
+      "ownership_rule": "one axis/scope/test record; no result replication",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "validation.reason",
+      "owner_group": "validation",
+      "record_kind": "validation-record",
+      "chapter_route": "11",
+      "ownership_rule": "one axis/scope/test record; no result replication",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "validation.resume_condition",
+      "owner_group": "validation",
+      "record_kind": "validation-record",
+      "chapter_route": "11",
+      "ownership_rule": "one axis/scope/test record; no result replication",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "validation.evidence_refs",
+      "owner_group": "validation",
+      "record_kind": "validation-record",
+      "chapter_route": "11",
+      "ownership_rule": "one axis/scope/test record; no result replication",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "validation.scope_total",
+      "owner_group": "validation",
+      "record_kind": "validation-record",
+      "chapter_route": "11",
+      "ownership_rule": "one axis/scope/test record; no result replication",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "validation.attempted",
+      "owner_group": "validation",
+      "record_kind": "validation-record",
+      "chapter_route": "11",
+      "ownership_rule": "one axis/scope/test record; no result replication",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "validation.passed",
+      "owner_group": "validation",
+      "record_kind": "validation-record",
+      "chapter_route": "11",
+      "ownership_rule": "one axis/scope/test record; no result replication",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "validation.disposition_counts",
+      "owner_group": "validation",
+      "record_kind": "validation-record",
+      "chapter_route": "11",
+      "ownership_rule": "one axis/scope/test record; no result replication",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "validation.scope_ids_ref",
+      "owner_group": "validation",
+      "record_kind": "validation-record",
+      "chapter_route": "11",
+      "ownership_rule": "one axis/scope/test record; no result replication",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "revision.revision_id",
+      "owner_group": "revision",
+      "record_kind": "revision-record",
+      "chapter_route": "10",
+      "ownership_rule": "actual revision/event records shared with subject; representative resolved by ID",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "revision.subject_ref",
+      "owner_group": "revision",
+      "record_kind": "revision-record",
+      "chapter_route": "10",
+      "ownership_rule": "actual revision/event records shared with subject; representative resolved by ID",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "revision.parent_revision_refs",
+      "owner_group": "revision",
+      "record_kind": "revision-record",
+      "chapter_route": "10",
+      "ownership_rule": "actual revision/event records shared with subject; representative resolved by ID",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "revision.artifact_refs",
+      "owner_group": "revision",
+      "record_kind": "revision-record",
+      "chapter_route": "10",
+      "ownership_rule": "actual revision/event records shared with subject; representative resolved by ID",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "revision.change_scope",
+      "owner_group": "revision",
+      "record_kind": "revision-record",
+      "chapter_route": "10",
+      "ownership_rule": "actual revision/event records shared with subject; representative resolved by ID",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "revision.protected_part_refs",
+      "owner_group": "revision",
+      "record_kind": "revision-record",
+      "chapter_route": "10",
+      "ownership_rule": "actual revision/event records shared with subject; representative resolved by ID",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "revision.representative_ref",
+      "owner_group": "revision",
+      "record_kind": "revision-record",
+      "chapter_route": "10",
+      "ownership_rule": "actual revision/event records shared with subject; representative resolved by ID",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "revision.promotion_state",
+      "owner_group": "revision",
+      "record_kind": "revision-record",
+      "chapter_route": "10",
+      "ownership_rule": "actual revision/event records shared with subject; representative resolved by ID",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "revision.approval_event_id",
+      "owner_group": "revision",
+      "record_kind": "revision-record",
+      "chapter_route": "10",
+      "ownership_rule": "actual revision/event records shared with subject; representative resolved by ID",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "revision.approval_scope",
+      "owner_group": "revision",
+      "record_kind": "revision-record",
+      "chapter_route": "10",
+      "ownership_rule": "actual revision/event records shared with subject; representative resolved by ID",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "revision.approval_validation_ref",
+      "owner_group": "revision",
+      "record_kind": "revision-record",
+      "chapter_route": "10",
+      "ownership_rule": "actual revision/event records shared with subject; representative resolved by ID",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "revision.feedback_ref",
+      "owner_group": "revision",
+      "record_kind": "revision-record",
+      "chapter_route": "10",
+      "ownership_rule": "actual revision/event records shared with subject; representative resolved by ID",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "revision.supersedes_claim_refs",
+      "owner_group": "revision",
+      "record_kind": "revision-record",
+      "chapter_route": "10",
+      "ownership_rule": "actual revision/event records shared with subject; representative resolved by ID",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "performance.performance_id",
+      "owner_group": "performance",
+      "record_kind": "performance-record",
+      "chapter_route": "11",
+      "ownership_rule": "actual measurement/test record",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "performance.subject_ref",
+      "owner_group": "performance",
+      "record_kind": "performance-record",
+      "chapter_route": "11",
+      "ownership_rule": "actual measurement/test record",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "performance.environment_ref",
+      "owner_group": "performance",
+      "record_kind": "performance-record",
+      "chapter_route": "11",
+      "ownership_rule": "actual measurement/test record",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "performance.complexity_refs",
+      "owner_group": "performance",
+      "record_kind": "performance-record",
+      "chapter_route": "11",
+      "ownership_rule": "actual measurement/test record",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "performance.scenario",
+      "owner_group": "performance",
+      "record_kind": "performance-record",
+      "chapter_route": "11",
+      "ownership_rule": "actual measurement/test record",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "performance.metric_values",
+      "owner_group": "performance",
+      "record_kind": "performance-record",
+      "chapter_route": "11",
+      "ownership_rule": "actual measurement/test record",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "performance.comparison_ref",
+      "owner_group": "performance",
+      "record_kind": "performance-record",
+      "chapter_route": "11",
+      "ownership_rule": "actual measurement/test record",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "performance.validation_ref",
+      "owner_group": "performance",
+      "record_kind": "performance-record",
+      "chapter_route": "11",
+      "ownership_rule": "actual measurement/test record",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "performance.tradeoff_ref",
+      "owner_group": "performance",
+      "record_kind": "performance-record",
+      "chapter_route": "11",
+      "ownership_rule": "actual measurement/test record",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "synthesis.knowledge_id",
+      "owner_group": "synthesis",
+      "record_kind": "knowledge-record",
+      "chapter_route": "SUBJECT",
+      "ownership_rule": "one subject/topic-specific explanation and claim set; routed to subject chapter, not duplicated",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "synthesis.topic_ref",
+      "owner_group": "synthesis",
+      "record_kind": "knowledge-record",
+      "chapter_route": "SUBJECT",
+      "ownership_rule": "one subject/topic-specific explanation and claim set; routed to subject chapter, not duplicated",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "synthesis.summary",
+      "owner_group": "synthesis",
+      "record_kind": "knowledge-record",
+      "chapter_route": "SUBJECT",
+      "ownership_rule": "one subject/topic-specific explanation and claim set; routed to subject chapter, not duplicated",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "synthesis.claim_refs",
+      "owner_group": "synthesis",
+      "record_kind": "knowledge-record",
+      "chapter_route": "SUBJECT",
+      "ownership_rule": "one subject/topic-specific explanation and claim set; routed to subject chapter, not duplicated",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "synthesis.decision_refs",
+      "owner_group": "synthesis",
+      "record_kind": "knowledge-record",
+      "chapter_route": "SUBJECT",
+      "ownership_rule": "one subject/topic-specific explanation and claim set; routed to subject chapter, not duplicated",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "synthesis.application_guidance",
+      "owner_group": "synthesis",
+      "record_kind": "knowledge-record",
+      "chapter_route": "SUBJECT",
+      "ownership_rule": "one subject/topic-specific explanation and claim set; routed to subject chapter, not duplicated",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "synthesis.case_refs",
+      "owner_group": "synthesis",
+      "record_kind": "knowledge-record",
+      "chapter_route": "SUBJECT",
+      "ownership_rule": "one subject/topic-specific explanation and claim set; routed to subject chapter, not duplicated",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "synthesis.comparison",
+      "owner_group": "synthesis",
+      "record_kind": "knowledge-record",
+      "chapter_route": "SUBJECT",
+      "ownership_rule": "one subject/topic-specific explanation and claim set; routed to subject chapter, not duplicated",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "synthesis.applicability",
+      "owner_group": "synthesis",
+      "record_kind": "knowledge-record",
+      "chapter_route": "SUBJECT",
+      "ownership_rule": "one subject/topic-specific explanation and claim set; routed to subject chapter, not duplicated",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "synthesis.limitations",
+      "owner_group": "synthesis",
+      "record_kind": "knowledge-record",
+      "chapter_route": "SUBJECT",
+      "ownership_rule": "one subject/topic-specific explanation and claim set; routed to subject chapter, not duplicated",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "synthesis.conflict_refs",
+      "owner_group": "synthesis",
+      "record_kind": "knowledge-record",
+      "chapter_route": "SUBJECT",
+      "ownership_rule": "one subject/topic-specific explanation and claim set; routed to subject chapter, not duplicated",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "synthesis.related_method_refs",
+      "owner_group": "synthesis",
+      "record_kind": "knowledge-record",
+      "chapter_route": "SUBJECT",
+      "ownership_rule": "one subject/topic-specific explanation and claim set; routed to subject chapter, not duplicated",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "synthesis.related_knowledge_refs",
+      "owner_group": "synthesis",
+      "record_kind": "knowledge-record",
+      "chapter_route": "SUBJECT",
+      "ownership_rule": "one subject/topic-specific explanation and claim set; routed to subject chapter, not duplicated",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "synthesis.open_questions",
+      "owner_group": "synthesis",
+      "record_kind": "knowledge-record",
+      "chapter_route": "SUBJECT",
+      "ownership_rule": "one subject/topic-specific explanation and claim set; routed to subject chapter, not duplicated",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "synthesis.synthesis_status",
+      "owner_group": "synthesis",
+      "record_kind": "knowledge-record",
+      "chapter_route": "SUBJECT",
+      "ownership_rule": "one subject/topic-specific explanation and claim set; routed to subject chapter, not duplicated",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "search.entry_id",
+      "owner_group": "search",
+      "record_kind": "index-record",
+      "chapter_route": "12",
+      "ownership_rule": "derived from canonical current revision; not source of truth",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "search.canonical_ref",
+      "owner_group": "search",
+      "record_kind": "index-record",
+      "chapter_route": "12",
+      "ownership_rule": "derived from canonical current revision; not source of truth",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "search.title",
+      "owner_group": "search",
+      "record_kind": "index-record",
+      "chapter_route": "12",
+      "ownership_rule": "derived from canonical current revision; not source of truth",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "search.keywords",
+      "owner_group": "search",
+      "record_kind": "index-record",
+      "chapter_route": "12",
+      "ownership_rule": "derived from canonical current revision; not source of truth",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "search.decision_refs",
+      "owner_group": "search",
+      "record_kind": "index-record",
+      "chapter_route": "12",
+      "ownership_rule": "derived from canonical current revision; not source of truth",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "search.facet_refs",
+      "owner_group": "search",
+      "record_kind": "index-record",
+      "chapter_route": "12",
+      "ownership_rule": "derived from canonical current revision; not source of truth",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "search.snippet",
+      "owner_group": "search",
+      "record_kind": "index-record",
+      "chapter_route": "12",
+      "ownership_rule": "derived from canonical current revision; not source of truth",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "search.index_revision_ref",
+      "owner_group": "search",
+      "record_kind": "index-record",
+      "chapter_route": "12",
+      "ownership_rule": "derived from canonical current revision; not source of truth",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    },
+    {
+      "field_id": "search.visibility_scope",
+      "owner_group": "search",
+      "record_kind": "index-record",
+      "chapter_route": "12",
+      "ownership_rule": "derived from canonical current revision; not source of truth",
+      "storage": "single logical canonical value per scoped record; display on connected pages by reference, derived search excepted"
+    }
+  ],
+  "links": [
+    {
+      "id": "catalog_has_model",
+      "from": "vanilla/mod-furniture/variant",
+      "to": "model-record",
+      "cardinality": "M:N",
+      "inverse": "model_used_by",
+      "rule": "one furniture may use multiple model files; shared provider may be used by multiple furniture",
+      "implementation": "Store forward edge or canonical FK once; inverse is query/view, not duplicated independently editable edge."
+    },
+    {
+      "id": "catalog_has_state",
+      "from": "vanilla/mod-furniture/variant",
+      "to": "state-record",
+      "cardinality": "M:N",
+      "inverse": "state_used_by",
+      "rule": "distinct registered state, rule, option and applied instance",
+      "implementation": "Store forward edge or canonical FK once; inverse is query/view, not duplicated independently editable edge."
+    },
+    {
+      "id": "catalog_has_variant",
+      "from": "vanilla/mod-furniture",
+      "to": "vanilla-variant/mod-variant",
+      "cardinality": "1:N",
+      "inverse": "variant_of",
+      "rule": "release-specific identity; no cross-release implicit merge",
+      "implementation": "Store forward edge or canonical FK once; inverse is query/view, not duplicated independently editable edge."
+    },
+    {
+      "id": "catalog_has_part",
+      "from": "vanilla/mod-furniture/variant",
+      "to": "part-record",
+      "cardinality": "1:N",
+      "inverse": "part_of",
+      "rule": "actual component instance distinct from common part concept",
+      "implementation": "Store forward edge or canonical FK once; inverse is query/view, not duplicated independently editable edge."
+    },
+    {
+      "id": "part_has_role",
+      "from": "part-record",
+      "to": "part-guide",
+      "cardinality": "M:N",
+      "inverse": "role_examples",
+      "rule": "semantic interpretation may be uncertain",
+      "implementation": "Store forward edge or canonical FK once; inverse is query/view, not duplicated independently editable edge."
+    },
+    {
+      "id": "part_has_element",
+      "from": "part-record",
+      "to": "geometry-record",
+      "cardinality": "M:N",
+      "inverse": "element_used_by",
+      "rule": "exact scoped geometry, no raw duplication",
+      "implementation": "Store forward edge or canonical FK once; inverse is query/view, not duplicated independently editable edge."
+    },
+    {
+      "id": "part_connection",
+      "from": "part-record",
+      "to": "connection-record",
+      "cardinality": "M:N",
+      "inverse": "connects_parts",
+      "rule": "direction and frame retained; relation may be intentional gap",
+      "implementation": "Store forward edge or canonical FK once; inverse is query/view, not duplicated independently editable edge."
+    },
+    {
+      "id": "part_material",
+      "from": "part-record",
+      "to": "material-assignment",
+      "cardinality": "M:N",
+      "inverse": "material_applied_to",
+      "rule": "actual material assignment has own evidence",
+      "implementation": "Store forward edge or canonical FK once; inverse is query/view, not duplicated independently editable edge."
+    },
+    {
+      "id": "material_concept",
+      "from": "material-assignment",
+      "to": "material-guide",
+      "cardinality": "M:N",
+      "inverse": "material_examples",
+      "rule": "common concept distinct from actual palette/pattern",
+      "implementation": "Store forward edge or canonical FK once; inverse is query/view, not duplicated independently editable edge."
+    },
+    {
+      "id": "texture_use",
+      "from": "material-assignment/face-record/model-record",
+      "to": "texture-record",
+      "cardinality": "M:N",
+      "inverse": "texture_used_by",
+      "rule": "face mapping and frame context retained",
+      "implementation": "Store forward edge or canonical FK once; inverse is query/view, not duplicated independently editable edge."
+    },
+    {
+      "id": "face_geometry",
+      "from": "face-record",
+      "to": "geometry-record/model-record",
+      "cardinality": "M:N",
+      "inverse": "geometry_faces",
+      "rule": "special mesh provider allowed",
+      "implementation": "Store forward edge or canonical FK once; inverse is query/view, not duplicated independently editable edge."
+    },
+    {
+      "id": "asset_reference",
+      "from": "reference-edge",
+      "to": "source-record/model-record/texture-record/state-record/face-record",
+      "cardinality": "typed endpoints",
+      "inverse": "referenced_by",
+      "rule": "literal, resolved, missing/cycle/fallback; unresolved endpoint can be null",
+      "implementation": "Store forward edge or canonical FK once; inverse is query/view, not duplicated independently editable edge."
+    },
+    {
+      "id": "type_membership",
+      "from": "vanilla/mod-furniture/variant",
+      "to": "type/subtype",
+      "cardinality": "M:N",
+      "inverse": "type_examples",
+      "rule": "vanilla comparative construction can be reference case, not asserted literal furniture",
+      "implementation": "Store forward edge or canonical FK once; inverse is query/view, not duplicated independently editable edge."
+    },
+    {
+      "id": "uses_method",
+      "from": "method-application",
+      "to": "method",
+      "cardinality": "N:1",
+      "inverse": "method_applications",
+      "rule": "application points to exact method revision",
+      "implementation": "Store forward edge or canonical FK once; inverse is query/view, not duplicated independently editable edge."
+    },
+    {
+      "id": "method_on_subject",
+      "from": "method-application",
+      "to": "vanilla/mod-furniture/variant/part-record/face-record/state-record/case/knowledge-record",
+      "cardinality": "N:1",
+      "inverse": "subject_method_applications",
+      "rule": "multiple methods per subject and method used by many subjects",
+      "implementation": "Store forward edge or canonical FK once; inverse is query/view, not duplicated independently editable edge."
+    },
+    {
+      "id": "method_alternative",
+      "from": "method",
+      "to": "method",
+      "cardinality": "M:N",
+      "inverse": "alternative_to",
+      "rule": "alternatives/variants relation typed; no duplicate procedure",
+      "implementation": "Store forward edge or canonical FK once; inverse is query/view, not duplicated independently editable edge."
+    },
+    {
+      "id": "categorized_as",
+      "from": "method/type/subtype/part-guide/material-guide",
+      "to": "method-category/type/subtype/part-guide/material-guide",
+      "cardinality": "M:N",
+      "inverse": "category_members",
+      "rule": "classification open; no category required for candidate method; taxonomy broader links acyclic",
+      "implementation": "Store forward edge or canonical FK once; inverse is query/view, not duplicated independently editable edge."
+    },
+    {
+      "id": "compared_in",
+      "from": "vanilla/mod-furniture/variant/part-record/knowledge-record",
+      "to": "comparison",
+      "cardinality": "M:N",
+      "inverse": "compares_subjects",
+      "rule": "same scope and conditions; distinct release versions",
+      "implementation": "Store forward edge or canonical FK once; inverse is query/view, not duplicated independently editable edge."
+    },
+    {
+      "id": "style_evidence",
+      "from": "style/comparison",
+      "to": "case/claim-rights-record/test-record",
+      "cardinality": "M:N",
+      "inverse": "supports_style",
+      "rule": "preference distinct from observation/inference",
+      "implementation": "Store forward edge or canonical FK once; inverse is query/view, not duplicated independently editable edge."
+    },
+    {
+      "id": "game_record",
+      "from": "vanilla/mod-furniture/variant/state-record",
+      "to": "placement-record/function-record",
+      "cardinality": "M:N",
+      "inverse": "game_subject",
+      "rule": "target/version/neighbor context",
+      "implementation": "Store forward edge or canonical FK once; inverse is query/view, not duplicated independently editable edge."
+    },
+    {
+      "id": "case_about",
+      "from": "case",
+      "to": "vanilla/mod-furniture/variant/part-record/method/knowledge-record",
+      "cardinality": "M:N",
+      "inverse": "related_cases",
+      "rule": "success, failure, counterexample, mixed scope",
+      "implementation": "Store forward edge or canonical FK once; inverse is query/view, not duplicated independently editable edge."
+    },
+    {
+      "id": "claim_support",
+      "from": "knowledge-record/method/style/comparison/case/model-record/geometry-record/face-record",
+      "to": "claim-rights-record",
+      "cardinality": "M:N",
+      "inverse": "claim_used_by",
+      "rule": "every factual assertion must resolve to scoped claim; all other record kinds use same typed claim mechanism",
+      "implementation": "Store forward edge or canonical FK once; inverse is query/view, not duplicated independently editable edge."
+    },
+    {
+      "id": "test_subject",
+      "from": "validation-record/render-record/performance-record",
+      "to": "any_scoped_canonical_record",
+      "cardinality": "N:1",
+      "inverse": "subject_tests",
+      "rule": "one axis/scope/actual run; never promote across axes",
+      "implementation": "Store forward edge or canonical FK once; inverse is query/view, not duplicated independently editable edge."
+    },
+    {
+      "id": "revision_of",
+      "from": "revision-record",
+      "to": "any_scoped_canonical_record",
+      "cardinality": "N:1",
+      "inverse": "subject_revisions",
+      "rule": "immutable revision, representative pointer is separate",
+      "implementation": "Store forward edge or canonical FK once; inverse is query/view, not duplicated independently editable edge."
+    },
+    {
+      "id": "index_of",
+      "from": "index-record",
+      "to": "any_public_or_authorized_canonical_page",
+      "cardinality": "N:1",
+      "inverse": "derived_index_entries",
+      "rule": "index carries revision and visibility; no private leakage",
+      "implementation": "Store forward edge or canonical FK once; inverse is query/view, not duplicated independently editable edge."
+    }
+  ],
+  "method_discovery": {
+    "seed_categories": [
+      "형상",
+      "연결·조립",
+      "단순화",
+      "텍스처",
+      "UV",
+      "재질",
+      "상태",
+      "최적화"
+    ],
+    "policy": "Seed category labels are starting points only; new category nodes, aliases, and multiple memberships can be added without changing the global field catalog. Candidate method can have zero categories. Review equivalence by principle, actual steps, applicable conditions and effects: same method => link additional case/revision; variant => typed variant/alternative relation; distinct principle => new stable method ID. Preserve conflicting evidence; promotion requires actual scoped evidence, not taxonomy approval. New semantic field need is a separate versioned schema decision, not prohibited.",
+    "fixture": {
+      "new_method": "fixture:method:unclassified",
+      "category_refs": [],
+      "status": "CANDIDATE",
+      "result": "allowed by logical design; real DB registration not run"
+    }
+  },
+  "search_keys": [
+    {
+      "id": "type",
+      "field_refs": [
+        "assembly.category_ref",
+        "type membership"
+      ],
+      "rule": "exact category plus descendants/synonyms",
+      "visibility": "Respect source/claim rights and index revision; no private locators or restricted content in derived text."
+    },
+    {
+      "id": "furniture",
+      "field_refs": [
+        "assembly.furniture_id",
+        "assembly.variant_id",
+        "source.resource_id"
+      ],
+      "rule": "release and variant constrained",
+      "visibility": "Respect source/claim rights and index revision; no private locators or restricted content in derived text."
+    },
+    {
+      "id": "release",
+      "field_refs": [
+        "source.release_id",
+        "source.source_version",
+        "source.minecraft_version",
+        "source.loader"
+      ],
+      "rule": "do not mix versions silently",
+      "visibility": "Respect source/claim rights and index revision; no private locators or restricted content in derived text."
+    },
+    {
+      "id": "part",
+      "field_refs": [
+        "part.role",
+        "part.part_id"
+      ],
+      "rule": "common role and instance distinct",
+      "visibility": "Respect source/claim rights and index revision; no private locators or restricted content in derived text."
+    },
+    {
+      "id": "material",
+      "field_refs": [
+        "material.material_family",
+        "material.assignment_status"
+      ],
+      "rule": "only observed/claimed scope",
+      "visibility": "Respect source/claim rights and index revision; no private locators or restricted content in derived text."
+    },
+    {
+      "id": "method",
+      "field_refs": [
+        "method.method_id",
+        "method.title",
+        "method.category_refs"
+      ],
+      "rule": "procedure/conditions full text and application links",
+      "visibility": "Respect source/claim rights and index revision; no private locators or restricted content in derived text."
+    },
+    {
+      "id": "geometry",
+      "field_refs": [
+        "geometry.width",
+        "geometry.height",
+        "geometry.depth",
+        "geometry.unit_scale"
+      ],
+      "rule": "range only when units/frame comparable",
+      "visibility": "Respect source/claim rights and index revision; no private locators or restricted content in derived text."
+    },
+    {
+      "id": "texture_uv",
+      "field_refs": [
+        "texture.decoded_width",
+        "texture.decoded_height",
+        "uv.density_axes",
+        "material.pattern_kind"
+      ],
+      "rule": "actual PNG dimensions vs atlas; density known status",
+      "visibility": "Respect source/claim rights and index revision; no private locators or restricted content in derived text."
+    },
+    {
+      "id": "game",
+      "field_refs": [
+        "function.function_kind",
+        "function.applicability",
+        "state.properties",
+        "placement.occupied_cells"
+      ],
+      "rule": "environment and scope constrained",
+      "visibility": "Respect source/claim rights and index revision; no private locators or restricted content in derived text."
+    },
+    {
+      "id": "evidence",
+      "field_refs": [
+        "evidence.evidence_kind",
+        "evidence.value_status",
+        "validation.axis",
+        "validation.verdict"
+      ],
+      "rule": "unknown distinct, historic vs current",
+      "visibility": "Respect source/claim rights and index revision; no private locators or restricted content in derived text."
+    },
+    {
+      "id": "question",
+      "field_refs": [
+        "synthesis.decision_refs",
+        "search.decision_refs"
+      ],
+      "rule": "B03 judgment and canonical explanations",
+      "visibility": "Respect source/claim rights and index revision; no private locators or restricted content in derived text."
+    },
+    {
+      "id": "text",
+      "field_refs": [
+        "synthesis.summary",
+        "synthesis.application_guidance",
+        "method.principle",
+        "method.steps",
+        "style.comparison_findings"
+      ],
+      "rule": "authorized canonical prose; derived index only",
+      "visibility": "Respect source/claim rights and index revision; no private locators or restricted content in derived text."
+    }
+  ],
+  "synthetic_design_examples": [
+    {
+      "id": "FX01",
+      "assertion": "Same name in two releases remains separate",
+      "result": true
+    },
+    {
+      "id": "FX02",
+      "assertion": "Two furniture/part cases can reference one method, without duplicating definition",
+      "input": {
+        "method": "fixture:method:001",
+        "apps": [
+          {
+            "id": "fixture:app:1",
+            "subject": "fixture:mod:001",
+            "method": "fixture:method:001"
+          },
+          {
+            "id": "fixture:app:2",
+            "subject": "fixture:vanilla:001",
+            "method": "fixture:method:001"
+          }
+        ]
+      },
+      "result": true
+    },
+    {
+      "id": "FX03",
+      "assertion": "New method without a category can be represented",
+      "result": true
+    },
+    {
+      "id": "FX04",
+      "assertion": "Every declared inverse has a unique name and a forward relation",
+      "result": true
+    },
+    {
+      "id": "FX05",
+      "assertion": "Scope-dependent field routing allows one canonical record and many views",
+      "result": true
+    }
+  ],
+  "counts": {
+    "chapters": 12,
+    "page_kinds": 23,
+    "groups": 24,
+    "fields": 342,
+    "relation_types": 25,
+    "search_dimensions": 12
+  },
+  "checks": {
+    "ready": true,
+    "unit": true,
+    "twelve_chapters": true,
+    "all_groups": true,
+    "all_fields_one_route": true,
+    "routes_defined": true,
+    "page_kinds_unique": true,
+    "relation_unique": true,
+    "method_independent": true,
+    "separate_releases": true,
+    "open_categories": true,
+    "source_claim_and_quality_links": true,
+    "search_fields": true,
+    "search_derived": true,
+    "no_production": true
+  },
+  "limitations": [
+    "Assistant-selected candidate page kinds, ownership routes, ID policy and typed relations. Logical design until C05; actual registry/DB FK constraints and query behavior E01/E02/F02 not tested.",
+    "Synthetic examples are explanatory shape checks, not executed persistence tests; FX02 is illustrative, not validation evidence.",
+    "Field routes identify a single canonical owner by record context; physical SQLite normalization and exact target type constraints remain E01. C04 must cover all fields and explicit link target constraints; C05 must test actual representative pages/queries.",
+    "No original asset transfer, new modeling, production authorization or main merge. V2-02/03/04 retained."
+  ],
+  "next": "C04"
+}

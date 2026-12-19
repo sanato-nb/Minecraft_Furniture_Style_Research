@@ -1,0 +1,146 @@
+{
+  "revision": "MC-ENC-MIGRATION-QUEUE-02A-T6G",
+  "baseline_commit": "aabd76e36c988f278be931e84e3c245ba68f159c",
+  "verified_blobs": [
+    {
+      "path": "research/vanilla_models/phase_1-2-B/entry1/MODEL_GEOMETRY.csv",
+      "sha": "c3f4d919f72fab653105aeb32c797abdc503efa1",
+      "bytes": 10389,
+      "rows": 14,
+      "columns": 26
+    },
+    {
+      "path": "research/vanilla_models/phase_1-2-B/entry2/MODEL_GEOMETRY.csv",
+      "sha": "cc6ce5e8881446f4b890d786ae241bcbfe541d7e",
+      "bytes": 84583,
+      "rows": 120,
+      "columns": 26
+    },
+    {
+      "path": "research/vanilla_models/phase_1-2-B/entry3/MODEL_GEOMETRY.csv",
+      "sha": "73b5d9ba84efd5df6ecebc72ef4b4590e62afbc8",
+      "bytes": 121903,
+      "rows": 180,
+      "columns": 27
+    },
+    {
+      "path": "research/vanilla_models/phase_1-2-B/entry4/MODEL_GEOMETRY.csv",
+      "sha": "a2b5eb293dde71e0d5ee1e8e77e4740d17d36904",
+      "bytes": 147578,
+      "rows": 210,
+      "columns": 27
+    },
+    {
+      "path": "research/vanilla_models/phase_1-2-B/entry5/MODEL_GEOMETRY.csv",
+      "sha": "f259f4a49335425587231c887fbaf4eeee00042a",
+      "bytes": 166659,
+      "rows": 240,
+      "columns": 26
+    },
+    {
+      "path": "research/vanilla_models/phase_1-2-B/entry6/MODEL_GEOMETRY.csv",
+      "sha": "aa254cd5c2f710a9abe60bb7a5c64149216698f8",
+      "bytes": 164929,
+      "rows": 240,
+      "columns": 26
+    },
+    {
+      "path": "research/vanilla_models/phase_1-2-B/entry7/MODEL_GEOMETRY.csv",
+      "sha": "72e6851c0572bb96a11ecde87ed6b5ce8654829f",
+      "bytes": 165975,
+      "rows": 240,
+      "columns": 26
+    },
+    {
+      "path": "research/vanilla_models/phase_1-2-B/entry8/MODEL_GEOMETRY.csv",
+      "sha": "05f8d435476d540e223da6cdb307605d8971cc4e",
+      "bytes": 162517,
+      "rows": 240,
+      "columns": 24
+    },
+    {
+      "path": "research/vanilla_models/phase_1-2-B/entry9/MODEL_GEOMETRY.csv",
+      "sha": "2cdb2a1fc2e037e059d1acdffde0c137147cc4e0",
+      "bytes": 155422,
+      "rows": 240,
+      "columns": 27
+    },
+    {
+      "path": "research/vanilla_models/phase_1-2-B/entry10/MODEL_GEOMETRY.csv",
+      "sha": "eef1a5cb3e407339d8ecda873b941ad5e11b9431",
+      "bytes": 398934,
+      "rows": 636,
+      "columns": 27
+    },
+    {
+      "path": "research/vanilla_models/phase_1-2-B/entry10/MODEL_GEOMETRY_ALL_2360.csv",
+      "sha": "922bad87469c5687011ef4c40a50f7ec10730484",
+      "bytes": 1520861,
+      "rows": 2360,
+      "columns": 27
+    }
+  ],
+  "sources": 10,
+  "targets": 1,
+  "source_rows": 2360,
+  "unique_source_model_keys": 2360,
+  "duplicate_keys_across_sources": 0,
+  "target_model_keys_without_source": 0,
+  "matched_rows": 2360,
+  "exact_rows": 636,
+  "residual_rows": 1724,
+  "field_status_counts": {
+    "EXACT_FIELD": 49583,
+    "UNMATCHED_KEY": 0,
+    "ABSENT_TARGET_FIELD": 8300,
+    "DIFFERENT_VALUE_OR_REPRESENTATION": 4263
+  },
+  "equal_cells": 49583,
+  "residual_cells": 12563,
+  "full_source_projections": 1,
+  "new_read_aliases": 1,
+  "coverage_audit": {
+    "total_research_files": 2911,
+    "unique_content_compared_files": 130,
+    "unique_source_files": 110,
+    "unique_target_files": 20,
+    "additional_exact_blob_check_files": 11,
+    "unique_files_with_content_or_hash_comparison": 141,
+    "primary_queue_initial": 2575,
+    "unique_primary_read_exclusions": 71,
+    "primary_queue_remaining": 2504,
+    "basis": "Prior 15 audit files independently rebuilt 119 content, 130 content/hash, 70 exclusions; zero overlap with 11 T6G paths. Only complete original-field projections exclude source files. Partial comparisons count as inspected, not semantic or canonical migration coverage.",
+    "report": "triage/historical_projection_02A_T6G/audit.json"
+  },
+  "field_aliases": {
+    "leaf_parent_raw": "leaf_parent_ref_raw",
+    "parent_chain_source_paths": "parent_chain_paths",
+    "parent_chain_git_blob_shas": "parent_chain_shas",
+    "parent_chain_SHA": "parent_chain_shas",
+    "parent_chain_git_shas": "parent_chain_shas",
+    "parent_depth": "parent_chain_depth",
+    "leaf_own_elements": "leaf_own_element_declarations",
+    "leaf_direct_elements": "leaf_own_element_declarations",
+    "effective_geometry_source_path": "geometry_provider_path",
+    "effective_geometry_source_sha": "geometry_provider_sha",
+    "geometry_provider_SHA": "geometry_provider_sha",
+    "effective_source_face_refs": "effective_face_declaration_refs",
+    "cullface_declared_face_refs": "effective_cullface_declaration_refs",
+    "effective_elements": "effective_element_instances",
+    "source_face_refs": "effective_face_declaration_refs",
+    "source_cullface_refs": "effective_cullface_declaration_refs",
+    "effective_flat_element_instances": "zero_thickness_elements",
+    "flat_element_instances": "zero_thickness_elements",
+    "flat_elements": "zero_thickness_elements",
+    "source_flat_elements": "zero_thickness_elements",
+    "effective_rotated_element_instances": "rotated_elements",
+    "rotated_element_instances": "rotated_elements",
+    "source_rotated_elements": "rotated_elements"
+  },
+  "method": "Full Git blob SHA1/size; unique model path+blob identity, same headers or explicit geometry aliases, exact strings only. Preserve other fields, all differing values/serialization, and ambiguous verification/bbox/status fields. Compact residual index refers to immutable original and retained CSV row/field coordinates, not copied values.",
+  "limitations": [
+    "Final target already outside primary queue; no canonical DB readback.",
+    "Field aliases limited to clearly corresponding geometry measures; semicolon vs JSON chains remain residual even if equivalent.",
+    "No semantic or runtime revalidation; originals retained."
+  ]
+}

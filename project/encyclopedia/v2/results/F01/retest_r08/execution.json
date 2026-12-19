@@ -1,0 +1,1913 @@
+{
+  "unit": "F01",
+  "status": "PARTIAL",
+  "subtest": "R08_RETEST",
+  "input_head": "731d924d1978eea6b4699725dc2018275f8da264",
+  "answer_lock_commit": "70691a2022f40b0132ee828b3d7de5f1b2c90993",
+  "answer_lock_blob": "a94e947ccd7b4a4882852f1ae7df0f9ac211d848",
+  "revision": "F01-R08-DERIVED-01-1",
+  "run_id": 47785417062,
+  "job_id": 146514343017,
+  "answer_result": {
+    "before": {
+      "PASS": 5,
+      "PARTIAL": 5
+    },
+    "after": {
+      "PASS": 10,
+      "PARTIAL": 0
+    },
+    "scope": "same-assistant document-use answers; provisional criteria content only, not independent blind validation"
+  },
+  "criteria": [
+    {
+      "id": "Q1-1",
+      "before": "PARTIAL",
+      "answer": "PASS",
+      "sqlite_readback": "PASS",
+      "trace": "PASS_MAPPED_WITH_SPOT_CHECK_LIMIT",
+      "official": "NOT_INDIVIDUAL_FINAL_PASS",
+      "reason": "역사 오판과 보호 대상 구분; AF 재질/패딩 단정 없음."
+    },
+    {
+      "id": "Q1-2",
+      "before": "PASS",
+      "answer": "PASS",
+      "sqlite_readback": "PASS",
+      "trace": "PASS_MAPPED_WITH_SPOT_CHECK_LIMIT",
+      "official": "NOT_INDIVIDUAL_FINAL_PASS",
+      "reason": "실측 크기 및 의미 추론 분리."
+    },
+    {
+      "id": "Q1-3",
+      "before": "PARTIAL",
+      "answer": "PASS",
+      "sqlite_readback": "PASS",
+      "trace": "PARTIAL_LOCATOR",
+      "official": "NOT_INDIVIDUAL_FINAL_PASS",
+      "reason": "구체적 Y 접점/접촉 범위, 의도된 틈 및 회전 후 비교."
+    },
+    {
+      "id": "Q1-4",
+      "before": "PARTIAL",
+      "answer": "PASS",
+      "sqlite_readback": "PASS",
+      "trace": "PARTIAL_LOCATOR",
+      "official": "NOT_INDIVIDUAL_FINAL_PASS",
+      "reason": "재질별 표현/밀도/연속성 및 보호 범위의 절차 답변."
+    },
+    {
+      "id": "Q1-5",
+      "before": "PASS",
+      "answer": "PASS",
+      "sqlite_readback": "PASS",
+      "trace": "PARTIAL_LOCATOR",
+      "official": "NOT_INDIVIDUAL_FINAL_PASS",
+      "reason": "실제 대상 값/게임/사용자 검증은 UNKNOWN; 기존 기법 참조."
+    },
+    {
+      "id": "Q2-1",
+      "before": "PARTIAL",
+      "answer": "PASS",
+      "sqlite_readback": "PASS",
+      "trace": "PARTIAL_LOCATOR",
+      "official": "NOT_INDIVIDUAL_FINAL_PASS",
+      "reason": "bounds·점유·anchor·pivot·정면·변환 분리."
+    },
+    {
+      "id": "Q2-2",
+      "before": "PASS",
+      "answer": "PASS",
+      "sqlite_readback": "PASS",
+      "trace": "PASS_MAPPED_WITH_SPOT_CHECK_LIMIT",
+      "official": "NOT_INDIVIDUAL_FINAL_PASS",
+      "reason": "16단위/블록 환산, 비교 기준만."
+    },
+    {
+      "id": "Q2-3",
+      "before": "PASS",
+      "answer": "PASS",
+      "sqlite_readback": "PASS",
+      "trace": "PASS_MAPPED_WITH_SPOT_CHECK_LIMIT",
+      "official": "NOT_INDIVIDUAL_FINAL_PASS",
+      "reason": "−9 이동, 동일 깊이와 면; 실제 배치 미검증."
+    },
+    {
+      "id": "Q2-4",
+      "before": "PARTIAL",
+      "answer": "PASS",
+      "sqlite_readback": "PASS",
+      "trace": "PARTIAL_LOCATOR",
+      "official": "NOT_INDIVIDUAL_FINAL_PASS",
+      "reason": "공통 좌표·축척·카메라·변환과 게임 확인 절차 구체화."
+    },
+    {
+      "id": "Q2-5",
+      "before": "PASS",
+      "answer": "PASS",
+      "sqlite_readback": "PASS",
+      "trace": "PARTIAL_LOCATOR",
+      "official": "NOT_INDIVIDUAL_FINAL_PASS",
+      "reason": "대상 치수/기준/환경 미확인 유지."
+    }
+  ],
+  "reader_execution": {
+    "revision": "F01-R08-DERIVED-01-1",
+    "sha256": "13afdf184d019706046321b645e68ada579ab3c6470582369fd10da09a80d97b",
+    "pages": 24,
+    "integrity": "ok",
+    "fk": 0,
+    "criteria": [
+      {
+        "id": "Q1-1",
+        "fields": [
+          {
+            "record": "knowledge-r05-g01",
+            "field": "synthesis.summary",
+            "status": "KNOWN",
+            "claims": [
+              "claim-r05-g01-guidance",
+              "claim-r05-g01-source"
+            ]
+          },
+          {
+            "record": "knowledge-r05-g01",
+            "field": "synthesis.application_guidance",
+            "status": "KNOWN",
+            "claims": [
+              "claim-r05-g01-guidance",
+              "claim-r05-g01-source"
+            ]
+          },
+          {
+            "record": "knowledge-r04-m01",
+            "field": "synthesis.application_guidance",
+            "status": "KNOWN",
+            "claims": [
+              "claim-r04-m01-guidance",
+              "claim-r04-m01-source"
+            ]
+          }
+        ],
+        "missing_claims": []
+      },
+      {
+        "id": "Q1-2",
+        "fields": [
+          {
+            "record": "s01-e4",
+            "field": "geometry.local_size",
+            "status": "KNOWN",
+            "claims": [
+              "AF-DELTA"
+            ]
+          },
+          {
+            "record": "s01-e7",
+            "field": "geometry.local_size",
+            "status": "KNOWN",
+            "claims": [
+              "AF-DELTA"
+            ]
+          },
+          {
+            "record": "knowledge-r05-g01",
+            "field": "synthesis.summary",
+            "status": "KNOWN",
+            "claims": [
+              "claim-r05-g01-guidance",
+              "claim-r05-g01-source"
+            ]
+          }
+        ],
+        "missing_claims": []
+      },
+      {
+        "id": "Q1-3",
+        "fields": [
+          {
+            "record": "knowledge-r05-g09",
+            "field": "synthesis.summary",
+            "status": "KNOWN",
+            "claims": [
+              "claim-r05-g09-guidance",
+              "claim-r05-g09-source"
+            ]
+          },
+          {
+            "record": "knowledge-r05-g09",
+            "field": "synthesis.application_guidance",
+            "status": "KNOWN",
+            "claims": [
+              "claim-r05-g09-guidance",
+              "claim-r05-g09-source"
+            ]
+          },
+          {
+            "record": "knowledge-r05-g09",
+            "field": "synthesis.limitations",
+            "status": "KNOWN",
+            "claims": [
+              "claim-r05-g09-guidance",
+              "claim-r05-g09-source"
+            ]
+          }
+        ],
+        "missing_claims": []
+      },
+      {
+        "id": "Q1-4",
+        "fields": [
+          {
+            "record": "knowledge-r04-m02",
+            "field": "synthesis.application_guidance",
+            "status": "KNOWN",
+            "claims": [
+              "claim-r04-m02-guidance",
+              "claim-r04-m02-source"
+            ]
+          },
+          {
+            "record": "knowledge-r04-m07",
+            "field": "synthesis.application_guidance",
+            "status": "KNOWN",
+            "claims": [
+              "claim-r04-m07-guidance",
+              "claim-r04-m07-source"
+            ]
+          },
+          {
+            "record": "knowledge-uv",
+            "field": "synthesis.summary",
+            "status": "KNOWN",
+            "claims": [
+              "AF-FACES",
+              "HC-CUSHION",
+              "UV-RULE",
+              "claim-r04-m10-guidance",
+              "claim-r04-m10-source"
+            ]
+          },
+          {
+            "record": "knowledge-uv",
+            "field": "synthesis.application_guidance",
+            "status": "KNOWN",
+            "claims": [
+              "AF-FACES",
+              "HC-CUSHION",
+              "UV-RULE",
+              "claim-r04-m10-guidance",
+              "claim-r04-m10-source"
+            ]
+          },
+          {
+            "record": "knowledge-r04-m11",
+            "field": "synthesis.application_guidance",
+            "status": "KNOWN",
+            "claims": [
+              "claim-r04-m11-guidance",
+              "claim-r04-m11-source"
+            ]
+          },
+          {
+            "record": "knowledge-r04-m01",
+            "field": "synthesis.summary",
+            "status": "KNOWN",
+            "claims": [
+              "claim-r04-m01-guidance",
+              "claim-r04-m01-source"
+            ]
+          }
+        ],
+        "missing_claims": []
+      },
+      {
+        "id": "Q1-5",
+        "fields": [
+          {
+            "record": "knowledge-r04-m07",
+            "field": "synthesis.open_questions",
+            "status": "KNOWN",
+            "claims": [
+              "claim-r04-m07-guidance",
+              "claim-r04-m07-source"
+            ]
+          },
+          {
+            "record": "knowledge-uv",
+            "field": "synthesis.open_questions",
+            "status": "KNOWN",
+            "claims": [
+              "claim-r04-m10-guidance",
+              "claim-r04-m10-source"
+            ]
+          },
+          {
+            "record": "knowledge-r06-d12",
+            "field": "synthesis.application_guidance",
+            "status": "KNOWN",
+            "claims": [
+              "claim-r06-d12-guidance",
+              "claim-r06-d12-source"
+            ]
+          },
+          {
+            "record": "knowledge-r05-g09",
+            "field": "synthesis.open_questions",
+            "status": "KNOWN",
+            "claims": [
+              "claim-r05-g09-guidance",
+              "claim-r05-g09-source"
+            ]
+          }
+        ],
+        "missing_claims": []
+      },
+      {
+        "id": "Q2-1",
+        "fields": [
+          {
+            "record": "knowledge-style",
+            "field": "synthesis.application_guidance",
+            "status": "KNOWN",
+            "claims": [
+              "AF-PARTS",
+              "STYLE-GUIDANCE",
+              "V02-S13",
+              "claim-r05-g05-guidance",
+              "claim-r05-g05-source",
+              "claim-r06-d02-guidance",
+              "claim-r06-d02-source"
+            ]
+          },
+          {
+            "record": "knowledge-style",
+            "field": "synthesis.open_questions",
+            "status": "KNOWN",
+            "claims": [
+              "claim-r05-g05-guidance",
+              "claim-r05-g05-source",
+              "claim-r06-d02-guidance",
+              "claim-r06-d02-source"
+            ]
+          }
+        ],
+        "missing_claims": []
+      },
+      {
+        "id": "Q2-2",
+        "fields": [
+          {
+            "record": "v02-b",
+            "field": "geometry.bounds_min",
+            "status": "KNOWN",
+            "claims": [
+              "V02-S13"
+            ]
+          },
+          {
+            "record": "v02-b",
+            "field": "geometry.bounds_max",
+            "status": "KNOWN",
+            "claims": [
+              "V02-S13"
+            ]
+          }
+        ],
+        "missing_claims": []
+      },
+      {
+        "id": "Q2-3",
+        "fields": [
+          {
+            "record": "s01-b",
+            "field": "geometry.bounds_min",
+            "status": "KNOWN",
+            "claims": [
+              "AF-STATE"
+            ]
+          },
+          {
+            "record": "s01-b",
+            "field": "geometry.bounds_max",
+            "status": "KNOWN",
+            "claims": [
+              "AF-STATE"
+            ]
+          },
+          {
+            "record": "s02-b",
+            "field": "geometry.bounds_min",
+            "status": "KNOWN",
+            "claims": [
+              "AF-STATE"
+            ]
+          },
+          {
+            "record": "s02-b",
+            "field": "geometry.bounds_max",
+            "status": "KNOWN",
+            "claims": [
+              "AF-STATE"
+            ]
+          },
+          {
+            "record": "knowledge-style",
+            "field": "synthesis.summary",
+            "status": "KNOWN",
+            "claims": [
+              "AF-PARTS",
+              "STYLE-GUIDANCE",
+              "V02-S13",
+              "claim-r05-g05-guidance",
+              "claim-r05-g05-source",
+              "claim-r06-d02-guidance",
+              "claim-r06-d02-source"
+            ]
+          }
+        ],
+        "missing_claims": []
+      },
+      {
+        "id": "Q2-4",
+        "fields": [
+          {
+            "record": "knowledge-r06-d12",
+            "field": "synthesis.application_guidance",
+            "status": "KNOWN",
+            "claims": [
+              "claim-r06-d12-guidance",
+              "claim-r06-d12-source"
+            ]
+          },
+          {
+            "record": "knowledge-style",
+            "field": "synthesis.application_guidance",
+            "status": "KNOWN",
+            "claims": [
+              "AF-PARTS",
+              "STYLE-GUIDANCE",
+              "V02-S13",
+              "claim-r05-g05-guidance",
+              "claim-r05-g05-source",
+              "claim-r06-d02-guidance",
+              "claim-r06-d02-source"
+            ]
+          },
+          {
+            "record": "knowledge-r06-d10",
+            "field": "synthesis.application_guidance",
+            "status": "KNOWN",
+            "claims": [
+              "claim-r06-d10-guidance",
+              "claim-r06-d10-source"
+            ]
+          }
+        ],
+        "missing_claims": []
+      },
+      {
+        "id": "Q2-5",
+        "fields": [
+          {
+            "record": "knowledge-style",
+            "field": "synthesis.open_questions",
+            "status": "KNOWN",
+            "claims": [
+              "claim-r05-g05-guidance",
+              "claim-r05-g05-source",
+              "claim-r06-d02-guidance",
+              "claim-r06-d02-source"
+            ]
+          },
+          {
+            "record": "knowledge-r06-d10",
+            "field": "synthesis.open_questions",
+            "status": "KNOWN",
+            "claims": [
+              "claim-r06-d10-guidance",
+              "claim-r06-d10-source"
+            ]
+          },
+          {
+            "record": "knowledge-r06-d12",
+            "field": "synthesis.open_questions",
+            "status": "KNOWN",
+            "claims": [
+              "claim-r06-d12-guidance",
+              "claim-r06-d12-source"
+            ]
+          }
+        ],
+        "missing_claims": []
+      }
+    ],
+    "search": [
+      {
+        "query": "의자",
+        "count": 16,
+        "pages": [
+          "dict:r08:style:workflow",
+          "dict:style:transfer",
+          "pilot:vanilla:v02",
+          "catalog:mod:hc-chair",
+          "catalog:mod:s12",
+          "catalog:mod:s13",
+          "pilot:mod:af-chair",
+          "dict:type:chairs",
+          "dict:type:tables",
+          "dict:part:structure",
+          "dict:material:surface",
+          "dict:uv:frame",
+          "dict:method:plate",
+          "dict:method:swap",
+          "pilot:method:offset",
+          "dict:qa:failure"
+        ],
+        "direct_metadata": [
+          "catalog:mod:hc-chair",
+          "pilot:mod:af-chair",
+          "dict:type:chairs"
+        ]
+      },
+      {
+        "query": "offset",
+        "count": 17,
+        "pages": [
+          "dict:r08:style:workflow",
+          "dict:style:transfer",
+          "pilot:vanilla:v02",
+          "catalog:mod:hc-chair",
+          "catalog:mod:s12",
+          "catalog:mod:s13",
+          "pilot:mod:af-chair",
+          "dict:type:chairs",
+          "dict:type:tables",
+          "dict:part:structure",
+          "dict:material:surface",
+          "dict:uv:frame",
+          "dict:method:plate",
+          "dict:method:swap",
+          "pilot:method:offset",
+          "dict:r08:game:placement",
+          "dict:qa:failure"
+        ],
+        "direct_metadata": [
+          "pilot:method:offset"
+        ]
+      },
+      {
+        "query": "목재",
+        "count": 2,
+        "pages": [
+          "dict:part:structure",
+          "dict:material:surface"
+        ],
+        "direct_metadata": []
+      },
+      {
+        "query": "wood grain",
+        "count": 1,
+        "pages": [
+          "dict:r08:style:workflow"
+        ],
+        "direct_metadata": []
+      },
+      {
+        "query": "texel density",
+        "count": 1,
+        "pages": [
+          "dict:r08:style:workflow"
+        ],
+        "direct_metadata": []
+      },
+      {
+        "query": "거친 판재",
+        "count": 0,
+        "pages": [],
+        "direct_metadata": []
+      },
+      {
+        "query": "무광 도장 외장",
+        "count": 0,
+        "pages": [],
+        "direct_metadata": []
+      },
+      {
+        "query": "녹색 방석",
+        "count": 0,
+        "pages": [],
+        "direct_metadata": []
+      },
+      {
+        "query": "UV",
+        "count": 20,
+        "pages": [
+          "dict:r08:environment:format",
+          "dict:r08:style:workflow",
+          "dict:style:transfer",
+          "pilot:vanilla:v02",
+          "catalog:mod:hc-chair",
+          "catalog:mod:s12",
+          "catalog:mod:s13",
+          "pilot:mod:af-chair",
+          "dict:r08:type:connected",
+          "dict:r08:type:decor",
+          "dict:type:chairs",
+          "dict:type:tables",
+          "dict:part:structure",
+          "dict:material:surface",
+          "dict:uv:frame",
+          "dict:method:swap",
+          "pilot:method:offset",
+          "dict:r08:game:placement",
+          "dict:r08:game:surface-state",
+          "dict:qa:failure"
+        ],
+        "direct_metadata": [
+          "dict:uv:frame",
+          "pilot:method:offset"
+        ]
+      },
+      {
+        "query": "피벗",
+        "count": 10,
+        "pages": [
+          "dict:style:transfer",
+          "pilot:vanilla:v02",
+          "catalog:mod:hc-chair",
+          "catalog:mod:s12",
+          "catalog:mod:s13",
+          "pilot:mod:af-chair",
+          "dict:type:chairs",
+          "dict:type:tables",
+          "dict:part:structure",
+          "dict:qa:failure"
+        ],
+        "direct_metadata": []
+      },
+      {
+        "query": "세탁기",
+        "count": 1,
+        "pages": [
+          "dict:r08:type:appliances"
+        ],
+        "direct_metadata": []
+      },
+      {
+        "query": "collision",
+        "count": 11,
+        "pages": [
+          "dict:style:transfer",
+          "pilot:vanilla:v02",
+          "catalog:mod:hc-chair",
+          "catalog:mod:s12",
+          "catalog:mod:s13",
+          "pilot:mod:af-chair",
+          "dict:type:chairs",
+          "dict:type:tables",
+          "dict:part:structure",
+          "dict:r08:game:placement",
+          "dict:qa:failure"
+        ],
+        "direct_metadata": []
+      },
+      {
+        "query": "UNKNOWN",
+        "count": 24,
+        "pages": [
+          "dict:r08:environment:format",
+          "dict:r08:style:workflow",
+          "dict:style:transfer",
+          "pilot:vanilla:v02",
+          "catalog:mod:hc-chair",
+          "catalog:mod:s12",
+          "catalog:mod:s13",
+          "pilot:mod:af-chair",
+          "dict:r08:type:appliances",
+          "dict:r08:type:connected",
+          "dict:r08:type:decor",
+          "dict:r08:type:storage",
+          "dict:type:chairs",
+          "dict:type:tables",
+          "dict:part:structure",
+          "dict:material:surface",
+          "dict:uv:frame",
+          "dict:method:plate",
+          "dict:method:swap",
+          "pilot:method:offset",
+          "dict:r08:game:placement",
+          "dict:r08:game:surface-state",
+          "dict:r08:case:revision",
+          "dict:qa:failure"
+        ],
+        "direct_metadata": []
+      },
+      {
+        "query": "zxq_nonexistent_furniture_827",
+        "count": 0,
+        "pages": [],
+        "direct_metadata": []
+      }
+    ],
+    "unchanged": true
+  },
+  "source_trace": {
+    "claim_count": 24,
+    "edge_count": 81,
+    "anchor_count": 46,
+    "unresolved_anchor_ids": [],
+    "edges": [
+      {
+        "claim": "claim-r05-g01-source",
+        "source": "r08-anchor-6081659abccdabbda7520a6e",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-6081659abccdabbda7520a6e"
+      },
+      {
+        "claim": "claim-r05-g01-source",
+        "source": "r08-anchor-59c558b3dc51a3f9205099ba",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-59c558b3dc51a3f9205099ba"
+      },
+      {
+        "claim": "claim-r05-g01-source",
+        "source": "r08-anchor-07d38a3a25f16147f80e509b",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-07d38a3a25f16147f80e509b"
+      },
+      {
+        "claim": "claim-r05-g01-guidance",
+        "source": "r08-anchor-6081659abccdabbda7520a6e",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-6081659abccdabbda7520a6e"
+      },
+      {
+        "claim": "claim-r05-g01-guidance",
+        "source": "r08-anchor-59c558b3dc51a3f9205099ba",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-59c558b3dc51a3f9205099ba"
+      },
+      {
+        "claim": "claim-r05-g01-guidance",
+        "source": "r08-anchor-07d38a3a25f16147f80e509b",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-07d38a3a25f16147f80e509b"
+      },
+      {
+        "claim": "claim-r05-g01-guidance",
+        "source": "r08-anchor-84391069f05c72b73caf065c",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-84391069f05c72b73caf065c"
+      },
+      {
+        "claim": "claim-r04-m01-guidance",
+        "source": "r08-anchor-fe7cda135c4fe21d9349c5e1",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-fe7cda135c4fe21d9349c5e1"
+      },
+      {
+        "claim": "claim-r04-m01-guidance",
+        "source": "r08-anchor-f192fa69fd0a71fcb6eadf7f",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-f192fa69fd0a71fcb6eadf7f"
+      },
+      {
+        "claim": "claim-r04-m01-guidance",
+        "source": "r08-anchor-c8cab29229acd0e8b2a1d3e0",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-c8cab29229acd0e8b2a1d3e0"
+      },
+      {
+        "claim": "AF-DELTA",
+        "source": "elements",
+        "location": "57–76",
+        "anchor": "D03:elements:57–76:sha256:aa4dc284d948912c7a991deb52261244cc2008668695625e2c2e22d3be9b25c2"
+      },
+      {
+        "claim": "AF-DELTA",
+        "source": "measure",
+        "location": "공통 단위와 비교 예시",
+        "anchor": "D03:measure:공통 단위와 비교 예시:sha256:1e3dd9a260e6acbe7349aabc108788b6c1d26e7cd6164798cdbc20f3f1053b9c"
+      },
+      {
+        "claim": "AF-PARTS",
+        "source": "elements",
+        "location": "57–66",
+        "anchor": "D03:elements:57–66:sha256:aa4dc284d948912c7a991deb52261244cc2008668695625e2c2e22d3be9b25c2"
+      },
+      {
+        "claim": "AF-PARTS",
+        "source": "INT-5",
+        "location": "B32/B33",
+        "anchor": "D03:INT-5:B32/B33:sha256:a4f586cd5b22a994d29d27e35b0c4eb22a023a81c3d47a0ceb4943cfab026d15"
+      },
+      {
+        "claim": "claim-r05-g09-source",
+        "source": "r08-anchor-6081659abccdabbda7520a6e",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-6081659abccdabbda7520a6e"
+      },
+      {
+        "claim": "claim-r05-g09-source",
+        "source": "r08-anchor-59c558b3dc51a3f9205099ba",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-59c558b3dc51a3f9205099ba"
+      },
+      {
+        "claim": "claim-r05-g09-source",
+        "source": "r08-anchor-07d38a3a25f16147f80e509b",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-07d38a3a25f16147f80e509b"
+      },
+      {
+        "claim": "claim-r05-g09-guidance",
+        "source": "r08-anchor-6081659abccdabbda7520a6e",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-6081659abccdabbda7520a6e"
+      },
+      {
+        "claim": "claim-r05-g09-guidance",
+        "source": "r08-anchor-59c558b3dc51a3f9205099ba",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-59c558b3dc51a3f9205099ba"
+      },
+      {
+        "claim": "claim-r05-g09-guidance",
+        "source": "r08-anchor-07d38a3a25f16147f80e509b",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-07d38a3a25f16147f80e509b"
+      },
+      {
+        "claim": "claim-r05-g09-guidance",
+        "source": "r08-anchor-84391069f05c72b73caf065c",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-84391069f05c72b73caf065c"
+      },
+      {
+        "claim": "claim-r04-m02-guidance",
+        "source": "r08-anchor-d03f0b2aba4ff85664a6bede",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-d03f0b2aba4ff85664a6bede"
+      },
+      {
+        "claim": "claim-r04-m02-guidance",
+        "source": "r08-anchor-fe7cda135c4fe21d9349c5e1",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-fe7cda135c4fe21d9349c5e1"
+      },
+      {
+        "claim": "claim-r04-m02-guidance",
+        "source": "r08-anchor-c8cab29229acd0e8b2a1d3e0",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-c8cab29229acd0e8b2a1d3e0"
+      },
+      {
+        "claim": "claim-r04-m07-guidance",
+        "source": "r08-anchor-af4cac548bc3b327cecccd0a",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-af4cac548bc3b327cecccd0a"
+      },
+      {
+        "claim": "claim-r04-m07-guidance",
+        "source": "r08-anchor-fe7cda135c4fe21d9349c5e1",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-fe7cda135c4fe21d9349c5e1"
+      },
+      {
+        "claim": "claim-r04-m07-guidance",
+        "source": "r08-anchor-c8cab29229acd0e8b2a1d3e0",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-c8cab29229acd0e8b2a1d3e0"
+      },
+      {
+        "claim": "claim-r04-m10-source",
+        "source": "r08-anchor-84011fde01e62831cef904ae",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-84011fde01e62831cef904ae"
+      },
+      {
+        "claim": "claim-r04-m10-source",
+        "source": "r08-anchor-5e9ed6a48401c502f75776ff",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-5e9ed6a48401c502f75776ff"
+      },
+      {
+        "claim": "claim-r04-m10-source",
+        "source": "r08-anchor-fe7cda135c4fe21d9349c5e1",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-fe7cda135c4fe21d9349c5e1"
+      },
+      {
+        "claim": "claim-r04-m10-guidance",
+        "source": "r08-anchor-84011fde01e62831cef904ae",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-84011fde01e62831cef904ae"
+      },
+      {
+        "claim": "claim-r04-m10-guidance",
+        "source": "r08-anchor-5e9ed6a48401c502f75776ff",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-5e9ed6a48401c502f75776ff"
+      },
+      {
+        "claim": "claim-r04-m10-guidance",
+        "source": "r08-anchor-fe7cda135c4fe21d9349c5e1",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-fe7cda135c4fe21d9349c5e1"
+      },
+      {
+        "claim": "claim-r04-m10-guidance",
+        "source": "r08-anchor-c8cab29229acd0e8b2a1d3e0",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-c8cab29229acd0e8b2a1d3e0"
+      },
+      {
+        "claim": "claim-r04-m11-guidance",
+        "source": "r08-anchor-a59890d032d259bb690e9f35",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-a59890d032d259bb690e9f35"
+      },
+      {
+        "claim": "claim-r04-m11-guidance",
+        "source": "r08-anchor-f192fa69fd0a71fcb6eadf7f",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-f192fa69fd0a71fcb6eadf7f"
+      },
+      {
+        "claim": "claim-r04-m11-guidance",
+        "source": "r08-anchor-84011fde01e62831cef904ae",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-84011fde01e62831cef904ae"
+      },
+      {
+        "claim": "claim-r04-m11-guidance",
+        "source": "r08-anchor-d4c086a26d3c0ca2861d55a1",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-d4c086a26d3c0ca2861d55a1"
+      },
+      {
+        "claim": "claim-r04-m11-guidance",
+        "source": "r08-anchor-c8cab29229acd0e8b2a1d3e0",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-c8cab29229acd0e8b2a1d3e0"
+      },
+      {
+        "claim": "claim-r04-m01-source",
+        "source": "r08-anchor-fe7cda135c4fe21d9349c5e1",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-fe7cda135c4fe21d9349c5e1"
+      },
+      {
+        "claim": "claim-r04-m01-source",
+        "source": "r08-anchor-f192fa69fd0a71fcb6eadf7f",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-f192fa69fd0a71fcb6eadf7f"
+      },
+      {
+        "claim": "UV-RULE",
+        "source": "measure",
+        "location": "공통 단위와 비교 예시",
+        "anchor": "D03:measure:공통 단위와 비교 예시:sha256:1e3dd9a260e6acbe7349aabc108788b6c1d26e7cd6164798cdbc20f3f1053b9c"
+      },
+      {
+        "claim": "UV-RULE",
+        "source": "1-4",
+        "location": "11–14",
+        "anchor": "D03:1-4:11–14:sha256:c5d9fa9a67e9929ad6bd4d566ab5d48391cf8d250ed61d38bfcaa99a9af810bd"
+      },
+      {
+        "claim": "UV-RULE",
+        "source": "INT-2",
+        "location": "33–57",
+        "anchor": "D03:INT-2:33–57:sha256:6f5697219bc47f61d2788a26ed1113ef9081488f98a8a50a73bbc50f7a880ca2"
+      },
+      {
+        "claim": "UV-RULE",
+        "source": "TV-001",
+        "location": "T4",
+        "anchor": "D03:TV-001:T4:sha256:c77e97b497a80932bd7657923f6dacdd62b494d12c9da5d202ce466d8812be97"
+      },
+      {
+        "claim": "AF-FACES",
+        "source": "compare",
+        "location": "C02 / line 3",
+        "anchor": "D03:compare:C02 / line 3:sha256:1d2100d502d424bc8414594303221dd30eae4ff01bbd0f873d48abd430e287ab"
+      },
+      {
+        "claim": "AF-FACES",
+        "source": "uv",
+        "location": "2–3",
+        "anchor": "D03:uv:2–3:sha256:985a546916e20d1fec87e0854376aceff46365c91c4d75fbeb91ff12f14c3353"
+      },
+      {
+        "claim": "AF-FACES",
+        "source": "1-5",
+        "location": "9–14",
+        "anchor": "D03:1-5:9–14:sha256:b6dc781d873704de117a1845bc5a4abab3e68af56199547d50e75741627b6009"
+      },
+      {
+        "claim": "HC-CUSHION",
+        "source": "elements",
+        "location": "102–127",
+        "anchor": "D03:elements:102–127:sha256:aa4dc284d948912c7a991deb52261244cc2008668695625e2c2e22d3be9b25c2"
+      },
+      {
+        "claim": "HC-CUSHION",
+        "source": "compare",
+        "location": "C03 / line 4",
+        "anchor": "D03:compare:C03 / line 4:sha256:1d2100d502d424bc8414594303221dd30eae4ff01bbd0f873d48abd430e287ab"
+      },
+      {
+        "claim": "HC-CUSHION",
+        "source": "uv",
+        "location": "7–8",
+        "anchor": "D03:uv:7–8:sha256:985a546916e20d1fec87e0854376aceff46365c91c4d75fbeb91ff12f14c3353"
+      },
+      {
+        "claim": "AF-VERSION",
+        "source": "runtime",
+        "location": "재현 자료",
+        "anchor": "D03:runtime:재현 자료:sha256:2dc29a593ae2c2aa9abbc02d07768bd4aa3cf36482875cf22b771d897b3d57e9"
+      },
+      {
+        "claim": "AF-VERSION",
+        "source": "INT-5",
+        "location": "B32",
+        "anchor": "D03:INT-5:B32:sha256:a4f586cd5b22a994d29d27e35b0c4eb22a023a81c3d47a0ceb4943cfab026d15"
+      },
+      {
+        "claim": "claim-r06-d12-guidance",
+        "source": "r08-anchor-a751375ea8c084d493fb154e",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-a751375ea8c084d493fb154e"
+      },
+      {
+        "claim": "claim-r06-d12-guidance",
+        "source": "r08-anchor-ef1bc82ede4ce0cf1a5f6bf3",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-ef1bc82ede4ce0cf1a5f6bf3"
+      },
+      {
+        "claim": "claim-r06-d12-guidance",
+        "source": "r08-anchor-a54d57764d7b41ad345443ec",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-a54d57764d7b41ad345443ec"
+      },
+      {
+        "claim": "claim-r06-d12-guidance",
+        "source": "r08-anchor-ad8e3e10597455ac21c6fddc",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-ad8e3e10597455ac21c6fddc"
+      },
+      {
+        "claim": "STYLE-GUIDANCE",
+        "source": "experience",
+        "location": "B02-K02/03/04/06/07/09/11",
+        "anchor": "D03:experience:B02-K02/03/04/06/07/09/11:sha256:3b5dc14ab824b3dd3c4465a56958b1d41575002eff48c1cbf57d259cff08c677"
+      },
+      {
+        "claim": "STYLE-GUIDANCE",
+        "source": "INT-4",
+        "location": "12–28",
+        "anchor": "D03:INT-4:12–28:sha256:deba1136ad5710049072085615e3d404db4aca08d760a54b6b6fcae8dadbf41d"
+      },
+      {
+        "claim": "STYLE-GUIDANCE",
+        "source": "cross",
+        "location": "의자·스툴 및 반례",
+        "anchor": "D03:cross:의자·스툴 및 반례:sha256:3863994d906b021c27debef846fbc299a06e7f57c554e42e723b2245f8a80e26"
+      },
+      {
+        "claim": "claim-r05-g05-guidance",
+        "source": "r08-anchor-98155b57f39699abb60c251a",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-98155b57f39699abb60c251a"
+      },
+      {
+        "claim": "claim-r05-g05-guidance",
+        "source": "r08-anchor-52f71353536e9ae9471834d5",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-52f71353536e9ae9471834d5"
+      },
+      {
+        "claim": "claim-r05-g05-guidance",
+        "source": "r08-anchor-120c7b231bed6a82a2291a31",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-120c7b231bed6a82a2291a31"
+      },
+      {
+        "claim": "claim-r05-g05-guidance",
+        "source": "r08-anchor-59c558b3dc51a3f9205099ba",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-59c558b3dc51a3f9205099ba"
+      },
+      {
+        "claim": "claim-r05-g05-guidance",
+        "source": "r08-anchor-07d38a3a25f16147f80e509b",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-07d38a3a25f16147f80e509b"
+      },
+      {
+        "claim": "claim-r05-g05-guidance",
+        "source": "r08-anchor-84391069f05c72b73caf065c",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-84391069f05c72b73caf065c"
+      },
+      {
+        "claim": "claim-r05-g05-source",
+        "source": "r08-anchor-98155b57f39699abb60c251a",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-98155b57f39699abb60c251a"
+      },
+      {
+        "claim": "claim-r05-g05-source",
+        "source": "r08-anchor-52f71353536e9ae9471834d5",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-52f71353536e9ae9471834d5"
+      },
+      {
+        "claim": "claim-r05-g05-source",
+        "source": "r08-anchor-120c7b231bed6a82a2291a31",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-120c7b231bed6a82a2291a31"
+      },
+      {
+        "claim": "claim-r05-g05-source",
+        "source": "r08-anchor-59c558b3dc51a3f9205099ba",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-59c558b3dc51a3f9205099ba"
+      },
+      {
+        "claim": "claim-r05-g05-source",
+        "source": "r08-anchor-07d38a3a25f16147f80e509b",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-07d38a3a25f16147f80e509b"
+      },
+      {
+        "claim": "V02-S13",
+        "source": "cases",
+        "location": "3,28–29",
+        "anchor": "D03:cases:3,28–29:sha256:577758fa338906af64e62405232b858243fa608008fe87df57116ab0a5a796e8"
+      },
+      {
+        "claim": "V02-S13",
+        "source": "elements",
+        "location": "4,171–173",
+        "anchor": "D03:elements:4,171–173:sha256:aa4dc284d948912c7a991deb52261244cc2008668695625e2c2e22d3be9b25c2"
+      },
+      {
+        "claim": "V02-S13",
+        "source": "compare",
+        "location": "C04 / line 5",
+        "anchor": "D03:compare:C04 / line 5:sha256:1d2100d502d424bc8414594303221dd30eae4ff01bbd0f873d48abd430e287ab"
+      },
+      {
+        "claim": "AF-STATE",
+        "source": "cases",
+        "location": "17–18",
+        "anchor": "D03:cases:17–18:sha256:577758fa338906af64e62405232b858243fa608008fe87df57116ab0a5a796e8"
+      },
+      {
+        "claim": "AF-STATE",
+        "source": "apps",
+        "location": "24–25",
+        "anchor": "D03:apps:24–25:sha256:da2a2c907dfe1fde0a9c5118feaa74efcdb1f91e33533147c9e6c237cb72581e"
+      },
+      {
+        "claim": "AF-STATE",
+        "source": "uv",
+        "location": "2–3",
+        "anchor": "D03:uv:2–3:sha256:985a546916e20d1fec87e0854376aceff46365c91c4d75fbeb91ff12f14c3353"
+      },
+      {
+        "claim": "claim-r06-d10-guidance",
+        "source": "r08-anchor-3946fe353eb440e096eb437f",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-3946fe353eb440e096eb437f"
+      },
+      {
+        "claim": "claim-r06-d10-guidance",
+        "source": "r08-anchor-403282c25e7268385184d722",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-403282c25e7268385184d722"
+      },
+      {
+        "claim": "claim-r06-d10-guidance",
+        "source": "r08-anchor-dbad57a9aad57d090b0b1f14",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-dbad57a9aad57d090b0b1f14"
+      },
+      {
+        "claim": "claim-r06-d10-guidance",
+        "source": "r08-anchor-ad8e3e10597455ac21c6fddc",
+        "location": "pinned source/report; see target anchor",
+        "anchor": "r08-anchor-ad8e3e10597455ac21c6fddc"
+      }
+    ],
+    "anchors": [
+      {
+        "id": "r08-anchor-6081659abccdabbda7520a6e",
+        "blob": "d33bae64c9ea3d3e4a491b4e8f531af3a0d037d3",
+        "locator": "S01,S06/S07,S12–19,S23–25,S33–34,S37–38 element sizes/bounds",
+        "path": "research/furniture_mods/phase_1-5/B/ELEMENTS.csv",
+        "ref": "7cbf836ce10b21c6cae0bd5ff6f8744dd638165e",
+        "repository": "sanato-nb/Minecraft_Furniture_Style_Research",
+        "verification": "pinned public source identity; not new raw asset analysis"
+      },
+      {
+        "id": "r08-anchor-59c558b3dc51a3f9205099ba",
+        "blob": "02440c961a1dc982db553291df40a27e8d2aa228",
+        "locator": "B02-K02–K07 historical reported lessons",
+        "path": "project/encyclopedia/v2/results/B02/experience_requirements.json",
+        "ref": "7cbf836ce10b21c6cae0bd5ff6f8744dd638165e",
+        "repository": "sanato-nb/Minecraft_Furniture_Style_Research",
+        "verification": "pinned public source identity; not new raw asset analysis"
+      },
+      {
+        "id": "r08-anchor-07d38a3a25f16147f80e509b",
+        "blob": "c353ef17b061c1ce6e1ae2aca374a7f35aadee90",
+        "locator": "existing offset/swap/plate and knowledge-af/hc/v02/s12/s13",
+        "path": "project/encyclopedia/v2/data/views/dictionary.md",
+        "ref": "7cbf836ce10b21c6cae0bd5ff6f8744dd638165e",
+        "repository": "sanato-nb/Minecraft_Furniture_Style_Research",
+        "verification": "pinned public source identity; not new raw asset analysis"
+      },
+      {
+        "id": "r08-anchor-84391069f05c72b73caf065c",
+        "blob": "fae7f7fe24cacebb52e817e10a72e9afeefacee9",
+        "locator": "records[id=R05-G01]",
+        "path": "project/encyclopedia/v2/results/F01/R05/geometry_part_knowledge.json",
+        "ref": "a0d2fb9528919efa92cc6f7a1154ad3650f8bc79",
+        "verification": "pinned public source identity; not new raw asset analysis"
+      },
+      {
+        "id": "r08-anchor-fe7cda135c4fe21d9349c5e1",
+        "blob": "d7e129eba12a1c446d3cb3fb7fcc6af216bac827",
+        "locator": "S01–S47 / density / geometry–texture comparison",
+        "path": "research/furniture_mods/phase_1-4/entry03/REPORT.md",
+        "ref": "5391f6f0d9d1c52522cac678de807a6c31250255",
+        "repository": "sanato-nb/Minecraft_Furniture_Style_Research",
+        "verification": "pinned public source identity; not new raw asset analysis"
+      },
+      {
+        "id": "r08-anchor-f192fa69fd0a71fcb6eadf7f",
+        "blob": "02440c961a1dc982db553291df40a27e8d2aa228",
+        "locator": "K02/K05–K09 historical report-derived lessons",
+        "path": "project/encyclopedia/v2/results/B02/experience_requirements.json",
+        "ref": "5391f6f0d9d1c52522cac678de807a6c31250255",
+        "repository": "sanato-nb/Minecraft_Furniture_Style_Research",
+        "verification": "pinned public source identity; not new raw asset analysis"
+      },
+      {
+        "id": "r08-anchor-c8cab29229acd0e8b2a1d3e0",
+        "blob": "a9a45b297333f4c75360b778df121dfc6dd94987",
+        "locator": "records[id=R04-M01]",
+        "path": "project/encyclopedia/v2/results/F01/R04/material_texture_knowledge.json",
+        "ref": "a0d2fb9528919efa92cc6f7a1154ad3650f8bc79",
+        "verification": "pinned public source identity; not new raw asset analysis"
+      },
+      {
+        "id": "D03:elements:57–76:sha256:aa4dc284d948912c7a991deb52261244cc2008668695625e2c2e22d3be9b25c2",
+        "blob": "d33bae64c9ea3d3e4a491b4e8f531af3a0d037d3",
+        "kind": "report_location",
+        "location": "57–76",
+        "path": "research/furniture_mods/phase_1-5/B/ELEMENTS.csv",
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "verification": "exact_git_blob"
+      },
+      {
+        "id": "D03:measure:공통 단위와 비교 예시:sha256:1e3dd9a260e6acbe7349aabc108788b6c1d26e7cd6164798cdbc20f3f1053b9c",
+        "blob": "624bab732591721da098fef28966a148be34469c",
+        "kind": "report_location",
+        "location": "공통 단위와 비교 예시",
+        "path": "research/furniture_mods/phase_1-5/B/REPORT.md",
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "verification": "exact_git_blob"
+      },
+      {
+        "id": "D03:elements:57–66:sha256:aa4dc284d948912c7a991deb52261244cc2008668695625e2c2e22d3be9b25c2",
+        "blob": "d33bae64c9ea3d3e4a491b4e8f531af3a0d037d3",
+        "kind": "report_location",
+        "location": "57–66",
+        "path": "research/furniture_mods/phase_1-5/B/ELEMENTS.csv",
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "verification": "exact_git_blob"
+      },
+      {
+        "id": "D03:INT-5:B32/B33:sha256:a4f586cd5b22a994d29d27e35b0c4eb22a023a81c3d47a0ceb4943cfab026d15",
+        "blob": "ca2e0d75d1a3f3f9f54b289eee648bc4bd4e2ff9",
+        "kind": "report_location",
+        "location": "B32/B33",
+        "path": "project/integration/INT5_B31_B32_B33_THREE_PARALLEL_ORIGINAL_RESEARCH_REPORT_V1.md",
+        "ref": "492a146bd2b70b9e6c0c7346088570f4a0378c29",
+        "verification": "exact_git_blob"
+      },
+      {
+        "id": "r08-anchor-d03f0b2aba4ff85664a6bede",
+        "blob": "0f537e1cb18b339647825913cdddbe2caadfdfce",
+        "locator": "multi-lag texture comparison; local/world projection",
+        "path": "research/vanilla_textures/by_stage/1-1-01/TEX01-R005/REPORT.md",
+        "ref": "5391f6f0d9d1c52522cac678de807a6c31250255",
+        "repository": "sanato-nb/Minecraft_Furniture_Style_Research",
+        "verification": "pinned public source identity; not new raw asset analysis"
+      },
+      {
+        "id": "r08-anchor-af4cac548bc3b327cecccd0a",
+        "blob": "7ff637901aad9485fb41cba61223e8fddf7b8c5a",
+        "locator": "D1/D2/D3 wool pattern and palette",
+        "path": "research/vanilla_textures/by_stage/1-1-04/TEX04-R001/REPORT.md",
+        "ref": "5391f6f0d9d1c52522cac678de807a6c31250255",
+        "repository": "sanato-nb/Minecraft_Furniture_Style_Research",
+        "verification": "pinned public source identity; not new raw asset analysis"
+      },
+      {
+        "id": "r08-anchor-84011fde01e62831cef904ae",
+        "blob": "4f4ea722818ff71904a3e0052ff8abd76fa61be9",
+        "locator": "측정 근거: default UV, frame, density, rotation",
+        "path": "research/furniture_mods/phase_1-4/entry02/REPORT.md",
+        "ref": "81e0a6cdffe56068059b536bc8c8775d8ceca1e1",
+        "repository": "sanato-nb/Minecraft_Furniture_Style_Research",
+        "verification": "pinned public source identity; not new raw asset analysis"
+      },
+      {
+        "id": "r08-anchor-5e9ed6a48401c502f75776ff",
+        "blob": "aebf449326b1e015c91b40417dde6e3e2dddd4f3",
+        "locator": "S01/S02 density counts",
+        "path": "research/furniture_mods/phase_1-5/B/CASES.csv",
+        "ref": "81e0a6cdffe56068059b536bc8c8775d8ceca1e1",
+        "repository": "sanato-nb/Minecraft_Furniture_Style_Research",
+        "verification": "pinned public source identity; not new raw asset analysis"
+      },
+      {
+        "id": "r08-anchor-a59890d032d259bb690e9f35",
+        "blob": "5f59038d49c532b931c7a8dd2c873a277e6b1450",
+        "locator": "D2 virtual seams",
+        "path": "research/vanilla_textures/by_stage/1-1-01/TEX01-R002/REPORT.md",
+        "ref": "5391f6f0d9d1c52522cac678de807a6c31250255",
+        "repository": "sanato-nb/Minecraft_Furniture_Style_Research",
+        "verification": "pinned public source identity; not new raw asset analysis"
+      },
+      {
+        "id": "r08-anchor-d4c086a26d3c0ca2861d55a1",
+        "blob": "e52be567bd08324e4d9e0dcf893e3e59a5b970af",
+        "locator": "1-5-C/D selected runtime lamp, stairs, water",
+        "path": "research/furniture_mods/phase_1-5/runtime_followup/REPORT.md",
+        "ref": "81e0a6cdffe56068059b536bc8c8775d8ceca1e1",
+        "repository": "sanato-nb/Minecraft_Furniture_Style_Research",
+        "verification": "pinned public source identity; not new raw asset analysis"
+      },
+      {
+        "id": "D03:1-4:11–14:sha256:c5d9fa9a67e9929ad6bd4d566ab5d48391cf8d250ed61d38bfcaa99a9af810bd",
+        "blob": "beb4a7f0954393666b7e32f9f353834cd0df6289",
+        "kind": "report_location",
+        "location": "11–14",
+        "path": "research/furniture_mods/phase_1-4/F/REPORT.md",
+        "ref": "176f7f34de2336eb7984c4734e97b6eb156c19f4",
+        "verification": "exact_git_blob"
+      },
+      {
+        "id": "D03:INT-2:33–57:sha256:6f5697219bc47f61d2788a26ed1113ef9081488f98a8a50a73bbc50f7a880ca2",
+        "blob": "f2f870144bb99625ff40cdc62b9641e8c3b13764",
+        "kind": "report_location",
+        "location": "33–57",
+        "path": "project/integration/INT2_1_4_FULL_LINKS_REPORT.md",
+        "ref": "98c29aa824d5192c786adc8255f9287958163db3",
+        "verification": "exact_git_blob"
+      },
+      {
+        "id": "D03:TV-001:T4:sha256:c77e97b497a80932bd7657923f6dacdd62b494d12c9da5d202ce466d8812be97",
+        "blob": "4e503a8cad455f2775d7f2da140b4ca8812a1a68",
+        "kind": "report_location",
+        "location": "T4",
+        "path": "project/audits/tv001/TV001_T4_T8_CLOSURE_2026-11-28.md",
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "verification": "exact_git_blob"
+      },
+      {
+        "id": "D03:compare:C02 / line 3:sha256:1d2100d502d424bc8414594303221dd30eae4ff01bbd0f873d48abd430e287ab",
+        "blob": "6c4964c64dc738fe89f859982c17308f2359e2b0",
+        "kind": "report_location",
+        "location": "C02 / line 3",
+        "path": "research/furniture_mods/phase_1-5/C/CROSS_CATEGORY_FINDINGS.csv",
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "verification": "exact_git_blob"
+      },
+      {
+        "id": "D03:uv:2–3:sha256:985a546916e20d1fec87e0854376aceff46365c91c4d75fbeb91ff12f14c3353",
+        "blob": "b80e2fc0bbae365a3cfe90e9acbdf23333b88501",
+        "kind": "report_location",
+        "location": "2–3",
+        "path": "research/furniture_mods/phase_1-4/entry04/1-5_TEXTURE_UV_HANDOFF.csv",
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "verification": "exact_git_blob"
+      },
+      {
+        "id": "D03:1-5:9–14:sha256:b6dc781d873704de117a1845bc5a4abab3e68af56199547d50e75741627b6009",
+        "blob": "bfd62c668e1d4eac973071e1cec1185cac9ad958",
+        "kind": "report_location",
+        "location": "9–14",
+        "path": "research/furniture_mods/phase_1-5/F/REPORT.md",
+        "ref": "176f7f34de2336eb7984c4734e97b6eb156c19f4",
+        "verification": "exact_git_blob"
+      },
+      {
+        "id": "D03:elements:102–127:sha256:aa4dc284d948912c7a991deb52261244cc2008668695625e2c2e22d3be9b25c2",
+        "blob": "d33bae64c9ea3d3e4a491b4e8f531af3a0d037d3",
+        "kind": "report_location",
+        "location": "102–127",
+        "path": "research/furniture_mods/phase_1-5/B/ELEMENTS.csv",
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "verification": "exact_git_blob"
+      },
+      {
+        "id": "D03:compare:C03 / line 4:sha256:1d2100d502d424bc8414594303221dd30eae4ff01bbd0f873d48abd430e287ab",
+        "blob": "6c4964c64dc738fe89f859982c17308f2359e2b0",
+        "kind": "report_location",
+        "location": "C03 / line 4",
+        "path": "research/furniture_mods/phase_1-5/C/CROSS_CATEGORY_FINDINGS.csv",
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "verification": "exact_git_blob"
+      },
+      {
+        "id": "D03:uv:7–8:sha256:985a546916e20d1fec87e0854376aceff46365c91c4d75fbeb91ff12f14c3353",
+        "blob": "b80e2fc0bbae365a3cfe90e9acbdf23333b88501",
+        "kind": "report_location",
+        "location": "7–8",
+        "path": "research/furniture_mods/phase_1-4/entry04/1-5_TEXTURE_UV_HANDOFF.csv",
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "verification": "exact_git_blob"
+      },
+      {
+        "id": "D03:runtime:재현 자료:sha256:2dc29a593ae2c2aa9abbc02d07768bd4aa3cf36482875cf22b771d897b3d57e9",
+        "blob": "e52be567bd08324e4d9e0dcf893e3e59a5b970af",
+        "kind": "report_location",
+        "location": "재현 자료",
+        "path": "research/furniture_mods/phase_1-5/runtime_followup/REPORT.md",
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "verification": "exact_git_blob"
+      },
+      {
+        "id": "D03:INT-5:B32:sha256:a4f586cd5b22a994d29d27e35b0c4eb22a023a81c3d47a0ceb4943cfab026d15",
+        "blob": "ca2e0d75d1a3f3f9f54b289eee648bc4bd4e2ff9",
+        "kind": "report_location",
+        "location": "B32",
+        "path": "project/integration/INT5_B31_B32_B33_THREE_PARALLEL_ORIGINAL_RESEARCH_REPORT_V1.md",
+        "ref": "492a146bd2b70b9e6c0c7346088570f4a0378c29",
+        "verification": "exact_git_blob"
+      },
+      {
+        "id": "r08-anchor-a751375ea8c084d493fb154e",
+        "blob": "c7239ae51b0e25c9d428ae5af18ddf14c94f5f9f",
+        "locator": "제작 범위 및 원본 제한",
+        "path": "project/encyclopedia/v2/results/WORK_REVALIDATION/final_report.md",
+        "ref": "037b1b72ea7c1b59c35cf20842ce8698ed7714cc",
+        "repository": "sanato-nb/Minecraft_Furniture_Style_Research",
+        "verification": "pinned public source identity; not new raw asset analysis"
+      },
+      {
+        "id": "r08-anchor-ef1bc82ede4ce0cf1a5f6bf3",
+        "blob": "02440c961a1dc982db553291df40a27e8d2aa228",
+        "locator": "B02-K01/K03",
+        "path": "project/encyclopedia/v2/results/B02/experience_requirements.json",
+        "ref": "037b1b72ea7c1b59c35cf20842ce8698ed7714cc",
+        "repository": "sanato-nb/Minecraft_Furniture_Style_Research",
+        "verification": "pinned public source identity; not new raw asset analysis"
+      },
+      {
+        "id": "r08-anchor-a54d57764d7b41ad345443ec",
+        "blob": "c353ef17b061c1ce6e1ae2aca374a7f35aadee90",
+        "locator": "knowledge-style",
+        "path": "project/encyclopedia/v2/data/views/dictionary.md",
+        "ref": "037b1b72ea7c1b59c35cf20842ce8698ed7714cc",
+        "repository": "sanato-nb/Minecraft_Furniture_Style_Research",
+        "verification": "pinned public source identity; not new raw asset analysis"
+      },
+      {
+        "id": "r08-anchor-ad8e3e10597455ac21c6fddc",
+        "blob": "e0e572f6b914983dbb51b1dcb8c22edfcafc00a0",
+        "locator": "records[id=R06-D01]",
+        "path": "project/encyclopedia/v2/results/F01/R06/design_identity_knowledge.json",
+        "ref": "a0d2fb9528919efa92cc6f7a1154ad3650f8bc79",
+        "verification": "pinned public source identity; not new raw asset analysis"
+      },
+      {
+        "id": "D03:experience:B02-K02/03/04/06/07/09/11:sha256:3b5dc14ab824b3dd3c4465a56958b1d41575002eff48c1cbf57d259cff08c677",
+        "blob": "02440c961a1dc982db553291df40a27e8d2aa228",
+        "kind": "report_location",
+        "location": "B02-K02/03/04/06/07/09/11",
+        "path": "project/encyclopedia/v2/results/B02/experience_requirements.json",
+        "ref": "677a327895ae2cc325b95e212a374dc24a89c561",
+        "verification": "exact_git_blob"
+      },
+      {
+        "id": "D03:INT-4:12–28:sha256:deba1136ad5710049072085615e3d404db4aca08d760a54b6b6fcae8dadbf41d",
+        "blob": "46c12d6068f1e4e7b31e58957c39fca0ea84333b",
+        "kind": "report_location",
+        "location": "12–28",
+        "path": "project/integration/INT4_H03_H05_MODELING_SCOPED_EXIT_REPORT_V1.md",
+        "ref": "83e310f58f55eb8bae91c1820a83635c800a8177",
+        "verification": "exact_git_blob"
+      },
+      {
+        "id": "D03:cross:의자·스툴 및 반례:sha256:3863994d906b021c27debef846fbc299a06e7f57c554e42e723b2245f8a80e26",
+        "blob": "70d8dc45834c8120079149b4e6ed90eb37913357",
+        "kind": "report_location",
+        "location": "의자·스툴 및 반례",
+        "path": "research/furniture_mods/phase_1-5/C/REPORT.md",
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "verification": "exact_git_blob"
+      },
+      {
+        "id": "r08-anchor-98155b57f39699abb60c251a",
+        "blob": "aebf449326b1e015c91b40417dde6e3e2dddd4f3",
+        "locator": "V02, S01–S38 selected case bounds/counts",
+        "path": "research/furniture_mods/phase_1-5/B/CASES.csv",
+        "ref": "7cbf836ce10b21c6cae0bd5ff6f8744dd638165e",
+        "repository": "sanato-nb/Minecraft_Furniture_Style_Research",
+        "verification": "pinned public source identity; not new raw asset analysis"
+      },
+      {
+        "id": "r08-anchor-52f71353536e9ae9471834d5",
+        "blob": "e52be567bd08324e4d9e0dcf893e3e59a5b970af",
+        "locator": "1-5-B/C/D selected runtime bed, drawer, alpha",
+        "path": "research/furniture_mods/phase_1-5/runtime_followup/REPORT.md",
+        "ref": "7cbf836ce10b21c6cae0bd5ff6f8744dd638165e",
+        "repository": "sanato-nb/Minecraft_Furniture_Style_Research",
+        "verification": "pinned public source identity; not new raw asset analysis"
+      },
+      {
+        "id": "r08-anchor-120c7b231bed6a82a2291a31",
+        "blob": "c54fe1a88a1f6d5d314f29641661cd096d2741e3",
+        "locator": "연결과 조립: AF/HC/Macaw",
+        "path": "research/furniture_mods/phase_1-3/D/D_REPORT.md",
+        "ref": "7cbf836ce10b21c6cae0bd5ff6f8744dd638165e",
+        "repository": "sanato-nb/Minecraft_Furniture_Style_Research",
+        "verification": "pinned public source identity; not new raw asset analysis"
+      },
+      {
+        "id": "D03:cases:3,28–29:sha256:577758fa338906af64e62405232b858243fa608008fe87df57116ab0a5a796e8",
+        "blob": "aebf449326b1e015c91b40417dde6e3e2dddd4f3",
+        "kind": "report_location",
+        "location": "3,28–29",
+        "path": "research/furniture_mods/phase_1-5/B/CASES.csv",
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "verification": "exact_git_blob"
+      },
+      {
+        "id": "D03:elements:4,171–173:sha256:aa4dc284d948912c7a991deb52261244cc2008668695625e2c2e22d3be9b25c2",
+        "blob": "d33bae64c9ea3d3e4a491b4e8f531af3a0d037d3",
+        "kind": "report_location",
+        "location": "4,171–173",
+        "path": "research/furniture_mods/phase_1-5/B/ELEMENTS.csv",
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "verification": "exact_git_blob"
+      },
+      {
+        "id": "D03:compare:C04 / line 5:sha256:1d2100d502d424bc8414594303221dd30eae4ff01bbd0f873d48abd430e287ab",
+        "blob": "6c4964c64dc738fe89f859982c17308f2359e2b0",
+        "kind": "report_location",
+        "location": "C04 / line 5",
+        "path": "research/furniture_mods/phase_1-5/C/CROSS_CATEGORY_FINDINGS.csv",
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "verification": "exact_git_blob"
+      },
+      {
+        "id": "D03:cases:17–18:sha256:577758fa338906af64e62405232b858243fa608008fe87df57116ab0a5a796e8",
+        "blob": "aebf449326b1e015c91b40417dde6e3e2dddd4f3",
+        "kind": "report_location",
+        "location": "17–18",
+        "path": "research/furniture_mods/phase_1-5/B/CASES.csv",
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "verification": "exact_git_blob"
+      },
+      {
+        "id": "D03:apps:24–25:sha256:da2a2c907dfe1fde0a9c5118feaa74efcdb1f91e33533147c9e6c237cb72581e",
+        "blob": "56e6f4c21c50714b97079ec61f7219bea845f179",
+        "kind": "report_location",
+        "location": "24–25",
+        "path": "research/furniture_mods/phase_1-5/B/APPLICATIONS.csv",
+        "ref": "b1fdd65483eb23b2b881a800eb1466529d427c63",
+        "verification": "exact_git_blob"
+      },
+      {
+        "id": "r08-anchor-3946fe353eb440e096eb437f",
+        "blob": "70d8dc45834c8120079149b4e6ed90eb37913357",
+        "locator": "C01–C03",
+        "path": "research/furniture_mods/phase_1-5/C/REPORT.md",
+        "ref": "037b1b72ea7c1b59c35cf20842ce8698ed7714cc",
+        "repository": "sanato-nb/Minecraft_Furniture_Style_Research",
+        "verification": "pinned public source identity; not new raw asset analysis"
+      },
+      {
+        "id": "r08-anchor-403282c25e7268385184d722",
+        "blob": "e52be567bd08324e4d9e0dcf893e3e59a5b970af",
+        "locator": "수납 상호작용 및 손잡이/충돌",
+        "path": "research/furniture_mods/phase_1-5/runtime_followup/REPORT.md",
+        "ref": "037b1b72ea7c1b59c35cf20842ce8698ed7714cc",
+        "repository": "sanato-nb/Minecraft_Furniture_Style_Research",
+        "verification": "pinned public source identity; not new raw asset analysis"
+      },
+      {
+        "id": "r08-anchor-dbad57a9aad57d090b0b1f14",
+        "blob": "eff5e8358c5346d3061f9d5962f25e774888f075",
+        "locator": "R02-P01",
+        "path": "project/encyclopedia/v2/results/F01/R02/source_findings.json",
+        "ref": "037b1b72ea7c1b59c35cf20842ce8698ed7714cc",
+        "repository": "sanato-nb/Minecraft_Furniture_Style_Research",
+        "verification": "pinned public source identity; not new raw asset analysis"
+      }
+    ],
+    "spot_checks": [
+      {
+        "path": "research/furniture_mods/phase_1-5/B/CASES.csv",
+        "checked_ref": "731d924d1978eea6b4699725dc2018275f8da264",
+        "expected_blob": "aebf449326b1e015c91b40417dde6e3e2dddd4f3",
+        "actual_blob": "aebf449326b1e015c91b40417dde6e3e2dddd4f3",
+        "match": true,
+        "observed": "V02 dimensions; S01/S02 bounds, 46/46 density and counts",
+        "scope": "content read after answer lock at current commit; same blob as pinned report; not fresh raw asset analysis"
+      },
+      {
+        "path": "research/furniture_mods/phase_1-5/B/ELEMENTS.csv",
+        "checked_ref": "731d924d1978eea6b4699725dc2018275f8da264",
+        "expected_blob": "d33bae64c9ea3d3e4a491b4e8f531af3a0d037d3",
+        "actual_blob": "d33bae64c9ea3d3e4a491b4e8f531af3a0d037d3",
+        "match": true,
+        "observed": "S01 element 0–9 dimensions and Y=5/7 contact endpoints",
+        "scope": "content read after answer lock at current commit; same blob as pinned report; not fresh raw asset analysis"
+      },
+      {
+        "path": "project/encyclopedia/v2/results/B02/experience_requirements.json",
+        "checked_ref": "731d924d1978eea6b4699725dc2018275f8da264",
+        "expected_blob": "02440c961a1dc982db553291df40a27e8d2aa228",
+        "actual_blob": "02440c961a1dc982db553291df40a27e8d2aa228",
+        "match": true,
+        "observed": "B02-K02 specific RW-389 correction, K03/K04 coordinate distinction, K06 historical SAT/tolerance, K08/K09 pattern and UV",
+        "scope": "content read after answer lock at current commit; same blob as pinned report; not fresh raw asset analysis"
+      },
+      {
+        "path": "research/vanilla_textures/by_stage/1-1-01/TEX01-R005/REPORT.md",
+        "checked_ref": "731d924d1978eea6b4699725dc2018275f8da264",
+        "expected_blob": "0f537e1cb18b339647825913cdddbe2caadfdfce",
+        "actual_blob": "0f537e1cb18b339647825913cdddbe2caadfdfce",
+        "match": true,
+        "observed": "12 planks multi-distance directional statistics",
+        "scope": "content read after answer lock at current commit; same blob as pinned report; not fresh raw asset analysis"
+      },
+      {
+        "path": "research/vanilla_textures/by_stage/1-1-04/TEX04-R001/REPORT.md",
+        "checked_ref": "731d924d1978eea6b4699725dc2018275f8da264",
+        "expected_blob": "7ff637901aad9485fb41cba61223e8fddf7b8c5a",
+        "actual_blob": "7ff637901aad9485fb41cba61223e8fddf7b8c5a",
+        "match": true,
+        "observed": "9 wool colors pattern correlation; no runtime comparison",
+        "scope": "content read after answer lock at current commit; same blob as pinned report; not fresh raw asset analysis"
+      },
+      {
+        "path": "research/furniture_mods/phase_1-4/entry02/REPORT.md",
+        "checked_ref": "731d924d1978eea6b4699725dc2018275f8da264",
+        "expected_blob": "4f4ea722818ff71904a3e0052ff8abd76fa61be9",
+        "actual_blob": "4f4ea722818ff71904a3e0052ff8abd76fa61be9",
+        "match": true,
+        "observed": "frame texel density and 90/270 axis exchange",
+        "scope": "content read after answer lock at current commit; same blob as pinned report; not fresh raw asset analysis"
+      },
+      {
+        "path": "research/furniture_mods/phase_1-5/C/CROSS_CATEGORY_FINDINGS.csv",
+        "checked_ref": "731d924d1978eea6b4699725dc2018275f8da264",
+        "expected_blob": "6c4964c64dc738fe89f859982c17308f2359e2b0",
+        "actual_blob": "6c4964c64dc738fe89f859982c17308f2359e2b0",
+        "match": true,
+        "observed": "C02 unchanged 46 faces; C03 6 cushion face changes; C04 slab",
+        "scope": "content read after answer lock at current commit; same blob as pinned report; not fresh raw asset analysis"
+      },
+      {
+        "path": "project/encyclopedia/v2/results/WORK_REVALIDATION/final_report.md",
+        "checked_ref": "731d924d1978eea6b4699725dc2018275f8da264",
+        "expected_blob": "c7239ae51b0e25c9d428ae5af18ddf14c94f5f9f",
+        "actual_blob": "c7239ae51b0e25c9d428ae5af18ddf14c94f5f9f",
+        "match": true,
+        "observed": "78/78 static faces, 12/12 renders, design and game/user acceptance not proved",
+        "scope": "content read after answer lock at current commit; same blob as pinned report; not fresh raw asset analysis"
+      }
+    ],
+    "candidate_reads": [
+      {
+        "path": "project/encyclopedia/v2/results/F01/R04/material_texture_knowledge.json",
+        "ref": "a0d2fb9528919efa92cc6f7a1154ad3650f8bc79",
+        "blob": "a9a45b297333f4c75360b778df121dfc6dd94987",
+        "content_read": true
+      },
+      {
+        "path": "project/encyclopedia/v2/results/F01/R05/geometry_part_knowledge.json",
+        "ref": "a0d2fb9528919efa92cc6f7a1154ad3650f8bc79",
+        "blob": "fae7f7fe24cacebb52e817e10a72e9afeefacee9",
+        "content_read": true
+      },
+      {
+        "path": "project/encyclopedia/v2/results/F01/R06/design_identity_knowledge.json",
+        "ref": "a0d2fb9528919efa92cc6f7a1154ad3650f8bc79",
+        "blob": "e0e572f6b914983dbb51b1dcb8c22edfcafc00a0",
+        "content_read": true
+      }
+    ],
+    "locator_checks": [
+      {
+        "claim": "claim-r05-g01-guidance",
+        "expected": "records[id=R05-G01]",
+        "actual": [
+          "records[id=R05-G01]"
+        ],
+        "candidate": "R05-G01",
+        "exact": true,
+        "files": [
+          {
+            "path": "project/encyclopedia/v2/results/F01/R05/geometry_part_knowledge.json",
+            "ref": "a0d2fb9528919efa92cc6f7a1154ad3650f8bc79",
+            "blob": "fae7f7fe24cacebb52e817e10a72e9afeefacee9"
+          }
+        ],
+        "disposition": "EXACT"
+      },
+      {
+        "claim": "claim-r04-m01-guidance",
+        "expected": "records[id=R04-M01]",
+        "actual": [
+          "records[id=R04-M01]"
+        ],
+        "candidate": "R04-M01",
+        "exact": true,
+        "files": [
+          {
+            "path": "project/encyclopedia/v2/results/F01/R04/material_texture_knowledge.json",
+            "ref": "a0d2fb9528919efa92cc6f7a1154ad3650f8bc79",
+            "blob": "a9a45b297333f4c75360b778df121dfc6dd94987"
+          }
+        ],
+        "disposition": "EXACT"
+      },
+      {
+        "claim": "claim-r05-g09-guidance",
+        "expected": "records[id=R05-G09]",
+        "actual": [
+          "records[id=R05-G01]"
+        ],
+        "candidate": "R05-G09",
+        "exact": false,
+        "files": [
+          {
+            "path": "project/encyclopedia/v2/results/F01/R05/geometry_part_knowledge.json",
+            "ref": "a0d2fb9528919efa92cc6f7a1154ad3650f8bc79",
+            "blob": "fae7f7fe24cacebb52e817e10a72e9afeefacee9"
+          }
+        ],
+        "disposition": "WRONG_ROW_LOCATOR_SAME_FILE"
+      },
+      {
+        "claim": "claim-r04-m02-guidance",
+        "expected": "records[id=R04-M02]",
+        "actual": [
+          "records[id=R04-M01]"
+        ],
+        "candidate": "R04-M02",
+        "exact": false,
+        "files": [
+          {
+            "path": "project/encyclopedia/v2/results/F01/R04/material_texture_knowledge.json",
+            "ref": "a0d2fb9528919efa92cc6f7a1154ad3650f8bc79",
+            "blob": "a9a45b297333f4c75360b778df121dfc6dd94987"
+          }
+        ],
+        "disposition": "WRONG_ROW_LOCATOR_SAME_FILE"
+      },
+      {
+        "claim": "claim-r04-m07-guidance",
+        "expected": "records[id=R04-M07]",
+        "actual": [
+          "records[id=R04-M01]"
+        ],
+        "candidate": "R04-M07",
+        "exact": false,
+        "files": [
+          {
+            "path": "project/encyclopedia/v2/results/F01/R04/material_texture_knowledge.json",
+            "ref": "a0d2fb9528919efa92cc6f7a1154ad3650f8bc79",
+            "blob": "a9a45b297333f4c75360b778df121dfc6dd94987"
+          }
+        ],
+        "disposition": "WRONG_ROW_LOCATOR_SAME_FILE"
+      },
+      {
+        "claim": "claim-r04-m10-guidance",
+        "expected": "records[id=R04-M10]",
+        "actual": [
+          "records[id=R04-M01]"
+        ],
+        "candidate": "R04-M10",
+        "exact": false,
+        "files": [
+          {
+            "path": "project/encyclopedia/v2/results/F01/R04/material_texture_knowledge.json",
+            "ref": "a0d2fb9528919efa92cc6f7a1154ad3650f8bc79",
+            "blob": "a9a45b297333f4c75360b778df121dfc6dd94987"
+          }
+        ],
+        "disposition": "WRONG_ROW_LOCATOR_SAME_FILE"
+      },
+      {
+        "claim": "claim-r04-m11-guidance",
+        "expected": "records[id=R04-M11]",
+        "actual": [
+          "records[id=R04-M01]"
+        ],
+        "candidate": "R04-M11",
+        "exact": false,
+        "files": [
+          {
+            "path": "project/encyclopedia/v2/results/F01/R04/material_texture_knowledge.json",
+            "ref": "a0d2fb9528919efa92cc6f7a1154ad3650f8bc79",
+            "blob": "a9a45b297333f4c75360b778df121dfc6dd94987"
+          }
+        ],
+        "disposition": "WRONG_ROW_LOCATOR_SAME_FILE"
+      },
+      {
+        "claim": "claim-r06-d12-guidance",
+        "expected": "records[id=R06-D12]",
+        "actual": [
+          "records[id=R06-D01]"
+        ],
+        "candidate": "R06-D12",
+        "exact": false,
+        "files": [
+          {
+            "path": "project/encyclopedia/v2/results/F01/R06/design_identity_knowledge.json",
+            "ref": "a0d2fb9528919efa92cc6f7a1154ad3650f8bc79",
+            "blob": "e0e572f6b914983dbb51b1dcb8c22edfcafc00a0"
+          }
+        ],
+        "disposition": "WRONG_ROW_LOCATOR_SAME_FILE"
+      },
+      {
+        "claim": "claim-r05-g05-guidance",
+        "expected": "records[id=R05-G05]",
+        "actual": [
+          "records[id=R05-G01]"
+        ],
+        "candidate": "R05-G05",
+        "exact": false,
+        "files": [
+          {
+            "path": "project/encyclopedia/v2/results/F01/R05/geometry_part_knowledge.json",
+            "ref": "a0d2fb9528919efa92cc6f7a1154ad3650f8bc79",
+            "blob": "fae7f7fe24cacebb52e817e10a72e9afeefacee9"
+          }
+        ],
+        "disposition": "WRONG_ROW_LOCATOR_SAME_FILE"
+      },
+      {
+        "claim": "claim-r06-d10-guidance",
+        "expected": "records[id=R06-D10]",
+        "actual": [
+          "records[id=R06-D01]"
+        ],
+        "candidate": "R06-D10",
+        "exact": false,
+        "files": [
+          {
+            "path": "project/encyclopedia/v2/results/F01/R06/design_identity_knowledge.json",
+            "ref": "a0d2fb9528919efa92cc6f7a1154ad3650f8bc79",
+            "blob": "e0e572f6b914983dbb51b1dcb8c22edfcafc00a0"
+          }
+        ],
+        "disposition": "WRONG_ROW_LOCATOR_SAME_FILE"
+      }
+    ],
+    "scope": "All 81 evidence references resolve to 46 anchor metadata entries in current/historical views. Eight core historical reports re-read and identical blobs confirmed at current commit; three candidate files reopened at their exact pinned commit and named records reviewed. Other exact-ref contents not individually re-read in this retest; an attempted broad fetch exceeded connector call limit. R08 prior 49-pin identity execution is historical separate evidence. This is not an independent full re-audit. Locator checks reveal deduplication by file instead of record/locator; actual content recoverable by candidate IDs but canonical row-level reverse trace is defective."
+  },
+  "gaps": [
+    {
+      "id": "F01-G01..G04",
+      "status": "ANSWER_CONTENT_RESOLVED",
+      "note": "Five prior PARTIAL content criteria now answered from sealed derived views and read back using actual SQLite Reader. Target-specific UNKNOWN retained; locator and retrieval issues separately open."
+    },
+    {
+      "id": "F01-G05",
+      "status": "OPEN",
+      "note": "Actual reader literal search misses 거친 판재, 무광 도장 외장, 녹색 방석; English wood grain and texel density only hit workflow; 의자 16/24, offset 17/24, UNKNOWN 24/24. R07 separate alias index not integrated; no blanket search PASS."
+    },
+    {
+      "id": "F01-R08-LOCATOR",
+      "status": "OPEN",
+      "note": "8/10 tested R04–R06 guidance claims point to wrong record locator within same correct JSON file. Candidate provenance/ID permits recovery; scope fix to claim anchors and per-record locator, preserve old sealed revision. No new research."
+    }
+  ],
+  "limitations": [
+    "No raw assets or new game tests; target unknowns retained.",
+    "Actual read-only search executed; existing reader unchanged. Answer authored from committed approved derived views including historical E05, not blind.",
+    "No full new 46-anchor source content audit; source identity vs exact row distinction.",
+    "Official STATUS and canonical DB unchanged; F01 remains PARTIAL; prior F02 scoped PASS unaffected until targeted impact check."
+  ],
+  "next": "F02 targeted R08 integration impact: isolate incorrect anchor locator dedup and approved existing writer path; minimal remedy for exact row locators and use existing R07 routing for search where appropriate. No broad writer redesign or repeated research. Then confirm affected F01 criteria/links and F03 as agreed."
+}

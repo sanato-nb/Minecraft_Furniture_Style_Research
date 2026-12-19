@@ -1,0 +1,1143 @@
+{
+  "unit": "F01-R04",
+  "status": "PASS_SCOPED_CANDIDATE_AUTHORING",
+  "date_kst": "2026-12-07",
+  "input_head": "81e0a6cdffe56068059b536bc8c8775d8ceca1e1",
+  "scope": "8 R03-assigned requirements; 13 bounded derived material/UV candidate entries. No new original texture processing or production. Original Work ZIP's public material/UV sections read; restricted 5 records not used for publication. R02 evidence inherited, relevant additional existing reports read. Candidate procedures are synthesis, not new verified recipes.",
+  "policy": "User requested leave gaps blank and continue: unknown field value null, status UNKNOWN; neither guessed nor converted to zero/N/A. Nonblocking stage continuation; stage PASS only authoring scope, not full knowledge sufficiency.",
+  "canonical_change": false,
+  "approval": "PENDING_R08",
+  "official_F01": "PARTIAL",
+  "requirements": [
+    {
+      "id": "R01-K11",
+      "title": "재질 구분과 보호",
+      "record_ids": [
+        "R04-M01",
+        "R04-M05",
+        "R04-M06",
+        "R04-M07"
+      ],
+      "disposition": "CANDIDATE_WRITTEN_WITH_UNKNOWN_FIELDS",
+      "unknown_fields": [
+        "target_part_material",
+        "metal_target_finish",
+        "metal_reflectance",
+        "painted_metal_recipe",
+        "plastic_recipe",
+        "appliance_target_palette",
+        "appliance_runtime_light",
+        "fabric_target_palette",
+        "fabric_seam_pattern",
+        "leather_recipe"
+      ]
+    },
+    {
+      "id": "R01-K12",
+      "title": "목재 결·판재·거칠기",
+      "record_ids": [
+        "R04-M02",
+        "R04-M03",
+        "R04-M04",
+        "R04-M11"
+      ],
+      "disposition": "CANDIDATE_WRITTEN_WITH_UNKNOWN_FIELDS",
+      "unknown_fields": [
+        "wood_target_palette",
+        "wood_roughness_target",
+        "wood_end_target_appearance",
+        "wood_wear_amount",
+        "wood_variable_effect",
+        "target_seam_threshold",
+        "target_world_uvlock_result"
+      ]
+    },
+    {
+      "id": "R01-K13",
+      "title": "금속·도장·플라스틱",
+      "record_ids": [
+        "R04-M05",
+        "R04-M06",
+        "R04-M08"
+      ],
+      "disposition": "CANDIDATE_WRITTEN_WITH_UNKNOWN_FIELDS",
+      "unknown_fields": [
+        "metal_target_finish",
+        "metal_reflectance",
+        "painted_metal_recipe",
+        "plastic_recipe",
+        "appliance_target_palette",
+        "appliance_runtime_light",
+        "ceramic_target_palette",
+        "stone_recipe",
+        "surface_gloss_recipe"
+      ]
+    },
+    {
+      "id": "R01-K14",
+      "title": "직물·가죽·복합 재질",
+      "record_ids": [
+        "R04-M01",
+        "R04-M07"
+      ],
+      "disposition": "CANDIDATE_WRITTEN_WITH_UNKNOWN_FIELDS",
+      "unknown_fields": [
+        "target_part_material",
+        "fabric_target_palette",
+        "fabric_seam_pattern",
+        "leather_recipe"
+      ]
+    },
+    {
+      "id": "R01-K15",
+      "title": "기타 표면과 색상",
+      "record_ids": [
+        "R04-M08",
+        "R04-M09"
+      ],
+      "disposition": "CANDIDATE_WRITTEN_WITH_UNKNOWN_FIELDS",
+      "unknown_fields": [
+        "ceramic_target_palette",
+        "stone_recipe",
+        "surface_gloss_recipe",
+        "glass_target_alpha",
+        "glass_render_layer",
+        "glass_blend_order"
+      ]
+    },
+    {
+      "id": "R01-K16",
+      "title": "UV 좌표와 텍셀 밀도",
+      "record_ids": [
+        "R04-M10",
+        "R04-M11",
+        "R04-M12"
+      ],
+      "disposition": "CANDIDATE_WRITTEN_WITH_UNKNOWN_FIELDS",
+      "unknown_fields": [
+        "target_texel_density",
+        "thin_face_quantization_choice",
+        "target_seam_threshold",
+        "target_world_uvlock_result",
+        "target_overlay_render_result"
+      ]
+    },
+    {
+      "id": "R01-K17",
+      "title": "무늬 방향·연속성",
+      "record_ids": [
+        "R04-M02",
+        "R04-M03",
+        "R04-M04",
+        "R04-M10",
+        "R04-M11"
+      ],
+      "disposition": "CANDIDATE_WRITTEN_WITH_UNKNOWN_FIELDS",
+      "unknown_fields": [
+        "wood_target_palette",
+        "wood_roughness_target",
+        "wood_end_target_appearance",
+        "wood_wear_amount",
+        "wood_variable_effect",
+        "target_texel_density",
+        "thin_face_quantization_choice",
+        "target_seam_threshold",
+        "target_world_uvlock_result"
+      ]
+    },
+    {
+      "id": "R01-K24",
+      "title": "특수 표면·렌더",
+      "record_ids": [
+        "R04-M05",
+        "R04-M06",
+        "R04-M09",
+        "R04-M12",
+        "R04-M13"
+      ],
+      "disposition": "CANDIDATE_WRITTEN_WITH_UNKNOWN_FIELDS",
+      "unknown_fields": [
+        "metal_target_finish",
+        "metal_reflectance",
+        "painted_metal_recipe",
+        "plastic_recipe",
+        "appliance_target_palette",
+        "appliance_runtime_light",
+        "glass_target_alpha",
+        "glass_render_layer",
+        "glass_blend_order",
+        "target_overlay_render_result",
+        "target_light_level",
+        "target_animation_timing",
+        "target_tint_provider"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "id": "R04-M01",
+      "title": "부품별 재질 지정과 수정 범위 보호",
+      "requirement_ids": [
+        "R01-K11",
+        "R01-K14"
+      ],
+      "legacy_candidate_ids": [
+        "LK-004",
+        "LK-016",
+        "LK-025",
+        "LK-045",
+        "LK-061"
+      ],
+      "r02_findings": [
+        "R02-P07",
+        "R02-P09"
+      ],
+      "source_ids": [
+        "S12",
+        "S14"
+      ],
+      "knowledge_kind": "DERIVED_PRODUCTION_GUIDANCE_CANDIDATE",
+      "source_fact": "HC S06/S07에서는 쿠션 후보의 6면만 PNG·RGBA가 바뀌고 나머지 실측 52면은 유지. B02-K02는 목재 좌판을 패딩으로 오해했던 역사 보고 사례.",
+      "procedure": [
+        "대상 원본의 부품 이름·재질 관측·추론을 분리한다",
+        "부품별로 형상/UV/텍스처의 변경 허용 여부를 결정한다",
+        "수정 대상 외 면과 재질 슬롯을 유지한다",
+        "비교 시 실제 형상·UV·색상 변경을 각각 기록한다."
+      ],
+      "worked_example": "녹색 방석 의자는 목재 프레임과 방석을 별도 재질 그룹으로 설정. 직물만 바꾸는 시험에서는 프레임 형상·UV·텍스처를 고정하고, 볼록함을 바꿀 시험은 별도 수행.",
+      "limits": "부품의 실제 재질은 원본 근거에 따라 결정. 쿠션 후보의 재질 물성은 HC 모델만으로 확정할 수 없음.",
+      "unknown_fields": [
+        "target_part_material"
+      ],
+      "existing_canonical_links": [
+        "dict:method:swap",
+        "knowledge-hc"
+      ],
+      "approval": "PENDING_R08",
+      "production_validated": false
+    },
+    {
+      "id": "R04-M02",
+      "title": "목재의 결 방향과 무늬 규모",
+      "requirement_ids": [
+        "R01-K12",
+        "R01-K17"
+      ],
+      "legacy_candidate_ids": [
+        "LK-020",
+        "LK-022"
+      ],
+      "r02_findings": [
+        "R02-P04"
+      ],
+      "source_ids": [
+        "S08",
+        "S12"
+      ],
+      "knowledge_kind": "DERIVED_PRODUCTION_GUIDANCE_CANDIDATE",
+      "source_fact": "판자 12종의 V/H RGB 차 비율은 2텍셀 거리 2.2076–3.1053, 4텍셀 거리 0.7522–0.9331. 한 거리의 방향성은 모든 거리로 일반화되지 않는다.",
+      "procedure": [
+        "판재·다리의 길이 축을 먼저 지정한다",
+        "해당 면의 UV 기준축과 결 방향을 대응시킨다",
+        "짧은 색 변화와 큰 판재 색 덩어리를 별도 층으로 구성한다",
+        "결이 필요한 방향의 여러 거리 대비 및 실제 시안을 비교한다."
+      ],
+      "worked_example": "상판이 4개 판으로 보이는 탁자에서 각 판의 긴 방향에 결을 배치하고, 판별 명암 변화와 짧은 픽셀 변화를 따로 조정.",
+      "limits": "수치는 기존 16×16 표본 RGB 통계; 합격 임계값 아님. 원본 색·거칠기는 미확인.",
+      "unknown_fields": [
+        "wood_target_palette",
+        "wood_roughness_target"
+      ],
+      "existing_canonical_links": [],
+      "approval": "PENDING_R08",
+      "production_validated": false
+    },
+    {
+      "id": "R04-M03",
+      "title": "목재 단면과 측면의 별도 처리",
+      "requirement_ids": [
+        "R01-K12",
+        "R01-K17"
+      ],
+      "legacy_candidate_ids": [
+        "LK-021"
+      ],
+      "r02_findings": [
+        "R02-P05"
+      ],
+      "source_ids": [
+        "S09"
+      ],
+      "knowledge_kind": "DERIVED_PRODUCTION_GUIDANCE_CANDIDATE",
+      "source_fact": "4수종의 단면−측면 평균 Y는 참나무 +36.7351, 가문비 +43.3348, 자작 −35.8294, 껍질 벗긴 참나무 −14.6445. 원목 모델은 end/side 슬롯을 구분한다.",
+      "procedure": [
+        "각 부품의 길이 방향을 정한다",
+        "끝면과 길이 면을 구별한다",
+        "표본 및 대상 근거에 맞춰 단면 무늬·색·명암을 각각 선택한다",
+        "모델 회전 후 해당 끝면의 방향을 확인한다."
+      ],
+      "worked_example": "나무 다리의 아래와 위 끝면에 측면 결을 그대로 늘이는 대신 독립 끝면 표현을 검토. 실제 잘린 판의 단면은 원목 나이테를 자동 적용하지 않는다.",
+      "limits": "모든 단면이 밝다는 규칙은 반례 2종 때문에 성립하지 않는다. 원본 물성/광원 미확인.",
+      "unknown_fields": [
+        "wood_end_target_appearance"
+      ],
+      "existing_canonical_links": [],
+      "approval": "PENDING_R08",
+      "production_validated": false
+    },
+    {
+      "id": "R04-M04",
+      "title": "판재 이음과 거친 목재의 표현",
+      "requirement_ids": [
+        "R01-K12",
+        "R01-K17"
+      ],
+      "legacy_candidate_ids": [
+        "LK-022",
+        "LK-031"
+      ],
+      "r02_findings": [
+        "R02-P04",
+        "R02-P06"
+      ],
+      "source_ids": [
+        "S08",
+        "S10",
+        "S14"
+      ],
+      "knowledge_kind": "DERIVED_PRODUCTION_GUIDANCE_CANDIDATE",
+      "source_fact": "Work LK-022의 로컬 수정 기록은 동일 기하·UV의 상판 네 판에서 판별 색·긴 결·어두운 이음 픽셀을 함께 바꿨으며, 판재 분리 인상이 개선됐다고 보고했다. B02-K08/K09에는 굵은 결·끝면 및 조각마다 결 재시작 문제 기록.",
+      "procedure": [
+        "원본이 실제 개별 판재인지 관측한다",
+        "동일한 목재 계열의 팔레트 안에서 판별 편차를 준다",
+        "결 및 접합부 암부를 별개 변수로 다룬다",
+        "깊이 필요한 물리적 이음은 R05에 전달한다",
+        "동일 카메라·형상·UV로 변경 전후를 비교한다."
+      ],
+      "worked_example": "중형 탁자: 판마다 색조를 조금 구분하고 연결된 면은 결을 이어 주며 실제 이음 위치에만 어두운 픽셀을 배치하는 후보. 비교 시 한 번에 한 변수를 바꾸면 기여도 판별에 유리하다는 제안.",
+      "limits": "역사 시험은 복수 변수를 동시에 변경했으므로 개별 효과 미입증. 거칠기, 마모량, 픽셀 대비의 보편 수치 없음.",
+      "unknown_fields": [
+        "wood_roughness_target",
+        "wood_wear_amount",
+        "wood_variable_effect"
+      ],
+      "existing_canonical_links": [],
+      "approval": "PENDING_R08",
+      "production_validated": false
+    },
+    {
+      "id": "R04-M05",
+      "title": "금속 표면의 명암과 부위별 구조",
+      "requirement_ids": [
+        "R01-K11",
+        "R01-K13",
+        "R01-K24"
+      ],
+      "legacy_candidate_ids": [
+        "LK-023"
+      ],
+      "r02_findings": [
+        "R02-P02"
+      ],
+      "source_ids": [
+        "S05"
+      ],
+      "knowledge_kind": "DERIVED_PRODUCTION_GUIDANCE_CANDIDATE",
+      "source_fact": "금속 PNG 16개에서 철 블록 평균 Y 220.03, 원철 140.17, 모루 68.53; alpha255 3775/4096, alpha0 321/4096. 모루 4요소 및 본체/상면 슬롯 분리; 구리 격자는 큐브면 알파로 구멍 표현.",
+      "procedure": [
+        "대상 금속의 종류 및 표면 처리 근거를 별개로 확인한다",
+        "몸체·상면·가장자리·손잡이를 나눠 재질/무늬를 지정한다",
+        "필요한 실제 깊이와 알파 표현을 구분한다",
+        "관련 금속 표본의 명암 범위를 참고하되 원본에 맞춰 선택한다."
+      ],
+      "worked_example": "금속 가구 상판과 몸체를 구분하는 비교 출발점. 특정 철 블록 색을 모든 가공 금속에 고정하지 않는다.",
+      "limits": "기존 소스 코드값은 반사율/광택/도장 확인이 아님. 구리 격자의 알파는 물리 충돌 구멍을 입증하지 않는다.",
+      "unknown_fields": [
+        "metal_target_finish",
+        "metal_reflectance"
+      ],
+      "existing_canonical_links": [],
+      "approval": "PENDING_R08",
+      "production_validated": false
+    },
+    {
+      "id": "R04-M06",
+      "title": "가전 외장과 상태별 표면 슬롯",
+      "requirement_ids": [
+        "R01-K11",
+        "R01-K13",
+        "R01-K24"
+      ],
+      "legacy_candidate_ids": [
+        "LK-024",
+        "LK-006"
+      ],
+      "r02_findings": [
+        "R02-P01",
+        "R02-P02",
+        "R02-P03"
+      ],
+      "source_ids": [
+        "S05",
+        "S06",
+        "S07",
+        "S15",
+        "S16",
+        "S17"
+      ],
+      "knowledge_kind": "DERIVED_PRODUCTION_GUIDANCE_CANDIDATE",
+      "source_fact": "HC 오븐 4.0.3 모델 두 개의 부모 선언 동일, bottom/side 경로 유지, front/top만 on 상태별 교체. 8개 variant. 금속·콘크리트·테라코타는 명암 및 패턴 비교군.",
+      "procedure": [
+        "몸체·뚜껑·조작부·손잡이·버튼을 구분한다",
+        "상태별로 변경할 텍스처 슬롯과 유지할 슬롯을 나눈다",
+        "돌출·실제 두께는 R05 형상 후보로 연결한다",
+        "각 재질의 팔레트·대비·광택 인상은 근거가 확보된 값만 사용한다."
+      ],
+      "worked_example": "세탁기 몸체 외장과 조작부를 분리하고, 실제 필요한 경우 표시등/조작부의 상태별 표면만 교체. 외장 도장 금속과 버튼 플라스틱의 레시피는 빈칸.",
+      "limits": "오븐 선언으로 도장·플라스틱의 실제 재질, 픽셀 표현이나 발광을 인증할 수 없다.",
+      "unknown_fields": [
+        "painted_metal_recipe",
+        "plastic_recipe",
+        "appliance_target_palette",
+        "appliance_runtime_light"
+      ],
+      "existing_canonical_links": [],
+      "approval": "PENDING_R08",
+      "production_validated": false
+    },
+    {
+      "id": "R04-M07",
+      "title": "직물의 잔무늬와 색상 변형",
+      "requirement_ids": [
+        "R01-K11",
+        "R01-K14"
+      ],
+      "legacy_candidate_ids": [
+        "LK-025",
+        "LK-016",
+        "LK-061"
+      ],
+      "r02_findings": [
+        "R02-P07"
+      ],
+      "source_ids": [
+        "S11",
+        "S12"
+      ],
+      "knowledge_kind": "DERIVED_PRODUCTION_GUIDANCE_CANDIDATE",
+      "source_fact": "양털 9색의 위치별 밝기 순위 상관 0.999237–0.999991, 인접 V/H 1.7648–1.8116. 녹색 양털 16×16, 가시 RGB 39색, 평균 Y 98.3606, 표준편차 9.4571. HC 쿠션 후보의 기하 불변 표면 변경.",
+      "procedure": [
+        "목재와 직물의 재질 영역을 분리한다",
+        "직물의 반복 구조와 색상 팔레트를 독립 선택한다",
+        "같은 형상/UV에서 색과 무늬만 바꿔 비교한다",
+        "형상으로 필요한 볼록함이나 봉제 구조는 R05에 별도 전달한다."
+      ],
+      "worked_example": "녹색 방석의 잔무늬와 목재 프레임 결을 서로 다른 텍스처 영역으로 구성. 원본 녹색을 바닐라 green_wool의 평균값으로 강제하지 않는다.",
+      "limits": "양털은 직물 미세패턴 비교군이며 실제 직조, 가죽, 봉제선, 푹신함의 증명 아님.",
+      "unknown_fields": [
+        "fabric_target_palette",
+        "fabric_seam_pattern",
+        "leather_recipe"
+      ],
+      "existing_canonical_links": [],
+      "approval": "PENDING_R08",
+      "production_validated": false
+    },
+    {
+      "id": "R04-M08",
+      "title": "단색 표면·색상 변형·장식 패턴",
+      "requirement_ids": [
+        "R01-K13",
+        "R01-K15"
+      ],
+      "legacy_candidate_ids": [
+        "LK-026",
+        "LK-028"
+      ],
+      "r02_findings": [
+        "R02-P03"
+      ],
+      "source_ids": [
+        "S06",
+        "S07"
+      ],
+      "knowledge_kind": "DERIVED_PRODUCTION_GUIDANCE_CANDIDATE",
+      "source_fact": "일반 염색 테라코타 5종의 동일 위치 명도 상관 r=0.955880–0.992976; 일반–유광 12쌍 r=-0.062656~-0.009486. 콘크리트 7색에서 14개 순열 통계의 유의 결과 0.",
+      "procedure": [
+        "같은 표면의 색 변형일 경우 기본 명암 구조를 보존하는 후보를 먼저 검토한다",
+        "독립 장식 도안은 별도 무늬로 취급한다",
+        "큰 반복이나 이음이 눈에 띄는지 비교한다",
+        "색 대비 통계를 물리적 광택 또는 무작위성 증명으로 사용하지 않는다."
+      ],
+      "worked_example": "단색 세라믹 가구 여러 색 변형에서 명암 레이어를 공유하는 안과 독립 장식판 안을 분리.",
+      "limits": "실제 도장 금속/플라스틱과 동일 재질이라는 근거 없음; 통계 음성은 완전 무작위의 증명 아님.",
+      "unknown_fields": [
+        "ceramic_target_palette",
+        "stone_recipe",
+        "surface_gloss_recipe"
+      ],
+      "existing_canonical_links": [],
+      "approval": "PENDING_R08",
+      "production_validated": false
+    },
+    {
+      "id": "R04-M09",
+      "title": "유리의 불투명·컷아웃·부분 알파 구분",
+      "requirement_ids": [
+        "R01-K15",
+        "R01-K24"
+      ],
+      "legacy_candidate_ids": [
+        "LK-027"
+      ],
+      "r02_findings": [],
+      "source_ids": [
+        "S18"
+      ],
+      "knowledge_kind": "DERIVED_PRODUCTION_GUIDANCE_CANDIDATE",
+      "source_fact": "16×16 glass의 알파0=191, 255=65. 착색 유리 5종의 알파102=191, 155=5, 163=60이며 알파 패턴 동일. 정적 모델은 cube_all 상속으로 전체면에 해당 PNG를 사용.",
+      "procedure": [
+        "필요한 윤곽과 실제 두께를 구별한다",
+        "원본의 가시 색과 alpha0/부분/255 분포를 분리한다",
+        "이진 알파와 부분 알파를 별도 후보로 만든다",
+        "목표 게임/로더가 지원하는 렌더 방식과 중첩 결과는 별도 확인한다."
+      ],
+      "worked_example": "유리문에서 프레임의 실루엣·두께는 모델 요소, 유리의 투명도는 표면 후보로 검토. 투명 픽셀을 실제 통행/충돌 구멍으로 처리하지 않는다.",
+      "limits": "원본은 비공식 미러 기반 6개 PNG 및 정적 JSON, 실제 렌더 정렬 미확인. 틴티드 글라스의 Work 측정은 이번 직접 원문 확인 범위와 구분.",
+      "unknown_fields": [
+        "glass_target_alpha",
+        "glass_render_layer",
+        "glass_blend_order"
+      ],
+      "existing_canonical_links": [],
+      "approval": "PENDING_R08",
+      "production_validated": false
+    },
+    {
+      "id": "R04-M10",
+      "title": "실제 프레임 기준 면별 텍셀 밀도",
+      "requirement_ids": [
+        "R01-K16",
+        "R01-K17"
+      ],
+      "legacy_candidate_ids": [
+        "LK-029",
+        "LK-030",
+        "LK-034"
+      ],
+      "r02_findings": [
+        "R02-P10"
+      ],
+      "source_ids": [
+        "S19",
+        "S21",
+        "S12"
+      ],
+      "knowledge_kind": "DERIVED_PRODUCTION_GUIDANCE_CANDIDATE",
+      "source_fact": "정본 UV-RULE은 축별 실제 프레임 환산을 정의. AF S01/S02 각각 46/46면, 1-4-D 1522면 중 1458면 양축 1px/unit. UV 명시 생략은 기본값 계산 대상; 90/270도 면 회전은 축 교환.",
+      "procedure": [
+        "부모 기하와 자식 슬롯을 먼저 해석한다",
+        "실제 프레임 가로·세로와 UV 좌표계 범위를 지정한다",
+        "UV 폭/높이를 텍셀 수로 환산하고 회전 후 해당 로컬 면 길이로 나눈다",
+        "U,V 축의 밀도를 각각 기록한다",
+        "얇은 면의 양자화·비균일 밀도를 의도된 예외로 구분한다."
+      ],
+      "worked_example": "예: UV 좌표계 폭 16, 실제 프레임 폭 32px, UV 폭 6이면 12px. 로컬 대응 길이 12단위면 1px/단위. UV 회전 90도이면 대응 축을 바꿔 계산. 계산 예시이지 강제 밀도 아님.",
+      "limits": "0 길이로 나누거나 UV 좌표를 실제 픽셀 좌표로 간주하지 않음. 실제 atlas/bake/filter는 별도.",
+      "unknown_fields": [
+        "target_texel_density",
+        "thin_face_quantization_choice"
+      ],
+      "existing_canonical_links": [
+        "dict:uv:frame",
+        "knowledge-uv"
+      ],
+      "approval": "PENDING_R08",
+      "production_validated": false
+    },
+    {
+      "id": "R04-M11",
+      "title": "UV 패턴 위상과 의도적인 경계",
+      "requirement_ids": [
+        "R01-K12",
+        "R01-K16",
+        "R01-K17"
+      ],
+      "legacy_candidate_ids": [
+        "LK-031",
+        "LK-032"
+      ],
+      "r02_findings": [
+        "R02-P06"
+      ],
+      "source_ids": [
+        "S10",
+        "S14",
+        "S19",
+        "S20"
+      ],
+      "knowledge_kind": "DERIVED_PRODUCTION_GUIDANCE_CANDIDATE",
+      "source_fact": "가상 참나무 판자 LR 12.5417, TB 56.8333, 이웃 180도 TB 10.8333. 과거 조각마다 결 재시작 문제. 실제 계단 표본 북/동향에서 디딤판 점유 축은 변경되고 월드 U=X,V=Z 증가를 유지.",
+      "procedure": [
+        "표면을 연속 그룹과 독립 판재 그룹으로 나눈다",
+        "연속 면의 공통 원점을 정하고 부품 위치 차를 해당 표면의 UV 좌표계로 변환한다",
+        "방향·반전·면 회전과 블록상태 회전을 별도 기록한다",
+        "독립 판재의 의도된 이음은 유지한다",
+        "경계 픽셀 및 정면·사선의 실제 모습을 비교한다."
+      ],
+      "worked_example": "동일 평면, 같은 결 방향, 같은 1px/단위의 면 두 개가 X축으로 8단위 떨어져 있다면 공통 좌표계에서 두 번째 면의 U를 8px 이동하는 계산 예시. 회전/반전/다른 밀도는 대응축 변환 필요.",
+      "limits": "180도 가상 최적값을 게임 회전 규칙으로 사용하지 않음. 곡면·다른 UV 기준축에는 별도 계산. 실제 반복 타일링/uvlock은 목표 환경에 의존.",
+      "unknown_fields": [
+        "target_seam_threshold",
+        "target_world_uvlock_result"
+      ],
+      "existing_canonical_links": [],
+      "approval": "PENDING_R08",
+      "production_validated": false
+    },
+    {
+      "id": "R04-M12",
+      "title": "영두께 기하·영면적 UV·투명 영역 구분",
+      "requirement_ids": [
+        "R01-K16",
+        "R01-K24"
+      ],
+      "legacy_candidate_ids": [
+        "LK-033"
+      ],
+      "r02_findings": [
+        "R02-P10"
+      ],
+      "source_ids": [
+        "S12",
+        "S19"
+      ],
+      "knowledge_kind": "DERIVED_PRODUCTION_GUIDANCE_CANDIDATE",
+      "source_fact": "대표 1610면 중 UV 면적0 88건. HC 사이드 테이블 영두께 5요소 10면은 유효 UV이면서 완전 투명; 전체 비교의 11면과 다른 분모. AF 화단 상면 축별 밀도 1/6과 6 사례.",
+      "procedure": [
+        "요소 두께, 면의 실제 길이, UV 폭·높이, 프레임 크롭 alpha를 각각 기록한다",
+        "UV 면적이 0이면 실측 픽셀/밀도 확정 불가로 분리한다",
+        "유효 UV의 투명 영역은 별개로 분류한다",
+        "영두께나 alpha0를 이유로 요소를 자동 삭제하지 않는다."
+      ],
+      "worked_example": "장식 오버레이는 실제 크기/면 UV/알파/가림 영향을 따로 확인하고, 가구 수정 시 의도된 표면을 보존.",
+      "limits": "실제 렌더 가림 및 중첩과 오류 여부는 소스 값만으로 확정할 수 없음.",
+      "unknown_fields": [
+        "target_overlay_render_result"
+      ],
+      "existing_canonical_links": [],
+      "approval": "PENDING_R08",
+      "production_validated": false
+    },
+    {
+      "id": "R04-M13",
+      "title": "발광·애니메이션·Tint와 상태 변화",
+      "requirement_ids": [
+        "R01-K24"
+      ],
+      "legacy_candidate_ids": [
+        "LK-011",
+        "LK-012",
+        "LK-032",
+        "LK-041"
+      ],
+      "r02_findings": [
+        "R02-P01"
+      ],
+      "source_ids": [
+        "S12",
+        "S13",
+        "S20"
+      ],
+      "knowledge_kind": "DERIVED_PRODUCTION_GUIDANCE_CANDIDATE",
+      "source_fact": "AF 램프의 4개 측면 UV 변화 및 실제 고정 배포 광량 0,5,10,15; 가마솥/싱크대 각각 수면 1면, 높이 15/16,14/16, tint index 0,-1, 32프레임. 고정 시야에서 수면 영역 1192/1308픽셀 변화, 빈 영역 0.",
+      "procedure": [
+        "기능 요청이 있을 때만 상태별 표면·UV·프레임 선언을 기록한다",
+        "프레임 폭/높이와 시간·보간·tint·광량은 서로 다른 속성으로 다룬다",
+        "표면 밝은 픽셀과 실제 광원 동작을 구별한다",
+        "필요한 경우 기존 게임 관측을 목표 버전과 비교한다."
+      ],
+      "worked_example": "작동 중 표시등의 밝은 픽셀은 시각 표면 표현으로 만들 수 있으나 실제 빛 방출은 별도 기능 설정과 근거 필요. 물 표면은 기존 수면 사례의 추가 면·프레임 구성 참고.",
+      "limits": "실측은 고정 버전의 해당 표본에 한정. 새로운 가구의 광원/블렌딩/보간/Tint 지원을 자동 승인하지 않음.",
+      "unknown_fields": [
+        "target_light_level",
+        "target_animation_timing",
+        "target_tint_provider"
+      ],
+      "existing_canonical_links": [],
+      "approval": "PENDING_R08",
+      "production_validated": false
+    }
+  ],
+  "unknown_fields": [
+    {
+      "field_id": "target_part_material",
+      "value": null,
+      "status": "UNKNOWN",
+      "description": "원본 부품의 실제 재질/보호 대상",
+      "resume_when_needed": "PZ 원본 정보",
+      "blocking_next_stage": false,
+      "record_ids": [
+        "R04-M01"
+      ]
+    },
+    {
+      "field_id": "wood_target_palette",
+      "value": null,
+      "status": "UNKNOWN",
+      "description": "원본 목재의 목표 색상 팔레트",
+      "resume_when_needed": "PZ 원본 정보",
+      "blocking_next_stage": false,
+      "record_ids": [
+        "R04-M02"
+      ]
+    },
+    {
+      "field_id": "wood_roughness_target",
+      "value": null,
+      "status": "UNKNOWN",
+      "description": "원본 거칠기와 합격 수준",
+      "resume_when_needed": "PZ 원본/사용자 비교",
+      "blocking_next_stage": false,
+      "record_ids": [
+        "R04-M02",
+        "R04-M04"
+      ]
+    },
+    {
+      "field_id": "wood_end_target_appearance",
+      "value": null,
+      "status": "UNKNOWN",
+      "description": "해당 판재·다리의 실제 끝면 외형",
+      "resume_when_needed": "PZ 원본 정보",
+      "blocking_next_stage": false,
+      "record_ids": [
+        "R04-M03"
+      ]
+    },
+    {
+      "field_id": "wood_wear_amount",
+      "value": null,
+      "status": "UNKNOWN",
+      "description": "마모·파손의 필요량",
+      "resume_when_needed": "원본 관측",
+      "blocking_next_stage": false,
+      "record_ids": [
+        "R04-M04"
+      ]
+    },
+    {
+      "field_id": "wood_variable_effect",
+      "value": null,
+      "status": "UNKNOWN",
+      "description": "결/팔레트/이음 변수별 실제 인상 효과",
+      "resume_when_needed": "필요시 제한 비교",
+      "blocking_next_stage": false,
+      "record_ids": [
+        "R04-M04"
+      ]
+    },
+    {
+      "field_id": "metal_target_finish",
+      "value": null,
+      "status": "UNKNOWN",
+      "description": "원본 금속 표면 처리 종류",
+      "resume_when_needed": "원본 근거",
+      "blocking_next_stage": false,
+      "record_ids": [
+        "R04-M05"
+      ]
+    },
+    {
+      "field_id": "metal_reflectance",
+      "value": null,
+      "status": "UNKNOWN",
+      "description": "실제 반사율 또는 렌더 효과",
+      "resume_when_needed": "필요한 경우에만 확인",
+      "blocking_next_stage": false,
+      "record_ids": [
+        "R04-M05"
+      ]
+    },
+    {
+      "field_id": "painted_metal_recipe",
+      "value": null,
+      "status": "UNKNOWN",
+      "description": "도장 금속의 직접 입증된 가구용 표현 레시피",
+      "resume_when_needed": "관련 직접 사례 또는 제한 연구",
+      "blocking_next_stage": false,
+      "record_ids": [
+        "R04-M06"
+      ]
+    },
+    {
+      "field_id": "plastic_recipe",
+      "value": null,
+      "status": "UNKNOWN",
+      "description": "플라스틱의 직접 입증된 가구용 표현 레시피",
+      "resume_when_needed": "관련 직접 사례 또는 제한 연구",
+      "blocking_next_stage": false,
+      "record_ids": [
+        "R04-M06"
+      ]
+    },
+    {
+      "field_id": "appliance_target_palette",
+      "value": null,
+      "status": "UNKNOWN",
+      "description": "원본 가전 외장과 버튼의 목표 색",
+      "resume_when_needed": "PZ 원본 정보",
+      "blocking_next_stage": false,
+      "record_ids": [
+        "R04-M06"
+      ]
+    },
+    {
+      "field_id": "appliance_runtime_light",
+      "value": null,
+      "status": "UNKNOWN",
+      "description": "가전 상태의 실제 발광 여부",
+      "resume_when_needed": "게임 기능 요청 시",
+      "blocking_next_stage": false,
+      "record_ids": [
+        "R04-M06"
+      ]
+    },
+    {
+      "field_id": "fabric_target_palette",
+      "value": null,
+      "status": "UNKNOWN",
+      "description": "원본 천과 목재의 목표 색",
+      "resume_when_needed": "PZ 원본 정보",
+      "blocking_next_stage": false,
+      "record_ids": [
+        "R04-M07"
+      ]
+    },
+    {
+      "field_id": "fabric_seam_pattern",
+      "value": null,
+      "status": "UNKNOWN",
+      "description": "원본 봉제선과 직조 표현",
+      "resume_when_needed": "PZ 원본/필요시 비교",
+      "blocking_next_stage": false,
+      "record_ids": [
+        "R04-M07"
+      ]
+    },
+    {
+      "field_id": "leather_recipe",
+      "value": null,
+      "status": "UNKNOWN",
+      "description": "가죽의 직접 입증된 가구용 레시피",
+      "resume_when_needed": "해당 가구 필요 시",
+      "blocking_next_stage": false,
+      "record_ids": [
+        "R04-M07"
+      ]
+    },
+    {
+      "field_id": "ceramic_target_palette",
+      "value": null,
+      "status": "UNKNOWN",
+      "description": "대상 세라믹 색상",
+      "resume_when_needed": "PZ 원본 정보",
+      "blocking_next_stage": false,
+      "record_ids": [
+        "R04-M08"
+      ]
+    },
+    {
+      "field_id": "stone_recipe",
+      "value": null,
+      "status": "UNKNOWN",
+      "description": "석재의 세부 유형별 제작 레시피",
+      "resume_when_needed": "기존 관련 자료를 실제 필요 시 조회",
+      "blocking_next_stage": false,
+      "record_ids": [
+        "R04-M08"
+      ]
+    },
+    {
+      "field_id": "surface_gloss_recipe",
+      "value": null,
+      "status": "UNKNOWN",
+      "description": "실제 광택 표현의 근거",
+      "resume_when_needed": "필요시 제한 연구",
+      "blocking_next_stage": false,
+      "record_ids": [
+        "R04-M08"
+      ]
+    },
+    {
+      "field_id": "glass_target_alpha",
+      "value": null,
+      "status": "UNKNOWN",
+      "description": "대상 유리의 목표 알파",
+      "resume_when_needed": "원본 및 목표 표현",
+      "blocking_next_stage": false,
+      "record_ids": [
+        "R04-M09"
+      ]
+    },
+    {
+      "field_id": "glass_render_layer",
+      "value": null,
+      "status": "UNKNOWN",
+      "description": "목표 로더/게임 렌더 레이어",
+      "resume_when_needed": "필요시 환경 확인",
+      "blocking_next_stage": false,
+      "record_ids": [
+        "R04-M09"
+      ]
+    },
+    {
+      "field_id": "glass_blend_order",
+      "value": null,
+      "status": "UNKNOWN",
+      "description": "실제 중첩 순서/블렌딩",
+      "resume_when_needed": "필요시 환경 확인",
+      "blocking_next_stage": false,
+      "record_ids": [
+        "R04-M09"
+      ]
+    },
+    {
+      "field_id": "target_texel_density",
+      "value": null,
+      "status": "UNKNOWN",
+      "description": "대상별 선택 밀도",
+      "resume_when_needed": "제작 시 결정",
+      "blocking_next_stage": false,
+      "record_ids": [
+        "R04-M10"
+      ]
+    },
+    {
+      "field_id": "thin_face_quantization_choice",
+      "value": null,
+      "status": "UNKNOWN",
+      "description": "대상 얇은 면의 실제 양자화 선택",
+      "resume_when_needed": "제작 시 결정",
+      "blocking_next_stage": false,
+      "record_ids": [
+        "R04-M10"
+      ]
+    },
+    {
+      "field_id": "target_seam_threshold",
+      "value": null,
+      "status": "UNKNOWN",
+      "description": "시각 이음 합격 기준",
+      "resume_when_needed": "사용자/대상 비교",
+      "blocking_next_stage": false,
+      "record_ids": [
+        "R04-M11"
+      ]
+    },
+    {
+      "field_id": "target_world_uvlock_result",
+      "value": null,
+      "status": "UNKNOWN",
+      "description": "목표 상태의 실제 월드 UVlock",
+      "resume_when_needed": "필요시 게임 확인",
+      "blocking_next_stage": false,
+      "record_ids": [
+        "R04-M11"
+      ]
+    },
+    {
+      "field_id": "target_overlay_render_result",
+      "value": null,
+      "status": "UNKNOWN",
+      "description": "대상 오버레이 실제 렌더",
+      "resume_when_needed": "필요시 게임 확인",
+      "blocking_next_stage": false,
+      "record_ids": [
+        "R04-M12"
+      ]
+    },
+    {
+      "field_id": "target_light_level",
+      "value": null,
+      "status": "UNKNOWN",
+      "description": "대상 발광 수준",
+      "resume_when_needed": "기능 요구 시",
+      "blocking_next_stage": false,
+      "record_ids": [
+        "R04-M13"
+      ]
+    },
+    {
+      "field_id": "target_animation_timing",
+      "value": null,
+      "status": "UNKNOWN",
+      "description": "대상 애니메이션 시간/보간",
+      "resume_when_needed": "기능 요구 시",
+      "blocking_next_stage": false,
+      "record_ids": [
+        "R04-M13"
+      ]
+    },
+    {
+      "field_id": "target_tint_provider",
+      "value": null,
+      "status": "UNKNOWN",
+      "description": "대상 Tint 제공자/조건",
+      "resume_when_needed": "기능 요구 시",
+      "blocking_next_stage": false,
+      "record_ids": [
+        "R04-M13"
+      ]
+    }
+  ],
+  "source_pins": [
+    {
+      "id": "S05",
+      "repository": "sanato-nb/Minecraft_Furniture_Style_Research",
+      "ref": "5391f6f0d9d1c52522cac678de807a6c31250255",
+      "path": "research/vanilla_textures/by_stage/1-1-03/TEX03-R001/REPORT.md",
+      "blob": "41229af6bf574cfeced8b3951b919fe3b70ff9e3",
+      "locator": "C/D1–D3: metal surface, alpha, plate geometry"
+    },
+    {
+      "id": "S06",
+      "repository": "sanato-nb/Minecraft_Furniture_Style_Research",
+      "ref": "5391f6f0d9d1c52522cac678de807a6c31250255",
+      "path": "research/vanilla_textures/by_stage/1-1-06/TEX06-R007/REPORT.md",
+      "blob": "f41d2ce315ff76711510b79089d65b4244a4db20",
+      "locator": "결과/적용: same-coordinate correlation"
+    },
+    {
+      "id": "S07",
+      "repository": "sanato-nb/Minecraft_Furniture_Style_Research",
+      "ref": "5391f6f0d9d1c52522cac678de807a6c31250255",
+      "path": "research/vanilla_textures/by_stage/1-1-07/TEX07-R007/REPORT.md",
+      "blob": "cf1b7fc0c84e26649546584d900bdf00c9381296",
+      "locator": "실측 결과: noise null comparisons"
+    },
+    {
+      "id": "S08",
+      "repository": "sanato-nb/Minecraft_Furniture_Style_Research",
+      "ref": "5391f6f0d9d1c52522cac678de807a6c31250255",
+      "path": "research/vanilla_textures/by_stage/1-1-01/TEX01-R005/REPORT.md",
+      "blob": "0f537e1cb18b339647825913cdddbe2caadfdfce",
+      "locator": "multi-lag texture comparison; local/world projection"
+    },
+    {
+      "id": "S09",
+      "repository": "sanato-nb/Minecraft_Furniture_Style_Research",
+      "ref": "5391f6f0d9d1c52522cac678de807a6c31250255",
+      "path": "research/vanilla_textures/by_stage/1-1-01/TEX01-R007/REPORT.md",
+      "blob": "6a4c52e5b24980d028df569b86821b41a65e5cdd",
+      "locator": "D1/E end vs side"
+    },
+    {
+      "id": "S10",
+      "repository": "sanato-nb/Minecraft_Furniture_Style_Research",
+      "ref": "5391f6f0d9d1c52522cac678de807a6c31250255",
+      "path": "research/vanilla_textures/by_stage/1-1-01/TEX01-R002/REPORT.md",
+      "blob": "5f59038d49c532b931c7a8dd2c873a277e6b1450",
+      "locator": "D2 virtual seams"
+    },
+    {
+      "id": "S11",
+      "repository": "sanato-nb/Minecraft_Furniture_Style_Research",
+      "ref": "5391f6f0d9d1c52522cac678de807a6c31250255",
+      "path": "research/vanilla_textures/by_stage/1-1-04/TEX04-R001/REPORT.md",
+      "blob": "7ff637901aad9485fb41cba61223e8fddf7b8c5a",
+      "locator": "D1/D2/D3 wool pattern and palette"
+    },
+    {
+      "id": "S12",
+      "repository": "sanato-nb/Minecraft_Furniture_Style_Research",
+      "ref": "5391f6f0d9d1c52522cac678de807a6c31250255",
+      "path": "research/furniture_mods/phase_1-4/entry03/REPORT.md",
+      "blob": "d7e129eba12a1c446d3cb3fb7fcc6af216bac827",
+      "locator": "S01–S47 / density / geometry–texture comparison"
+    },
+    {
+      "id": "S13",
+      "repository": "sanato-nb/Minecraft_Furniture_Style_Research",
+      "ref": "5391f6f0d9d1c52522cac678de807a6c31250255",
+      "path": "research/furniture_mods/phase_1-5/C/REPORT.md",
+      "blob": "70d8dc45834c8120079149b4e6ed90eb37913357",
+      "locator": "C01–C21 9 categories"
+    },
+    {
+      "id": "S14",
+      "repository": "sanato-nb/Minecraft_Furniture_Style_Research",
+      "ref": "5391f6f0d9d1c52522cac678de807a6c31250255",
+      "path": "project/encyclopedia/v2/results/B02/experience_requirements.json",
+      "blob": "02440c961a1dc982db553291df40a27e8d2aa228",
+      "locator": "K02/K05–K09 historical report-derived lessons"
+    },
+    {
+      "id": "S15",
+      "repository": "terrarium-earth/Handcrafted",
+      "ref": "8d21d1665916850c3fa3bdaf1370c50ec2ca7035",
+      "path": "common/src/main/resources/assets/handcrafted/models/block/oven/oven.json",
+      "blob": "b598084bc1c9889930593d96cbeda6ecb9b2f731",
+      "locator": "direct source declaration, not raw asset redistribution"
+    },
+    {
+      "id": "S16",
+      "repository": "terrarium-earth/Handcrafted",
+      "ref": "8d21d1665916850c3fa3bdaf1370c50ec2ca7035",
+      "path": "common/src/main/resources/assets/handcrafted/models/block/oven/oven_on.json",
+      "blob": "2f4aa103e9153976ffe009d1e5043cecbfaa8fca",
+      "locator": "direct source declaration, not raw asset redistribution"
+    },
+    {
+      "id": "S17",
+      "repository": "terrarium-earth/Handcrafted",
+      "ref": "8d21d1665916850c3fa3bdaf1370c50ec2ca7035",
+      "path": "common/src/main/resources/assets/handcrafted/blockstates/oven.json",
+      "blob": "8514bee6513581c52c9291cc14cf0eec525efe1e",
+      "locator": "direct source declaration, not raw asset redistribution"
+    },
+    {
+      "id": "S18",
+      "repository": "sanato-nb/Minecraft_Furniture_Style_Research",
+      "ref": "81e0a6cdffe56068059b536bc8c8775d8ceca1e1",
+      "path": "research/vanilla_textures/by_stage/1-1-05/TEX05-R001/REPORT.md",
+      "blob": "587b03f741769af53eefbc48c75a36152efe47b2",
+      "locator": "B–E: six glass textures, alpha and static JSON"
+    },
+    {
+      "id": "S19",
+      "repository": "sanato-nb/Minecraft_Furniture_Style_Research",
+      "ref": "81e0a6cdffe56068059b536bc8c8775d8ceca1e1",
+      "path": "research/furniture_mods/phase_1-4/entry02/REPORT.md",
+      "blob": "4f4ea722818ff71904a3e0052ff8abd76fa61be9",
+      "locator": "측정 근거: default UV, frame, density, rotation"
+    },
+    {
+      "id": "S20",
+      "repository": "sanato-nb/Minecraft_Furniture_Style_Research",
+      "ref": "81e0a6cdffe56068059b536bc8c8775d8ceca1e1",
+      "path": "research/furniture_mods/phase_1-5/runtime_followup/REPORT.md",
+      "blob": "e52be567bd08324e4d9e0dcf893e3e59a5b970af",
+      "locator": "1-5-C/D selected runtime lamp, stairs, water"
+    },
+    {
+      "id": "S21",
+      "repository": "sanato-nb/Minecraft_Furniture_Style_Research",
+      "ref": "81e0a6cdffe56068059b536bc8c8775d8ceca1e1",
+      "path": "research/furniture_mods/phase_1-5/B/CASES.csv",
+      "blob": "aebf449326b1e015c91b40417dde6e3e2dddd4f3",
+      "locator": "S01/S02 density counts"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "results/F01/R02/source_findings.json",
+      "blob": "eff5e8358c5346d3061f9d5962f25e774888f075"
+    },
+    {
+      "path": "results/F01/R03/gap_causes.json",
+      "blob": "9fbfe98d90fb9f478358ec4f94873d1725500b19"
+    }
+  ],
+  "next": "F01-R05 geometry and part proportions; continue with available evidence, defer unsupported fields."
+}
