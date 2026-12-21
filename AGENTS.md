@@ -1,7 +1,7 @@
 # Minecraft Furniture Style Research — 작업 진입 안내
 
 - 이 프로젝트는 Minecraft 가구 제작에 필요한 백과사전 및 제작 지식을 중심으로 한다. 실제 가구 제작·PZ 맵 변환 완료를 주장하지 않는다.
-- 최초 진입: `encyclopedia/README.md`, `research_tools/README.md`, `research_tools/REUSE_GUIDE.md`. 기존 보존본과 보류 자료의 경계는 `project/cleanup/R-G_REPOSITORY_LAYOUT_20261222.md`에서 확인한다.
+- 최초 진입: `encyclopedia/README.md`, `research_tools/README.md`, `research_tools/REUSE_GUIDE.md`. 기존 보존본과 보류 자료의 경계는 `project/cleanup/R-H_FINAL_REVIEW_20261222.md`에서 확인한다.
 - 백과 및 제작 지식 먼저 사용한다. 추가 연구가 명시적으로 필요한 경우에만 수동 도구와 기존 근거를 이용하며, 연구 하네스의 스케줄/API 호출/자동 실행을 기본값으로 사용하지 않는다. 유료 API 호출은 별도 승인 없이 금지.
 - 기존 하네스의 정책·프로필·출처 설정은 복원 및 수동 재현용이다. 해당 도구를 사용할 때만 `harness/vanilla/instructions.md`, `harness/mods/instructions.md`, `harness/shared/README.md` 및 `project/STATUS.md`(이전 운영 기록)를 확인한다.
 - 과거 근거·인수인계는 `project/HISTORY.md` 및 고정 Git 커밋에서 찾는다. 기존 1단계 종료 범위의 정본은 `docs/PHASE_1_SUMMARY.md`.
