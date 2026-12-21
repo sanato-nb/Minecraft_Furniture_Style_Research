@@ -9,7 +9,7 @@ Project Zomboid 가구·시설물에 대응하는 **독자적인 Minecraft 스�
 | 공식 백과사전 및 제작 지식 현황 | [encyclopedia/](encyclopedia/README.md) |
 | 재사용 가능한 연구 도구 | [research_tools/](research_tools/README.md) |
 | 수동 연구·검증 | [실행 가이드](research_tools/REUSE_GUIDE.md) |
-| 보류 자료·복원·보존 정책 | [정리 및 복원 현황](project/cleanup/R-G_REPOSITORY_LAYOUT_20261222.md) |
+| 보류 자료·복원·보존 정책 | [최종 정리 및 복원 검수](project/cleanup/R-H_FINAL_REVIEW_20261222.md) |
 | 과거 연구 이력과 근거 | [기존 연구 색인](project/HISTORY.md) |
 | 기존 하네스의 보존·수동 복원 | [하네스 안내](harness/README.md) |
 
@@ -17,7 +17,7 @@ Project Zomboid 가구·시설물에 대응하는 **독자적인 Minecraft 스�
 
 ## 현재 상태
 
-- 통합 연구 DB 3-H 종합 검수 완료. 3-I 및 3-0의 보류 자료는 별도 보존.
+- 통합 연구 DB 3-H 종합 검수 완료. 3-I 및 3-0의 보류 자료는 별도 보존하고 독립 복원 검증까지 완료.
 - 공식 백과사전 4-J 및 가구 제작 지식 5-G 정규 작업 결과 확보. 모든 보류 항목의 백과 이관 완료를 의미하지는 않음.
 - 가구 모델의 실제 제작·맵 변환은 후속 작업.
 - 자동 연구 하네스는 업무의 기본 진입점에서 제외하며, 기존 워크플로 9개는 정리 PR에서 보존용 위치로 옮겼음. 이 변경은 PR이 승인·병합되기 전까지 기본 브랜치에 적용되지 않음.
