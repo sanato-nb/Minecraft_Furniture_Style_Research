@@ -35,7 +35,7 @@ Excluding the 1.21.11 source tree, the cleanup snapshot has 7 duplicate groups, 
 | 18 | `325c4e92f933beb89c54feb5f166d80c5861e8fa` | 2 | 11055 | historical source path / role | `research/vanilla_textures/v3_100/analyze_vanilla_100.py` ; `research/vanilla_textures/v4_150/analyze_vanilla_100.py` |
 
 ## Disposition
-- Preserve the 7 groups already on the cleanup base: existing historical names have distinct evidence or input roles. Checked references in ten historical entrypoint/manifest files; four groups have observed filename/path references. Repository code search was rate limited on eight of twelve queries; four returned no matches (not proof of no reference).
+- Preserve the 7 groups already on the cleanup base: existing historical names have distinct evidence or input roles. Checked references in ten historical entrypoint/manifest files; four groups have observed filename/path references. Repository code search was rate limited on seven of twelve queries; five returned no matches (not proof of no reference).
 - Preserve the additional groups on the encyclopedia work branch: the same bytes may belong to distinct migration stages, residual scopes, or reproducibility entrypoints. The work branch is not the cleanup branch and is not modified.
 - Encyclopedia work project directory: migration 574 files (64,168,868 bytes), data 23 (19,518,464), v2 results 229 (12,481,679); these are not automatically duplicate by filename. Residuals and audit proofs may be independent.
 - Final private 4-J and 5-G release packages are not imported into this public repository. R-B demonstrated the recovery sets separately.
