@@ -1,6 +1,6 @@
 # Minecraft Furniture Style Research — 작업 지침
 
-- 새 채팅의 실행·인수인계 기준은 [NEW_CHAT_GUIDE.md](NEW_CHAT_GUIDE.md)이다. 먼저 현재 GitHub main과 최신 백과 상태를 직접 읽고, 연결/비공개 자료 접근 여부를 확인한다. 필요한 신규 연구는 범위·검증 기준을 제출하고 사용자의 시작 승인 후 진행한다.
+- 새 채팅의 실행·인수인계 기준은 마크 및 공통 [NEW_CHAT_GUIDE.md](NEW_CHAT_GUIDE.md), 좀보이드 [전용 가이드](zomboid_encyclopedia/NEW_CHAT_GUIDE.md)이다. 먼저 현재 GitHub main과 최신 백과 상태를 직접 읽고, 연결/비공개 자료 접근 여부를 확인한다. 필요한 신규 연구는 범위·검증 기준을 제출하고 사용자의 시작 승인 후 진행한다.
 - 최신 출발점: [마크 백과](minecraft_encyclopedia/README.md), [좀보이드 백과](zomboid_encyclopedia/README.md), [마크 연구](research/minecraft/), [좀보이드 연구](research/project_zomboid/), [마크 도구](research_tools/minecraft/), [좀보이드 도구](research_tools/project_zomboid/), [보존 안내](archive/README.md).
 - 두 백과의 버전, DB 스키마, 검수 기준은 독립 관리한다. 좀보이드 신규 연구 원본은 기존 [PZ_Tile_Analysis](https://github.com/sanato-nb/PZ_Tile_Analysis) 저장소를 기준으로 삼고, 별도 승인 없이 원본을 이동하거나 수정하지 않는다.
 - 백과와 제작 지식 우선. 기존 자료로 해결하지 못하는 경우에만 신규 연구를 별도 회차로 수행한다. 프로젝트의 실제 가구 모델 제작 및 PZ 맵 변환 완료를 주장하지 않는다.
