@@ -1,8 +1,8 @@
-# 연구 도구
+# 수동 연구 및 검증 도구
 
 기존 연구 자료에서 필요한 정보를 수동으로 조회·검증하는 읽기 전용 도구 모음이다. 기본 소스 루트는 `../archive/legacy/`의 원본 Git 트리이며, 원본 모듈 7개 blob 해시를 검사하고 실행한다.
 
-## 사용
+## 사용 (저장소 최상위에서 실행)
 
 ```sh
 python -m pip install -r research_tools/requirements.txt
