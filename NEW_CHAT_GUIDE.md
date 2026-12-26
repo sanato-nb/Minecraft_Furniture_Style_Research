@@ -102,6 +102,8 @@ git show origin/main:minecraft_encyclopedia/status.json
 
 ## UX5 검색과 Blockbench 제작 준비
 
+- Codex의 실제 Minecraft F2 촬영 연동은 [인게임 촬영 및 검수 인수인계](research_tools/minecraft/ingame_capture/README.md)를 사용한다. 기존 촬영 코드 및 공통 수집기와 신규 수동 Actions 연동 계획을 구분한다.
+
 - 마크: `index.html`에서 전체 도감 검색, 여러 단어를 함께 검색하거나 정확한 리소스 ID 검색; 상세 내부 목차와 제작 참고 탐색을 사용한다. 9개 유형·22개 방법·45개 규칙과 대표 표본 연결을 확인한다.
 - 좀보이드: 타일셋 목차·가구 검색으로 대상 원본 ID, 이미지, 구성 관계, 연구 근거를 확인하고 상세 화면의 제작 참고 요약을 복사한다. 마크 제작 유형은 직접 선택하며 게임 간 대응을 자동 확정하지 않는다.
 - 제작할 때 두 최신 비공개 ZIP과 원본 ID, 독자 모델 명세를 활용해 Blockbench MCP로 제작한다. 실제 게임 내 검수는 별도 수행한다.
