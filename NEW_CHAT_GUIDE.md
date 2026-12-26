@@ -1,4 +1,24 @@
-# 마크 백과사전 활용 · 신규 연구 · 새 채팅 인수인계 가이드
+# 마크 · 좀보이드 백과사전 활용 · 신규 연구 · 새 채팅 인수인계 가이드
+
+이 문서의 기존 상세 절차는 마크 백과를 기준으로 한다. 좀보이드 작업은 아래 독립 경로와 V3.1 절차를 먼저 적용하고, 공통 GitHub 연결·검증·인수인계 원칙을 함께 사용한다.
+
+| 작업 대상 | 안내 및 최신 현황 |
+|---|---|
+| 마크 | [안내](minecraft_encyclopedia/README.md) · [현황](minecraft_encyclopedia/status.json) |
+| 좀보이드 | [안내](zomboid_encyclopedia/README.md) · [현황](zomboid_encyclopedia/status.json) |
+
+좀보이드 V3.1은 최신 비공개 설치 패키지를 첨부하고, 동봉된 로컬 서버 실행 및 설치 안내에 따라 사용한다. 기존 정상 설치는 재설치하지 않는다. [원본 연구 저장소](https://github.com/sanato-nb/PZ_Tile_Analysis)와 [최종 검수 보고서](https://github.com/sanato-nb/PZ_Tile_Analysis/blob/47179c18aebb01a157ff4e00e221ce37a9da54e8/scripts/STEP_3_6_WINDOWS_FINAL_PASS_20261226.json)를 확인한다. Windows 19/19, 제작·이관·검수 계획 21/21 완료이며 모든 미확정 연구가 해결된 것은 아니다. 두 백과를 비교할 때 각 최신 ZIP을 별도로 첨부한다.
+
+**좀보이드 작업용 시작 메시지**
+
+```text
+좀보이드 백과 V3.1을 이용해 연구를 이어갈 거야.
+https://github.com/sanato-nb/Minecraft_Furniture_Style_Research
+최신 main의 README.md, AGENTS.md, NEW_CHAT_GUIDE.md와
+zomboid_encyclopedia/README.md 및 status.json을 실제 확인해 줘.
+첨부한 V3.1 패키지와 기존 PZ_Tile_Analysis 연구를 확인하고,
+기존 연구 활용을 우선하며 미확정 자료는 별도로 유지해 줘.
+```
 
 이 문서는 새로운 채팅에서도 프로젝트의 목적, 현재 자료, GitHub 사용 방법, 백과 활용 및 신규 연구 작업 방식을 이해하고 이어가기 위한 실행 안내입니다. 이전 채팅 기억이나 특정 도구 세션에 의존하지 않습니다.
 
@@ -11,7 +31,7 @@
 | 필요한 작업 | 먼저 열 자료 |
 |---|---|
 | 프로젝트 목표·작업 규칙 | [README.md](README.md), [AGENTS.md](AGENTS.md) |
-| 현재 백과의 정확한 최신 상태 | [백과 안내](encyclopedia/README.md), [현황 JSON](encyclopedia/status.json) |
+| 현재 백과의 정확한 최신 상태 | [백과 안내](minecraft_encyclopedia/README.md), [현황 JSON](minecraft_encyclopedia/status.json) |
 | 연구 결과와 근거 | [연구 색인](research/README.md), [보존 자료 색인](archive/PATHS.md) |
 | 기존 도구 사용 | [연구 도구](research_tools/README.md), [수동 실행 가이드](research_tools/REUSE_GUIDE.md), [도구 카탈로그](research_tools/TOOL_CATALOG.csv) |
 | 기존 업로드 버전 자료 | [1.21.11](1.21.11/) |
@@ -20,7 +40,7 @@
 ### 접근 확인
 
 1. GitHub에서 현재 `main`의 커밋 SHA를 직접 읽고 기록한다. 과거 채팅의 SHA를 최신이라고 가정하지 않는다.
-2. 위 안내 문서와 최신 `encyclopedia/status.json`을 원격에서 읽는다. 사용자가 첨부한 ZIP의 버전과 비교한다.
+2. 위 안내 문서와 최신 `minecraft_encyclopedia/status.json`을 원격에서 읽는다. 사용자가 첨부한 ZIP의 버전과 비교한다.
 3. ZIP을 사용할 경우 전체 압축 해제, ZIP 무결성 및 내부 SHA-256 목록 검증을 우선한다. 필요한 SQLite는 읽기 전용으로 조회한다.
 4. GitHub·ZIP·실행 환경 중 접근 불가 항목을 분명히 구분한다. 확인 못 한 데이터를 읽었거나 연구한 것처럼 보고하지 않는다.
 
@@ -46,7 +66,7 @@ git rev-parse origin/main
 git show origin/main:README.md
 git show origin/main:AGENTS.md
 git show origin/main:NEW_CHAT_GUIDE.md
-git show origin/main:encyclopedia/status.json
+git show origin/main:minecraft_encyclopedia/status.json
 ```
 
 `--filter=blob:none`은 서버·환경 지원 여부에 따라 동작하지 않을 수 있으며 필요한 파일은 실제 읽을 때 내려받게 된다. 작업 범위가 정해진 뒤 필요한 경로만 체크아웃한다. 로컬 Git이 전혀 없으면 저장소 웹페이지의 파일 읽기나 GitHub 연결을 사용한다. 네트워크·권한이 없으면 사용자에게 해당 자료를 첨부해 달라고 요청한다.
@@ -62,7 +82,7 @@ git show origin/main:encyclopedia/status.json
 
 ## 3. 기준본 및 현재 범위
 
-2026-12-26 기준 열람본은 **R10 · 4-J · 5-G**다. 최신 진행 수치는 항상 [status.json](encyclopedia/status.json)을 우선한다.
+2026-12-26 기준 열람본은 **R10 · 4-J · 5-G**다. 최신 진행 수치는 항상 [status.json](minecraft_encyclopedia/status.json)을 우선한다.
 
 - 확정 연구 주소 2,366,870곳 중 2,220,289곳 이관: 93.81%. 확정 미이관 146,581곳.
 - 12개 대분류, 95개 하위 분류, 기존 도감 6,626항목, 기존 연구 기록 39,413건.
@@ -127,7 +147,7 @@ python research_tools/test_manual_research.py
 - [ ] PR에서 변경 파일과 근거·한계·복원 필요 자료 검토.
 - [ ] 권한 및 사용자가 승인한 범위에서만 main 병합. 기존 브랜치나 원본 삭제/이력 재작성 금지.
 - [ ] main 원격 파일 및 최신 커밋 재확인. 새 비공개 패키지 저장 및 무결성 검증.
-- [ ] README 또는 [status.json](encyclopedia/status.json)에 실제 변경된 기준·현황을 갱신하고 다음 채팅이 시작할 문서를 안내.
+- [ ] README 또는 [status.json](minecraft_encyclopedia/status.json)에 실제 변경된 기준·현황을 갱신하고 다음 채팅이 시작할 문서를 안내.
 
 ## 7. 새 채팅에 복사할 시작 메시지
 
@@ -139,7 +159,7 @@ GitHub: https://github.com/sanato-nb/Minecraft_Furniture_Style_Research
 가이드: https://github.com/sanato-nb/Minecraft_Furniture_Style_Research/blob/main/NEW_CHAT_GUIDE.md
 
 GitHub를 실제 조회해 main의 최신 README.md, AGENTS.md, NEW_CHAT_GUIDE.md,
-encyclopedia/status.json을 읽어 줘. 현재 커밋과 자료 접근 여부를 확인하고,
+minecraft_encyclopedia/status.json을 읽어 줘. 현재 커밋과 자료 접근 여부를 확인하고,
 내가 첨부한 최신 비공개 마크 백과사전을 기준으로 준비해 줘.
 아직 신규 연구나 GitHub 변경을 시작하지 말고 무엇을 할 수 있는지 알려 줘.
 ```
