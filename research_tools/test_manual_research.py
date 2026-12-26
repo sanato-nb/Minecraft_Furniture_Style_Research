@@ -2,7 +2,7 @@ import hashlib,json,os,pathlib,shutil,subprocess,sys,tempfile
 from PIL import Image
 import argparse
 parser=argparse.ArgumentParser(description='Run offline synthetic manual-research integration checks')
-parser.add_argument('--source-root',type=pathlib.Path,default=pathlib.Path(__file__).resolve().parents[1])
+parser.add_argument('--source-root',type=pathlib.Path,default=pathlib.Path(__file__).resolve().parents[1] / 'archive' / 'legacy')
 parser.add_argument('--runner',type=pathlib.Path,default=pathlib.Path(__file__).with_name('manual_research.py'))
 args=parser.parse_args();full=args.source_root.resolve();runner=args.runner.resolve()
 with tempfile.TemporaryDirectory(prefix='mcfr-manual-') as d:

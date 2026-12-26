@@ -1,10 +1,10 @@
 # 연구 도구 수동 사용 및 의존성 검수 (R-F)
 
-2026-12-22 KST · 백과사전 작업 기준 `91eb3223c0f6caae359b10de28374e96087c9372`
+2026-12-26 경로 갱신 · 이전 R-F 검증 2026-12-22 KST · 백과사전 작업 기준 `91eb3223c0f6caae359b10de28374e96087c9372`
 
 ## 재사용 진입점
 
-`manual_research.py`는 기존 코드를 복제하거나 이동하지 않고 필요한 공통 모듈을 직접 호출하는 읽기 전용 수동 실행기다. 자동 연구 실행, 업데이트 감시, AI 요청, 게임 실행 및 DB 변경 기능은 포함하지 않는다. 실행 경로에 있는 공통 Python 파일 7개의 Git blob SHA를 대조한 뒤 실행한다.
+`manual_research.py`는 원본 보존 트리의 필요한 공통 모듈을 직접 호출하는 읽기 전용 수동 실행기다. 자동 연구 실행, 업데이트 감시, AI 요청, 게임 실행 및 DB 변경 기능은 포함하지 않는다. 실행 경로에 있는 공통 Python 파일 7개의 Git blob SHA를 대조한 뒤 실행한다.
 
 | 명령 | 역할 | 입력 |
 |---|---|---|
@@ -25,7 +25,7 @@ python research_tools/manual_research.py db-summary --db MCFR.sqlite
 python research_tools/manual_research.py source-verify --db MCFR.sqlite RUN_ID --source SOURCE.jar
 ```
 
-다른 로컬 체크아웃의 공통 코드 사용 시 전역 옵션 `--source-root PATH`를 명령 앞에 지정한다. 필요 환경: Python 3.11 이상(검증: 3.12.16), PNG 비교 시 Pillow(검증: 13.0.0). 이 DB 명령은 `MCFR` application ID인 기존 운영 SQLite에만 해당한다. 공식 백과·통합 DB는 별도 스키마이므로 동일한 명령으로 조회한다고 가정하지 않는다. 수동 실행기는 샌드박스가 아니며 출처가 확인된 로컬 코드/입력에 사용한다.
+기본 소스 루트는 `archive/legacy/`이다. 다른 로컬 체크아웃의 공통 코드 사용 시 전역 옵션 `--source-root PATH`를 명령 앞에 지정한다. 필요 환경: Python 3.11 이상(검증: 3.12.16), PNG 비교 시 Pillow(검증: 13.0.0). 이 DB 명령은 `MCFR` application ID인 기존 운영 SQLite에만 해당한다. 공식 백과·통합 DB는 별도 스키마이므로 동일한 명령으로 조회한다고 가정하지 않는다. 수동 실행기는 샌드박스가 아니며 출처가 확인된 로컬 코드/입력에 사용한다.
 
 ## 의존성 보존 원칙
 
@@ -77,6 +77,6 @@ python research_tools/dependency_audit.py PATH_TO_SOURCE_TREE dependency_audit_r
 python research_tools/test_manual_research.py
 ```
 
-## 후속 정리
+## 현재 구조
 
-수동 도구 진입점을 확보했으므로 자동 운영 구성의 종료를 검토할 수 있다. 다만 원장 복원을 위한 하네스/레지스트리 설정과 연결 코드는 원래 위치를 유지해야 한다. 다음에는 자동 실행 전용 구성과 보존 필수 구성의 경계를 확정하고, 경로 참조/복원 검증을 거친 뒤에만 이동하거나 정리한다. 현재 작업은 추가 파일로만 반영하며 기존 소스 이동/삭제 및 main 병합은 하지 않는다.
+기존 파일은 `archive/legacy/` 전체 Git 트리로 원본 그대로 보존한다. 2026-12-26 변경 후 원격 원본 Python 7개 및 SQL 4개 blob 해시를 확인했고 수동 도구 통합 테스트 11/11을 재통과했다. Git 루트에 의존하는 과거 환경은 고정 커밋의 별도 worktree를 사용한다. 자동 운영 경로는 활성화하지 않는다.

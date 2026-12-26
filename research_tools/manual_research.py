@@ -32,8 +32,8 @@ def verify_source_root(root: Path) -> None:
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--source-root", type=Path, default=Path(__file__).resolve().parents[1],
-                   help="Local repository containing the pinned src/mcfr package")
+    p.add_argument("--source-root", type=Path, default=Path(__file__).resolve().parents[1] / "archive" / "legacy",
+                   help="Local legacy source root containing the pinned src/mcfr package")
     commands = p.add_subparsers(dest="command", required=True)
     vis = commands.add_parser("visual", help="Compare two local PNG files")
     vis.add_argument("reference", type=Path)
