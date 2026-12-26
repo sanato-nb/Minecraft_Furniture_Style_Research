@@ -24,6 +24,7 @@ Project Zomboid 가구·시설물에 대응하는 **독자적인 Minecraft 스�
 
 ```text
 Minecraft_Furniture_Style_Research/
+├── 1.21.11/            기존 업로드 버전 원본 (동일 Git tree)
 ├── encyclopedia/       최신 백과·제작 지식 안내 및 수록 현황
 ├── research/           기존 연구 및 근거 열람 색인
 ├── research_tools/     수동 연구·검증 도구와 도구 카탈로그
@@ -33,10 +34,25 @@ Minecraft_Furniture_Style_Research/
 
 | 목적 | 바로가기 |
 |---|---|
+| 기존 마인크래프트 1.21.11 자료 | [버전 원본](1.21.11/) |
 | 백과 최신 정보 · 열람 방법 | [백과사전](encyclopedia/) |
 | 영역별 연구 · 근거 탐색 | [연구 자료](research/) |
 | 수동 도구 · 재사용 | [연구 도구](research_tools/) |
 | 복원 자료 · 이전 경로 · 역사적 기록 | [보존 자료](archive/) |
+
+### 1.21.11 하위 폴더
+
+| 경로 | 용도 |
+|---|---|
+| `assets/minecraft/textures/` | 텍스처 자료 |
+| `assets/minecraft/models/` | 블록·아이템 모델 |
+| `assets/minecraft/blockstates/` | 블록 상태 정의 |
+| `assets/minecraft/items/` | 아이템 모델 연결 |
+| `assets/minecraft/` | 기타 리소스 설정 |
+| `data/minecraft/` | 레시피·태그·구조물 등 게임 데이터 |
+| `META-INF/`, `com/`, `net/` 및 class 파일 | 기존 업로드 메타데이터 및 코드 |
+
+버전 원본은 정리 전부터 저장소에 있던 동일 Git tree를 재배치한 것이다. 역사적 원본은 `archive/legacy/1.21.11/`에 그대로 유지하며 새로운 게임 자산을 수집·추가하지 않는다.
 
 ## 연구 도구 실행
 
