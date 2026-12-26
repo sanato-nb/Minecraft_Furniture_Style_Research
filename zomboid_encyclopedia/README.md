@@ -32,3 +32,5 @@
 [현황 JSON](status.json) · [기존 좀보이드 연구 저장소](https://github.com/sanato-nb/PZ_Tile_Analysis) · [고정 최종 검수 보고서](https://github.com/sanato-nb/PZ_Tile_Analysis/blob/47179c18aebb01a157ff4e00e221ce37a9da54e8/scripts/STEP_3_6_WINDOWS_FINAL_PASS_20261226.json) · [마크 백과](../minecraft_encyclopedia/).
 
 두 백과의 자료는 서로 별도의 정본으로 관리한다. 기존 좀보이드 연구 저장소 및 원본은 변경하지 않았다.
+
+[좀보이드 연구 자료](../research/project_zomboid/) · [좀보이드 연구 도구](../research_tools/project_zomboid/).

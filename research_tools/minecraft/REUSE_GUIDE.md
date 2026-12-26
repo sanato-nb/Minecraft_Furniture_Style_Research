@@ -19,10 +19,10 @@
 명령 예시 (경로와 ID는 실제 보유한 것으로 바꾼다):
 
 ```sh
-python research_tools/manual_research.py --help
-python research_tools/manual_research.py visual REFERENCE.png CANDIDATE.png
-python research_tools/manual_research.py db-summary --db MCFR.sqlite
-python research_tools/manual_research.py source-verify --db MCFR.sqlite RUN_ID --source SOURCE.jar
+python research_tools/minecraft/manual_research.py --help
+python research_tools/minecraft/manual_research.py visual REFERENCE.png CANDIDATE.png
+python research_tools/minecraft/manual_research.py db-summary --db MCFR.sqlite
+python research_tools/minecraft/manual_research.py source-verify --db MCFR.sqlite RUN_ID --source SOURCE.jar
 ```
 
 기본 소스 루트는 `archive/legacy/`이다. 다른 로컬 체크아웃의 공통 코드 사용 시 전역 옵션 `--source-root PATH`를 명령 앞에 지정한다. 필요 환경: Python 3.11 이상(검증: 3.12.16), PNG 비교 시 Pillow(검증: 13.0.0). 이 DB 명령은 `MCFR` application ID인 기존 운영 SQLite에만 해당한다. 공식 백과·통합 DB는 별도 스키마이므로 동일한 명령으로 조회한다고 가정하지 않는다. 수동 실행기는 샌드박스가 아니며 출처가 확인된 로컬 코드/입력에 사용한다.
@@ -61,7 +61,7 @@ Python 외 28개는 경로 문자열 조사만 수행했다. 로컬 import 후�
 백과 기준 전체 코드 트리가 로컬에 있을 때 재현:
 
 ```sh
-python research_tools/dependency_audit.py PATH_TO_SOURCE_TREE dependency_audit_rebuilt.csv --catalog research_tools/TOOL_CATALOG.csv
+python research_tools/minecraft/dependency_audit.py PATH_TO_SOURCE_TREE dependency_audit_rebuilt.csv --catalog research_tools/minecraft/TOOL_CATALOG.csv
 ```
 
 이 스크립트는 카탈로그의 `encyclopedia_work_tree` 행만 선택하고 각 원본 blob SHA를 확인한다. 역사적 9개 tip의 추가 코드 버전은 이 단계에서 상세 의존성 검수하지 않았다.
@@ -74,9 +74,9 @@ python research_tools/dependency_audit.py PATH_TO_SOURCE_TREE dependency_audit_r
 - 로컬 검증 환경의 7개 Python 파일 및 4개 스키마만 사용하여 새 실행기 검증. 실제 운영 DB, 실제 게임 실행, 외부 AI 호출, 네트워크 검사, 과거 원장 전체 재현은 하지 않았다.
 
 ```sh
-python research_tools/test_manual_research.py
+python research_tools/minecraft/test_manual_research.py
 ```
 
 ## 현재 구조
 
-기존 파일은 `archive/legacy/` 전체 Git 트리로 원본 그대로 보존한다. 2026-12-26 변경 후 원격 원본 Python 7개 및 SQL 4개 blob 해시를 확인했고 수동 도구 통합 테스트 11/11을 재통과했다. Git 루트에 의존하는 과거 환경은 고정 커밋의 별도 worktree를 사용한다. 자동 운영 경로는 활성화하지 않는다.
+기존 파일은 `archive/legacy/` 전체 Git 트리로 원본 그대로 보존한다. 2026-12-26 게임별 경로 분리 후 원격 원본 Python 7개 및 SQL 4개 blob 해시를 확인했고 수동 도구 통합 테스트 11/11을 재통과했다. Git 루트에 의존하는 과거 환경은 고정 커밋의 별도 worktree를 사용한다. 자동 운영 경로는 활성화하지 않는다.

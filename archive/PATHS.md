@@ -53,3 +53,5 @@
 `1.21.11/`은 최상위에도 원본과 동일한 Git tree로 복원했다. [현재 최상위 경로](../1.21.11/)를 사용해도 된다. `legacy/`는 원본 검증용 고정 스냅샷이므로 내부 커밋 이력 및 기존 파일은 변경하지 않는다.
 
 기존 최신 운영용 `encyclopedia/` 폴더는 `minecraft_encyclopedia/`로 이름을 바꾸었다. 과거 원본 경로 `archive/legacy/encyclopedia/`는 변경하지 않는다. 좀보이드 안내는 별도 `zomboid_encyclopedia/`에 둔다.
+
+최신 연구 진입점은 `research/minecraft/`, `research/project_zomboid/`, 수동 도구는 `research_tools/minecraft/`, `research_tools/project_zomboid/`로 분리한다. 보존 원본 경로는 변경하지 않는다.

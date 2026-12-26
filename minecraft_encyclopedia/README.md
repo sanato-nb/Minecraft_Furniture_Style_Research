@@ -35,4 +35,4 @@
 - 브라우저 실행 파일 부재로 실제 화면 검수 미완료. 외부 이미지 출처는 별도 권한/네트워크가 필요할 수 있으며 대표 표본과 이미지 출처의 정확한 동일 대상 연결을 의미하지 않는다.
 - 추가 연구, 미확정 승격, 실제 게임 시험, 좀보이드 대응 모델·맵 제작을 이번 최신화에서 수행하지 않았다.
 
-[기계 판독용 현황](status.json) · [기존 복원 검수](../archive/legacy/project/cleanup/R-H_FINAL_REVIEW_20261222.md) · [연구 색인](../research/) · [수동 도구](../research_tools/).
+[기계 판독용 현황](status.json) · [기존 복원 검수](../archive/legacy/project/cleanup/R-H_FINAL_REVIEW_20261222.md) · [연구 색인](../research/minecraft/) · [수동 도구](../research_tools/minecraft/).

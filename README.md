@@ -66,8 +66,12 @@ Minecraft_Furniture_Style_Research/
 ├── 1.21.11/            기존 업로드 버전 원본 (동일 Git tree)
 ├── minecraft_encyclopedia/  마크 백과·제작 지식 안내
 ├── zomboid_encyclopedia/    좀보이드 타일·가구 백과 안내
-├── research/           기존 연구 및 근거 열람 색인
-├── research_tools/     수동 연구·검증 도구와 도구 카탈로그
+├── research/           게임별 연구 자료
+│   ├── minecraft/      마크 연구
+│   └── project_zomboid/ 좀보이드 연구
+├── research_tools/     게임별 연구·검증 도구
+│   ├── minecraft/      마크 수동 도구
+│   └── project_zomboid/ 좀보이드 이관·검수 도구
 └── archive/            정리 전 원본 구조, 검수·복원·하네스 보존
     └── legacy/         2026-12-22 main 전체 Git 트리 (원본 구조 그대로)
 ```
@@ -78,8 +82,10 @@ Minecraft_Furniture_Style_Research/
 | 기존 마인크래프트 1.21.11 자료 | [버전 원본](1.21.11/) |
 | 마크 백과 최신 정보 · 열람 방법 | [마크 백과](minecraft_encyclopedia/) |
 | 좀보이드 백과 최신 정보 · 열람 방법 | [좀보이드 백과](zomboid_encyclopedia/) |
-| 영역별 연구 · 근거 탐색 | [연구 자료](research/) |
-| 수동 도구 · 재사용 | [연구 도구](research_tools/) |
+| 마크 연구 · 근거 | [마크 연구](research/minecraft/) |
+| 좀보이드 연구 · 근거 | [좀보이드 연구](research/project_zomboid/) |
+| 마크 수동 도구 | [마크 도구](research_tools/minecraft/) |
+| 좀보이드 이관·검수 도구 | [좀보이드 도구](research_tools/project_zomboid/) |
 | 복원 자료 · 이전 경로 · 역사적 기록 | [보존 자료](archive/) |
 
 ### 1.21.11 하위 폴더
@@ -99,8 +105,8 @@ Minecraft_Furniture_Style_Research/
 ## 연구 도구 실행
 
 ```sh
-python -m pip install -r research_tools/requirements.txt
-python research_tools/manual_research.py --help
+python -m pip install -r research_tools/minecraft/requirements.txt
+python research_tools/minecraft/manual_research.py --help
 ```
 
 기본 도구는 로컬 PNG 비교, 기존 MCFR 운영 DB 조회, 기존 연구 실행/체크포인트 조회, 로컬 원본 검증을 읽기 전용으로 수행합니다. 활성 자동 연구 워크플로는 없습니다. 원본 DB·공식 백과는 각자의 별도 스키마와 복원·조회 도구를 사용합니다.
