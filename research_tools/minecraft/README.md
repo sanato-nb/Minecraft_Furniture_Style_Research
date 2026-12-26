@@ -20,3 +20,7 @@ python research_tools/minecraft/test_manual_research.py
 2026-12-26 게임별 경로 분리 이후 원래 Python 7개·SQL 4개 파일을 원격에서 받아 Git blob 해시를 모두 검증했고, 인공 fixture 기반 기존 7개 기능 + 4개 보호 확인을 다시 통과했다. 기존 실제 게임·운영 DB 전체 재현은 이번 변경 범위 밖이다.
 
 기존 자동 운영 하네스, 원본 연구 스크립트, 테스트 및 정책 파일은 [보존 트리](../../archive/legacy/)에서 확인할 수 있다.
+
+## Codex 실제 게임 촬영
+
+- [인게임 F2 촬영 및 검수 인수인계](ingame_capture/README.md): 기존 촬영 방식, 공통 수집 도구 및 신규 수동 Actions 연동 계획. 실제 신규 모델 촬영은 아직 검증하지 않았다.
