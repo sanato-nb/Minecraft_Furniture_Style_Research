@@ -8,7 +8,8 @@
 - [과거 연구 이력](legacy/project/HISTORY.md)
 - [원래 README](legacy/README.md) (병합 전 시점의 문구가 남은 역사 문서)
 - [기존 하네스](legacy/harness/) · [기존 워크플로 9개](legacy/project/cleanup/retired_workflows/)
-- [원본 경로 대응표](PATHS.md)
+- [원본 경로 대응표 및 하위 폴더 한글 색인](PATHS.md)
+- [최상위 1.21.11 업로드 원본](../1.21.11/) — 보존 트리의 동일 Git 객체를 다시 연결했다. 기존 파일 내용은 변경하지 않았다.
 
 역사적 문서·코드·카탈로그·해시 목록은 당시의 원래 루트를 기준으로 작성됐다. 원본 검증에서 경로가 필요하면 `archive/legacy/`를 루트로 사용한다. Git 루트 탐지, 고정 커밋 조회, 과거 GitHub 링크 등의 호환성은 별도 worktree(당시 커밋)에서 확보한다. 최신 수동 연구 도구의 기본 소스 경로는 이미 이전 트리로 연결되어 있다.
 
