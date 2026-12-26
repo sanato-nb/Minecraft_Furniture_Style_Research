@@ -4,6 +4,10 @@ Minecraft Furniture Style Research
 
 Project Zomboid 가구·시설물에 대응하는 **독자적인 Minecraft 스타일 가구 제작**을 위한 연구 및 백과사전 프로젝트입니다. Minecraft Java 1.21.11을 중심으로 모델 구조, 재질, 텍스처, UV, 블록 상태와 제작 지식을 정리합니다.
 
+## 새로운 채팅에서 시작하기
+
+[새 채팅 활용·연구·GitHub 인수인계 가이드](NEW_CHAT_GUIDE.md)를 먼저 읽으세요. 기존 백과 검색, 신규 연구, GitHub 연결·원격 확인, 검증 및 다음 채팅용 시작 메시지까지 한 문서에서 안내합니다.
+
 ## 현재 결과 (2026-12-26 KST)
 
 **최신 열람본: R10 · 4-J · 5-G**
@@ -34,6 +38,7 @@ Minecraft_Furniture_Style_Research/
 
 | 목적 | 바로가기 |
 |---|---|
+| 새 채팅 시작 · GitHub 활용 | [새 채팅 가이드](NEW_CHAT_GUIDE.md) |
 | 기존 마인크래프트 1.21.11 자료 | [버전 원본](1.21.11/) |
 | 백과 최신 정보 · 열람 방법 | [백과사전](encyclopedia/) |
 | 영역별 연구 · 근거 탐색 | [연구 자료](research/) |
