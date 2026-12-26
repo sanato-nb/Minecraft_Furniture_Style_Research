@@ -148,6 +148,10 @@ Minecraft_Furniture_Style_Research/
 
 버전 원본은 정리 전부터 저장소에 있던 동일 Git tree를 재배치한 것이다. 역사적 원본은 `archive/legacy/1.21.11/`에 그대로 유지하며 새로운 게임 자산을 수집·추가하지 않는다.
 
+## 가구 제작 및 인게임 촬영
+
+- [Codex · Blockbench · 실제 인게임 F2 촬영 가이드](research_tools/minecraft/ingame_capture/README.md) — 기존 촬영 방식과 신규 촬영 도구, 수동 Actions 연동 계획. 기존 자동 연구 워크플로는 비활성 상태로 유지한다.
+
 ## 연구 도구 실행
 
 ```sh
