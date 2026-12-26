@@ -5,7 +5,7 @@
 | 영역 | 위치 |
 |---|---|
 | 기존 전체 연구 자료 | [연구 원장·분야별 연구](../archive/legacy/research/) |
-| Minecraft 1.21.11 기존 연구 자료 | [버전별 자료](../archive/legacy/1.21.11/) |
+| Minecraft 1.21.11 기존 업로드 원본 | [최상위 1.21.11](../1.21.11/) · [보존본](../archive/legacy/1.21.11/) |
 | 기존 연구 문서 | [docs](../archive/legacy/docs/) |
 | 기존 데이터 | [data](../archive/legacy/data/) |
 | 연구 이력 | [HISTORY](../archive/legacy/project/HISTORY.md) |
