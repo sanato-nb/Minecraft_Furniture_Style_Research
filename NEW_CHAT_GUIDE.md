@@ -7,7 +7,7 @@
 | 마크 | [안내](minecraft_encyclopedia/README.md) · [현황](minecraft_encyclopedia/status.json) |
 | 좀보이드 | [안내](zomboid_encyclopedia/README.md) · [현황](zomboid_encyclopedia/status.json) |
 
-좀보이드 V3.1 + UX5는 최신 비공개 통합 패키지를 첨부하고, 동봉된 로컬 서버 실행 및 설치 안내에 따라 사용한다. 기존 정상 설치와 assets 폴더를 보존하고 아틀라스 406개를 검증 복사한다. 시각 연구 이미지 1,174개는 최신판에 포함된다. 기존판 Windows 19/19와 개선판 Windows 시험 대기를 구분한다. [원본 연구 저장소](https://github.com/sanato-nb/PZ_Tile_Analysis)와 [최종 검수 보고서](https://github.com/sanato-nb/PZ_Tile_Analysis/blob/47179c18aebb01a157ff4e00e221ce37a9da54e8/scripts/STEP_3_6_WINDOWS_FINAL_PASS_20261226.json)를 확인한다. Windows 19/19, 제작·이관·검수 계획 21/21 완료이며 모든 미확정 연구가 해결된 것은 아니다. 두 백과를 비교할 때 각 최신 ZIP을 별도로 첨부한다.
+좀보이드 V3.1 + UX5는 최신 비공개 통합 패키지를 첨부하고, 동봉된 로컬 서버 실행 및 설치 안내에 따라 사용한다. 기존 정상 설치와 assets 폴더를 보존하고 아틀라스 406개를 검증 복사한다. 시각 연구 이미지 1,174개는 최신판에 포함된다. 기존판 Windows 19/19 및 개선판 두 백과 Windows Chrome 통합 시험 22/22 통과를 구분한다. [UX5 최종 검수 결과](archive/UX5_WINDOWS_FINAL_PASS_20261226.json). [원본 연구 저장소](https://github.com/sanato-nb/PZ_Tile_Analysis)와 [최종 검수 보고서](https://github.com/sanato-nb/PZ_Tile_Analysis/blob/47179c18aebb01a157ff4e00e221ce37a9da54e8/scripts/STEP_3_6_WINDOWS_FINAL_PASS_20261226.json)를 확인한다. Windows 19/19, 제작·이관·검수 계획 21/21 완료이며 모든 미확정 연구가 해결된 것은 아니다. 두 백과를 비교할 때 각 최신 ZIP을 별도로 첨부한다.
 
 **좀보이드 작업용 시작 메시지**
 
@@ -98,14 +98,14 @@ git show origin/main:minecraft_encyclopedia/status.json
 - 제작 지식 9유형, 22방법, 45규칙, 474연결.
 - 3-I 별도 검토 원장 163,773곳 및 3-0 미추출·미분류 148,183건은 다른 집계 기준이다. 확정 이관율에 합산하지 않는다.
 - 3-H 통합 DB 종합 검수 완료. 3-I 및 3-0 별도 보존. 4-J/5-G 통합 열람본 구성 완료.
-- 실제 게임 검수 154개 미실행, 브라우저 실화면 최종 검수 환경 제약으로 미완료. 실제 가구 제작 및 PZ 맵 적용은 후속 작업이다.
+- 실제 게임 검수 154개 미실행, UX5 실제 Windows 브라우저 통합 검수 완료. 실제 가구 제작 및 PZ 맵 적용은 후속 작업이다.
 
 ## UX5 검색과 Blockbench 제작 준비
 
 - 마크: `index.html`에서 전체 도감 검색, 여러 단어를 함께 검색하거나 정확한 리소스 ID 검색; 상세 내부 목차와 제작 참고 탐색을 사용한다. 9개 유형·22개 방법·45개 규칙과 대표 표본 연결을 확인한다.
 - 좀보이드: 타일셋 목차·가구 검색으로 대상 원본 ID, 이미지, 구성 관계, 연구 근거를 확인하고 상세 화면의 제작 참고 요약을 복사한다. 마크 제작 유형은 직접 선택하며 게임 간 대응을 자동 확정하지 않는다.
 - 제작할 때 두 최신 비공개 ZIP과 원본 ID, 독자 모델 명세를 활용해 Blockbench MCP로 제작한다. 실제 게임 내 검수는 별도 수행한다.
-- UX5 구현·데이터 보존·자동 검수 완료, 실제 Windows 브라우저 시험 미실행. 최신 통합판의 동봉 검수 도구로 1회 시험한다. 기존 좀보이드 Windows 합격 기록을 UX5 합격으로 간주하지 않는다.
+- UX5 구현·데이터 보존·자동 검수 완료, 실제 Windows Chrome 통합 시험 22/22 통과. 정상 설치된 환경은 재검수할 필요가 없다. 기존판 검수와 UX5 결과는 별도 기록이다.
 
 ## 4. 작업 유형별 시작 방법
 
