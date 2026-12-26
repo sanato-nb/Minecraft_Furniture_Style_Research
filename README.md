@@ -122,7 +122,7 @@ Minecraft_Furniture_Style_Research/
 | 좀보이드 연구 · 근거 | [좀보이드 연구](research/project_zomboid/) |
 | 마크 수동 도구 | [마크 도구](research_tools/minecraft/) |
 | 좀보이드 이관·검수 도구 | [좀보이드 도구](research_tools/project_zomboid/) |
-| 복원 자료 · 이전 경로 · 역사적 기록 | [보존 자료](archive/) |
+| 복원 자료 · 이전 경로 · 역사적 기록 | [보존 자료](archive/) · [과거 PR·브랜치 색인](archive/REPOSITORY_INDEX.md) |
 
 ### 1.21.11 하위 폴더
 
