@@ -1,0 +1,62 @@
+name: 신규 가구 인게임 F2 촬영
+
+on:
+  workflow_dispatch:
+    inputs:
+      fixture:
+        description: 저장소 내 촬영 대상 ID
+        required: true
+        type: string
+        default: green_dining_chair
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    if: github.repository == 'sanato-nb/Minecraft_Furniture_Style_Research'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 80a91857cd2bd2447930a71e463691de7f184bcf
+          path: .capture-runtime
+          sparse-checkout: research/furniture_mods/phase_1-3/runtime_actions
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare the isolated X11 capture environment
+        run: |
+          sudo apt-get -o Acquire::Retries=2 update
+          sudo apt-get -o Acquire::Retries=2 install -y xvfb xauth xdotool libgl1-mesa-dri libglx-mesa0
+          python -m pip install Pillow==11.3.0 nbtlib==2.0.4
+          python -m unittest discover -s research_tools/minecraft/ingame_capture -v
+      - name: Launch Minecraft 1.21.11 and collect native F2 screenshots
+        env:
+          FIXTURE: ${{ inputs.fixture }}
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          ALSOFT_DRIVERS: 'null'
+        run: |
+          work="$(mktemp -d "$RUNNER_TEMP/furniture-f2.XXXXXX")"
+          xvfb-run -a -s '-screen 0 1024x684x24' python \
+            research_tools/minecraft/ingame_capture/capture_furniture.py \
+            --fixture "$FIXTURE" \
+            --legacy-probe .capture-runtime/research/furniture_mods/phase_1-3/runtime_actions/run_probe.py \
+            --work "$work" --output "$RUNNER_TEMP/furniture-f2-evidence"
+      - name: Upload F2 originals, Instant comparison and diagnostic evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: furniture-native-f2-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/furniture-f2-evidence/
+          if-no-files-found: warn
+          retention-days: 7

@@ -43,18 +43,16 @@ python capture_f2.py --game-dir "$TEST_GAME_DIR" --output "$OUTPUT_ROOT/chair_fr
 
 기본 1024×684, 새 출력 디렉터리마다 한 장. `capture.json`의 `F2_PNG_COLLECTED`는 수집 검증만 의미한다. `world_state_verified`와 `visual_quality_approved`는 기본 false이며 독립 검수 없이는 바꾸지 않는다. 모의시험 3개는 실제 Minecraft 실행 증거가 아니다.
 
-## 신규 GitHub Actions 연동 계획 (Codex 작업)
+## 신규 가구 수동 촬영
 
-과거 자동 연구 하네스 재활성화 대신 **신규 촬영 전용 수동 workflow_dispatch**를 별도 PR에서 설계한다. 실행 전에 사용 가능한 정식 Minecraft 클라이언트 실행 방식, GitHub Actions 쓰기 권한, runner의 Java 21·Xvfb/xdotool/Mesa·네트워크·용량·비용 제한을 확인한다. GitHub-hosted Linux에서 정식 실행 환경을 확보할 수 없다면 사용자가 승인한 격리된 로컬 또는 self-hosted 환경을 사용한다. 인증 토큰·게임 계정·비공개 백과·타 게임 에셋을 GitHub에 게시하지 않는다.
+워크플로를 기본 브랜치에 병합한 뒤 [신규 가구 인게임 F2 촬영](https://github.com/sanato-nb/Minecraft_Furniture_Style_Research/actions/workflows/furniture-native-f2.yml)을 열고 **Run workflow**를 누른다. 첫 대상은 `green_dining_chair`다. `workflow_dispatch`와 `contents: read`로 실행하고, Java 21·Xvfb·Mesa가 있는 격리된 Ubuntu 러너에서 기존 고정 버전 런타임과 `capture_f2.py`를 사용한다.
 
-- 트리거는 수동만 사용한다. push, schedule, 자동 연구 및 main 자동 커밋 금지.
-- 최소 권한 contents: read, 별도 실행 시 Actions write 권한 필요. 개인 토큰을 코드/로그에 넣지 않는다.
-- 입력은 승인된 독자 제작물의 고정 커밋, 테스트 case ID, 게임 버전 및 촬영 프로필로 제한한다. 작업은 임시 디렉터리에서 수행한다.
-- 실행 단계: 체크아웃 → 런타임 전제 확인 → 테스트 팩 적용/해시 확인 → 별도 월드/카메라·상태 확인 → F2 수집기 → 증거와 실패 로그 artifact 보존.
-- Codex에서 gh CLI를 사용할 경우 gh auth status 및 gh workflow list로 권한과 새 워크플로 등록을 확인한 뒤, 새 workflow가 실제로 등록된 경우에만 gh workflow run, gh run watch, gh run download로 호출 및 증거 조회한다. 워크플로 경로/입력은 실제 등록 문서와 일치해야 한다.
-- 1차 게이트: 1개 독자 제작 가구, 4개 방향, 상태 로그 및 원본 F2 PNG 4개, 모두 파일 해시 일치, 오류 없음을 확인한다. 시각 및 실제 게임 판정은 별도.
-- 현재 main에는 신규 활성 workflow를 등록하지 않았다. 문서·수집기 및 모의시험만 반영한다. 과거 연구 자동화는 계속 비활성 상태다.
+`fixtures/<ID>/model.json`과 `texture.png`에 공개 가능한 독자 제작 모델과 단일 PNG 아틀라스를 둔다. 파일명과 ID를 고정하고 워크플로 실행 커밋을 기록한다. 새 모델은 임시 월드의 테스트 블록에 리소스팩으로 적용한다. 이 검수 범위는 게임의 형상·재질·UV와 4방향 렌더링이다. Fabric 등록, 충돌, 착석, 수납 같은 기능 검증은 별도의 실제 모드 시험에서 확인한다.
 
-## Codex에 추가 전달할 작업
+성공한 실행의 `furniture-native-f2-*` 아티팩트에서 다음 파일을 내려받는다.
 
-이 가이드와 AGENTS.md를 읽고, 새 가구 제작 환경에 기존 실제 Minecraft F2 촬영 방식을 연결한다. 기존 런타임에서 재사용할 부분과 고정 연구 표본 전용 부분을 분리한다. 신규 수동 Actions 워크플로 및 실제 클라이언트 smoke test의 계획, 필요한 입력 및 권한을 제시하고 승인 이후 등록·실행한다. 현재 UX5 브라우저 검수 합격과 실제 게임 검증은 서로 다르다. 기존 연구 데이터나 백과사전을 변경하지 않는다.
+- `native/north/north.png`, `native/east/east.png`, `native/south/south.png`, `native/west/west.png` 및 각각의 `capture.json`. Minecraft가 F2로 저장한 PNG의 바이트를 보존한다.
+- `instant-comparison.png`. 북·동·남·서 순서의 2×2 축소 비교 이미지다. Instant에서는 이 한 장으로 누락 텍스처, UV, 실루엣, 회전과 그림자를 비교한다.
+- `report.json`, `client.log`. 게임 버전, 입력 해시, 서버가 확인한 블록 상태, 원본 사진 해시를 확인한다. 실패한 실행에서 남은 로그와 부분 결과도 아티팩트로 보존한다.
+
+구형 연구 워크플로 대신 이 수동 워크플로만 선택한다. 작업용 백과사전, 개인 월드, 계정 정보는 촬영 입력에 포함하지 않는다.
