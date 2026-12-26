@@ -1,4 +1,6 @@
-# Minecraft Furniture Style Research
+# 마인크래프트 가구 연구 백과사전
+
+Minecraft Furniture Style Research
 
 Project Zomboid 가구·시설물에 대응하는 **독자적인 Minecraft 스타일 가구 제작**을 위한 연구 및 백과사전 프로젝트입니다. Minecraft Java 1.21.11을 중심으로 모델 구조, 재질, 텍스처, UV, 블록 상태와 제작 지식을 정리합니다.
 
