@@ -8,6 +8,23 @@ Project Zomboid 가구·시설물에 대응하는 **독자적인 Minecraft 스�
 
 [새 채팅 활용·연구·GitHub 인수인계 가이드](NEW_CHAT_GUIDE.md)를 먼저 읽으세요. 기존 백과 검색, 신규 연구, GitHub 연결·원격 확인, 검증 및 다음 채팅용 시작 메시지까지 한 문서에서 안내합니다.
 
+최신 비공개 마크 백과사전 ZIP을 새로운 채팅에 첨부한 뒤, 아래 메시지를 복사해 보내면 됩니다.
+
+```text
+마인크래프트 가구 연구 프로젝트를 이어서 진행할 거야.
+
+GitHub:
+https://github.com/sanato-nb/Minecraft_Furniture_Style_Research
+
+작업 가이드:
+https://github.com/sanato-nb/Minecraft_Furniture_Style_Research/blob/main/NEW_CHAT_GUIDE.md
+
+GitHub의 최신 main 브랜치와 작업 가이드, README.md, AGENTS.md를 실제 확인해 줘.
+첨부한 최신 마크 백과사전도 확인하고 기존 연구를 활용할 수 있도록 준비해 줘.
+```
+
+GitHub 연결이나 읽기 도구를 사용할 수 있는 환경에서는 원격 저장소를 실제 확인할 수 있습니다. 비공개 백과사전은 공개 GitHub에 게시하지 않으므로 접근 가능한 최신 ZIP을 첨부해야 합니다.
+
 ## 현재 결과 (2026-12-26 KST)
 
 **최신 열람본: R10 · 4-J · 5-G**
