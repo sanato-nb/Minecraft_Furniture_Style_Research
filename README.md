@@ -20,6 +20,8 @@ Project Zomboid 가구·시설물에 대응하는 **독자적인 Minecraft 스�
 
 각 가이드는 기존 백과 검색, 신규 연구, GitHub 연결·검증 및 복사용 시작 메시지를 제공합니다.
 
+### 마크 백과 · 공통 시작 메시지
+
 작업 대상의 최신 비공개 백과사전 ZIP(두 백과를 비교할 때는 둘 다)을 새로운 채팅에 첨부한 뒤, 아래 메시지를 복사해 보내면 됩니다.
 
 ```text
@@ -34,6 +36,33 @@ https://github.com/sanato-nb/Minecraft_Furniture_Style_Research/blob/main/NEW_CH
 
 GitHub의 최신 main 브랜치와 작업 가이드, README.md, AGENTS.md를 실제 확인해 줘.
 작업 대상의 백과 폴더와 status.json, 첨부한 최신 백과사전도 실제 확인하고 기존 연구를 활용할 수 있도록 준비해 줘.
+```
+
+### 좀보이드 백과 전용 시작 메시지
+
+최신 비공개 좀보이드 백과사전 V3.1 ZIP을 첨부하고 아래 메시지를 복사하세요. 기존 타일·가구 백과 검색과 새로운 연구 모두에 사용할 수 있습니다.
+
+```text
+좀보이드 백과사전 V3.1을 활용하여 기존 연구를 검색하거나 새로운 연구를 진행하고 싶어.
+
+GitHub 통합 관리 저장소:
+https://github.com/sanato-nb/Minecraft_Furniture_Style_Research
+
+좀보이드 백과 전용 인수인계 가이드:
+https://github.com/sanato-nb/Minecraft_Furniture_Style_Research/blob/main/zomboid_encyclopedia/NEW_CHAT_GUIDE.md
+
+기존 좀보이드 연구 원본:
+https://github.com/sanato-nb/PZ_Tile_Analysis
+
+GitHub의 최신 main 브랜치와 README.md, AGENTS.md, 작업 가이드, 좀보이드 백과 폴더의 status.json을 실제 확인해 줘.
+
+첨부한 최신 비공개 좀보이드 백과사전과 기존 연구 자료 및 연구 도구를 확인하고, 기존 연구 검색과 신규 연구를 수행할 수 있도록 준비해 줘.
+
+타일백과와 가구백과의 기존 연구 정보 및 미확정 자료를 보존하고, 마크 백과의 자료와 혼합하지 마.
+
+새로운 연구는 기존 자료를 먼저 확인하고 연구 범위와 검수 기준을 제시한 뒤, 내가 작업 시작을 승인하면 진행해 줘.
+
+우선 인수인계를 완료하고 현재 활용할 수 있는 자료와 연구 범위를 알려 줘.
 ```
 
 GitHub 연결이나 읽기 도구를 사용할 수 있는 환경에서는 원격 저장소를 실제 확인할 수 있습니다. 비공개 백과사전은 공개 GitHub에 게시하지 않으므로 접근 가능한 최신 ZIP을 첨부해야 합니다.
