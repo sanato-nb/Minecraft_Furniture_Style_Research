@@ -22,6 +22,15 @@ zomboid_encyclopedia/README.md 및 status.json을 실제 확인해 줘.
 
 이 문서는 새로운 채팅에서도 프로젝트의 목적, 현재 자료, GitHub 사용 방법, 백과 활용 및 신규 연구 작업 방식을 이해하고 이어가기 위한 실행 안내입니다. 이전 채팅 기억이나 특정 도구 세션에 의존하지 않습니다.
 
+## 게임별 연구 자료 및 도구
+
+| 게임 | 자료 | 도구 |
+|---|---|---|
+| 마크 | [마크 연구](research/minecraft/) | [마크 도구](research_tools/minecraft/) |
+| 좀보이드 | [좀보이드 연구](research/project_zomboid/) | [좀보이드 도구](research_tools/project_zomboid/) |
+
+좀보이드 공개 도구는 원본 고정 커밋과 입력 자료를 사용해야 하며, 비공개 V3.1 설치 도구는 동봉 안내를 따른다.
+
 ## 1. 가장 먼저 할 일
 
 저장소: [sanato-nb/Minecraft_Furniture_Style_Research](https://github.com/sanato-nb/Minecraft_Furniture_Style_Research)
@@ -32,8 +41,8 @@ zomboid_encyclopedia/README.md 및 status.json을 실제 확인해 줘.
 |---|---|
 | 프로젝트 목표·작업 규칙 | [README.md](README.md), [AGENTS.md](AGENTS.md) |
 | 현재 백과의 정확한 최신 상태 | [백과 안내](minecraft_encyclopedia/README.md), [현황 JSON](minecraft_encyclopedia/status.json) |
-| 연구 결과와 근거 | [연구 색인](research/README.md), [보존 자료 색인](archive/PATHS.md) |
-| 기존 도구 사용 | [연구 도구](research_tools/README.md), [수동 실행 가이드](research_tools/REUSE_GUIDE.md), [도구 카탈로그](research_tools/TOOL_CATALOG.csv) |
+| 연구 결과와 근거 | [마크 연구 색인](research/minecraft/README.md), [보존 자료 색인](archive/PATHS.md) |
+| 기존 도구 사용 | [마크 연구 도구](research_tools/minecraft/README.md), [수동 실행 가이드](research_tools/minecraft/REUSE_GUIDE.md), [도구 카탈로그](research_tools/minecraft/TOOL_CATALOG.csv) |
 | 기존 업로드 버전 자료 | [1.21.11](1.21.11/) |
 | 원본 복원·검수 기록 | [보존 안내](archive/README.md), [종합 복원 검수](archive/legacy/project/cleanup/R-H_FINAL_REVIEW_20261222.md) |
 
@@ -122,12 +131,12 @@ git show origin/main:minecraft_encyclopedia/status.json
 
 ## 5. 연구 도구 이용
 
-[수동 도구 안내](research_tools/REUSE_GUIDE.md) 참조. 로컬 체크아웃 및 해당 Python 환경이 실제 준비되었을 때:
+[수동 도구 안내](research_tools/minecraft/REUSE_GUIDE.md) 참조. 로컬 체크아웃 및 해당 Python 환경이 실제 준비되었을 때:
 
 ```sh
-python -m pip install -r research_tools/requirements.txt
-python research_tools/manual_research.py --help
-python research_tools/test_manual_research.py
+python -m pip install -r research_tools/minecraft/requirements.txt
+python research_tools/minecraft/manual_research.py --help
+python research_tools/minecraft/test_manual_research.py
 ```
 
 - 현재 기본 소스 루트는 `archive/legacy/`. 실행기는 7개 공통 모듈의 Git blob 해시를 검증한다.
