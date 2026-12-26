@@ -52,7 +52,10 @@ python capture_f2.py --game-dir "$TEST_GAME_DIR" --output "$OUTPUT_ROOT/chair_fr
 성공한 실행의 `furniture-native-f2-*` 아티팩트에서 다음 파일을 내려받는다.
 
 - `native/north/north.png`, `native/east/east.png`, `native/south/south.png`, `native/west/west.png` 및 각각의 `capture.json`. Minecraft가 F2로 저장한 PNG의 바이트를 보존한다.
-- `instant-comparison.png`. 북·동·남·서 순서의 2×2 축소 비교 이미지다. Instant에서는 이 한 장으로 누락 텍스처, UV, 실루엣, 회전과 그림자를 비교한다.
+- `instant-comparison.png`. 북·동·남·서 순서로 F2 중앙 영역을 나란히 담은 2×2 이미지다. Instant에서는 이 한 장으로 누락 텍스처, UV, 실루엣, 회전과 그림자를 비교한다. 화면 가장자리나 전체 배경을 확인할 때는 F2 원본을 연다.
+- `instant-review.md`. 비교 이미지를 첨부한 Instant 채팅에 붙여넣을 [검수 프롬프트](INSTANT_REVIEW.md)와 실행 링크다. 실행의 **Summary**에서도 아티팩트 다운로드로 이동할 수 있다.
 - `report.json`, `client.log`. 게임 버전, 입력 해시, 서버가 확인한 블록 상태, 원본 사진 해시를 확인한다. 실패한 실행에서 남은 로그와 부분 결과도 아티팩트로 보존한다.
+
+일반 ChatGPT의 GitHub 연결은 현재 저장소 자료를 읽는 데 사용한다. 새 촬영의 시작에는 GitHub에서 로그인한 뒤 **Run workflow**를 누르는 한 단계가 필요하다. 다운로드와 Instant 시각 검수는 Codex 없이 진행할 수 있다. 모델 수정이 필요한 경우 해당 방향과 부위, 관찰한 문제만 제작 채팅에 전달한다.
 
 구형 연구 워크플로 대신 이 수동 워크플로만 선택한다. 작업용 백과사전, 개인 월드, 계정 정보는 촬영 입력에 포함하지 않는다.

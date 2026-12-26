@@ -148,7 +148,7 @@ def stage_world(game):
     nbt.File({"Data": level}, gzipped=True).save(world / "level.dat")
     (game / "screenshots").mkdir()
     (game / "options.txt").write_text(
-        'version:4671\nonboardAccessibility:false\nrenderDistance:5\nsimulationDistance:5\n'
+        'version:4671\nonboardAccessibility:false\ntutorialStep:none\nrenderDistance:5\nsimulationDistance:5\n'
         'maxFps:30\nguiScale:2\nfov:0.0\nfullscreen:false\npauseOnLostFocus:false\n'
         'resourcePacks:["vanilla","file/mcfr_capture"]\nincompatibleResourcePacks:[]\n',
         encoding="utf-8",
@@ -267,7 +267,10 @@ def comparison_image(output, rows):
         y = margin + (index // 2) * (cell_h + label + margin)
         draw.text((x, y + 5), facing.upper(), fill="white")
         with Image.open(source) as original:
-            sheet.paste(original.convert("RGB").resize((cell_w, cell_h), Image.Resampling.LANCZOS), (x, y + label))
+            left = (original.width - cell_w) // 2
+            top = (original.height - cell_h) // 2
+            panel = original.crop((left, top, left + cell_w, top + cell_h))
+            sheet.paste(panel.convert("RGB"), (x, y + label))
     sheet.save(output / "instant-comparison.png")
 
 

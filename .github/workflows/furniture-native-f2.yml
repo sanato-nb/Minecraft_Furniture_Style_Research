@@ -52,7 +52,14 @@ jobs:
             --fixture "$FIXTURE" \
             --legacy-probe .capture-runtime/research/furniture_mods/phase_1-3/runtime_actions/run_probe.py \
             --work "$work" --output "$RUNNER_TEMP/furniture-f2-evidence"
+      - name: Include the Instant review prompt
+        run: |
+          {
+            cat research_tools/minecraft/ingame_capture/INSTANT_REVIEW.md
+            printf '\n촬영 실행 기록\n%s/%s/actions/runs/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"
+          } > "$RUNNER_TEMP/furniture-f2-evidence/instant-review.md"
       - name: Upload F2 originals, Instant comparison and diagnostic evidence
+        id: evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -60,3 +67,16 @@ jobs:
           path: ${{ runner.temp }}/furniture-f2-evidence/
           if-no-files-found: warn
           retention-days: 7
+      - name: Link the evidence from the run summary
+        if: ${{ always() && steps.evidence.outputs.artifact-url != '' }}
+        env:
+          ARTIFACT_URL: ${{ steps.evidence.outputs.artifact-url }}
+        run: |
+          {
+            printf '### Instant 검수 자료\n\n[아티팩트 ZIP 다운로드](%s)\n\n' "$ARTIFACT_URL"
+            if [ -f "$RUNNER_TEMP/furniture-f2-evidence/instant-review.md" ]; then
+              printf '%s\n' 'ZIP의 `instant-comparison.png`를 Instant에 첨부하고 `instant-review.md`를 붙여넣으세요.'
+            else
+              printf '%s\n' '촬영을 완료하지 못했습니다. 아티팩트에서 `client.log`와 확보된 방향별 원본을 확인하세요.'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
