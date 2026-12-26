@@ -1,17 +1,23 @@
-# 마인크래프트 가구 연구 백과사전
+# 마크 · 좀보이드 가구 연구 백과사전
 
 Minecraft Furniture Style Research
 
-Project Zomboid 가구·시설물에 대응하는 **독자적인 Minecraft 스타일 가구 제작**을 위한 연구 및 백과사전 프로젝트입니다. Minecraft Java 1.21.11을 중심으로 모델 구조, 재질, 텍스처, UV, 블록 상태와 제작 지식을 정리합니다.
+Project Zomboid 가구·시설물에 대응하는 **독자적인 Minecraft 스타일 가구 제작**을 위한 연구 및 백과사전 프로젝트입니다. 마크 백과는 Minecraft Java 1.21.11의 모델·재질·텍스처·UV·제작 지식을, 좀보이드 백과는 B42 타일·가구 연구 자료를 정리합니다.
+
+| 백과사전 | 최신 상태 |
+|---|---|
+| [마크 백과사전](minecraft_encyclopedia/) | R10 · 4-J · 5-G |
+| [좀보이드 백과사전](zomboid_encyclopedia/) | V3.1 · Windows 최종 검수 완료 |
 
 ## 새로운 채팅에서 시작하기
 
 [새 채팅 활용·연구·GitHub 인수인계 가이드](NEW_CHAT_GUIDE.md)를 먼저 읽으세요. 기존 백과 검색, 신규 연구, GitHub 연결·원격 확인, 검증 및 다음 채팅용 시작 메시지까지 한 문서에서 안내합니다.
 
-최신 비공개 마크 백과사전 ZIP을 새로운 채팅에 첨부한 뒤, 아래 메시지를 복사해 보내면 됩니다.
+작업 대상의 최신 비공개 백과사전 ZIP(두 백과를 비교할 때는 둘 다)을 새로운 채팅에 첨부한 뒤, 아래 메시지를 복사해 보내면 됩니다.
 
 ```text
-마인크래프트 가구 연구 프로젝트를 이어서 진행할 거야.
+좀보이드 → 마크 가구 연구 프로젝트를 이어서 진행할 거야.
+작업 대상: 첨부한 백과사전(마크 또는 좀보이드).
 
 GitHub:
 https://github.com/sanato-nb/Minecraft_Furniture_Style_Research
@@ -20,14 +26,14 @@ https://github.com/sanato-nb/Minecraft_Furniture_Style_Research
 https://github.com/sanato-nb/Minecraft_Furniture_Style_Research/blob/main/NEW_CHAT_GUIDE.md
 
 GitHub의 최신 main 브랜치와 작업 가이드, README.md, AGENTS.md를 실제 확인해 줘.
-첨부한 최신 마크 백과사전도 확인하고 기존 연구를 활용할 수 있도록 준비해 줘.
+작업 대상의 백과 폴더와 status.json, 첨부한 최신 백과사전도 실제 확인하고 기존 연구를 활용할 수 있도록 준비해 줘.
 ```
 
 GitHub 연결이나 읽기 도구를 사용할 수 있는 환경에서는 원격 저장소를 실제 확인할 수 있습니다. 비공개 백과사전은 공개 GitHub에 게시하지 않으므로 접근 가능한 최신 ZIP을 첨부해야 합니다.
 
 ## 현재 결과 (2026-12-26 KST)
 
-**최신 열람본: R10 · 4-J · 5-G**
+### 마크 백과 — R10 · 4-J · 5-G
 
 | 항목 | 현황 |
 |---|---:|
@@ -41,12 +47,25 @@ GitHub 연결이나 읽기 도구를 사용할 수 있는 환경에서는 원격
 
 보류 자료는 위 확정 이관율에 합산하지 않습니다. 전체 자료가 100% 이관된 것은 아닙니다. 3-H 통합 DB 복원 검수 완료, 4-J/5-G 통합 열람본 구성 완료, 실제 게임 시험 및 좀보이드 대응 모델 제작·맵 적용은 후속 작업입니다.
 
+### 좀보이드 백과 — V3.1
+
+| 항목 | 현황 |
+|---|---:|
+| 제작·이관·검수 계획 | 21/21 (100%) |
+| 타일백과 | 61,418개 |
+| 가구백과 | 2,231개 |
+| 전체 SQLite 레코드 | 2,798,325건 |
+| Windows 브라우저 시험 | 19/19 통과 |
+
+100%는 복구된 V3.1 제작·이관·기능 검수 범위 기준이며 모든 미확정 연구 해결률은 아닙니다. [최종 검수 보고서](https://github.com/sanato-nb/PZ_Tile_Analysis/blob/47179c18aebb01a157ff4e00e221ce37a9da54e8/scripts/STEP_3_6_WINDOWS_FINAL_PASS_20261226.json) · [기존 좀보이드 연구 저장소](https://github.com/sanato-nb/PZ_Tile_Analysis).
+
 ## 폴더 구조
 
 ```text
 Minecraft_Furniture_Style_Research/
 ├── 1.21.11/            기존 업로드 버전 원본 (동일 Git tree)
-├── encyclopedia/       최신 백과·제작 지식 안내 및 수록 현황
+├── minecraft_encyclopedia/  마크 백과·제작 지식 안내
+├── zomboid_encyclopedia/    좀보이드 타일·가구 백과 안내
 ├── research/           기존 연구 및 근거 열람 색인
 ├── research_tools/     수동 연구·검증 도구와 도구 카탈로그
 └── archive/            정리 전 원본 구조, 검수·복원·하네스 보존
@@ -57,7 +76,8 @@ Minecraft_Furniture_Style_Research/
 |---|---|
 | 새 채팅 시작 · GitHub 활용 | [새 채팅 가이드](NEW_CHAT_GUIDE.md) |
 | 기존 마인크래프트 1.21.11 자료 | [버전 원본](1.21.11/) |
-| 백과 최신 정보 · 열람 방법 | [백과사전](encyclopedia/) |
+| 마크 백과 최신 정보 · 열람 방법 | [마크 백과](minecraft_encyclopedia/) |
+| 좀보이드 백과 최신 정보 · 열람 방법 | [좀보이드 백과](zomboid_encyclopedia/) |
 | 영역별 연구 · 근거 탐색 | [연구 자료](research/) |
 | 수동 도구 · 재사용 | [연구 도구](research_tools/) |
 | 복원 자료 · 이전 경로 · 역사적 기록 | [보존 자료](archive/) |
@@ -87,8 +107,10 @@ python research_tools/manual_research.py --help
 
 ## 열람본과 공개 범위
 
-승인된 비공개 최신 통합 패키지를 압축 해제하고 `index.html`을 열면 아이템 도감, 연구 근거, 분류 색인, 제작 지식을 탐색할 수 있습니다. 세부 원시 주소 값은 동봉된 연구 모듈 SQLite 등을 별도로 조회합니다. 공개 GitHub에는 비공개 DB·ZIP 및 접근 위치를 게시하지 않습니다.
+마크 백과는 승인된 비공개 최신 통합 패키지를 압축 해제하고 `index.html`을 열면 아이템 도감, 연구 근거, 분류 색인, 제작 지식을 탐색할 수 있습니다. 세부 원시 주소 값은 동봉된 연구 모듈 SQLite 등을 별도로 조회합니다. 공개 GitHub에는 비공개 DB·ZIP 및 접근 위치를 게시하지 않습니다.
 
-최신 열람본은 파일 332개 SHA-256 및 ZIP 검증, 기존 내장 데이터 일치, 내부 링크와 제작 지식 검색 로직 확인을 완료했습니다. 실제 브라우저 화면 검수는 실행 환경 제약으로 미완료입니다. 제작 지식의 실제 게임 시험 154항목도 미실행입니다.
+마크 최신 열람본은 파일 332개 SHA-256 및 ZIP 검증, 기존 내장 데이터 일치, 내부 링크와 제작 지식 검색 로직 확인을 완료했습니다. 실제 브라우저 화면 검수는 실행 환경 제약으로 미완료입니다. 제작 지식의 실제 게임 시험 154항목도 미실행입니다.
+
+좀보이드 백과는 V3.1 패키지의 로컬 서버 실행 안내를 따릅니다. 실제 Windows 검수 현황은 [좀보이드 백과 폴더](zomboid_encyclopedia/)를 참조하세요. 두 백과의 비공개 데이터는 별도로 관리합니다.
 
 추가 연구는 필요한 경우에만 수동으로 진행하고, [작업 지침](AGENTS.md)을 따릅니다.

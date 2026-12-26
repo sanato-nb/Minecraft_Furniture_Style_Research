@@ -1,7 +1,8 @@
 # Minecraft Furniture Style Research — 작업 지침
 
 - 새 채팅의 실행·인수인계 기준은 [NEW_CHAT_GUIDE.md](NEW_CHAT_GUIDE.md)이다. 먼저 현재 GitHub main과 최신 백과 상태를 직접 읽고, 연결/비공개 자료 접근 여부를 확인한다. 필요한 신규 연구는 범위·검증 기준을 제출하고 사용자의 시작 승인 후 진행한다.
-- 최신 출발점: [백과](encyclopedia/README.md), [연구 색인](research/README.md), [도구](research_tools/README.md), [보존 안내](archive/README.md).
+- 최신 출발점: [마크 백과](minecraft_encyclopedia/README.md), [좀보이드 백과](zomboid_encyclopedia/README.md), [연구 색인](research/README.md), [도구](research_tools/README.md), [보존 안내](archive/README.md).
+- 두 백과의 버전, DB 스키마, 검수 기준은 독립 관리한다. 좀보이드 신규 연구 원본은 기존 [PZ_Tile_Analysis](https://github.com/sanato-nb/PZ_Tile_Analysis) 저장소를 기준으로 삼고, 별도 승인 없이 원본을 이동하거나 수정하지 않는다.
 - 백과와 제작 지식 우선. 기존 자료로 해결하지 못하는 경우에만 신규 연구를 별도 회차로 수행한다. 프로젝트의 실제 가구 모델 제작 및 PZ 맵 변환 완료를 주장하지 않는다.
 - 보류와 미이관은 확정 자료와 구별한다. 원본 관찰, 정적 계산, 실제 게임 검증, 추론을 각각 분리하고 증거 없이 확정하지 않는다.
 - 수동 연구 실행기는 `research_tools/manual_research.py`. 기본 소스 루트는 `archive/legacy/`; 다른 고정 소스 체크아웃은 `--source-root`를 명시한다. 유료 API 호출 및 자동 연구 스케줄 재활성화는 별도 승인 없이 금지.
