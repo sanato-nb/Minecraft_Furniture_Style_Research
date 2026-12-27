@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       fixture:
-        description: 대표 9종은 representative_9, 싱크·램프 근접 검수는 detail_review, 개별 촬영은 가구 ID
+        description: 대표 9종은 representative_9, 싱크·램프 근접 검수는 detail_review, 개별 촬영은 가구 ID, 램프 근접은 small_blue_lamp_detail
         required: true
         type: string
         default: representative_9
@@ -65,7 +65,7 @@ jobs:
       - name: Launch Minecraft 1.21.11 and collect native F2 screenshots
         env:
           FIXTURE: ${{ matrix.fixture }}
-          PROFILE: ${{ inputs.fixture == 'detail_review' && 'detail' || 'standard' }}
+          PROFILE: ${{ (inputs.fixture == 'detail_review' || endsWith(inputs.fixture, '_detail')) && 'detail' || 'standard' }}
           LIBGL_ALWAYS_SOFTWARE: '1'
           ALSOFT_DRIVERS: 'null'
         run: |
@@ -78,7 +78,7 @@ jobs:
       - name: Include the Instant review prompt
         env:
           FIXTURE: ${{ matrix.fixture }}
-          PROFILE: ${{ inputs.fixture == 'detail_review' && 'detail' || 'standard' }}
+          PROFILE: ${{ (inputs.fixture == 'detail_review' || endsWith(inputs.fixture, '_detail')) && 'detail' || 'standard' }}
         run: |
           {
             printf '촬영 대상 `%s`\n\n' "$FIXTURE"
@@ -141,7 +141,7 @@ jobs:
         uses: actions/upload-artifact@v4
         id: bundle
         with:
-          name: ${{ inputs.fixture == 'representative_9' && 'representative-9-f2' || inputs.fixture == 'detail_review' && 'furniture-detail-f2' || 'furniture-single-f2' }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: ${{ inputs.fixture == 'representative_9' && 'representative-9-f2' || (inputs.fixture == 'detail_review' || endsWith(inputs.fixture, '_detail')) && 'furniture-detail-f2' || 'furniture-single-f2' }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: furniture-f2-bundle/
           if-no-files-found: error
           retention-days: 7
