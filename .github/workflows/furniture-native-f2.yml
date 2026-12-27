@@ -4,17 +4,39 @@ on:
   workflow_dispatch:
     inputs:
       fixture:
-        description: 저장소 내 촬영 대상 ID
+        description: 대표 9종은 representative_9, 개별 촬영은 가구 ID
         required: true
         type: string
-        default: green_dining_chair
+        default: representative_9
 
 permissions:
   contents: read
 
 jobs:
-  capture:
+  select:
     if: github.repository == 'sanato-nb/Minecraft_Furniture_Style_Research'
+    runs-on: ubuntu-24.04
+    outputs:
+      fixtures: ${{ steps.fixtures.outputs.fixtures }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Select fixture IDs
+        id: fixtures
+        env:
+          FIXTURE: ${{ inputs.fixture }}
+        run: |
+          python3 research_tools/minecraft/ingame_capture/select_furniture.py "$FIXTURE" >> "$GITHUB_OUTPUT"
+
+  capture:
+    needs: select
+    name: F2 · ${{ matrix.fixture }}
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        fixture: ${{ fromJSON(needs.select.outputs.fixtures) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -42,7 +64,7 @@ jobs:
           python -m unittest discover -s research_tools/minecraft/ingame_capture -v
       - name: Launch Minecraft 1.21.11 and collect native F2 screenshots
         env:
-          FIXTURE: ${{ inputs.fixture }}
+          FIXTURE: ${{ matrix.fixture }}
           LIBGL_ALWAYS_SOFTWARE: '1'
           ALSOFT_DRIVERS: 'null'
         run: |
@@ -53,8 +75,11 @@ jobs:
             --legacy-probe .capture-runtime/research/furniture_mods/phase_1-3/runtime_actions/run_probe.py \
             --work "$work" --output "$RUNNER_TEMP/furniture-f2-evidence"
       - name: Include the Instant review prompt
+        env:
+          FIXTURE: ${{ matrix.fixture }}
         run: |
           {
+            printf '촬영 대상 `%s`\n\n' "$FIXTURE"
             cat research_tools/minecraft/ingame_capture/INSTANT_REVIEW.md
             printf '\n촬영 실행 기록\n%s/%s/actions/runs/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"
           } > "$RUNNER_TEMP/furniture-f2-evidence/instant-review.md"
@@ -63,8 +88,9 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: furniture-native-f2-${{ github.run_id }}-${{ github.run_attempt }}
+          name: furniture-native-f2-${{ github.run_id }}-${{ matrix.fixture }}
           path: ${{ runner.temp }}/furniture-f2-evidence/
+          overwrite: true
           if-no-files-found: warn
           retention-days: 7
       - name: Link the evidence from the run summary
@@ -78,5 +104,41 @@ jobs:
               printf '%s\n' 'ZIP의 `instant-comparison.png`를 Instant에 첨부하고 `instant-review.md`를 붙여넣으세요.'
             else
               printf '%s\n' '촬영을 완료하지 못했습니다. 아티팩트에서 `client.log`와 확보된 방향별 원본을 확인하세요.'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  bundle:
+    if: ${{ always() && inputs.fixture == 'representative_9' && (needs.capture.result == 'success' || needs.capture.result == 'failure') }}
+    needs: capture
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: furniture-native-f2-${{ github.run_id }}-*
+          path: furniture-f2-bundle
+      - name: Check how many models produced all four F2 frames
+        id: count
+        run: |
+          complete="$(find furniture-f2-bundle -name report.json | wc -l)"
+          printf 'complete=%s\n' "$complete" >> "$GITHUB_OUTPUT"
+          printf '대표 가구 F2 촬영 완료 %s/9\n' "$complete" >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload the combined Instant review bundle
+        uses: actions/upload-artifact@v4
+        id: bundle
+        with:
+          name: representative-9-f2-${{ github.run_id }}-${{ github.run_attempt }}
+          path: furniture-f2-bundle/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Link the review ZIP
+        env:
+          BUNDLE_URL: ${{ steps.bundle.outputs.artifact-url }}
+          COMPLETE: ${{ steps.count.outputs.complete }}
+        run: |
+          {
+            printf '\n[대표 가구 검수 ZIP 다운로드](%s)\n\n' "$BUNDLE_URL"
+            printf '%s\n' '가구별 폴더의 `instant-comparison.png`와 `instant-review.md`를 Instant에 전달하세요.'
+            if [ "$COMPLETE" != 9 ]; then
+              printf '%s\n' '아직 9종이 모두 성공하지 않았습니다. 실패한 가구의 로그와 확보된 원본은 각 폴더에 있습니다.'
             fi
           } >> "$GITHUB_STEP_SUMMARY"
