@@ -20,6 +20,18 @@ REPRESENTATIVE = (
     "small_blue_lamp",
 )
 
+WOODEN_CHAIRS_01 = (
+    "rw_227",
+    "rw_316",
+    "rw_413",
+    "rw_415",
+    "rw_108",
+    "rw_121",
+    "rw_230",
+    "rw_277",
+    "rw_283",
+)
+
 
 DETAIL_SHOTS = {
     "chrome_sink": ("-0.33 80.65 -0.69 -35 49", ("north", "west")),
@@ -34,7 +46,9 @@ def select_fixtures(selection):
             raise ValueError(f"No detail camera for {fixture!r}")
         names = (fixture,)
     else:
-        names = {"representative_9": REPRESENTATIVE, "detail_review": tuple(DETAIL_SHOTS)}.get(selection, (selection,))
+        presets = {"representative_9": REPRESENTATIVE, "wooden_chairs_01": WOODEN_CHAIRS_01,
+                   "detail_review": tuple(DETAIL_SHOTS)}
+        names = presets.get(selection, (selection,))
     for name in names:
         if not re.fullmatch(r"[a-z][a-z0-9_]{0,63}", name):
             raise ValueError(f"Invalid fixture ID: {name!r}")

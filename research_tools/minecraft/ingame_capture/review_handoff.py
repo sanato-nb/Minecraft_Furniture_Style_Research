@@ -121,7 +121,8 @@ def publish(source, out, run_id, attempt, commit):
                 images[facing] = f"{raw}/{fixture}/{file}"
             assets = f"https://github.com/{REPO}/blob/{commit}/{TOOL_PATH}/fixtures/{fixture}"
             models.append({
-                "id": IDS.get(fixture, fixture), "fixture": fixture, "version": commit[:12],
+                "id": IDS.get(fixture, fixture.upper().replace("_", "-") if re.fullmatch(r"rw_\d{3}", fixture) else fixture),
+                "fixture": fixture, "version": commit[:12],
                 "model": f"{assets}/model.json", "texture": f"{assets}/texture.png",
                 "model_raw": f"https://raw.githubusercontent.com/{REPO}/{commit}/{TOOL_PATH}/fixtures/{fixture}/model.json",
                 "texture_raw": f"https://raw.githubusercontent.com/{REPO}/{commit}/{TOOL_PATH}/fixtures/{fixture}/texture.png",
