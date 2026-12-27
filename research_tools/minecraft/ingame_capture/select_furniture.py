@@ -20,8 +20,14 @@ REPRESENTATIVE = (
 )
 
 
+DETAIL_SHOTS = {
+    "chrome_sink": ("-0.33 80.65 -0.69 -35 49", ("north", "west")),
+    "small_blue_lamp": ("-0.10 78.55 -0.36 -35 -12", ("east", "west")),
+}
+
+
 def select_fixtures(selection):
-    names = REPRESENTATIVE if selection == "representative_9" else (selection,)
+    names = {"representative_9": REPRESENTATIVE, "detail_review": tuple(DETAIL_SHOTS)}.get(selection, (selection,))
     for name in names:
         if not re.fullmatch(r"[a-z][a-z0-9_]{0,63}", name):
             raise ValueError(f"Invalid fixture ID: {name!r}")

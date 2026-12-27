@@ -9,6 +9,8 @@ from urllib.parse import urlencode
 from urllib.request import urlopen
 from zipfile import ZipFile
 
+from select_furniture import DETAIL_SHOTS
+
 
 REPO = "sanato-nb/Minecraft_Furniture_Style_Research"
 TOOL_PATH = "research_tools/minecraft/ingame_capture"
@@ -45,11 +47,11 @@ def prompt(manifest, raw, github):
 이미지를 실제로 열 수 있는 도구가 있는지 먼저 확인해. 링크에 접속할 수 있어도 이미지 픽셀을 볼 수 없다면 해당 모델을 판단 보류로 두고 필요한 F2 방향을 적어 줘.
 
 - 촬영 실행: https://github.com/{REPO}/actions/runs/{run_id}
-- 모델, 텍스처, 네 방향 F2 원본과 비교 이미지 목록: {github}/manifest.json
+- 모델, 텍스처, 방향별 F2 원본과 비교 이미지 목록: {github}/manifest.json
 - 목록의 직접 읽기 링크: {raw}/manifest.json
 - 촬영 입력 커밋: `{commit}`
 
-목록의 고정 커밋 경로에서 각 모델 JSON과 텍스처를 확인하고 공개 PNG를 실제로 열어 봐. 비교 이미지는 왼쪽 위부터 북·동, 아래는 남·서야. 방향, 형상, 재질, 누락 텍스처, UV, 관통·틈, 배경 간섭을 확인해. 해상도가 부족하면 해당 방향 원본을 열어. RW-144는 가로대·세로살과 방석, RW-187은 측면 대각선 지지대, RW-070은 하부장 없이 찍혔다는 조건을 확인해.
+목록의 고정 커밋 경로에서 각 모델 JSON과 텍스처를 확인하고 공개 PNG를 실제로 열어 봐. 기본 비교 이미지는 왼쪽 위부터 북·동, 아래는 남·서야. 근접 비교는 한 줄이고, 패널에 적힌 방향에 따라 싱크대는 북·서의 배수구와 볼 내벽, 램프는 동·서의 갓 아래 확산판과 소켓만 다시 확인해. 방향, 형상, 재질, 누락 텍스처, UV, 관통·틈, 배경 간섭을 확인해. 해상도가 부족하면 해당 방향 원본을 열어. RW-144는 가로대·세로살과 방석, RW-187은 측면 대각선 지지대, RW-070은 하부장 없이 찍혔다는 조건을 확인해.
 실제로 본 근거를 모델별 한 줄로 쓰고 판정은 `pass`(통과), `fix`(수정 필요), `hold`(판단 보류)로 기록해. 수정 제안은 방향·부위·근거를 포함해 최대 3개야. 게임 기능은 이 사진만으로 판정하지 마. 검수 결과 외에는 저장소를 변경하지 마.
 
 보고 형식 예시(실제 결과로 채울 것)
@@ -86,12 +88,18 @@ def publish(source, out, run_id, attempt, commit):
             if (fixture in observed or not re.fullmatch(r"[a-z][a-z0-9_]{0,63}", fixture)
                     or prefix != f"furniture-native-f2-{run_id}-{fixture}"
                     or report["input_commit"] != commit or report["minecraft_version"] != "1.21.11"
-                    or report["four_facing_states_verified"] is not True
                     or any(not SHA256.fullmatch(report[key]) for key in ("model_sha256", "texture_sha256"))):
                 raise ValueError(f"Invalid report for {fixture}")
             captures = report["captures"]
-            if tuple(row["facing"] for row in captures) != FACINGS:
-                raise ValueError(f"Expected four directions for {fixture}")
+            profile = report.get("capture_profile", "standard")
+            if profile == "standard" and report.get("four_facing_states_verified") is True:
+                facings = FACINGS
+            elif profile == "detail" and fixture in DETAIL_SHOTS and report.get("requested_facings_verified") is True:
+                facings = DETAIL_SHOTS[fixture][1]
+            else:
+                raise ValueError(f"Invalid capture profile for {fixture}")
+            if tuple(row["facing"] for row in captures) != facings:
+                raise ValueError(f"Unexpected capture directions for {fixture}")
             observed.add(fixture)
             target = out / fixture
             target.mkdir()
@@ -119,6 +127,7 @@ def publish(source, out, run_id, attempt, commit):
                 "texture_raw": f"https://raw.githubusercontent.com/{REPO}/{commit}/{TOOL_PATH}/fixtures/{fixture}/texture.png",
                 "model_sha256": report["model_sha256"], "texture_sha256": report["texture_sha256"],
                 "report": f"{github}/{fixture}/report.json", "comparison": f"{raw}/{fixture}/comparison.png",
+                "capture_profile": profile,
                 "native_f2": images,
             })
         if not models:
@@ -132,7 +141,7 @@ def publish(source, out, run_id, attempt, commit):
                   f"[Actions 실행](https://github.com/{REPO}/actions/runs/{run_id})", ""]
         for model in models:
             result.extend([f"## {model['id']} · {model['fixture']}", "",
-                           f"![{model['fixture']} 4방향]({model['comparison']})", ""])
+                           f"![{model['fixture']} 방향별 비교]({model['comparison']})", ""])
         (out / "README.md").write_text("\n".join(result), encoding="utf-8")
         return ref
     finally:

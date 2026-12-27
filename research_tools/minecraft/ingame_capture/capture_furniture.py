@@ -1,4 +1,4 @@
-"""Stage one original furniture asset and collect four real Minecraft F2 frames."""
+"""Stage one original furniture asset and collect real Minecraft F2 frames from selected directions."""
 
 import argparse
 import hashlib
@@ -15,6 +15,7 @@ import nbtlib as nbt
 from PIL import Image, ImageDraw
 
 from capture_f2 import collect, xdo
+from select_furniture import DETAIL_SHOTS
 
 
 VERSION = "1.21.11"
@@ -80,17 +81,17 @@ def stage_resources(game, model_file, texture_file):
     pack_metadata(pack, [75, 0])
 
 
-def stage_world(game):
+def stage_world(game, camera=CAMERA, facings=FACINGS):
     world = game / "saves" / WORLD_NAME
     pack = world / "datapacks/mcfr_capture"
     pack_metadata(pack, [94, 1])
     functions = pack / "data/mcfr_capture/function"
     functions.mkdir(parents=True)
-    for facing in FACINGS:
+    for facing in facings:
         block_state = f"{BLOCK}[facing={facing}]"
         (functions / f"{facing}.mcfunction").write_text(
             f"setblock 0 80 0 {block_state}\n"
-            f"tp @s {CAMERA}\n"
+            f"tp @s {camera}\n"
             f"execute if block 0 80 0 {block_state} run say MCFR_F2_STATE_{facing}_PASS\n",
             encoding="utf-8",
         )
@@ -214,7 +215,7 @@ def game_command(process, window, log, command, marker):
     return wait_for(process, server_ack, marker, 35)
 
 
-def take_photos(command, game, output):
+def take_photos(command, game, output, camera=CAMERA, facings=FACINGS):
     log = output / "client.log"
     rows = []
     with log.open("wb") as stream, subprocess.Popen(
@@ -230,7 +231,8 @@ def take_photos(command, game, output):
             xdo("click", 1)
             time.sleep(1)
             game_command(process, window, log, "/function mcfr_capture:stage", "MCFR_F2_STAGE_READY")
-            for facing, angle in FACINGS.items():
+            for facing in facings:
+                angle = FACINGS[facing]
                 proof = game_command(process, window, log, f"/function mcfr_capture:{facing}",
                                      f"MCFR_F2_STATE_{facing}_PASS")
                 time.sleep(3)
@@ -240,7 +242,7 @@ def take_photos(command, game, output):
                 finally:
                     xdo("key", "--clearmodifiers", "F1")
                 rows.append({"facing": facing, "rotation_y": angle, "block": BLOCK, "position": [0, 80, 0],
-                             "camera": CAMERA, "server_state_verified": True, "server_log_line": proof,
+                             "camera": camera, "server_state_verified": True, "server_log_line": proof,
                              "capture": result})
         finally:
             if process.poll() is None:
@@ -256,7 +258,8 @@ def take_photos(command, game, output):
 def comparison_image(output, rows):
     cell_w, cell_h = 512, 342
     margin, label = 12, 28
-    sheet = Image.new("RGB", (cell_w * 2 + margin * 3, (cell_h + label) * 2 + margin * 3), "#22272d")
+    row_count = (len(rows) + 1) // 2
+    sheet = Image.new("RGB", (cell_w * 2 + margin * 3, (cell_h + label) * row_count + margin * (row_count + 1)), "#22272d")
     draw = ImageDraw.Draw(sheet)
     for index, row in enumerate(rows):
         facing = row["facing"]
@@ -277,27 +280,32 @@ def comparison_image(output, rows):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fixture", required=True)
+    parser.add_argument("--profile", choices=("standard", "detail"), default="standard")
     parser.add_argument("--legacy-probe", type=Path, required=True)
     parser.add_argument("--work", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    if args.profile == "detail" and args.fixture not in DETAIL_SHOTS:
+        parser.error("Detail capture is only defined for the chrome sink and small blue lamp")
+    camera, facings = DETAIL_SHOTS[args.fixture] if args.profile == "detail" else (CAMERA, tuple(FACINGS))
     model, texture = fixture_files(args.fixture)
     work, output = args.work.resolve(), args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
     game = work / "game"
     stage_resources(game, model, texture)
-    stage_world(game)
+    stage_world(game, camera, facings)
     command = prepare_client(args.legacy_probe, work / "client-cache", game)
-    rows = take_photos(command, game, output)
-    if [row["facing"] for row in rows] != list(FACINGS):
-        raise RuntimeError("Expected exactly one native F2 PNG for each facing")
+    rows = take_photos(command, game, output, camera, facings)
+    if tuple(row["facing"] for row in rows) != facings:
+        raise RuntimeError("Expected exactly one native F2 PNG for each requested facing")
     comparison_image(output, rows)
     write_json(output / "report.json", {
         "fixture": args.fixture, "input_commit": os.environ.get("GITHUB_SHA"),
         "minecraft_version": VERSION, "client_sha256": CLIENT_SHA256,
         "model_sha256": digest(model), "texture_sha256": digest(texture),
         "test_mode": "visual resource-pack override in a disposable world",
-        "four_facing_states_verified": True, "visual_quality_approved": False,
+        "capture_profile": args.profile, "requested_facings_verified": True,
+        "four_facing_states_verified": facings == tuple(FACINGS), "visual_quality_approved": False,
         "instant_image": "instant-comparison.png", "captures": rows,
     })
 
