@@ -27,7 +27,13 @@ DETAIL_SHOTS = {
 
 
 def select_fixtures(selection):
-    names = {"representative_9": REPRESENTATIVE, "detail_review": tuple(DETAIL_SHOTS)}.get(selection, (selection,))
+    if selection.endswith("_detail"):
+        fixture = selection.removesuffix("_detail")
+        if fixture not in DETAIL_SHOTS:
+            raise ValueError(f"No detail camera for {fixture!r}")
+        names = (fixture,)
+    else:
+        names = {"representative_9": REPRESENTATIVE, "detail_review": tuple(DETAIL_SHOTS)}.get(selection, (selection,))
     for name in names:
         if not re.fullmatch(r"[a-z][a-z0-9_]{0,63}", name):
             raise ValueError(f"Invalid fixture ID: {name!r}")
