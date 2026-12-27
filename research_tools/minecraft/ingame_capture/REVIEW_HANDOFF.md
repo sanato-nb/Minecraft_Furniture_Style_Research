@@ -1,0 +1,10 @@
+# GitHub 검수 인수인계
+
+Codex는 Blockbench MCP로 제작한 모델 JSON과 PNG를 `fixtures/<가구 ID>/`에 반영한다. 수동 F2 워크플로는 실행 입력 커밋을 고정하고, 촬영한 모델·텍스처의 SHA-256과 F2 원본 해시를 기록한다.
+
+1. 사용자가 수동 촬영을 시작하고 완료를 알린다. 워크플로 Summary의 **Instant에 붙여넣을 프롬프트**가 해당 촬영 실행에 고정된 프롬프트다.
+2. Instant는 공개 증거 브랜치 `evidence/f2-<실행 ID>-<시도 번호>`의 `manifest.json`에서 커밋 고정 모델 JSON, PNG, 비교 이미지와 F2 원본을 직접 조회한다. 사용자 ZIP 다운로드는 백업 경로다.
+3. Instant에 GitHub 쓰기 도구가 없다면 미리 채운 이슈 링크를 생성한다. 저장소 소유자가 링크를 열어 제출하면 등록 워크플로가 결과를 증거와 대조해 `reviews/f2-<실행 ID>-<시도 번호>-issue-<번호>`에 가구별 `.md`, `.json`을 저장한다. 이슈의 제목 규격은 `[Furniture F2] <실행 ID>/<시도 번호>`이고 본문은 프롬프트와 같은 JSON 형식이다.
+4. Codex는 등록 이슈 번호나 제목으로 결과 브랜치를 찾는다. 가구 ID, 입력 커밋, 모델·텍스처 해시를 현재 제작본과 먼저 대조하고, 일치하는 `fix` 건의 명시된 부위를 MCP에서 수정한다. `hold`는 필요한 근거를 확인한 뒤 재판정한다. 다음 촬영은 새 커밋의 별도 검수 기록으로 연결한다.
+
+대표 9종의 첫 인수인계는 [실행 52059894837](https://github.com/sanato-nb/Minecraft_Furniture_Style_Research/actions/runs/52059894837)과 [촬영 증거](https://github.com/sanato-nb/Minecraft_Furniture_Style_Research/tree/evidence/f2-52059894837-1)를 사용한다. 로컬 테스트는 현재 Instant 세션의 앱 권한을 대신 확인할 수 없다. 첫 검수 때 각 이미지가 실제로 열렸는지와 접수 이슈의 결과 브랜치가 생성됐는지를 기록한다.

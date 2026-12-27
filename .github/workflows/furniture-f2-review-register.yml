@@ -1,0 +1,41 @@
+name: 가구 F2 검수 결과 등록
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: read
+
+jobs:
+  register:
+    if: >-
+      github.repository == 'sanato-nb/Minecraft_Furniture_Style_Research' &&
+      github.event.issue.user.login == github.repository_owner &&
+      github.actor == github.repository_owner &&
+      startsWith(github.event.issue.title, '[Furniture F2] ')
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate and write the review records
+        shell: bash
+        run: |
+          output="$(mktemp -d "$RUNNER_TEMP/furniture-review.XXXXXX")"
+          ref="$(python3 research_tools/minecraft/ingame_capture/review_handoff.py ingest \
+            --event "$GITHUB_EVENT_PATH" --output "$output")"
+          printf 'OUTPUT=%s\nREVIEW_REF=%s\n' "$output" "$ref" >> "$GITHUB_ENV"
+      - name: Publish only the review records
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh auth setup-git -h github.com
+          git -C "$OUTPUT" init --initial-branch="$REVIEW_REF"
+          git -C "$OUTPUT" add -- .
+          git -C "$OUTPUT" -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com \
+            commit -m '가구 F2 검수 결과 등록'
+          git -C "$OUTPUT" push "https://github.com/$GITHUB_REPOSITORY.git" "HEAD:refs/heads/$REVIEW_REF"
+          printf '[가구별 Markdown 및 JSON](https://github.com/%s/tree/%s)\n' "$GITHUB_REPOSITORY" "$REVIEW_REF" >> "$GITHUB_STEP_SUMMARY"
