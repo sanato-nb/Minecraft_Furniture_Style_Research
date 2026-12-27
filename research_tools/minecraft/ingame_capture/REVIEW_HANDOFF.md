@@ -8,3 +8,5 @@ Codex는 Blockbench MCP로 제작한 모델 JSON과 PNG를 `fixtures/<가구 ID>
 4. Codex는 등록 이슈 번호나 제목으로 결과 브랜치를 찾는다. 가구 ID, 입력 커밋, 모델·텍스처 해시를 현재 제작본과 먼저 대조하고, 일치하는 `fix` 건의 명시된 부위를 MCP에서 수정한다. `hold`는 필요한 근거를 확인한 뒤 재판정한다. 다음 촬영은 새 커밋의 별도 검수 기록으로 연결한다.
 
 대표 9종의 첫 인수인계는 [실행 52059894837](https://github.com/sanato-nb/Minecraft_Furniture_Style_Research/actions/runs/52059894837)과 [촬영 증거](https://github.com/sanato-nb/Minecraft_Furniture_Style_Research/tree/evidence/f2-52059894837-1)를 사용한다. 로컬 테스트는 현재 Instant 세션의 앱 권한을 대신 확인할 수 없다. 첫 검수 때 각 이미지가 실제로 열렸는지와 접수 이슈의 결과 브랜치가 생성됐는지를 기록한다.
+
+Issue #158의 근접 재검수는 실행 입력에 `detail_review`를 지정한다. RW-070 싱크대는 북·서 높은 시점에서 배수구와 볼 내벽을, RW-335 램프는 동·서 낮은 시점에서 확산판과 중앙 소켓을 촬영한다. 두 모델당 F2 원본이 두 장씩 나온다.

@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       fixture:
-        description: 대표 9종은 representative_9, 개별 촬영은 가구 ID
+        description: 대표 9종은 representative_9, 싱크·램프 근접 검수는 detail_review, 개별 촬영은 가구 ID
         required: true
         type: string
         default: representative_9
@@ -65,22 +65,28 @@ jobs:
       - name: Launch Minecraft 1.21.11 and collect native F2 screenshots
         env:
           FIXTURE: ${{ matrix.fixture }}
+          PROFILE: ${{ inputs.fixture == 'detail_review' && 'detail' || 'standard' }}
           LIBGL_ALWAYS_SOFTWARE: '1'
           ALSOFT_DRIVERS: 'null'
         run: |
           work="$(mktemp -d "$RUNNER_TEMP/furniture-f2.XXXXXX")"
           xvfb-run -a -s '-screen 0 1024x684x24' python \
             research_tools/minecraft/ingame_capture/capture_furniture.py \
-            --fixture "$FIXTURE" \
+            --fixture "$FIXTURE" --profile "$PROFILE" \
             --legacy-probe .capture-runtime/research/furniture_mods/phase_1-3/runtime_actions/run_probe.py \
             --work "$work" --output "$RUNNER_TEMP/furniture-f2-evidence"
       - name: Include the Instant review prompt
         env:
           FIXTURE: ${{ matrix.fixture }}
+          PROFILE: ${{ inputs.fixture == 'detail_review' && 'detail' || 'standard' }}
         run: |
           {
             printf '촬영 대상 `%s`\n\n' "$FIXTURE"
-            cat research_tools/minecraft/ingame_capture/INSTANT_REVIEW.md
+            if [ "$PROFILE" = detail ]; then
+              printf '근접 검수는 라벨에 적힌 두 방향의 F2 원본과 비교 이미지를 확인하세요.\n'
+            else
+              cat research_tools/minecraft/ingame_capture/INSTANT_REVIEW.md
+            fi
             printf '\n촬영 실행 기록\n%s/%s/actions/runs/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"
           } > "$RUNNER_TEMP/furniture-f2-evidence/instant-review.md"
       - name: Upload F2 originals, Instant comparison and diagnostic evidence
@@ -118,21 +124,24 @@ jobs:
         with:
           pattern: furniture-native-f2-${{ github.run_id }}-*
           path: furniture-f2-bundle
-      - name: Check how many models produced all four F2 frames
+      - name: Check how many models produced the requested F2 frames
         id: count
         env:
           SELECTION: ${{ inputs.fixture }}
         run: |
           complete="$(find furniture-f2-bundle -name report.json | wc -l)"
           expected=1
-          if [ "$SELECTION" = representative_9 ]; then expected=9; fi
+          case "$SELECTION" in
+            representative_9) expected=9 ;;
+            detail_review) expected=2 ;;
+          esac
           printf 'complete=%s\nexpected=%s\n' "$complete" "$expected" >> "$GITHUB_OUTPUT"
           printf '가구 F2 촬영 완료 %s/%s\n' "$complete" "$expected" >> "$GITHUB_STEP_SUMMARY"
       - name: Upload the combined Instant review bundle
         uses: actions/upload-artifact@v4
         id: bundle
         with:
-          name: ${{ inputs.fixture == 'representative_9' && 'representative-9-f2' || 'furniture-single-f2' }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: ${{ inputs.fixture == 'representative_9' && 'representative-9-f2' || inputs.fixture == 'detail_review' && 'furniture-detail-f2' || 'furniture-single-f2' }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: furniture-f2-bundle/
           if-no-files-found: error
           retention-days: 7
