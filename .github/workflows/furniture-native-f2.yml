@@ -101,15 +101,17 @@ jobs:
           {
             printf '### Instant 검수 자료\n\n[아티팩트 ZIP 다운로드](%s)\n\n' "$ARTIFACT_URL"
             if [ -f "$RUNNER_TEMP/furniture-f2-evidence/instant-review.md" ]; then
-              printf '%s\n' 'ZIP의 `instant-comparison.png`를 Instant에 첨부하고 `instant-review.md`를 붙여넣으세요.'
+              printf '%s\n' '검수 프롬프트와 공개 이미지 링크는 묶음 작업의 Summary에서 확인하세요.'
             else
               printf '%s\n' '촬영을 완료하지 못했습니다. 아티팩트에서 `client.log`와 확보된 방향별 원본을 확인하세요.'
             fi
           } >> "$GITHUB_STEP_SUMMARY"
 
   bundle:
-    if: ${{ always() && inputs.fixture == 'representative_9' && (needs.capture.result == 'success' || needs.capture.result == 'failure') }}
+    if: ${{ always() && (needs.capture.result == 'success' || needs.capture.result == 'failure') }}
     needs: capture
+    permissions:
+      contents: write
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/download-artifact@v4
@@ -118,15 +120,19 @@ jobs:
           path: furniture-f2-bundle
       - name: Check how many models produced all four F2 frames
         id: count
+        env:
+          SELECTION: ${{ inputs.fixture }}
         run: |
           complete="$(find furniture-f2-bundle -name report.json | wc -l)"
-          printf 'complete=%s\n' "$complete" >> "$GITHUB_OUTPUT"
-          printf '대표 가구 F2 촬영 완료 %s/9\n' "$complete" >> "$GITHUB_STEP_SUMMARY"
+          expected=1
+          if [ "$SELECTION" = representative_9 ]; then expected=9; fi
+          printf 'complete=%s\nexpected=%s\n' "$complete" "$expected" >> "$GITHUB_OUTPUT"
+          printf '가구 F2 촬영 완료 %s/%s\n' "$complete" "$expected" >> "$GITHUB_STEP_SUMMARY"
       - name: Upload the combined Instant review bundle
         uses: actions/upload-artifact@v4
         id: bundle
         with:
-          name: representative-9-f2-${{ github.run_id }}-${{ github.run_attempt }}
+          name: ${{ inputs.fixture == 'representative_9' && 'representative-9-f2' || 'furniture-single-f2' }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: furniture-f2-bundle/
           if-no-files-found: error
           retention-days: 7
@@ -134,11 +140,39 @@ jobs:
         env:
           BUNDLE_URL: ${{ steps.bundle.outputs.artifact-url }}
           COMPLETE: ${{ steps.count.outputs.complete }}
+          EXPECTED: ${{ steps.count.outputs.expected }}
         run: |
           {
             printf '\n[대표 가구 검수 ZIP 다운로드](%s)\n\n' "$BUNDLE_URL"
-            printf '%s\n' '가구별 폴더의 `instant-comparison.png`와 `instant-review.md`를 Instant에 전달하세요.'
-            if [ "$COMPLETE" != 9 ]; then
-              printf '%s\n' '아직 9종이 모두 성공하지 않았습니다. 실패한 가구의 로그와 확보된 원본은 각 폴더에 있습니다.'
+            printf '%s\n' '직접 검수 링크가 아래에 표시됩니다. ZIP은 백업입니다.'
+            if [ "$COMPLETE" != "$EXPECTED" ]; then
+              printf '%s\n' '촬영 대상이 모두 성공하지 않았습니다. 실패한 가구의 로그와 확보된 원본은 각 폴더에 있습니다.'
             fi
           } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/checkout@v4
+        if: steps.count.outputs.complete != '0'
+        with:
+          path: review-source
+          persist-credentials: false
+      - name: Prepare directly readable F2 evidence
+        if: steps.count.outputs.complete != '0'
+        run: |
+          output="$(mktemp -d "$RUNNER_TEMP/furniture-evidence.XXXXXX")"
+          ref="$(python3 review-source/research_tools/minecraft/ingame_capture/review_handoff.py publish \
+            --input furniture-f2-bundle --output "$output" --run-id "$GITHUB_RUN_ID" \
+            --attempt "$GITHUB_RUN_ATTEMPT" --commit "$GITHUB_SHA")"
+          printf 'OUTPUT=%s\nEVIDENCE_REF=%s\n' "$output" "$ref" >> "$GITHUB_ENV"
+      - name: Publish the Instant review links
+        if: steps.count.outputs.complete != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh auth setup-git -h github.com
+          git -C "$OUTPUT" init --initial-branch="$EVIDENCE_REF"
+          git -C "$OUTPUT" add -- .
+          git -C "$OUTPUT" -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com \
+            commit -m '가구 F2 원본과 Instant 검수 링크 공개'
+          git -C "$OUTPUT" push "https://github.com/$GITHUB_REPOSITORY.git" "HEAD:refs/heads/$EVIDENCE_REF"
+          printf '\n[Instant에 붙여넣을 프롬프트](https://github.com/%s/blob/%s/INSTANT_PROMPT.md)\n' \
+            "$GITHUB_REPOSITORY" "$EVIDENCE_REF" >> "$GITHUB_STEP_SUMMARY"
