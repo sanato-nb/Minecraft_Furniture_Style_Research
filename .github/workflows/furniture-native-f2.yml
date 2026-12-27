@@ -1,6 +1,12 @@
 name: 신규 가구 인게임 F2 촬영
 
+run-name: >-
+  ${{ github.event_name == 'issues' && format('F2 request issue #{0}', github.event.issue.number)
+      || format('F2 capture for {0}', inputs.fixture) }}
+
 on:
+  issues:
+    types: [opened]
   workflow_dispatch:
     inputs:
       fixture:
@@ -14,10 +20,18 @@ permissions:
 
 jobs:
   select:
-    if: github.repository == 'sanato-nb/Minecraft_Furniture_Style_Research'
+    if: >-
+      github.repository == 'sanato-nb/Minecraft_Furniture_Style_Research' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event.issue.user.login == github.repository_owner &&
+        github.actor == github.repository_owner &&
+        startsWith(github.event.issue.title, '[Furniture Capture] ')))
     runs-on: ubuntu-24.04
     outputs:
       fixtures: ${{ steps.fixtures.outputs.fixtures }}
+      selection: ${{ steps.fixtures.outputs.selection }}
+      profile: ${{ steps.fixtures.outputs.profile }}
+      count: ${{ steps.fixtures.outputs.count }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,7 +41,12 @@ jobs:
         env:
           FIXTURE: ${{ inputs.fixture }}
         run: |
-          python3 research_tools/minecraft/ingame_capture/select_furniture.py "$FIXTURE" >> "$GITHUB_OUTPUT"
+          selector=research_tools/minecraft/ingame_capture/select_furniture.py
+          if [ "$GITHUB_EVENT_NAME" = issues ]; then
+            python3 "$selector" --issue-event "$GITHUB_EVENT_PATH" --commit "$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+          else
+            python3 "$selector" "$FIXTURE" >> "$GITHUB_OUTPUT"
+          fi
 
   capture:
     needs: select
@@ -65,7 +84,7 @@ jobs:
       - name: Launch Minecraft 1.21.11 and collect native F2 screenshots
         env:
           FIXTURE: ${{ matrix.fixture }}
-          PROFILE: ${{ (inputs.fixture == 'detail_review' || endsWith(inputs.fixture, '_detail')) && 'detail' || 'standard' }}
+          PROFILE: ${{ needs.select.outputs.profile }}
           LIBGL_ALWAYS_SOFTWARE: '1'
           ALSOFT_DRIVERS: 'null'
         run: |
@@ -78,7 +97,7 @@ jobs:
       - name: Include the Instant review prompt
         env:
           FIXTURE: ${{ matrix.fixture }}
-          PROFILE: ${{ (inputs.fixture == 'detail_review' || endsWith(inputs.fixture, '_detail')) && 'detail' || 'standard' }}
+          PROFILE: ${{ needs.select.outputs.profile }}
         run: |
           {
             printf '촬영 대상 `%s`\n\n' "$FIXTURE"
@@ -115,7 +134,9 @@ jobs:
 
   bundle:
     if: ${{ always() && (needs.capture.result == 'success' || needs.capture.result == 'failure') }}
-    needs: capture
+    needs: [select, capture]
+    outputs:
+      evidence_ref: ${{ steps.publish.outputs.evidence_ref }}
     permissions:
       contents: write
     runs-on: ubuntu-24.04
@@ -127,21 +148,16 @@ jobs:
       - name: Check how many models produced the requested F2 frames
         id: count
         env:
-          SELECTION: ${{ inputs.fixture }}
+          EXPECTED: ${{ needs.select.outputs.count }}
         run: |
           complete="$(find furniture-f2-bundle -name report.json | wc -l)"
-          expected=1
-          case "$SELECTION" in
-            representative_9) expected=9 ;;
-            detail_review) expected=2 ;;
-          esac
-          printf 'complete=%s\nexpected=%s\n' "$complete" "$expected" >> "$GITHUB_OUTPUT"
-          printf '가구 F2 촬영 완료 %s/%s\n' "$complete" "$expected" >> "$GITHUB_STEP_SUMMARY"
+          printf 'complete=%s\n' "$complete" >> "$GITHUB_OUTPUT"
+          printf '가구 F2 촬영 완료 %s/%s\n' "$complete" "$EXPECTED" >> "$GITHUB_STEP_SUMMARY"
       - name: Upload the combined Instant review bundle
         uses: actions/upload-artifact@v4
         id: bundle
         with:
-          name: ${{ inputs.fixture == 'representative_9' && 'representative-9-f2' || (inputs.fixture == 'detail_review' || endsWith(inputs.fixture, '_detail')) && 'furniture-detail-f2' || 'furniture-single-f2' }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: ${{ needs.select.outputs.selection == 'representative_9' && 'representative-9-f2' || needs.select.outputs.profile == 'detail' && 'furniture-detail-f2' || 'furniture-single-f2' }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: furniture-f2-bundle/
           if-no-files-found: error
           retention-days: 7
@@ -149,7 +165,7 @@ jobs:
         env:
           BUNDLE_URL: ${{ steps.bundle.outputs.artifact-url }}
           COMPLETE: ${{ steps.count.outputs.complete }}
-          EXPECTED: ${{ steps.count.outputs.expected }}
+          EXPECTED: ${{ needs.select.outputs.count }}
         run: |
           {
             printf '\n[대표 가구 검수 ZIP 다운로드](%s)\n\n' "$BUNDLE_URL"
@@ -173,6 +189,7 @@ jobs:
             --attempt "$GITHUB_RUN_ATTEMPT" --commit "$GITHUB_SHA")"
           printf 'OUTPUT=%s\nEVIDENCE_REF=%s\n' "$output" "$ref" >> "$GITHUB_ENV"
       - name: Publish the Instant review links
+        id: publish
         if: steps.count.outputs.complete != '0'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -183,5 +200,30 @@ jobs:
           git -C "$OUTPUT" -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com \
             commit -m '가구 F2 원본과 Instant 검수 링크 공개'
           git -C "$OUTPUT" push "https://github.com/$GITHUB_REPOSITORY.git" "HEAD:refs/heads/$EVIDENCE_REF"
+          printf 'evidence_ref=%s\n' "$EVIDENCE_REF" >> "$GITHUB_OUTPUT"
           printf '\n[Instant에 붙여넣을 프롬프트](https://github.com/%s/blob/%s/INSTANT_PROMPT.md)\n' \
             "$GITHUB_REPOSITORY" "$EVIDENCE_REF" >> "$GITHUB_STEP_SUMMARY"
+
+  reply-to-request:
+    if: ${{ always() && github.event_name == 'issues' && needs.select.result == 'success' }}
+    needs: [select, capture, bundle]
+    runs-on: ubuntu-24.04
+    permissions:
+      issues: write
+    steps:
+      - name: Post the capture result to the request issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          CAPTURE_RESULT: ${{ needs.capture.result }}
+          EVIDENCE_REF: ${{ needs.bundle.outputs.evidence_ref }}
+        run: |
+          {
+            printf '가구 F2 촬영 결과: %s\n\n' "$CAPTURE_RESULT"
+            printf '[Actions 실행 %s](%s/%s/actions/runs/%s)\n' "$GITHUB_RUN_ID" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"
+            if [ -n "$EVIDENCE_REF" ]; then
+              printf '\n[Instant 검수 프롬프트](%s/%s/blob/%s/INSTANT_PROMPT.md) · [공개 F2 및 모델 목록](%s/%s/blob/%s/manifest.json)\n' \
+                "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$EVIDENCE_REF" \
+                "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$EVIDENCE_REF"
+            fi
+          } | gh issue comment "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --body-file -

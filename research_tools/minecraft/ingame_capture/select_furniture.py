@@ -1,5 +1,6 @@
 """Select the approved representative set or one named capture fixture."""
 
+import argparse
 import json
 from pathlib import Path
 import re
@@ -43,8 +44,45 @@ def select_fixtures(selection):
     return names
 
 
-if __name__ == "__main__":
+def selection_from_issue(event, commit):
+    issue = event["issue"]
+    owner = "sanato-nb"
+    if (event["repository"]["full_name"] != f"{owner}/Minecraft_Furniture_Style_Research"
+            or event["action"] != "opened"
+            or issue["user"]["login"] != owner
+            or event["sender"]["login"] != owner
+            or not issue["title"].startswith("[Furniture Capture] ")):
+        raise ValueError("Only new capture requests from the repository owner are accepted")
+    body = issue.get("body") or ""
+    if len(body) > 4096:
+        raise ValueError("Capture request is too long")
+    request = json.loads(body)
+    if (not isinstance(request, dict) or request.keys() != {"fixture", "commit"}
+            or not isinstance(request["fixture"], str)):
+        raise ValueError("Issue body must be a JSON object containing only fixture and commit")
+    if not commit or request["commit"] != commit:
+        raise ValueError("Requested commit differs from main at issue creation; use the latest main SHA")
+    return request["fixture"]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("selection", nargs="?")
+    mode.add_argument("--issue-event", type=Path)
+    parser.add_argument("--commit")
+    args = parser.parse_args()
     try:
-        print("fixtures=" + json.dumps(select_fixtures(sys.argv[1])))
-    except ValueError as error:
+        selection = (selection_from_issue(json.loads(args.issue_event.read_text(encoding="utf-8")), args.commit)
+                     if args.issue_event else args.selection)
+        fixtures = select_fixtures(selection)
+    except (TypeError, ValueError, KeyError) as error:
         sys.exit(str(error))
+    print(f"selection={selection}")
+    print("fixtures=" + json.dumps(fixtures))
+    print("profile=" + ("detail" if selection == "detail_review" or selection.endswith("_detail") else "standard"))
+    print(f"count={len(fixtures)}")
+
+
+if __name__ == "__main__":
+    main()
