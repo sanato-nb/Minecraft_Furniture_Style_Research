@@ -1,0 +1,609 @@
+{
+  "schema_version": 1,
+  "revision": 1,
+  "source_editions": {
+    "minecraft": "Minecraft_Encyclopedia_R10_4J_5G_UX5",
+    "zomboid": "PZ_Encyclopedia_V3_1_UX5"
+  },
+  "target_game_version": "1.21.11",
+  "evidence_status": "research_reference",
+  "cards": {
+    "geometry": {
+      "kind": "common",
+      "apply": "16단위 블록에 기준점과 외곽을 정하고, 좌판·상판·지지부 두께는 별도로 결정한다. 회전 부품은 적용 후 경계도 확인한다.",
+      "limit": "표본 치수를 공통 규격으로 쓰지 않는다.",
+      "rule_or_method_ids": [
+        "D:D01",
+        "D:D02",
+        "D:D04"
+      ],
+      "cases": [
+        "S01",
+        "S06"
+      ],
+      "vanilla": []
+    },
+    "uv": {
+      "kind": "common",
+      "apply": "면마다 UV 방향·반전·밀도를 확인하고 PNG 해상도 및 모델 단위와 구분한다. Java JSON 참조와 내보낸 PNG를 맞춰 본다.",
+      "limit": "1:1 픽셀 밀도는 비교값이다. 모든 면에 강제하지 않는다.",
+      "rule_or_method_ids": [
+        "E:U01",
+        "E:U02",
+        "E:U04",
+        "E:U06",
+        "E:U10"
+      ],
+      "cases": [
+        "S01"
+      ],
+      "vanilla": []
+    },
+    "states": {
+      "kind": "common",
+      "apply": "기준 방향과 상태별 모델을 먼저 정한다. variants·multipart, 회전, UV lock을 각각 검토하고 필요한 방향만 검수한다.",
+      "limit": "정적 참조 확인으로 인게임 동작을 판정할 수 없다.",
+      "rule_or_method_ids": [
+        "F:S01",
+        "F:S02",
+        "F:S03",
+        "F:S04",
+        "F:S05",
+        "F:S09",
+        "F:S10"
+      ],
+      "cases": [
+        "S01",
+        "S08"
+      ],
+      "vanilla": [
+        "oak_stairs"
+      ]
+    },
+    "chair-stool": {
+      "kind": "type",
+      "apply": "좌판·지지부·등받이를 각각 비교한다. 스툴은 등받이 없는 좌대의 높이와 지지구조를 따로 잡는다. 성형 쉘은 좀보이드 옆선과 정면 폭에서 형태를 정한다.",
+      "limit": "목재 의자 사례를 성형 플라스틱 형상으로 일반화하지 않는다.",
+      "rule_or_method_ids": [
+        "M01-01",
+        "M01-02"
+      ],
+      "cases": [
+        "S01",
+        "S05",
+        "S06",
+        "S08"
+      ],
+      "vanilla": []
+    },
+    "small-table": {
+      "kind": "type",
+      "apply": "상판 두께와 다리 접합을 먼저 설계한다. 연결 중앙 판재를 쓰면 지지부 생략 조건을 확인한다.",
+      "limit": "연결형과 단독 테이블의 하부 구조를 혼용하지 않는다.",
+      "rule_or_method_ids": [
+        "M02-01",
+        "M02-02"
+      ],
+      "cases": [
+        "S10"
+      ],
+      "vanilla": [
+        "oak_slab"
+      ]
+    },
+    "large-table": {
+      "kind": "type",
+      "apply": "상판·프레임·다리의 범위를 나누고, 여러 블록에 걸치면 시작·끝·중앙 조각의 접합을 별도로 확인한다.",
+      "limit": "가로로 긴 외형만 보고 다중 블록 배치를 확정하지 않는다.",
+      "rule_or_method_ids": [
+        "M03-01",
+        "M03-02",
+        "D:D06"
+      ],
+      "cases": [
+        "S14"
+      ],
+      "vanilla": []
+    },
+    "wardrobe": {
+      "kind": "type",
+      "apply": "몸통, 문 경계, 돌출되는 손잡이를 구분하고 앞뒤의 두께와 폭을 대조한다. 필요할 때 문과 손잡이를 따로 만든다.",
+      "limit": "닫힌 외형은 내부 공간이나 개폐 기능의 증거가 아니다.",
+      "rule_or_method_ids": [
+        "M04-01",
+        "M04-02",
+        "B:J04"
+      ],
+      "cases": [
+        "S25"
+      ],
+      "vanilla": [
+        "barrel"
+      ]
+    },
+    "shelving": {
+      "kind": "type",
+      "apply": "선반 높이와 판 두께, 기둥과 지지대의 면 위치를 분리해서 정한다. 연결형의 끝·중앙 외관도 따로 비교한다.",
+      "limit": "그림에서 지지대가 겹치면 원본 방향을 다시 확인한다.",
+      "rule_or_method_ids": [
+        "M05-01",
+        "M05-02",
+        "D:D05"
+      ],
+      "cases": [
+        "S26"
+      ],
+      "vanilla": [
+        "bookshelf"
+      ]
+    },
+    "sofa-bench": {
+      "kind": "type",
+      "apply": "좌대·등받이·팔걸이·쿠션의 볼륨을 먼저 읽고 벤치의 선택 등받이와 소파의 팔걸이를 구별한다.",
+      "limit": "원본에서 목재로 이어진 좌판에 쿠션 표현을 추가하지 않는다.",
+      "rule_or_method_ids": [
+        "M06-01",
+        "M06-02",
+        "M06-03",
+        "C:T03"
+      ],
+      "cases": [
+        "S30",
+        "S32"
+      ],
+      "vanilla": []
+    },
+    "bed": {
+      "kind": "type",
+      "apply": "머리와 발치의 기준점과 부품 소유 범위를 정하고, 프레임과 매트리스의 재질 슬롯을 분리한다.",
+      "limit": "정적 두 칸 외곽은 충돌·배치 동작을 검증하지 않는다.",
+      "rule_or_method_ids": [
+        "M07-01",
+        "M07-02",
+        "F:S08"
+      ],
+      "cases": [
+        "S37"
+      ],
+      "vanilla": [
+        "red_bed"
+      ]
+    },
+    "kitchen": {
+      "kind": "type",
+      "apply": "상판과 하부를 분리한다. 싱크는 볼 내부·수전·설치 기준 높이를 먼저 확인하고, 모듈러 카운터는 코너와 연결면을 확인한다.",
+      "limit": "받침 없는 시험 촬영만 보고 설치 높이의 오류를 확정하지 않는다.",
+      "rule_or_method_ids": [
+        "M08-01",
+        "M08-03",
+        "B:J06"
+      ],
+      "cases": [
+        "S39",
+        "S42"
+      ],
+      "vanilla": [
+        "cauldron"
+      ]
+    },
+    "light-decor": {
+      "kind": "type",
+      "apply": "갓·확산판·기둥의 재질을 나누고 점등 상태와 실제 광량을 따로 확인한다.",
+      "limit": "정적 모델과 F2 색 표현은 스폰·블록 광량 적용 증거가 아니다.",
+      "rule_or_method_ids": [
+        "M09-01",
+        "B:J07",
+        "C:T08",
+        "F:S07"
+      ],
+      "cases": [
+        "S44"
+      ],
+      "vanilla": [
+        "lantern"
+      ]
+    },
+    "wood": {
+      "kind": "material",
+      "apply": "상판·기둥·끝단의 결 방향과 스케일을 나눠 정하고 UV가 회전할 때 결이 유지되는지 확인한다.",
+      "limit": "실제 제작에는 독자 텍스처를 사용한다.",
+      "rule_or_method_ids": [
+        "C:T01",
+        "C:T02",
+        "E:U02",
+        "E:U04"
+      ],
+      "cases": [
+        "S01"
+      ],
+      "vanilla": [
+        "oak_planks"
+      ]
+    },
+    "cloth": {
+      "kind": "material",
+      "apply": "봉제선이나 직조는 텍스처로, 외곽이나 눌림에 영향이 큰 두께 차이는 형상으로 검토한다.",
+      "limit": "사진이 목재 좌판이면 직물 규칙을 적용하지 않는다.",
+      "rule_or_method_ids": [
+        "C:T03",
+        "E:U02",
+        "B:J02"
+      ],
+      "cases": [
+        "S06",
+        "S32"
+      ],
+      "vanilla": []
+    },
+    "solid-color-plastic": {
+      "kind": "material",
+      "apply": "좀보이드에서 확인한 몸체 색과 어두운 지지대 색을 나눈다. 바닐라의 콘크리트는 균일한 색면 비교에만 사용한다.",
+      "limit": "검토한 표본에는 직접 대응하는 플라스틱 사례가 없다. 광택과 물성을 확정하지 않는다.",
+      "rule_or_method_ids": [
+        "C:T01",
+        "C:T10"
+      ],
+      "cases": [],
+      "vanilla": [
+        "blue_concrete",
+        "gray_concrete"
+      ]
+    },
+    "metal": {
+      "kind": "material",
+      "apply": "금속처럼 보이는 부품의 명암과 슬롯을 몸체와 나눠 검토한다. 철 블록은 면 표현을 비교하는 참고로 쓴다.",
+      "limit": "철 블록 전면 UV를 얇은 프레임에 그대로 적용하지 않는다.",
+      "rule_or_method_ids": [
+        "C:T01",
+        "C:T10",
+        "E:U02"
+      ],
+      "cases": [],
+      "vanilla": [
+        "iron_block"
+      ]
+    },
+    "leg-joint": {
+      "kind": "part",
+      "apply": "다리가 닿는 몸체나 하부 프레임의 기준면을 잡고 바닥 높이, 접합, 전후좌우 간격을 확인한다.",
+      "limit": "접합 검수와 착석·충돌 판정은 따로 한다.",
+      "rule_or_method_ids": [
+        "B:J01",
+        "D:D02"
+      ],
+      "cases": [
+        "S01",
+        "S08"
+      ],
+      "vanilla": []
+    },
+    "thin-panel": {
+      "kind": "part",
+      "apply": "얇은 판의 실제 두께, 노출된 끝단, 회전 후 돌출을 확인하고 외곽과 텍스처 경계를 따로 점검한다.",
+      "limit": "무두께 면은 나머지 면과 같은 조건을 가정하지 않는다.",
+      "rule_or_method_ids": [
+        "D:D03",
+        "D:D04",
+        "E:U06"
+      ],
+      "cases": [
+        "S06",
+        "S08"
+      ],
+      "vanilla": [
+        "oak_slab"
+      ]
+    },
+    "armrest": {
+      "kind": "part",
+      "apply": "좌판에서 팔걸이까지의 열린 공간과 지지부 연결을 먼저 설계한다. 사선과 옆면에서 연결이 모두 보이게 확인한다.",
+      "limit": "소파 팔걸이 구조로 성형 플라스틱 옆선을 결정하지 않는다.",
+      "rule_or_method_ids": [
+        "B:J01",
+        "D:D02"
+      ],
+      "cases": [
+        "S32"
+      ],
+      "vanilla": []
+    },
+    "shell": {
+      "kind": "part",
+      "apply": "원본 앞뒤 타일에서 몸체가 이어지는 구간을 확인하고 정면 폭과 옆면 굽힘을 같이 잡는다. 손잡이처럼 실루엣에서 읽히는 구멍은 별도 비교한다.",
+      "limit": "분리형 목재 의자의 기법만 이식한다. 측면만 일치한다고 전체 외형이 맞는 것은 아니다.",
+      "rule_or_method_ids": [
+        "M01-01",
+        "D:D02",
+        "D:D04"
+      ],
+      "cases": [
+        "S06",
+        "S08"
+      ],
+      "vanilla": []
+    }
+  },
+  "cases": {
+    "S01": {
+      "resource_id": "another_furniture:oak_chair",
+      "record_ids": [
+        "07a:sample:S01",
+        "07c:material:S01"
+      ],
+      "observed_game_versions": [
+        "1.21.1"
+      ],
+      "uv_example": {
+        "element_id": "S01/0/0/0",
+        "direction": "down",
+        "density_class": "ONE_TO_ONE",
+        "uv_method": "EXPLICIT"
+      }
+    },
+    "S06": {
+      "resource_id": "handcrafted:oak_chair",
+      "record_ids": [
+        "07a:sample:S06",
+        "07c:material:S06"
+      ],
+      "observed_game_versions": [
+        "1.21.1"
+      ],
+      "uv_example": {
+        "element_id": "S06/82/0/0",
+        "direction": "down",
+        "density_class": "ONE_TO_ONE",
+        "uv_method": "EXPLICIT"
+      }
+    },
+    "S08": {
+      "resource_id": "mcwfurnitures:oak_chair",
+      "record_ids": [
+        "07a:sample:S08",
+        "07c:material:S08"
+      ],
+      "observed_game_versions": [
+        "1.21.11"
+      ],
+      "uv_example": {
+        "element_id": "S08/3/0/0",
+        "direction": "east",
+        "density_class": "ONE_TO_ONE",
+        "uv_method": "EXPLICIT"
+      }
+    },
+    "S05": {
+      "resource_id": "another_furniture:white_stool",
+      "record_ids": [
+        "07a:sample:S05",
+        "07c:material:S05"
+      ],
+      "observed_game_versions": [
+        "1.21.1"
+      ],
+      "uv_example": {
+        "element_id": "S05/0/0/0",
+        "direction": "down",
+        "density_class": "ONE_TO_ONE",
+        "uv_method": "EXPLICIT"
+      }
+    },
+    "S10": {
+      "resource_id": "handcrafted:oak_side_table",
+      "record_ids": [
+        "07a:sample:S10",
+        "07c:material:S10"
+      ],
+      "observed_game_versions": [
+        "1.21.1"
+      ],
+      "uv_example": {
+        "element_id": "S10/82/0/0",
+        "direction": "down",
+        "density_class": "ONE_TO_ONE",
+        "uv_method": "EXPLICIT"
+      }
+    },
+    "S14": {
+      "resource_id": "another_furniture:oak_table",
+      "record_ids": [
+        "07a:sample:S14",
+        "07c:material:S14"
+      ],
+      "observed_game_versions": [
+        "1.21.1"
+      ],
+      "uv_example": {
+        "element_id": "S14/0/0/0",
+        "direction": "down",
+        "density_class": "ONE_TO_ONE",
+        "uv_method": "EXPLICIT"
+      }
+    },
+    "S25": {
+      "resource_id": "mcwfurnitures:oak_wardrobe",
+      "record_ids": [
+        "07a:sample:S25",
+        "07c:material:S25"
+      ],
+      "observed_game_versions": [
+        "1.21.11"
+      ],
+      "uv_example": {
+        "element_id": "S25/0/0/0",
+        "direction": "down",
+        "density_class": "ONE_TO_ONE",
+        "uv_method": "EXPLICIT"
+      }
+    },
+    "S26": {
+      "resource_id": "another_furniture:oak_shelf",
+      "record_ids": [
+        "07a:sample:S26",
+        "07c:material:S26"
+      ],
+      "observed_game_versions": [
+        "1.21.1"
+      ],
+      "uv_example": {
+        "element_id": "S26/0/0/0",
+        "direction": "down",
+        "density_class": "ONE_TO_ONE",
+        "uv_method": "EXPLICIT"
+      }
+    },
+    "S32": {
+      "resource_id": "another_furniture:white_sofa",
+      "record_ids": [
+        "07a:sample:S32",
+        "07c:material:S32"
+      ],
+      "observed_game_versions": [
+        "1.21.1"
+      ],
+      "uv_example": {
+        "element_id": "S32/0/0/0",
+        "direction": "east",
+        "density_class": "ONE_TO_ONE",
+        "uv_method": "EXPLICIT"
+      }
+    },
+    "S37": {
+      "resource_id": "handcrafted:oak_fancy_bed",
+      "record_ids": [
+        "07a:sample:S37",
+        "07c:material:S37"
+      ],
+      "observed_game_versions": [
+        "1.21.1"
+      ],
+      "uv_example": {
+        "element_id": "S37/915/0/0",
+        "direction": "down",
+        "density_class": "ONE_TO_ONE",
+        "uv_method": "EXPLICIT"
+      }
+    },
+    "S39": {
+      "resource_id": "handcrafted:oak_counter",
+      "record_ids": [
+        "07a:sample:S39",
+        "07c:material:S39"
+      ],
+      "observed_game_versions": [
+        "1.21.1"
+      ],
+      "uv_example": {
+        "element_id": "S39/75/0/0",
+        "direction": "down",
+        "density_class": "ONE_TO_ONE",
+        "uv_method": "EXPLICIT"
+      }
+    },
+    "S42": {
+      "resource_id": "mcwfurnitures:oak_kitchen_sink",
+      "record_ids": [
+        "07a:sample:S42",
+        "07c:material:S42"
+      ],
+      "observed_game_versions": [
+        "1.21.11"
+      ],
+      "uv_example": {
+        "element_id": "S42/3/0/0",
+        "direction": "down",
+        "density_class": "ONE_TO_ONE",
+        "uv_method": "EXPLICIT"
+      }
+    },
+    "S44": {
+      "resource_id": "another_furniture:white_lamp",
+      "record_ids": [
+        "07a:sample:S44",
+        "07c:material:S44"
+      ],
+      "observed_game_versions": [
+        "1.21.1"
+      ],
+      "uv_example": {
+        "element_id": "S44/5/0/0",
+        "direction": "down",
+        "density_class": "ONE_TO_ONE",
+        "uv_method": "EXPLICIT"
+      }
+    },
+    "S30": {
+      "resource_id": "another_furniture:oak_bench",
+      "record_ids": [
+        "07a:sample:S30",
+        "07c:material:S30"
+      ],
+      "observed_game_versions": [
+        "1.21.1"
+      ],
+      "uv_example": {
+        "element_id": "S30/0/0/0",
+        "direction": "down",
+        "density_class": "ONE_TO_ONE",
+        "uv_method": "EXPLICIT"
+      }
+    }
+  },
+  "vanilla": {
+    "oak_stairs": {
+      "resource_id": "minecraft:oak_stairs",
+      "game_version": "1.21.11",
+      "record_id": "06c-r5:b3fcf129154a9ad51573e11aa8f3a4f87bfcddfcc747a342aa9c2cb58a0a733b"
+    },
+    "oak_slab": {
+      "resource_id": "minecraft:oak_slab",
+      "game_version": "1.21.11",
+      "record_id": "06c:10729f73662b7da45f261fa4c09a5c0d9fe301ba9f7881e050582c8ba1af0feb"
+    },
+    "barrel": {
+      "resource_id": "minecraft:barrel",
+      "game_version": "1.21.11",
+      "record_id": "06c-r6:2ae0c13a5fb1b5eb9f3e6f9a1ca12d1f799d38330843a52356a37a9957871ea7"
+    },
+    "bookshelf": {
+      "resource_id": "minecraft:bookshelf",
+      "game_version": "1.21.11",
+      "record_id": "06c-r6:b732b6180bd6a9f00e7edeb6bfee8fbdf27b4e4a131c032fc2941aafcd1d96ca"
+    },
+    "red_bed": {
+      "resource_id": "minecraft:red_bed",
+      "game_version": "1.21.11",
+      "record_id": "06c:71f2d2f76d12b7f5aed035390da7fd0df2a4a1f1db3f6e44c05ed83d44febcfc"
+    },
+    "cauldron": {
+      "resource_id": "minecraft:cauldron",
+      "game_version": "1.21.11",
+      "record_id": "06c:7973b4538d3b78e9123e0825ed6a94770ba4bf90ae7042cf5c317031b82bf6f5"
+    },
+    "lantern": {
+      "resource_id": "minecraft:lantern",
+      "game_version": "1.21.11",
+      "record_id": "06c:404891074430d91b045db02c4c504dbe2785a3028064d2e381a421b0ced6145b"
+    },
+    "oak_planks": {
+      "resource_id": "minecraft:oak_planks",
+      "game_version": "1.21.11",
+      "record_id": "06c:b8f7999f64454a0bfbcada06cb5b3555d9c8614ddb23c0de179a5712863183fc"
+    },
+    "blue_concrete": {
+      "resource_id": "minecraft:blue_concrete",
+      "game_version": "1.21.11",
+      "record_id": "06c:0f70143f533b63617560b1752e127d6977af0c2fa9df2c009be57bb21a5b7f66"
+    },
+    "gray_concrete": {
+      "resource_id": "minecraft:gray_concrete",
+      "game_version": "1.21.11",
+      "record_id": "06c:e3097af7f253498e112192ce259b249b1467544c4e7510fe57b54f9eba48a95e"
+    },
+    "iron_block": {
+      "resource_id": "minecraft:iron_block",
+      "game_version": "1.21.11",
+      "record_id": "06c-r5:34de10726fef2d4384b4fd1abd60642ca2f66aaccdf78e8bc17edc7e8810d7da"
+    }
+  }
+}
