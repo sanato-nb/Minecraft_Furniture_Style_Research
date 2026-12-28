@@ -32,6 +32,11 @@ WOODEN_CHAIRS_01 = (
     "rw_283",
 )
 
+ROSEWOOD_BENCHES_09 = (
+    "rw_020", "rw_072", "rw_118", "rw_211", "rw_221",
+    "rw_266", "rw_278", "rw_355", "rw_364",
+)
+
 
 DETAIL_SHOTS = {
     "chrome_sink": ("-0.33 80.65 -0.69 -35 49", ("north", "west")),
@@ -47,6 +52,7 @@ def select_fixtures(selection):
         names = (fixture,)
     else:
         presets = {"representative_9": REPRESENTATIVE, "wooden_chairs_01": WOODEN_CHAIRS_01,
+                   "rosewood_benches_09": ROSEWOOD_BENCHES_09,
                    "detail_review": tuple(DETAIL_SHOTS)}
         names = presets.get(selection, (selection,))
     for name in names:

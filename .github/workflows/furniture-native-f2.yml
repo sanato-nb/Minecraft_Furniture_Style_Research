@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       fixture:
-        description: 대표 9종은 representative_9, 싱크·램프 근접 검수는 detail_review, 개별 촬영은 가구 ID, 램프 근접은 small_blue_lamp_detail
+        description: 대표 9종은 representative_9, 벤치 9종은 rosewood_benches_09, 싱크·램프 근접 검수는 detail_review, 개별 촬영은 가구 ID
         required: true
         type: string
         default: representative_9
@@ -157,7 +157,7 @@ jobs:
         uses: actions/upload-artifact@v4
         id: bundle
         with:
-          name: ${{ needs.select.outputs.selection == 'representative_9' && 'representative-9-f2' || needs.select.outputs.profile == 'detail' && 'furniture-detail-f2' || 'furniture-single-f2' }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: ${{ needs.select.outputs.selection == 'representative_9' && 'representative-9-f2' || needs.select.outputs.selection == 'rosewood_benches_09' && 'rosewood-benches-09-f2' || needs.select.outputs.profile == 'detail' && 'furniture-detail-f2' || 'furniture-single-f2' }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: furniture-f2-bundle/
           if-no-files-found: error
           retention-days: 7
@@ -168,7 +168,7 @@ jobs:
           EXPECTED: ${{ needs.select.outputs.count }}
         run: |
           {
-            printf '\n[대표 가구 검수 ZIP 다운로드](%s)\n\n' "$BUNDLE_URL"
+            printf '\n[가구 검수 ZIP 다운로드](%s)\n\n' "$BUNDLE_URL"
             printf '%s\n' '직접 검수 링크가 아래에 표시됩니다. ZIP은 백업입니다.'
             if [ "$COMPLETE" != "$EXPECTED" ]; then
               printf '%s\n' '촬영 대상이 모두 성공하지 않았습니다. 실패한 가구의 로그와 확보된 원본은 각 폴더에 있습니다.'
