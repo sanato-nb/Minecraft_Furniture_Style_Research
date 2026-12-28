@@ -15,7 +15,7 @@ import nbtlib as nbt
 from PIL import Image, ImageDraw
 
 from capture_f2 import collect, xdo
-from select_furniture import DETAIL_SHOTS
+from select_furniture import DETAIL_SHOTS, ROSEWOOD_BENCHES_09
 
 
 VERSION = "1.21.11"
@@ -29,6 +29,7 @@ FIXTURES = Path(__file__).resolve().parent / "fixtures"
 BLOCK = "minecraft:carved_pumpkin"
 TEXTURE_ID = "mcfr_capture:block/specimen"
 CAMERA = "-1.6 80.60 -2.5 -35 24"
+BENCH_CAMERA = "-2.35 81.05 -3.65 -35 22"
 
 
 def digest(path):
@@ -287,7 +288,8 @@ def main():
     args = parser.parse_args()
     if args.profile == "detail" and args.fixture not in DETAIL_SHOTS:
         parser.error("Detail capture is only defined for the chrome sink and small blue lamp")
-    camera, facings = DETAIL_SHOTS[args.fixture] if args.profile == "detail" else (CAMERA, tuple(FACINGS))
+    standard_camera = BENCH_CAMERA if args.fixture in ROSEWOOD_BENCHES_09 else CAMERA
+    camera, facings = DETAIL_SHOTS[args.fixture] if args.profile == "detail" else (standard_camera, tuple(FACINGS))
     model, texture = fixture_files(args.fixture)
     work, output = args.work.resolve(), args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
