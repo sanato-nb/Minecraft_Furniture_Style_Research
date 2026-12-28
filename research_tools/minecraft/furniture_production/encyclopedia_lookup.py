@@ -15,6 +15,7 @@ R10 = "Minecraft_Encyclopedia_R10_review.sqlite"
 INDEX = "MC_ENC_10D_item_index.sqlite"
 VISUAL = "visual/Minecraft_09_visual.sqlite"
 PZ_DB = "data/encyclopedia.sqlite"
+KNOWLEDGE = Path(__file__).with_name("knowledge_cache.json")
 
 
 def root(workspace, edition, explicit, env_name, marker):
@@ -58,17 +59,22 @@ def keys(value):
     return [key.strip() for key in (value.split("|") if isinstance(value, str) else value or []) if key.strip()]
 
 
+def pz_images(conn, root_path, entry_id):
+    images = rows(conn, "SELECT * FROM images WHERE entry_id=? ORDER BY id", (entry_id,))
+    for image in images:
+        asset = image["asset_path"]
+        image["local_asset"] = next(
+            (str(p) for p in (root_path / "assets" / asset, root_path / asset) if p.is_file()), None
+        ) if asset else None
+    return images
+
+
 def pz_entry(conn, root_path, kind, key):
     found = rows(conn, "SELECT * FROM entries WHERE kind=? AND source_key=?", (kind, key))
     for item in found:
         args = (item["id"],)
         item["facts"] = rows(conn, "SELECT * FROM facts WHERE entry_id=? ORDER BY id", args)
-        item["images"] = rows(conn, "SELECT * FROM images WHERE entry_id=? ORDER BY id", args)
-        for image in item["images"]:
-            asset = image["asset_path"]
-            image["local_asset"] = next(
-                (str(p) for p in (root_path / "assets" / asset, root_path / asset) if p.is_file()), None
-            ) if asset else None
+        item["images"] = pz_images(conn, root_path, item["id"])
         item["relations"] = rows(conn, "SELECT * FROM relations WHERE from_id=? ORDER BY id", args)
         ids = {record["evidence_id"] for record in item["facts"] + item["images"] + item["relations"]}
         ids.discard(None)
@@ -81,15 +87,53 @@ def pz_entry(conn, root_path, kind, key):
     return found
 
 
-def pz_rw(conn, root_path, record):
+def pz_rw(conn, root_path, record, lookup=pz_entry):
     furniture = keys(record.get("candidate_ids"))
     tile_sets = {field: keys(record.get(field)) for field in
                  ("verified_model_tile_ids", "observed_tile_ids", "tile_ids")}
     tiles = list(dict.fromkeys(key for group in tile_sets.values() for key in group))
     entries = {}
     for kind, requested in (("furniture", furniture), ("tile", tiles)):
-        entries[kind] = {key: pz_entry(conn, root_path, kind, key) for key in requested}
+        entries[kind] = {key: lookup(conn, root_path, kind, key) for key in requested}
     return {"rw": record["tracking_id"], "name": record["name"], "tile_mapping": tile_sets, **entries}
+
+
+def pz_batch(conn, root_path, registry, ids):
+    records = {row["tracking_id"]: row for row in registry["candidates"]}
+    summaries = {}
+
+    def lookup(conn, root_path, kind, key):
+        if (kind, key) not in summaries:
+            entries = rows(conn, """SELECT id, source_key, display_name, original_name, category,
+                identity_text, role_or_purpose, status FROM entries WHERE kind=? AND source_key=?""", (kind, key))
+            for entry in entries:
+                entry["images"] = pz_images(conn, root_path, entry["id"])
+                args = (entry["id"],)
+                entry["relations"] = rows(conn, """SELECT target_key, relation_type, evidence_id
+                    FROM relations WHERE from_id=? AND target_kind='tile' ORDER BY id""", args)
+                entry["fact_states"] = rows(conn, """SELECT state, count(*) AS records
+                    FROM facts WHERE entry_id=? GROUP BY state""", args)
+            summaries[kind, key] = entries
+        return summaries[kind, key]
+
+    requested = dict.fromkeys(key.upper() for key in ids)
+    return {"edition": PZ_EDITION, "unknown_rw_ids": [key for key in requested if key not in records],
+            "furniture": [pz_rw(conn, root_path, records[key], lookup) for key in requested if key in records]}
+
+
+def knowledge(keys):
+    cache = json.loads(KNOWLEDGE.read_text(encoding="utf-8"))
+    cards = cache.pop("cards")
+    cases, vanilla = cache.pop("cases"), cache.pop("vanilla")
+    if not keys:
+        return {**cache, "card_index": {name: card["kind"] for name, card in cards.items()}}
+    unknown = sorted(set(keys) - cards.keys())
+    if unknown:
+        raise ValueError("Unknown knowledge card: " + ", ".join(unknown))
+    selected = {key: cards[key] for key in keys}
+    return {**cache, "cards": selected,
+            "cases": {key: cases[key] for card in selected.values() for key in card["cases"]},
+            "vanilla": {key: vanilla[key] for card in selected.values() for key in card["vanilla"]}}
 
 
 def mc_record(conn, key):
@@ -176,6 +220,8 @@ def main():
     parser.add_argument("--out", type=Path)
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("health")
+    sub.add_parser("knowledge").add_argument("keys", nargs="*")
+    sub.add_parser("pz-batch").add_argument("ids", nargs="+")
     for command in ("pz-rw", "mc-search", "mc-resource", "mc-record", "mc-case", "guide"):
         sub.add_parser(command).add_argument("key")
     entry = sub.add_parser("pz-entry")
@@ -201,16 +247,21 @@ def main():
             for letter in "ABCDEFG":
                 with module(mc, f"5{letter}") as conn:
                     result[f"5{letter}_methods"] = conn.execute("SELECT count(*) FROM method").fetchone()[0]
-        elif command in ("pz-rw", "pz-entry"):
+        elif command == "knowledge":
+            result = knowledge(a.keys)
+        elif command in ("pz-rw", "pz-batch", "pz-entry"):
             with database(pz / PZ_DB) as conn:
-                if command == "pz-rw":
-                    registry = json.loads((a.registry or a.workspace / "production_registry.json").read_text(encoding="utf-8-sig"))
-                    record = next((r for r in registry["candidates"] if r["tracking_id"] == a.key.upper()), None)
-                    if not record:
-                        raise ValueError(f"No RW registry entry: {a.key}")
-                    result = pz_rw(conn, pz, record)
-                else:
+                if command == "pz-entry":
                     result = pz_entry(conn, pz, a.kind, a.key)
+                else:
+                    registry = json.loads((a.registry or a.workspace / "production_registry.json").read_text(encoding="utf-8-sig"))
+                    if command == "pz-batch":
+                        result = pz_batch(conn, pz, registry, a.ids)
+                    else:
+                        record = next((r for r in registry["candidates"] if r["tracking_id"] == a.key.upper()), None)
+                        if not record:
+                            raise ValueError(f"No RW registry entry: {a.key}")
+                        result = pz_rw(conn, pz, record)
         elif command == "mc-search":
             with database(mc / INDEX) as conn:
                 result = {"resources": rows(conn, """SELECT * FROM entry WHERE instr(lower(resource_id), lower(?))>0
