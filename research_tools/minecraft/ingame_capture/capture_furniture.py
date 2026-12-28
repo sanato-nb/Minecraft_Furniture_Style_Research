@@ -287,7 +287,7 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if args.profile == "detail" and args.fixture not in DETAIL_SHOTS:
-        parser.error("Detail capture is only defined for the chrome sink and small blue lamp")
+        parser.error(f"No detail camera is defined for {args.fixture!r}")
     standard_camera = BENCH_CAMERA if args.fixture in ROSEWOOD_BENCHES_09 else CAMERA
     camera, facings = DETAIL_SHOTS[args.fixture] if args.profile == "detail" else (standard_camera, tuple(FACINGS))
     model, texture = fixture_files(args.fixture)

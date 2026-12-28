@@ -31,3 +31,12 @@
    ```
 
    예시 한 행을 9종 실제 결과로 바꿔. 결과 이슈 URL을 확인하고, 등록 봇 댓글이나 등록 파일 링크가 열리면 함께 알려줘. 쓰기 권한이 없거나 이슈 작성 응답을 확인하지 못했다면 그 단계와 사유를 말하고 제출 완료라고 표시하지 마.
+
+## RW-118·211 근접 재검수
+
+`sanato-nb/Minecraft_Furniture_Style_Research`에서 [이슈 #171](https://github.com/sanato-nb/Minecraft_Furniture_Style_Research/issues/171)의 보류 2종만 동·서 근접 F2로 재검수해 줘.
+
+1. 현재 `main`의 전체 SHA와 프리셋 `rosewood_bench_detail`을 확인해. 제목이 `[Furniture Capture] Rosewood benches detail`인 이슈를 하나 생성해. 본문은 코드 울타리 없이 `{"fixture":"rosewood_bench_detail","commit":"현재 main의 40자리 SHA"}`만 넣어. 이슈가 자동 실행한다. 이미 이 작업의 요청 이슈가 있다면 같은 이슈를 사용해.
+2. 요청 이슈의 봇 댓글에서 Actions 결과와 manifest를 확인해. 도구가 허용하는 범위에서 같은 이슈를 재조회해. 대기가 끊기면 요청 이슈 URL을 알려줘. 새 요청이나 수동 실행은 하지 마. manifest에 `rw_118`과 `rw_211`만 있고, 각 모델의 `east`와 `west` 원본과 입력 SHA가 있는지 확인해. 실패나 누락은 그대로 보고해.
+3. 네 F2 파일의 픽셀과 고정 입력 모델·텍스처를 열어. RW-118의 양쪽 팔걸이 스크롤 접합 및 작은 면 UV와 RW-211 반통나무 양끝의 나이테 UV, 껍질과 끝단 경계를 확인해. 가려졌거나 확대해도 확인하기 어려운 부위는 방향을 적어 `hold`로 둬. 다른 7종의 판정은 이슈 #171에 그대로 둬.
+4. 두 모델이 모두 manifest에 있으면 결과 이슈를 한 개 등록해. 제목은 `[Furniture F2] RUN_ID/ATTEMPT`야. 본문은 JSON만 쓰고 새 manifest의 숫자 `run_id`·`attempt`와 `commit`을 넣어. `results`는 `rw_118`과 `rw_211` 각 한 행이며, 각 행의 키는 `fixture`, `status` (`pass`·`fix`·`hold`), `findings`(실제로 본 소견 최대 3개)야. 요청·결과 이슈 URL을 확인해 알려줘. GitHub 쓰기 권한이 없는 경우 실제 등록이 막힌 지점을 알려줘.

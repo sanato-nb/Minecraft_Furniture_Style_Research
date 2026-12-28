@@ -23,6 +23,15 @@ def request():
 
 
 class CaptureRequestTests(unittest.TestCase):
+    def test_bench_detail_request_selects_both_holds_east_and_west(self):
+        event = request()
+        event["issue"]["title"] = "[Furniture Capture] Rosewood benches detail"
+        event["issue"]["body"] = json.dumps({"fixture": "rosewood_bench_detail", "commit": COMMIT})
+        self.assertEqual(select_fixtures(selection_from_issue(event, COMMIT)), ("rw_118", "rw_211"))
+        for fixture in ("rw_118", "rw_211"):
+            self.assertEqual(DETAIL_SHOTS[fixture][1], ("east", "west"))
+        self.assertEqual(select_fixtures("detail_review"), ("chrome_sink", "small_blue_lamp"))
+
     def test_bench_request_selects_only_the_nine_approved_benches(self):
         event = request()
         event["issue"]["title"] = "[Furniture Capture] Rosewood benches 9"

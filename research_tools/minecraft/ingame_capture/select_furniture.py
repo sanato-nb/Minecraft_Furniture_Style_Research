@@ -41,19 +41,27 @@ ROSEWOOD_BENCHES_09 = (
 DETAIL_SHOTS = {
     "chrome_sink": ("-0.33 80.65 -0.69 -35 49", ("north", "west")),
     "small_blue_lamp": ("-0.10 78.55 -0.36 -35 -12", ("east", "west")),
+    "rw_118": ("-0.12 79.56 -1.82 -24 23", ("east", "west")),
+    "rw_211": ("0.14 79.14 -1.70 -16 18", ("east", "west")),
+}
+
+DETAIL_PRESETS = {
+    "detail_review": ("chrome_sink", "small_blue_lamp"),
+    "rosewood_bench_detail": ("rw_118", "rw_211"),
 }
 
 
 def select_fixtures(selection):
-    if selection.endswith("_detail"):
+    if selection in DETAIL_PRESETS:
+        names = DETAIL_PRESETS[selection]
+    elif selection.endswith("_detail"):
         fixture = selection.removesuffix("_detail")
         if fixture not in DETAIL_SHOTS:
             raise ValueError(f"No detail camera for {fixture!r}")
         names = (fixture,)
     else:
         presets = {"representative_9": REPRESENTATIVE, "wooden_chairs_01": WOODEN_CHAIRS_01,
-                   "rosewood_benches_09": ROSEWOOD_BENCHES_09,
-                   "detail_review": tuple(DETAIL_SHOTS)}
+                   "rosewood_benches_09": ROSEWOOD_BENCHES_09}
         names = presets.get(selection, (selection,))
     for name in names:
         if not re.fullmatch(r"[a-z][a-z0-9_]{0,63}", name):
@@ -100,7 +108,7 @@ def main():
         sys.exit(str(error))
     print(f"selection={selection}")
     print("fixtures=" + json.dumps(fixtures))
-    print("profile=" + ("detail" if selection == "detail_review" or selection.endswith("_detail") else "standard"))
+    print("profile=" + ("detail" if selection in DETAIL_PRESETS or selection.endswith("_detail") else "standard"))
     print(f"count={len(fixtures)}")
 
 
