@@ -41,6 +41,20 @@ def prompt(manifest, raw, github):
     issue_url = f"https://github.com/{REPO}/issues/new?" + urlencode({"title": title})
     example = {"run_id": run_id, "attempt": attempt, "commit": commit,
                "results": [{"fixture": manifest["models"][0]["fixture"], "status": "hold", "findings": ["확인 필요한 부위"]}]}
+    bench_detail = [
+        model["fixture"] for model in manifest["models"]
+        if model["capture_profile"] == "detail" and model["fixture"] in ("rw_118", "rw_211")
+    ]
+    focus = (
+        "근접 비교는 한 줄이고 패널의 방향 라벨을 따른다. 싱크대는 배수구와 볼 내벽, 램프는 갓 아래 확산판과 소켓을 확인해. "
+        "RW-144는 가로대·세로살과 방석, RW-187은 측면 대각선 지지대, RW-070은 하부장 없는 촬영 조건을 확인해."
+    )
+    if bench_detail:
+        focus = (
+            "동·서 근접 F2 원본을 열어 RW-118의 양쪽 팔걸이 스크롤 접합·세부 UV와 "
+            "RW-211 반통나무 양끝의 나이테 UV·껍질 경계를 해당 모델별로 확인해. "
+            "이전 벤치 9종 판정은 이슈 #171에 있어. 이번 manifest에 없는 모델의 판정은 갱신하지 마."
+        )
     return f"""# Instant용 가구 인게임 검수
 
 아래 GitHub 자료를 이 채팅에서 직접 열어 검수해 줘. 사용자에게 ZIP이나 이미지 첨부를 먼저 요구하지 마.
@@ -51,7 +65,7 @@ def prompt(manifest, raw, github):
 - 목록의 직접 읽기 링크: {raw}/manifest.json
 - 촬영 입력 커밋: `{commit}`
 
-목록의 고정 커밋 경로에서 각 모델 JSON과 텍스처를 확인하고 공개 PNG를 실제로 열어 봐. 기본 비교 이미지는 왼쪽 위부터 북·동, 아래는 남·서야. 근접 비교는 한 줄이고, 패널에 적힌 방향에 따라 싱크대는 북·서의 배수구와 볼 내벽, 램프는 동·서의 갓 아래 확산판과 소켓만 다시 확인해. 방향, 형상, 재질, 누락 텍스처, UV, 관통·틈, 배경 간섭을 확인해. 해상도가 부족하면 해당 방향 원본을 열어. RW-144는 가로대·세로살과 방석, RW-187은 측면 대각선 지지대, RW-070은 하부장 없이 찍혔다는 조건을 확인해.
+목록의 고정 커밋 경로에서 각 모델 JSON과 텍스처를 확인하고 공개 PNG를 실제로 열어 봐. 기본 비교 이미지는 왼쪽 위부터 북·동, 아래는 남·서야. 방향, 형상, 재질, 누락 텍스처, UV, 관통·틈, 배경 간섭을 확인해. 해상도가 부족하면 해당 방향 원본을 열어. {focus}
 실제로 본 근거를 모델별 한 줄로 쓰고 판정은 `pass`(통과), `fix`(수정 필요), `hold`(판단 보류)로 기록해. 수정 제안은 방향·부위·근거를 포함해 최대 3개야. 게임 기능은 이 사진만으로 판정하지 마. 검수 결과 외에는 저장소를 변경하지 마.
 
 보고 형식 예시(실제 결과로 채울 것)
