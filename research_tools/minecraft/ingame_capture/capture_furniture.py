@@ -82,7 +82,7 @@ def stage_resources(game, model_file, texture_file):
     pack_metadata(pack, [75, 0])
 
 
-def stage_world(game, camera=CAMERA, facings=FACINGS):
+def stage_world(game, camera=CAMERA, facings=FACINGS, bright_end_grain=False):
     world = game / "saves" / WORLD_NAME
     pack = world / "datapacks/mcfr_capture"
     pack_metadata(pack, [94, 1])
@@ -96,6 +96,11 @@ def stage_world(game, camera=CAMERA, facings=FACINGS):
             f"execute if block 0 80 0 {block_state} run say MCFR_F2_STATE_{facing}_PASS\n",
             encoding="utf-8",
         )
+    end_lighting = (
+        "setblock 0 80 -1 minecraft:light[level=15]\n"
+        "setblock 0 80 1 minecraft:light[level=15]\n"
+        "effect give @s minecraft:night_vision infinite 0 true\n"
+    ) if bright_end_grain else ""
     (functions / "stage.mcfunction").write_text(
         "gamemode spectator @s\n"
         "time set 6000\n"
@@ -103,7 +108,7 @@ def stage_world(game, camera=CAMERA, facings=FACINGS):
         "fill -7 79 -7 7 79 7 minecraft:light_gray_concrete\n"
         "setblock -1 82 -1 minecraft:light[level=15]\n"
         "setblock 1 82 1 minecraft:light[level=15]\n"
-        "say MCFR_F2_STAGE_READY\n", encoding="utf-8",
+        f"{end_lighting}say MCFR_F2_STAGE_READY\n", encoding="utf-8",
     )
 
     def dimension(kind, generator):
@@ -295,7 +300,7 @@ def main():
     output.mkdir(parents=True, exist_ok=False)
     game = work / "game"
     stage_resources(game, model, texture)
-    stage_world(game, camera, facings)
+    stage_world(game, camera, facings, bright_end_grain=args.fixture == "rw_211" and args.profile == "detail")
     command = prepare_client(args.legacy_probe, work / "client-cache", game)
     rows = take_photos(command, game, output, camera, facings)
     if tuple(row["facing"] for row in rows) != facings:

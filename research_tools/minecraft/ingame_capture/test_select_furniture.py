@@ -75,6 +75,12 @@ class CaptureRequestTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             selection_from_issue(event, COMMIT)
 
+    def test_rw211_detail_issue_selects_only_the_two_log_ends(self):
+        event = request()
+        event["issue"]["body"] = json.dumps({"fixture": "rw_211_detail", "commit": COMMIT})
+        self.assertEqual(select_fixtures(selection_from_issue(event, COMMIT)), ("rw_211",))
+        self.assertEqual(DETAIL_SHOTS["rw_211"][1], ("east", "west"))
+
     def test_invalid_fixture_cannot_enter_the_capture_matrix(self):
         event = request()
         event["issue"]["body"] = json.dumps({"fixture": "small_blue_lamp\nprofile=standard", "commit": COMMIT})

@@ -42,7 +42,7 @@ DETAIL_SHOTS = {
     "chrome_sink": ("-0.33 80.65 -0.69 -35 49", ("north", "west")),
     "small_blue_lamp": ("-0.10 78.55 -0.36 -35 -12", ("east", "west")),
     "rw_118": ("-0.12 79.56 -1.82 -24 23", ("east", "west")),
-    "rw_211": ("0.14 79.14 -1.70 -16 18", ("east", "west")),
+    "rw_211": ("0.64 80.49 -1.34 5 10", ("east", "west")),
 }
 
 DETAIL_PRESETS = {
