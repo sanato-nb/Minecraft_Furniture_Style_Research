@@ -1,6 +1,8 @@
 """Install the released Starfield Pastoral slide in a disposable world and capture native F2."""
 
 import argparse
+import csv
+import io
 import hashlib
 import os
 from pathlib import Path
@@ -10,6 +12,7 @@ import time
 from zipfile import ZipFile
 
 import nbtlib as nbt
+from PIL import ImageGrab
 
 import capture_furniture as existing
 from capture_f2 import collect, xdo
@@ -24,10 +27,10 @@ MODS = [
     ("P7dR8mSH/versions/xAFIszFy/fabric-api-0.116.19%2B1.21.1.jar", "4f99f687dd94ef664b6c43f7ad038f1cf861e8cf"),
 ]
 ANGLES = {
-    "southwest": "-4.4 81.8 3.8 -133 16",
-    "southeast": "4.4 81.8 3.8 133 16",
-    "northwest": "-4.4 81.8 -4.8 -46 16",
-    "northeast": "4.4 81.8 -4.8 46 16",
+    "southwest": "-6.4 83.0 6.0 -133 15",
+    "southeast": "6.4 83.0 6.0 133 15",
+    "northwest": "-6.4 83.0 -7.0 -46 15",
+    "northeast": "6.4 83.0 -7.0 46 15",
 }
 
 
@@ -58,7 +61,7 @@ def level(game):
     (functions / "stage.mcfunction").write_text(
         "gamemode creative @s\ntime set 6000\nweather clear\n"
         "fill -15 79 -15 15 79 15 minecraft:smooth_stone\n"
-        "tp @s 0.5 80 -2.5 0 45\n"
+        "tp @s 0.5 80 -5.0 0 19.8\n"
         f"item replace entity @s weapon.mainhand with {BLOCK}\n"
         "say STARFIELD_SLIDE_READY\n",
         encoding="utf-8",
@@ -108,14 +111,45 @@ def launch_args(probe, work, game, output):
     ]
 
 
+def await_join(process, log, output):
+    deadline = time.monotonic() + 400
+    checked = False
+    while process.poll() is None and time.monotonic() < deadline:
+        contents = log.read_text(encoding="utf-8", errors="replace")
+        if f"{existing.USERNAME} joined the game" in contents:
+            return
+        if not checked and "[Professions] Applied snapshot" in contents:
+            time.sleep(12)
+            diagnostic = output / "launch-screen.png"
+            ImageGrab.grab(xdisplay=os.environ["DISPLAY"]).save(diagnostic)
+            tsv = subprocess.run(["tesseract", str(diagnostic), "stdout", "--psm", "11", "tsv"],
+                                 capture_output=True, text=True, check=True).stdout
+            lines = {}
+            for row in csv.DictReader(io.StringIO(tsv), delimiter="\t"):
+                if row.get("text", "").strip():
+                    key = tuple(row[column] for column in ("block_num", "par_num", "line_num"))
+                    lines.setdefault(key, []).append(row)
+            for line in lines.values():
+                label = " ".join(word["text"] for word in line)
+                print("Minecraft screen:", label, flush=True)
+                if "i know what" in label.lower() or "backup and load" in label.lower():
+                    first = line[0]
+                    xdo("mousemove", int(first["left"]) + 10, int(first["top"]) + 5)
+                    xdo("click", 1)
+                    break
+            checked = True
+        time.sleep(1)
+    ImageGrab.grab(xdisplay=os.environ["DISPLAY"]).save(output / "join-failure.png")
+    raise TimeoutError("Minecraft did not join slide test world")
+
+
 def shoot(command, game, output):
     log = output / "client.log"
     with log.open("wb") as stream, subprocess.Popen(
         command, cwd=game, stdout=stream, stderr=subprocess.STDOUT,
     ) as process:
         try:
-            existing.wait_for(process, lambda: f"{existing.USERNAME} joined the game" in
-                              log.read_text(encoding="utf-8", errors="replace"), "slide world join", 260)
+            await_join(process, log, output)
             window = existing.wait_for(process, lambda: existing.visible_window(process), "client window", 30)
             xdo("windowfocus", "--sync", window)
             time.sleep(3)
@@ -140,6 +174,10 @@ def shoot(command, game, output):
                 frames.append({"angle": label, "camera": camera, "capture": frame})
             existing.write_json(output / "manifest.json", {"block": BLOCK, "placement": [0, 80, -1],
                                 "server_proof": proof, "frames": frames})
+        except Exception:
+            ImageGrab.grab(xdisplay=os.environ["DISPLAY"]).save(output / "failure-screen.png")
+            print(log.read_text(encoding="utf-8", errors="replace")[-5000:], flush=True)
+            raise
         finally:
             if process.poll() is None:
                 process.terminate()
