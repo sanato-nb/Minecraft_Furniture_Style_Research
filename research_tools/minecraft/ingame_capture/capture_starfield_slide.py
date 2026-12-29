@@ -1,8 +1,6 @@
 """Install the released Starfield Pastoral slide in a disposable world and capture native F2."""
 
 import argparse
-import csv
-import io
 import hashlib
 import os
 from pathlib import Path
@@ -113,32 +111,28 @@ def launch_args(probe, work, game, output):
 
 def await_join(process, log, output):
     deadline = time.monotonic() + 400
-    checked = False
+    confirmed = False
     while process.poll() is None and time.monotonic() < deadline:
         contents = log.read_text(encoding="utf-8", errors="replace")
         if f"{existing.USERNAME} joined the game" in contents:
             return
-        if not checked and "[Professions] Applied snapshot" in contents:
-            time.sleep(12)
-            diagnostic = output / "launch-screen.png"
-            ImageGrab.grab(xdisplay=os.environ["DISPLAY"]).save(diagnostic)
-            tsv = subprocess.run(["tesseract", str(diagnostic), "stdout", "--psm", "11", "tsv"],
-                                 capture_output=True, text=True, check=True).stdout
-            lines = {}
-            for row in csv.DictReader(io.StringIO(tsv), delimiter="\t"):
-                if row.get("text", "").strip():
-                    key = tuple(row[column] for column in ("block_num", "par_num", "line_num"))
-                    lines.setdefault(key, []).append(row)
-            for line in lines.values():
-                label = " ".join(word["text"] for word in line)
-                print("Minecraft screen:", label, flush=True)
-                if "i know what" in label.lower() or "backup and load" in label.lower():
-                    first = line[0]
-                    xdo("mousemove", int(first["left"]) + 10, int(first["top"]) + 5)
+        if not confirmed and "Professions" in contents:
+            screen = ImageGrab.grab(xdisplay=os.environ["DISPLAY"]).convert("RGB")
+            # The observed 1024x684 experimental-world screen has three gray buttons.
+            buttons_present = all(
+                sum(r == g == b and 65 <= r <= 165 for r, g, b in screen.crop(bounds).getdata()) > 600
+                for bounds in ((230, 258, 320, 269), (560, 258, 650, 269), (390, 307, 480, 318))
+            )
+            if buttons_present:
+                screen.save(output / "experimental-world-confirmation.png")
+                window = existing.visible_window(process)
+                if window is not None:
+                    xdo("windowfocus", "--sync", window)
+                    xdo("mousemove", 669, 273)
                     xdo("click", 1)
-                    break
-            checked = True
-        time.sleep(1)
+                    print("Accepted experimental settings in disposable slide world", flush=True)
+                    confirmed = True
+        time.sleep(2)
     ImageGrab.grab(xdisplay=os.environ["DISPLAY"]).save(output / "join-failure.png")
     raise TimeoutError("Minecraft did not join slide test world")
 
