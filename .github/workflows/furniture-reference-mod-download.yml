@@ -1,0 +1,41 @@
+name: 가구 참고 모드 다운로드
+
+on:
+  push:
+    branches: [work/furniture-reference-mod-download]
+    paths:
+      - '.github/workflows/furniture-reference-mod-download.yml'
+      - 'research_tools/minecraft/mod_download/**'
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: 비워두면 전체 목록을 받습니다. 개별 실행은 mods.json의 slug를 입력하세요.
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  download:
+    if: github.repository == 'sanato-nb/Minecraft_Furniture_Style_Research'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: 공식 배포 파일 받기
+        env:
+          MOD_SLUG: ${{ inputs.slug }}
+          CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
+        run: |
+          python3 research_tools/minecraft/mod_download/download_mods.py --slug "$MOD_SLUG" --output "$RUNNER_TEMP/mod-download"
+      - name: 다운로드 결과 기록 업로드
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mod-download-report
+          path: ${{ runner.temp }}/mod-download/downloads.json
+          if-no-files-found: warn
+          retention-days: 14
