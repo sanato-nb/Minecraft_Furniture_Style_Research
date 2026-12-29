@@ -120,8 +120,8 @@ def download(output, release):
         with request(url) as response, partial.open("wb") as destination:
             while block := response.read(1 << 20):
                 size += len(block)
-                if size > 300 * (1 << 20):
-                    raise Unavailable("300 MiB 러너 파일 한도 초과")
+                if size > 512 * (1 << 20):
+                    raise Unavailable("512 MiB 러너 파일 한도 초과")
                 digest.update(block)
                 sha256.update(block)
                 destination.write(block)
@@ -162,7 +162,7 @@ def main():
     for entry in entries:
         result = resolve(entry, args.output / "jars", token)
         results.append(result)
-        print(f"{entry['slug']}: {result['status']}", flush=True)
+        print(f"{entry['slug']}: {result['status']} {result.get('detail', '')}".rstrip(), flush=True)
     (args.output / "downloads.json").write_text(
         json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
